@@ -72,6 +72,7 @@ cp -R "$here"/examples/* "$out/examples/"
 lic=$out/share/licenses
 mkdir -p "$lic/mac-sdk" "$lic/picolibc" "$lic/llvm"
 cp "$here/LICENSE" "$lic/mac-sdk/LICENSE"
+cp "$here/LICENSE-Apache-2.0-WITH-LLVM-exception.txt" "$lic/mac-sdk/"
 cp "$here/defs/COPYING.multiversal" "$lic/mac-sdk/COPYING.multiversal"
 cp "$PICOLIBC_SRC/COPYING.picolibc" "$lic/picolibc/"
 # A sparse checkout of LLVM can lack some of these files; each part of
