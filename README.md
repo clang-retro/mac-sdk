@@ -1,5 +1,8 @@
 # mac-sdk
 
+[![built with clang-retro](https://clang-retro.github.io/assets/brand/badges/built-with.svg)](https://clang-retro.github.io/)
+[![target: Mac OS](https://clang-retro.github.io/assets/brand/badges/macos.svg)](https://clang-retro.github.io/mac-sdk/)
+
 A redistributable SDK for classic Mac OS applications built with clang
 (clang-dos/llvm): System 0.1 to Mac OS 9, on 68k and PowerPC.
 
