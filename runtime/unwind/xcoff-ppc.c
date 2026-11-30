@@ -12,7 +12,7 @@
  * ctr at 148 and f0 to f31 at 160.
  *
  * Copyright (C) clang-retro contributors.
- * SPDX-License-Identifier: AGPL-3.0-only */
+ * SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception */
 
 /* Save the registers of the caller in the context that r3 points to. The
  * program counter is the return address. When the caller is in another

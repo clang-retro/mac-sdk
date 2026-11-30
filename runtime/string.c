@@ -3,7 +3,7 @@
  * common <string.h> ones, for programs that have no C library.
  *
  * Copyright (C) clang-retro contributors.
- * SPDX-License-Identifier: AGPL-3.0-only
+ * SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
  *
  * Built with -ffreestanding -fno-builtin, so clang does not turn these
  * loops back into calls to themselves. */

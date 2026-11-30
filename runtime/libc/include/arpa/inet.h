@@ -2,7 +2,7 @@
  * The 68k and the PowerPC are big-endian: the network byte order.
  *
  * Copyright (C) clang-retro contributors.
- * SPDX-License-Identifier: AGPL-3.0-only */
+ * SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception */
 #ifndef _ARPA_INET_H
 #define _ARPA_INET_H
 #define __ARPA_INET_H__

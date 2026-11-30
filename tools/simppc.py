@@ -20,7 +20,7 @@ NuBus Power Mac before Mac OS 7.5.2. --input fills "App Input" (the C library's 
 Needs the "unicorn" Python package.
 
 Copyright (C) clang-retro contributors.
-SPDX-License-Identifier: AGPL-3.0-only
+SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 """
 import argparse
 import os

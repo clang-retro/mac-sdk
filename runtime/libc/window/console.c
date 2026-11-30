@@ -13,7 +13,7 @@
  * key is pressed or the window is clicked, so its output can be read.
  *
  * Copyright (C) clang-retro contributors.
- * SPDX-License-Identifier: AGPL-3.0-only */
+ * SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception */
 #include <stdio.h>
 #include <Dialogs.h>
 #include <Events.h>

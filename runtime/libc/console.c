@@ -8,7 +8,7 @@
  * file is not linked.
  *
  * Copyright (C) clang-retro contributors.
- * SPDX-License-Identifier: AGPL-3.0-only */
+ * SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception */
 #include <SegLoad.h>
 #include "macos.h"
 

@@ -13,7 +13,7 @@
  * 68k, all PowerPC Macs), else TickCount (1/60 second, System 6).
  *
  * Copyright (C) clang-retro contributors.
- * SPDX-License-Identifier: AGPL-3.0-only */
+ * SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception */
 #include <errno.h>
 #include <stdlib.h>
 #include <sys/time.h>

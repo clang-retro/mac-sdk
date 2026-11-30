@@ -2,7 +2,7 @@
  * sends at once, so TCP_NODELAY is accepted and changes nothing.
  *
  * Copyright (C) clang-retro contributors.
- * SPDX-License-Identifier: AGPL-3.0-only */
+ * SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception */
 #ifndef _NETINET_TCP_H
 #define _NETINET_TCP_H
 

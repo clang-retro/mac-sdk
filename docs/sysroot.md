@@ -78,7 +78,7 @@ programs with the sysroot only, and runs them in the CPU emulators.
 All the files in the sysroot are free software. No file from Apple is
 in the sysroot.
 
-- The SDK (headers, Mac layer, linkers, tools): AGPL-3.0-only. The
+- The SDK (headers, Mac layer, linkers, tools): Apache-2.0 WITH LLVM-exception. The
   headers made from Multiversal Interfaces are also MIT.
 - picolibc: BSD-style licenses.
 - compiler-rt builtins and libunwind: Apache-2.0 with the LLVM

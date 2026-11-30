@@ -10,7 +10,7 @@
  *
  * Part of mac-sdk. Written from the GLU 1.3 specification; the values
  * are those of the specification.
- * SPDX-License-Identifier: AGPL-3.0-only
+ * SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
  */
 #ifndef __glu_h__
 #define __glu_h__

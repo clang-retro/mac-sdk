@@ -22,7 +22,7 @@
  *
  * Part of mac-sdk. Written from the AGL documentation; the values are
  * those of Apple's agl.h.
- * SPDX-License-Identifier: AGPL-3.0-only
+ * SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
  */
 #ifndef _AGL_H
 #define _AGL_H

@@ -11,7 +11,7 @@
  * then "all ok".
  *
  * Copyright (C) clang-retro contributors.
- * SPDX-License-Identifier: AGPL-3.0-only */
+ * SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception */
 #include <algorithm>
 #include <chrono>
 #include <cstdio>

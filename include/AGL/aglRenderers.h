@@ -4,7 +4,7 @@
  * kCGLRendererATIRage128ID).
  *
  * Part of mac-sdk.
- * SPDX-License-Identifier: AGPL-3.0-only
+ * SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
  */
 #ifndef _AGLRENDERERS_H
 #define _AGLRENDERERS_H
