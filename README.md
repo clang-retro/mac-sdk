@@ -4,7 +4,7 @@
 [![target: Mac OS](https://clang-retro.github.io/assets/brand/badges/macos.svg)](https://clang-retro.github.io/mac-sdk/)
 
 A redistributable SDK for classic Mac OS applications built with clang
-(clang-dos/llvm): System 0.1 to Mac OS 9, on 68k and PowerPC.
+(clang-retro/llvm): System 0.1 to Mac OS 9, on 68k and PowerPC.
 
 ## Headers
 

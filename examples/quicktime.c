@@ -123,7 +123,7 @@ static Movie MakeMovie(void) {
   FSSpec spec;
   short resRef;
   Movie movie;
-  FSMakeFSSpec(0, 0, "\pclang-dos movie", &spec);
+  FSMakeFSSpec(0, 0, "\pclang-retro movie", &spec);
   err = CreateMovieFile(&spec, 'TVOD', smSystemScript, createMovieFileDeleteCurFile,
                         &resRef, &movie);
   if (err) {
@@ -192,7 +192,7 @@ static Movie MakeMovie(void) {
     Error(p, step, err);
     return nil;
   }
-  p = Put(p, "Wrote \"clang-dos movie\": ");
+  p = Put(p, "Wrote \"clang-retro movie\": ");
   p = Dec(p, kFrames);
   p = Put(p, " frames, ");
   p = Dec(p, total);
@@ -255,7 +255,7 @@ int main(void) {
 
   Rect r;
   SetRect(&r, 40, 50, 480, 360);
-  WindowRef w = NewCWindow(nil, &r, "\pclang-dos SDK: QuickTime", true, noGrowDocProc,
+  WindowRef w = NewCWindow(nil, &r, "\pclang-retro SDK: QuickTime", true, noGrowDocProc,
                            (WindowRef)-1L, true, 0);
   SetPort(w);
   if (movie) {

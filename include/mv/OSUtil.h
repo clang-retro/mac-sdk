@@ -951,7 +951,7 @@ MAC_SINCE(0x0700, "7.0") MAC_COLOR_QD static __inline__ __attribute__((__always_
 MAC_SINCE(0x0700, "7.0") MAC_COLOR_QD pascal Ptr Translate24To32(void *addr24) MAC_IMPORT(Translate24To32);
 #endif
 
-/* clang-dos SDK: true when the trap is implemented on this Mac. Works on
+/* clang-retro SDK: true when the trap is implemented on this Mac. Works on
    every ROM from the Mac 128K's 64K ROM on; Apple's sample-code
    TrapAvailable needs the 128K ROM, because on the 64K ROM
    NGetTrapAddress is plain GetTrapAddress and OS and Toolbox traps share
