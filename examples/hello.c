@@ -33,7 +33,7 @@ int main(void) {
 
   Rect r;
   SetRect(&r, 60, 80, 480, 260);
-  WindowPtr w = NewWindow(nil, &r, "\pclang-dos SDK", true, documentProc,
+  WindowPtr w = NewWindow(nil, &r, "\pclang-retro SDK", true, documentProc,
                           (WindowPtr)-1, false, 0);
   SetPort(w);
 

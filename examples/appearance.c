@@ -119,7 +119,7 @@ int main(void) {
 
   Rect r;
   SetRect(&r, 40, 60, 560, 340);
-  WindowRef w = NewCWindow(nil, &r, "\pclang-dos SDK: Mac OS 8", true,
+  WindowRef w = NewCWindow(nil, &r, "\pclang-retro SDK: Mac OS 8", true,
                            kWindowDocumentProc, (WindowRef)-1L, true, 0);
   SetPort(w);
   gCollapsable = IsWindowCollapsable(w);

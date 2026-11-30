@@ -268,7 +268,7 @@ int main(void) {
 
   Rect r;
   SetRect(&r, 30, 50, 590, 290);
-  WindowRef w = NewCWindow(nil, &r, "\pclang-dos SDK: Mac OS 9", true,
+  WindowRef w = NewCWindow(nil, &r, "\pclang-retro SDK: Mac OS 9", true,
                            noGrowDocProc, (WindowRef)-1L, true, 0);
   SetPort(w);
   for (;;) {
