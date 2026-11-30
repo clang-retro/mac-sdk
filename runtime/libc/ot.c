@@ -23,7 +23,7 @@
  * On 68k, ot68k.c implements the same calls over MacTCP.
  *
  * Copyright (C) clang-retro contributors.
- * SPDX-License-Identifier: AGPL-3.0-only */
+ * SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception */
 #if defined(__powerpc__)
 #include <Gestalt.h>
 #include <MixedMode.h>

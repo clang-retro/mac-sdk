@@ -28,7 +28,7 @@
 #   examples/           the example programs
 #   share/licenses/     the license of each part
 #
-# Every file in OUT is free software: the SDK is AGPL-3.0-only, the
+# Every file in OUT is free software: the SDK is Apache-2.0 WITH LLVM-exception, the
 # headers made from Multiversal Interfaces are MIT, picolibc is BSD,
 # compiler-rt and libunwind are Apache-2.0 with the LLVM exception, and
 # libstdc++ is GPL-3.0 with the GCC Runtime Library Exception. No file
@@ -72,7 +72,6 @@ cp -R "$here"/examples/* "$out/examples/"
 lic=$out/share/licenses
 mkdir -p "$lic/mac-sdk" "$lic/picolibc" "$lic/llvm"
 cp "$here/LICENSE" "$lic/mac-sdk/LICENSE"
-cp "$here/LICENSE-Apache-2.0-WITH-LLVM-exception.txt" "$lic/mac-sdk/"
 cp "$here/defs/COPYING.multiversal" "$lic/mac-sdk/COPYING.multiversal"
 cp "$PICOLIBC_SRC/COPYING.picolibc" "$lic/picolibc/"
 # A sparse checkout of LLVM can lack some of these files; each part of

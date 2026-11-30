@@ -1,7 +1,7 @@
 /* Scatter and gather buffers for the classic Mac OS (runtime/libc).
  *
  * Copyright (C) clang-retro contributors.
- * SPDX-License-Identifier: AGPL-3.0-only */
+ * SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception */
 #ifndef _SYS_UIO_H
 #define _SYS_UIO_H
 

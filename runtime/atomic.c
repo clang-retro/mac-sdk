@@ -13,7 +13,7 @@
  * and an assembler label that gives it the real name.
  *
  * Copyright (C) clang-retro contributors.
- * SPDX-License-Identifier: AGPL-3.0-only */
+ * SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception */
 #include <stddef.h>
 
 /* From string.c; the runtime has no C library headers. */

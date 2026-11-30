@@ -5,7 +5,7 @@
  * dates are the Mac's, which count local time, given in UTC.
  *
  * Copyright (C) clang-retro contributors.
- * SPDX-License-Identifier: AGPL-3.0-only */
+ * SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception */
 #include <errno.h>
 #include <string.h>
 #include <sys/stat.h>

@@ -6,7 +6,7 @@
 # MIT license (defs/COPYING.multiversal). The other entries were written
 # for clang-retro from Inside Macintosh: QuickTime and Inside Macintosh:
 # QuickTime Components (1993) and are under the Apache License 2.0 with
-# LLVM Exceptions (LICENSE-Apache-2.0-WITH-LLVM-exception.txt).
+# LLVM Exceptions (LICENSE).
 
 - struct:
     name: MovieRecord

@@ -16,7 +16,7 @@
 // d0. d0, d1, a0 and a1 are scratch; the others are saved.
 //
 // Part of mac-sdk.
-// SPDX-License-Identifier: AGPL-3.0-only
+// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 
 #define SIGN 0x80000000
 #define INF 0x7F800000

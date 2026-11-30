@@ -3,7 +3,7 @@
  * tests/runtime.c: each check draws "ok", or its name if it fails.
  *
  * Copyright (C) clang-retro contributors.
- * SPDX-License-Identifier: AGPL-3.0-only */
+ * SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception */
 #include <FixMath.h>
 #include <Quickdraw.h>
 
