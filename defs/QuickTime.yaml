@@ -5536,6 +5536,16 @@
 # ####
 
 - function:
+    name: ClockGetTime
+    return: ComponentResult
+    args:
+    - {name: aClock, type: ComponentInstance}
+    - {name: out, type: TimeRecord*}
+    m68k-inline: [12092, 4, 1, 28672, 43050]
+
+# ####
+
+- function:
     name: ClockNewCallBack
     return: QTCallBack
     args:
