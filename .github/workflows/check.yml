@@ -1,7 +1,8 @@
 # Run the SDK's tests with clang-retro's clang, for every pull request and
 # push: compile every header for 68k and PowerPC, check record sizes and the
 # ROM-checked argument blocks, build the examples, and check that the
-# generated files (include/, docs/coverage.md) match their generators.
+# generated files (include/, docs/coverage.md, docs/completeness.md and the
+# Completeness line of README.md) match their generators.
 # It also builds the runtime library from compiler-rt and the C library
 # from clang-retro/picolibc's main branch, and runs their tests, and builds
 # the C++ library (libunwind from the same clang-retro/llvm commit,
@@ -58,6 +59,7 @@ jobs:
         run: |
           python3 tools/gen-headers.py
           python3 tools/coverage.py
+          python3 tools/completeness.py
           git status --porcelain
           git diff --exit-code
           test -z "$(git status --porcelain)"

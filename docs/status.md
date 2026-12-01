@@ -1,7 +1,9 @@
 # Not done yet
 
 - Coverage: the headers declare all but 3 undocumented symbols of what
-  the ROM's InterfaceLib exports (see docs/coverage.md).
+  the ROM's InterfaceLib exports (see docs/coverage.md). Of all the
+  Toolbox libraries, the headers declare less: refer to
+  docs/completeness.md for each library.
 - 68k glue for the rest of `needs-glue.txt` that may have run on 68k,
   whose glue code is not known here: `ATEvent` and `ATPreFlightEvent`
   (the AppleTalk Transition Queue), `GetDefaultUser` and
