@@ -1748,6 +1748,8 @@ enum {
     kClockImplementsCallBacks = 2,
 };
 
+pascal ComponentResult ClockGetTime(ComponentInstance aClock, TimeRecord *out) MAC_IMPORT(ClockGetTime) M68K_INLINE(0x2F3C, 0x0004, 0x0001, 0x7000, 0xA82A);
+
 MAC_SINCE_GESTALT(0x0710, "7.1", "'qtim'") pascal QTCallBack ClockNewCallBack(ComponentInstance aClock, TimeBase tb, INTEGER callBackType) MAC_IMPORT(ClockNewCallBack) M68K_INLINE(0x2F3C, 0x0006, 0x0002, 0x7000, 0xA82A);
 
 MAC_SINCE_GESTALT(0x0710, "7.1", "'qtim'") pascal ComponentResult ClockDisposeCallBack(ComponentInstance aClock, QTCallBack cb) MAC_IMPORT(ClockDisposeCallBack) M68K_INLINE(0x2F3C, 0x0004, 0x0003, 0x7000, 0xA82A);
