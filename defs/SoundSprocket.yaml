@@ -1,0 +1,717 @@
+
+# ####
+
+- typedef: {name: TQ3Matrix4x4, type: struct TQ3Matrix4x4, comment: 'SoundSprocket (SoundSprocketLib).
+      From Inside Macintosh: Apple Game Sprockets Guide (1996). PowerPC only; structures use PowerPC alignment.
+      The QuickDraw 3D types are declared here but not defined: include Quesa (<QD3D.h>, <QD3DCamera.h>)
+      for their fields.'}
+
+# ####
+
+- typedef: {name: TQ3Point3D, type: struct TQ3Point3D}
+
+# ####
+
+- typedef: {name: TQ3Vector3D, type: struct TQ3Vector3D}
+
+# ####
+
+- typedef: {name: TQ3CameraPlacement, type: struct TQ3CameraPlacement}
+
+# ####
+
+- enum:
+    values:
+    - {name: kSoundEffectsType, value: 1936615032}
+
+# ####
+
+- enum:
+    values:
+    - {name: kReverbSubType, value: 1919252066}
+    - {name: kSSpLocalizationSubType, value: 1936614451}
+
+# ####
+
+- enum:
+    values:
+    - {name: siPreMixerSoundComponent, value: 1886547320}
+    - {name: siSSpCPULoadLimit, value: 862219372}
+    - {name: siSSpSetup, value: 862221172}
+    - {name: siSSpLocalization, value: 862218598}
+    - {name: siSSpFilterVersion, value: 862217846}
+
+# ####
+
+- enum:
+    values:
+    - {name: kSSpSpeakerKind_Stereo, value: 0}
+    - {name: kSSpSpeakerKind_Mono, value: 1}
+    - {name: kSSpSpeakerKind_Headphones, value: 2}
+
+# ####
+
+- enum:
+    values:
+    - {name: kSSpMedium_Air, value: 0}
+    - {name: kSSpMedium_Water, value: 1}
+
+# ####
+
+- enum:
+    values:
+    - {name: kSSpSourceMode_Unfiltered, value: 0}
+    - {name: kSSpSourceMode_Localized, value: 1}
+    - {name: kSSpSourceMode_Ambient, value: 2}
+    - {name: kSSpSourceMode_Binaural, value: 3}
+
+# ####
+
+- typedef: {name: SSpSourceReference, type: struct SSpSourcePrivate*}
+
+# ####
+
+- typedef: {name: SSpListenerReference, type: struct SSpListenerPrivate*}
+
+# ####
+
+- struct:
+    name: SSpFilterVersionData
+    members:
+    - {name: manufacturer, type: OSType}
+    - {name: version, type: NumVersion}
+    - {name: reserved, type: UInt32}
+    align: power
+    size: 12
+
+# ####
+
+- struct:
+    name: SoundComponentLink
+    members:
+    - {name: description, type: ComponentDescription}
+    - {name: mixerID, type: SoundSource}
+    - {name: linkID, type: SoundSource*}
+    align: power
+    size: 28
+
+# ####
+
+- typedef: {name: SoundComponentLinkPtr, type: SoundComponentLink*}
+
+# ####
+
+- struct:
+    name: SSpSetupData
+    members:
+    - {name: speakerKind, type: UInt32}
+    - {name: speakerAngle, type: float}
+    - {name: reserved0, type: UInt32}
+    - {name: reserved1, type: UInt32}
+    align: power
+    size: 16
+
+# ####
+
+- struct:
+    name: SSpLocationData
+    members:
+    - {name: elevation, type: float}
+    - {name: azimuth, type: float}
+    - {name: distance, type: float}
+    - {name: projectionAngle, type: float}
+    - {name: sourceVelocity, type: float}
+    - {name: listenerVelocity, type: float}
+    align: power
+    size: 24
+
+# ####
+
+- struct:
+    name: SSpVirtualSourceData
+    members:
+    - {name: attenuation, type: float}
+    - {name: location, type: SSpLocationData}
+    align: power
+    size: 28
+
+# ####
+
+- struct:
+    name: SSpLocalizationData
+    members:
+    - {name: cpuLoad, type: UInt32}
+    - {name: medium, type: UInt32}
+    - {name: humidity, type: float}
+    - {name: roomSize, type: float}
+    - {name: roomReflectivity, type: float}
+    - {name: reverbAttenuation, type: float}
+    - {name: sourceMode, type: UInt32}
+    - {name: referenceDistance, type: float}
+    - {name: coneAngleCos, type: float}
+    - {name: coneAttenuation, type: float}
+    - {name: currentLocation, type: SSpLocationData}
+    - {name: reserved0, type: UInt32}
+    - {name: reserved1, type: UInt32}
+    - {name: reserved2, type: UInt32}
+    - {name: reserved3, type: UInt32}
+    - {name: virtualSourceCount, type: UInt32}
+    - {name: virtualSource, type: 'SSpVirtualSourceData[4]'}
+    align: power
+    size: 196
+
+# ####
+
+- funptr:
+    name: SSpEventProcPtr
+    return: Boolean
+    args:
+    - {name: arg0, type: EventRecord*}
+    callconv: C
+
+# ####
+
+- function:
+    name: SSpConfigureSpeakerSetup
+    return: OSStatus
+    args:
+    - {name: inEventProcPtr, type: SSpEventProcPtr}
+    callconv: C
+    m68k: none
+    comment: Named SSpConfigureSetup in the 1996 Game Sprockets Guide.
+
+# ####
+
+- function:
+    name: SSpListener_New
+    return: OSStatus
+    args:
+    - {name: outListenerReference, type: SSpListenerReference*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpListener_Dispose
+    return: OSStatus
+    args:
+    - {name: inListenerReference, type: SSpListenerReference}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpListener_GetTransform
+    return: OSStatus
+    args:
+    - {name: inListenerReference, type: SSpListenerReference}
+    - {name: outTransform, type: TQ3Matrix4x4*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpListener_SetTransform
+    return: OSStatus
+    args:
+    - {name: inListenerReference, type: SSpListenerReference}
+    - {name: inTransform, type: const TQ3Matrix4x4*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpListener_GetPosition
+    return: OSStatus
+    args:
+    - {name: inListenerReference, type: SSpListenerReference}
+    - {name: outPosition, type: TQ3Point3D*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpListener_SetPosition
+    return: OSStatus
+    args:
+    - {name: inListenerReference, type: SSpListenerReference}
+    - {name: inPosition, type: const TQ3Point3D*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpListener_GetOrientation
+    return: OSStatus
+    args:
+    - {name: inListenerReference, type: SSpListenerReference}
+    - {name: outOrientation, type: TQ3Vector3D*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpListener_SetOrientation
+    return: OSStatus
+    args:
+    - {name: inListenerReference, type: SSpListenerReference}
+    - {name: inOrientation, type: const TQ3Vector3D*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpListener_GetUpVector
+    return: OSStatus
+    args:
+    - {name: inListenerReference, type: SSpListenerReference}
+    - {name: outUpVector, type: TQ3Vector3D*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpListener_SetUpVector
+    return: OSStatus
+    args:
+    - {name: inListenerReference, type: SSpListenerReference}
+    - {name: inUpVector, type: const TQ3Vector3D*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpListener_GetCameraPlacement
+    return: OSStatus
+    args:
+    - {name: inListenerReference, type: SSpListenerReference}
+    - {name: outCameraPlacement, type: TQ3CameraPlacement*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpListener_SetCameraPlacement
+    return: OSStatus
+    args:
+    - {name: inListenerReference, type: SSpListenerReference}
+    - {name: inCameraPlacement, type: const TQ3CameraPlacement*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpListener_GetVelocity
+    return: OSStatus
+    args:
+    - {name: inListenerReference, type: SSpListenerReference}
+    - {name: outVelocity, type: TQ3Vector3D*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpListener_SetVelocity
+    return: OSStatus
+    args:
+    - {name: inListenerReference, type: SSpListenerReference}
+    - {name: inVelocity, type: const TQ3Vector3D*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpListener_GetActualVelocity
+    return: OSStatus
+    args:
+    - {name: inListenerReference, type: SSpListenerReference}
+    - {name: outVelocity, type: TQ3Vector3D*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpListener_GetMedium
+    return: OSStatus
+    args:
+    - {name: inListenerReference, type: SSpListenerReference}
+    - {name: outMedium, type: UInt32*}
+    - {name: outHumidity, type: float*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpListener_SetMedium
+    return: OSStatus
+    args:
+    - {name: inListenerReference, type: SSpListenerReference}
+    - {name: inMedium, type: UInt32}
+    - {name: inHumidity, type: float}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpListener_GetReverb
+    return: OSStatus
+    args:
+    - {name: inListenerReference, type: SSpListenerReference}
+    - {name: outRoomSize, type: float*}
+    - {name: outRoomReflectivity, type: float*}
+    - {name: outReverbAttenuation, type: float*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpListener_SetReverb
+    return: OSStatus
+    args:
+    - {name: inListenerReference, type: SSpListenerReference}
+    - {name: inRoomSize, type: float}
+    - {name: inRoomReflectivity, type: float}
+    - {name: inReverbAttenuation, type: float}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpListener_GetMetersPerUnit
+    return: OSStatus
+    args:
+    - {name: inListenerReference, type: SSpListenerReference}
+    - {name: outMetersPerUnit, type: float*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpListener_SetMetersPerUnit
+    return: OSStatus
+    args:
+    - {name: inListenerReference, type: SSpListenerReference}
+    - {name: inMetersPerUnit, type: float}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpSource_New
+    return: OSStatus
+    args:
+    - {name: outSourceReference, type: SSpSourceReference*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpSource_Dispose
+    return: OSStatus
+    args:
+    - {name: inSourceReference, type: SSpSourceReference}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpSource_CalcLocalization
+    return: OSStatus
+    args:
+    - {name: inSourceReference, type: SSpSourceReference}
+    - {name: inListenerReference, type: SSpListenerReference}
+    - {name: outLocalization, type: SSpLocalizationData*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpSource_GetTransform
+    return: OSStatus
+    args:
+    - {name: inSourceReference, type: SSpSourceReference}
+    - {name: outTransform, type: TQ3Matrix4x4*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpSource_SetTransform
+    return: OSStatus
+    args:
+    - {name: inSourceReference, type: SSpSourceReference}
+    - {name: inTransform, type: const TQ3Matrix4x4*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpSource_GetPosition
+    return: OSStatus
+    args:
+    - {name: inSourceReference, type: SSpSourceReference}
+    - {name: outPosition, type: TQ3Point3D*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpSource_SetPosition
+    return: OSStatus
+    args:
+    - {name: inSourceReference, type: SSpSourceReference}
+    - {name: inPosition, type: const TQ3Point3D*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpSource_GetOrientation
+    return: OSStatus
+    args:
+    - {name: inSourceReference, type: SSpSourceReference}
+    - {name: outOrientation, type: TQ3Vector3D*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpSource_SetOrientation
+    return: OSStatus
+    args:
+    - {name: inSourceReference, type: SSpSourceReference}
+    - {name: inOrientation, type: const TQ3Vector3D*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpSource_GetUpVector
+    return: OSStatus
+    args:
+    - {name: inSourceReference, type: SSpSourceReference}
+    - {name: outUpVector, type: TQ3Vector3D*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpSource_SetUpVector
+    return: OSStatus
+    args:
+    - {name: inSourceReference, type: SSpSourceReference}
+    - {name: inUpVector, type: const TQ3Vector3D*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpSource_GetCameraPlacement
+    return: OSStatus
+    args:
+    - {name: inSourceReference, type: SSpSourceReference}
+    - {name: outCameraPlacement, type: TQ3CameraPlacement*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpSource_SetCameraPlacement
+    return: OSStatus
+    args:
+    - {name: inSourceReference, type: SSpSourceReference}
+    - {name: inCameraPlacement, type: const TQ3CameraPlacement*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpSource_GetVelocity
+    return: OSStatus
+    args:
+    - {name: inSourceReference, type: SSpSourceReference}
+    - {name: outVelocity, type: TQ3Vector3D*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpSource_SetVelocity
+    return: OSStatus
+    args:
+    - {name: inSourceReference, type: SSpSourceReference}
+    - {name: inVelocity, type: const TQ3Vector3D*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpSource_GetActualVelocity
+    return: OSStatus
+    args:
+    - {name: inSourceReference, type: SSpSourceReference}
+    - {name: outVelocity, type: TQ3Vector3D*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpGetCPULoadLimit
+    return: OSStatus
+    args:
+    - {name: outCPULoadLimit, type: UInt32*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpSource_GetCPULoad
+    return: OSStatus
+    args:
+    - {name: inSourceReference, type: SSpSourceReference}
+    - {name: outCPULoad, type: UInt32*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpSource_SetCPULoad
+    return: OSStatus
+    args:
+    - {name: inSourceReference, type: SSpSourceReference}
+    - {name: inCPULoad, type: UInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpSource_GetMode
+    return: OSStatus
+    args:
+    - {name: inSourceReference, type: SSpSourceReference}
+    - {name: outMode, type: UInt32*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpSource_SetMode
+    return: OSStatus
+    args:
+    - {name: inSourceReference, type: SSpSourceReference}
+    - {name: inMode, type: UInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpSource_GetReferenceDistance
+    return: OSStatus
+    args:
+    - {name: inSourceReference, type: SSpSourceReference}
+    - {name: outReferenceDistance, type: float*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpSource_SetReferenceDistance
+    return: OSStatus
+    args:
+    - {name: inSourceReference, type: SSpSourceReference}
+    - {name: inReferenceDistance, type: float}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpSource_GetSize
+    return: OSStatus
+    args:
+    - {name: inSourceReference, type: SSpSourceReference}
+    - {name: outLength, type: float*}
+    - {name: outWidth, type: float*}
+    - {name: outHeight, type: float*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpSource_SetSize
+    return: OSStatus
+    args:
+    - {name: inSourceReference, type: SSpSourceReference}
+    - {name: inLength, type: float}
+    - {name: inWidth, type: float}
+    - {name: inHeight, type: float}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpSource_GetAngularAttenuation
+    return: OSStatus
+    args:
+    - {name: inSourceReference, type: SSpSourceReference}
+    - {name: outConeAngle, type: float*}
+    - {name: outConeAttenuation, type: float*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpSource_SetAngularAttenuation
+    return: OSStatus
+    args:
+    - {name: inSourceReference, type: SSpSourceReference}
+    - {name: inConeAngle, type: float}
+    - {name: inConeAttenuation, type: float}
+    callconv: C
+    m68k: none

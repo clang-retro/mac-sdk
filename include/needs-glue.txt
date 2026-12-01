@@ -70,9 +70,6 @@ NavAskDiscardChanges
 NavCompleteSave
 NavCreatePreview
 NavCustomControl
-OSAGetStorageType
-OSAAddStorageType
-OSARemoveStorageType
 InitOpenTransport
 InitOpenTransportUtilities
 CloseOpenTransport
@@ -188,6 +185,9 @@ OTInetMailExchange
 OTInetQuery
 OTInitInetAddress
 OTInitDNSAddress
+OSAGetStorageType
+OSAAddStorageType
+OSARemoveStorageType
 ExpMgrConfigReadByte
 ExpMgrConfigReadWord
 ExpMgrConfigReadLong

@@ -1,0 +1,826 @@
+
+# ####
+
+- enum:
+    values:
+    - {name: kNSpJunk, value: 268435456}
+    - {name: kNSpNormal, value: 536870912}
+    - {name: kNSpRegistered, value: 805306368}
+    comment: 'NetSprocket (NetSprocketLib). From Inside Macintosh: Apple Game Sprockets Guide (1996).
+      PowerPC only; structures use PowerPC alignment.'
+
+# ####
+
+- enum:
+    values:
+    - {name: kNSpFailIfPipeFull, value: 1}
+    - {name: kNSpSelfSend, value: 2}
+    - {name: kNSpBlocking, value: 4}
+
+# ####
+
+- enum:
+    values:
+    - {name: kNSpGameFlag_DontAdvertise, value: 1}
+    - {name: kNSpGameFlag_ForceTerminateGame, value: 2}
+
+# ####
+
+- enum:
+    values:
+    - {name: kNSpSystemMessagePrefix, value: 2147483648}
+    - {name: kNSpError, value: 4294967295}
+    - {name: kNSpJoinRequest, value: 2147483649}
+    - {name: kNSpJoinApproved, value: 2147483650}
+    - {name: kNSpJoinDenied, value: 2147483651}
+    - {name: kNSpPlayerJoined, value: 2147483652}
+    - {name: kNSpPlayerLeft, value: 2147483653}
+    - {name: kNSpHostChanged, value: 2147483654}
+    - {name: kNSpGameTerminated, value: 2147483655}
+
+# ####
+
+- enum:
+    values:
+    - {name: kNSpAllPlayers, value: 0}
+    - {name: kNSpServerOnly, value: 4294967295}
+
+# ####
+
+- enum:
+    values:
+    - {name: kNSpClientServer, value: 1}
+
+# ####
+
+- typedef: {name: NSpTopology, type: uint32_t}
+
+# ####
+
+- typedef: {name: NSpEventCode, type: SInt32}
+
+# ####
+
+- typedef: {name: NSpGameID, type: SInt32}
+
+# ####
+
+- typedef: {name: NSpPlayerID, type: SInt32}
+
+# ####
+
+- typedef: {name: NSpGroupID, type: NSpPlayerID}
+
+# ####
+
+- typedef: {name: NSpPlayerType, type: UInt32}
+
+# ####
+
+- typedef: {name: NSpFlags, type: SInt32}
+
+# ####
+
+- typedef: {name: NSpGameReference, type: struct NSpGamePrivate*}
+
+# ####
+
+- typedef: {name: NSpProtocolReference, type: struct NSpProtocolPrivate*}
+
+# ####
+
+- typedef: {name: NSpProtocolListReference, type: struct NSpListPrivate*}
+
+# ####
+
+- typedef: {name: NSpAddressReference, type: struct NSPAddressPrivate*}
+
+# ####
+
+- struct:
+    name: NSpPlayerInfo
+    members:
+    - {name: id, type: NSpPlayerID}
+    - {name: type, type: NSpPlayerType}
+    - {name: name, type: Str31}
+    - {name: groupCount, type: UInt32}
+    - {name: groups, type: 'NSpGroupID[1]'}
+    align: power
+    size: 48
+
+# ####
+
+- typedef: {name: NSpPlayerInfoPtr, type: struct NSpPlayerInfo*}
+
+# ####
+
+- struct:
+    name: NSpPlayerEnumeration
+    members:
+    - {name: count, type: UInt32}
+    - {name: playerInfo, type: 'NSpPlayerInfoPtr[1]'}
+    align: power
+    size: 8
+
+# ####
+
+- typedef: {name: NSpPlayerEnumerationPtr, type: struct NSpPlayerEnumeration*}
+
+# ####
+
+- struct:
+    name: NSpGroupInfo
+    members:
+    - {name: id, type: NSpGroupID}
+    - {name: playerCount, type: UInt32}
+    - {name: players, type: 'NSpPlayerID[1]'}
+    align: power
+    size: 12
+
+# ####
+
+- typedef: {name: NSpGroupInfoPtr, type: struct NSpGroupInfo*}
+
+# ####
+
+- struct:
+    name: NSpGroupEnumeration
+    members:
+    - {name: count, type: UInt32}
+    - {name: groups, type: 'NSpGroupInfoPtr[1]'}
+    align: power
+    size: 8
+
+# ####
+
+- typedef: {name: NSpGroupEnumerationPtr, type: struct NSpGroupEnumeration*}
+
+# ####
+
+- struct:
+    name: NSpGameInfo
+    members:
+    - {name: maxPlayers, type: UInt32}
+    - {name: currentPlayers, type: UInt32}
+    - {name: currentGroups, type: UInt32}
+    - {name: topology, type: NSpTopology}
+    - {name: reserved, type: UInt32}
+    - {name: name, type: Str31}
+    - {name: password, type: Str31}
+    align: power
+    size: 84
+
+# ####
+
+- struct:
+    name: NSpMessageHeader
+    members:
+    - {name: version, type: UInt32}
+    - {name: what, type: SInt32}
+    - {name: from, type: NSpPlayerID}
+    - {name: to, type: NSpPlayerID}
+    - {name: id, type: UInt32}
+    - {name: when, type: UInt32}
+    - {name: messageLen, type: UInt32}
+    align: power
+    size: 28
+
+# ####
+
+- struct:
+    name: NSpErrorMessage
+    members:
+    - {name: header, type: NSpMessageHeader}
+    - {name: error, type: OSStatus}
+    align: power
+    size: 32
+
+# ####
+
+- struct:
+    name: NSpJoinRequestMessage
+    members:
+    - {name: header, type: NSpMessageHeader}
+    - {name: name, type: Str31}
+    - {name: password, type: Str31}
+    - {name: type, type: UInt32}
+    - {name: customDataLen, type: UInt32}
+    - {name: customData, type: 'UInt8[1]'}
+    align: power
+
+# ####
+
+- struct:
+    name: NSpJoinApprovedMessage
+    members:
+    - {name: header, type: NSpMessageHeader}
+    align: power
+    size: 28
+
+# ####
+
+- struct:
+    name: NSpJoinDeniedMessage
+    members:
+    - {name: header, type: NSpMessageHeader}
+    - {name: reason, type: Str255}
+    align: power
+    size: 284
+
+# ####
+
+- struct:
+    name: NSpPlayerJoinedMessage
+    members:
+    - {name: header, type: NSpMessageHeader}
+    - {name: playerCount, type: UInt32}
+    - {name: playerInfo, type: NSpPlayerInfo}
+    align: power
+    size: 80
+
+# ####
+
+- struct:
+    name: NSpPlayerLeftMessage
+    members:
+    - {name: header, type: NSpMessageHeader}
+    - {name: playerCount, type: UInt32}
+    - {name: playerID, type: NSpPlayerID}
+    align: power
+    size: 36
+
+# ####
+
+- struct:
+    name: NSpHostChangedMessage
+    members:
+    - {name: header, type: NSpMessageHeader}
+    - {name: newHost, type: NSpPlayerID}
+    align: power
+    size: 32
+
+# ####
+
+- struct:
+    name: NSpGameTerminatedMessage
+    members:
+    - {name: header, type: NSpMessageHeader}
+    align: power
+    size: 28
+
+# ####
+
+- function:
+    name: NSpInitialize
+    return: OSStatus
+    args:
+    - {name: inStandardMessageSize, type: UInt32}
+    - {name: inBufferSize, type: UInt32}
+    - {name: inQElements, type: UInt32}
+    - {name: inGameID, type: NSpGameID}
+    - {name: inTimeout, type: UInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- funptr:
+    name: NSpCallbackProcPtr
+    return: void
+    args:
+    - {name: arg0, type: NSpGameReference}
+    - {name: arg1, type: void*}
+    - {name: arg2, type: NSpEventCode}
+    - {name: arg3, type: OSStatus}
+    - {name: arg4, type: void*}
+
+# ####
+
+- function:
+    name: NSpInstallCallbackHandler
+    return: OSStatus
+    args:
+    - {name: inHandler, type: NSpCallbackProcPtr}
+    - {name: inContext, type: void*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: NSpDoModalJoinDialog
+    return: NSpAddressReference
+    args:
+    - {name: inGameType, type: ConstStr31Param}
+    - {name: inEntityListLabel, type: ConstStr31Param}
+    - {name: ioName, type: Byte*}
+    - {name: ioPassword, type: Byte*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: NSpDoModalHostDialog
+    return: Boolean
+    args:
+    - {name: ioProtocolList, type: NSpProtocolListReference}
+    - {name: ioGameName, type: Byte*}
+    - {name: ioPlayerName, type: Byte*}
+    - {name: ioPassword, type: Byte*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: NSpGame_Host
+    return: OSStatus
+    args:
+    - {name: outGame, type: NSpGameReference*}
+    - {name: inProtocolList, type: NSpProtocolListReference}
+    - {name: inMaxPlayers, type: UInt32}
+    - {name: inGameName, type: ConstStr31Param}
+    - {name: inPassword, type: ConstStr31Param}
+    - {name: inPlayerName, type: ConstStr31Param}
+    - {name: inPlayerType, type: NSpPlayerType}
+    - {name: inTopology, type: NSpTopology}
+    - {name: inFlags, type: NSpFlags}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: NSpGame_Join
+    return: OSStatus
+    args:
+    - {name: outGame, type: NSpGameReference*}
+    - {name: inAddress, type: NSpAddressReference}
+    - {name: inName, type: ConstStr31Param}
+    - {name: inPassword, type: ConstStr31Param}
+    - {name: inType, type: NSpPlayerType}
+    - {name: inUserDataLen, type: UInt32}
+    - {name: inUserData, type: void*}
+    - {name: inFlags, type: NSpFlags}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: NSpGame_EnableAdvertising
+    return: OSStatus
+    args:
+    - {name: inGame, type: NSpGameReference}
+    - {name: inProtocol, type: NSpProtocolReference}
+    - {name: inEnable, type: Boolean}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: NSpGame_Dispose
+    return: OSStatus
+    args:
+    - {name: inGame, type: NSpGameReference}
+    - {name: inFlags, type: NSpFlags}
+    callconv: C
+    m68k: none
+    comment: Named NSpGame_Delete in the 1996 Game Sprockets Guide.
+
+# ####
+
+- funptr:
+    name: NSpJoinRequestHandlerProcPtr
+    return: Boolean
+    args:
+    - {name: arg0, type: NSpGameReference}
+    - {name: arg1, type: NSpJoinRequestMessage*}
+    - {name: arg2, type: void*}
+    - {name: arg3, type: Byte*}
+
+# ####
+
+- function:
+    name: NSpInstallJoinRequestHandler
+    return: OSStatus
+    args:
+    - {name: inHandler, type: NSpJoinRequestHandlerProcPtr}
+    - {name: inContext, type: void*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: NSpMessage_Send
+    return: OSStatus
+    args:
+    - {name: inGame, type: NSpGameReference}
+    - {name: inMessage, type: NSpMessageHeader*}
+    - {name: inFlags, type: NSpFlags}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: NSpMessage_Get
+    return: NSpMessageHeader*
+    args:
+    - {name: inGame, type: NSpGameReference}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: NSpMessage_Release
+    return: void
+    args:
+    - {name: inGame, type: NSpGameReference}
+    - {name: inMessage, type: NSpMessageHeader*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- funptr:
+    name: NSpMessageHandlerProcPtr
+    return: Boolean
+    args:
+    - {name: arg0, type: NSpGameReference}
+    - {name: arg1, type: NSpMessageHeader*}
+    - {name: arg2, type: void*}
+
+# ####
+
+- function:
+    name: NSpInstallAsyncMessageHandler
+    return: OSStatus
+    args:
+    - {name: inHandler, type: NSpMessageHandlerProcPtr}
+    - {name: inContext, type: void*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: NSpProtocol_New
+    return: OSStatus
+    args:
+    - {name: inDefinitionString, type: const char*}
+    - {name: outReference, type: NSpProtocolReference*}
+    callconv: C
+    m68k: none
+    comment: Named NSpProtocol_Create in the 1996 Game Sprockets Guide.
+
+# ####
+
+- function:
+    name: NSpProtocol_Dispose
+    return: void
+    args:
+    - {name: inProtocolRef, type: NSpProtocolReference}
+    callconv: C
+    m68k: none
+    comment: Named NSpProtocol_Delete in the 1996 Game Sprockets Guide.
+
+# ####
+
+- function:
+    name: NSpProtocol_ExtractDefinitionString
+    return: OSStatus
+    args:
+    - {name: inProtocolRef, type: NSpProtocolReference}
+    - {name: outDefinitionString, type: char*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: NSpProtocolList_New
+    return: OSStatus
+    args:
+    - {name: inProtocolRef, type: NSpProtocolReference}
+    - {name: outList, type: NSpProtocolListReference*}
+    callconv: C
+    m68k: none
+    comment: Named NSpProtocolList_Create in the 1996 Game Sprockets Guide.
+
+# ####
+
+- function:
+    name: NSpProtocolList_Dispose
+    return: void
+    args:
+    - {name: inProtocolList, type: NSpProtocolListReference}
+    callconv: C
+    m68k: none
+    comment: Named NSpProtocolList_Delete in the 1996 Game Sprockets Guide.
+
+# ####
+
+- function:
+    name: NSpProtocolList_Append
+    return: OSStatus
+    args:
+    - {name: inProtocolList, type: NSpProtocolListReference}
+    - {name: inProtocolRef, type: NSpProtocolReference}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: NSpProtocolList_Remove
+    return: OSStatus
+    args:
+    - {name: inProtocolList, type: NSpProtocolListReference}
+    - {name: inProtocolRef, type: NSpProtocolReference}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: NSpProtocolList_RemoveIndexed
+    return: OSStatus
+    args:
+    - {name: inProtocolList, type: NSpProtocolListReference}
+    - {name: inIndex, type: UInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: NSpProtocolList_GetCount
+    return: UInt32
+    args:
+    - {name: inProtocolList, type: NSpProtocolListReference}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: NSpProtocolList_GetIndexedRef
+    return: NSpProtocolReference
+    args:
+    - {name: inProtocolList, type: NSpProtocolListReference}
+    - {name: inIndex, type: UInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: NSpProtocol_CreateAppleTalk
+    return: NSpProtocolReference
+    args:
+    - {name: inNBPName, type: ConstStr31Param}
+    - {name: inNBPType, type: ConstStr31Param}
+    - {name: inMaxRTT, type: UInt32}
+    - {name: inMinThruput, type: UInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: NSpProtocol_CreateIP
+    return: NSpProtocolReference
+    args:
+    - {name: inPort, type: InetPort}
+    - {name: inMaxRTT, type: UInt32}
+    - {name: inMinThruput, type: UInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: NSpPlayer_GetMyID
+    return: NSpPlayerID
+    args:
+    - {name: inGame, type: NSpGameReference}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: NSpPlayer_GetInfo
+    return: OSStatus
+    args:
+    - {name: inGame, type: NSpGameReference}
+    - {name: inPlayerID, type: NSpPlayerID}
+    - {name: outInfo, type: NSpPlayerInfoPtr*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: NSpPlayer_ReleaseInfo
+    return: void
+    args:
+    - {name: inGame, type: NSpGameReference}
+    - {name: inInfo, type: NSpPlayerInfoPtr}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: NSpPlayer_GetEnumeration
+    return: OSStatus
+    args:
+    - {name: inGame, type: NSpGameReference}
+    - {name: outPlayers, type: NSpPlayerEnumerationPtr*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: NSpPlayer_ReleaseEnumeration
+    return: void
+    args:
+    - {name: inGame, type: NSpGameReference}
+    - {name: inPlayers, type: NSpPlayerEnumerationPtr}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: NSpPlayer_GetRoundTripTime
+    return: UInt32
+    args:
+    - {name: inGame, type: NSpGameReference}
+    - {name: inPlayer, type: NSpPlayerID}
+    - {name: inTimeout, type: UInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: NSpPlayer_GetThruput
+    return: UInt32
+    args:
+    - {name: inGame, type: NSpGameReference}
+    - {name: inPlayer, type: NSpPlayerID}
+    - {name: inTimeout, type: UInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: NSpGroup_New
+    return: OSStatus
+    args:
+    - {name: inGame, type: NSpGameReference}
+    - {name: outGroupID, type: NSpGroupID*}
+    callconv: C
+    m68k: none
+    comment: Named NSpGroup_Create in the 1996 Game Sprockets Guide.
+
+# ####
+
+- function:
+    name: NSpGroup_Dispose
+    return: OSStatus
+    args:
+    - {name: inGame, type: NSpGameReference}
+    - {name: inGroupID, type: NSpGroupID}
+    callconv: C
+    m68k: none
+    comment: Named NSpGroup_Delete in the 1996 Game Sprockets Guide.
+
+# ####
+
+- function:
+    name: NSpGroup_AddPlayer
+    return: OSStatus
+    args:
+    - {name: inGame, type: NSpGameReference}
+    - {name: inGroupID, type: NSpGroupID}
+    - {name: inPlayerID, type: NSpPlayerID}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: NSpGroup_RemovePlayer
+    return: OSStatus
+    args:
+    - {name: inGame, type: NSpGameReference}
+    - {name: inGroupID, type: NSpGroupID}
+    - {name: inPlayerID, type: NSpPlayerID}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: NSpGroup_GetInfo
+    return: OSStatus
+    args:
+    - {name: inGame, type: NSpGameReference}
+    - {name: inGroupID, type: NSpGroupID}
+    - {name: outInfo, type: NSpGroupInfoPtr*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: NSpGroup_ReleaseInfo
+    return: void
+    args:
+    - {name: inGame, type: NSpGameReference}
+    - {name: inInfo, type: NSpGroupInfoPtr}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: NSpGroup_GetEnumeration
+    return: OSStatus
+    args:
+    - {name: inGame, type: NSpGameReference}
+    - {name: outGroups, type: NSpGroupEnumerationPtr*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: NSpGroup_ReleaseEnumeration
+    return: void
+    args:
+    - {name: inGame, type: NSpGameReference}
+    - {name: inGroups, type: NSpGroupEnumerationPtr}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: NSpClearMessageHeader
+    return: void
+    args:
+    - {name: inGame, type: NSpGameReference}
+    - {name: ioMessage, type: NSpMessageHeader*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: NSpGetCurrentTimeStamp
+    return: UInt32
+    args:
+    - {name: inGame, type: NSpGameReference}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: NSpConvertOTAddrToAddressReference
+    return: NSpAddressReference
+    args:
+    - {name: inAddress, type: OTAddress*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: NSpConvertAddressReferenceToOTAddr
+    return: OTAddress*
+    args:
+    - {name: inAddress, type: NSpAddressReference}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: NSpReleaseAddressReference
+    return: void
+    args:
+    - {name: inAddress, type: NSpAddressReference}
+    callconv: C
+    m68k: none

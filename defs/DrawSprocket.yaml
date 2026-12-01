@@ -1,0 +1,624 @@
+
+# ####
+
+- enum:
+    values:
+    - {name: kDSpDepthMask_1, value: 1}
+    - {name: kDSpDepthMask_2, value: 2}
+    - {name: kDSpDepthMask_4, value: 4}
+    - {name: kDSpDepthMask_8, value: 8}
+    - {name: kDSpDepthMask_16, value: 16}
+    - {name: kDSpDepthMask_32, value: 32}
+    - {name: kDSpDepthMask_All, value: 4294967295}
+    comment: 'DrawSprocket (DrawSprocketLib). From Inside Macintosh: Apple Game Sprockets Guide (1996).
+      PowerPC only; structures use PowerPC alignment.'
+
+# ####
+
+- typedef: {name: DSpDepthMask, type: uint32_t}
+
+# ####
+
+- enum:
+    values:
+    - {name: kDSpColorNeeds_DontCare, value: 0}
+    - {name: kDSpColorNeeds_Request, value: 1}
+    - {name: kDSpColorNeeds_Require, value: 2}
+
+# ####
+
+- typedef: {name: DSpColorNeeds, type: uint32_t}
+
+# ####
+
+- enum:
+    values:
+    - {name: kDSpContextOption_QD3DAccel, value: 1}
+    - {name: kDSpContextOption_PageFlip, value: 2}
+    - {name: kDSpContextOption_TripleBuffer, value: 4}
+
+# ####
+
+- typedef: {name: DSpContextOption, type: uint32_t}
+
+# ####
+
+- enum:
+    values:
+    - {name: kDSpBufferKind_Normal, value: 0}
+
+# ####
+
+- typedef: {name: DSpBufferKind, type: uint32_t}
+
+# ####
+
+- enum:
+    values:
+    - {name: kDSpBufferScale_1, value: 1}
+    - {name: kDSpBufferScale_2, value: 2}
+    - {name: kDSpBufferScale_2Interpolate, value: 2147483650}
+    - {name: kDSpBufferScale_3, value: 3}
+    - {name: kDSpBufferScale_3Interpolate, value: 2147483651}
+    - {name: kDSpBufferScale_4, value: 4}
+    - {name: kDSpBufferScale_4Interpolate, value: 2147483652}
+
+# ####
+
+- typedef: {name: DSpBufferScale, type: uint32_t}
+
+# ####
+
+- enum:
+    values:
+    - {name: kDSpContextState_Active, value: 0}
+    - {name: kDSpContextState_Paused, value: 1}
+    - {name: kDSpContextState_Inactive, value: 2}
+
+# ####
+
+- typedef: {name: DSpContextState, type: uint32_t}
+
+# ####
+
+- typedef: {name: DSpContextReference, type: struct DSpContextPrivate*}
+
+# ####
+
+- typedef: {name: DSpAltBufferReference, type: struct DSpAltBufferPrivate*}
+
+# ####
+
+- funptr:
+    name: DSpEventProcPtr
+    return: Boolean
+    args:
+    - {name: arg0, type: EventRecord*}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: DSpCallbackProcPtr
+    return: Boolean
+    args:
+    - {name: arg0, type: DSpContextReference}
+    - {name: arg1, type: void*}
+    callconv: C
+
+# ####
+
+- struct:
+    name: DSpContextAttributes
+    members:
+    - {name: frequency, type: Fixed}
+    - {name: displayWidth, type: UInt32}
+    - {name: displayHeight, type: UInt32}
+    - {name: reserved1, type: UInt32}
+    - {name: reserved2, type: UInt32}
+    - {name: colorNeeds, type: UInt32}
+    - {name: colorTable, type: CTabHandle}
+    - {name: contextOptions, type: OptionBits}
+    - {name: backBufferDepthMask, type: OptionBits}
+    - {name: displayDepthMask, type: OptionBits}
+    - {name: backBufferBestDepth, type: UInt32}
+    - {name: displayBestDepth, type: UInt32}
+    - {name: pageCount, type: UInt32}
+    - {name: gameMustConfirmSwitch, type: Boolean}
+    - {name: reserved3, type: 'UInt32[4]'}
+    align: power
+
+# ####
+
+- typedef: {name: DSpContextAttributesPtr, type: struct DSpContextAttributes*}
+
+# ####
+
+- function: {name: DSpStartup, return: OSStatus, callconv: C, m68k: none}
+
+# ####
+
+- function: {name: DSpShutdown, return: OSStatus, callconv: C, m68k: none}
+
+# ####
+
+- function:
+    name: DSpFindBestContext
+    return: OSStatus
+    args:
+    - {name: inDesiredAttributes, type: const DSpContextAttributesPtr}
+    - {name: outContext, type: DSpContextReference*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: DSpGetFirstContext
+    return: OSStatus
+    args:
+    - {name: displayID, type: DisplayIDType}
+    - {name: outContext, type: DSpContextReference*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: DSpGetNextContext
+    return: OSStatus
+    args:
+    - {name: inCurrentContext, type: DSpContextReference}
+    - {name: outContext, type: DSpContextReference*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: DSpContext_GetAttributes
+    return: OSStatus
+    args:
+    - {name: inContext, type: DSpContextReference}
+    - {name: outAttributes, type: DSpContextAttributesPtr}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: DSpCanUserSelectContext
+    return: OSStatus
+    args:
+    - {name: inDesiredAttributes, type: DSpContextAttributesPtr}
+    - {name: outUserCanSelectContext, type: Boolean*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: DSpUserSelectContext
+    return: OSStatus
+    args:
+    - {name: inDesiredAttributes, type: DSpContextAttributesPtr}
+    - {name: inDialogDisplayLocation, type: DisplayIDType}
+    - {name: inEventProc, type: DSpEventProcPtr}
+    - {name: outContext, type: DSpContextReference*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: DSpContext_Restore
+    return: OSStatus
+    args:
+    - {name: inFlatContext, type: void*}
+    - {name: outRestoredContext, type: DSpContextReference*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: DSpContext_GetFlattenedSize
+    return: OSStatus
+    args:
+    - {name: inContext, type: DSpContextReference}
+    - {name: outFlatContextSize, type: UInt32*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: DSpContext_Flatten
+    return: OSStatus
+    args:
+    - {name: inContext, type: DSpContextReference}
+    - {name: outFlatContext, type: void*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: DSpContext_GetDisplayID
+    return: OSStatus
+    args:
+    - {name: inContext, type: DSpContextReference}
+    - {name: outDisplayID, type: DisplayIDType*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: DSpContext_Reserve
+    return: OSStatus
+    args:
+    - {name: inContext, type: DSpContextReference}
+    - {name: inDesiredAttributes, type: const DSpContextAttributesPtr}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: DSpContext_Release
+    return: OSStatus
+    args:
+    - {name: inContext, type: DSpContextReference}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: DSpContext_SetState
+    return: OSStatus
+    args:
+    - {name: inContext, type: DSpContextReference}
+    - {name: inState, type: DSpContextState}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: DSpContext_GetState
+    return: OSStatus
+    args:
+    - {name: inContext, type: DSpContextReference}
+    - {name: outState, type: DSpContextState*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: DSpSetBlankingColor
+    return: OSStatus
+    args:
+    - {name: inRGBColor, type: const RGBColor*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: DSpContext_FadeGamma
+    return: OSStatus
+    args:
+    - {name: inContext, type: DSpContextReference}
+    - {name: inPercentOfOriginalIntensity, type: SInt32}
+    - {name: inZeroIntensityColor, type: RGBColor*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: DSpContext_FadeGammaOut
+    return: OSStatus
+    args:
+    - {name: inContext, type: DSpContextReference}
+    - {name: inZeroIntensityColor, type: RGBColor*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: DSpContext_FadeGammaIn
+    return: OSStatus
+    args:
+    - {name: inContext, type: DSpContextReference}
+    - {name: inZeroIntensityColor, type: RGBColor*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: DSpContext_GetBackBuffer
+    return: OSStatus
+    args:
+    - {name: inContext, type: DSpContextReference}
+    - {name: inBufferKind, type: DSpBufferKind}
+    - {name: outBackBuffer, type: CGrafPtr*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: DSpContext_InvalBackBufferRect
+    return: OSStatus
+    args:
+    - {name: inContext, type: DSpContextReference}
+    - {name: inRect, type: const Rect*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: DSpContext_SwapBuffers
+    return: OSStatus
+    args:
+    - {name: inContext, type: DSpContextReference}
+    - {name: inBusyProc, type: DSpCallbackProcPtr}
+    - {name: inUserRefCon, type: void*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: DSpContext_IsBusy
+    return: OSStatus
+    args:
+    - {name: inContext, type: DSpContextReference}
+    - {name: outBusyFlag, type: Boolean*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: DSpContext_SetDirtyRectGridSize
+    return: OSStatus
+    args:
+    - {name: inContext, type: DSpContextReference}
+    - {name: inCellPixelWidth, type: UInt32}
+    - {name: inCellPixelHeight, type: UInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: DSpContext_GetDirtyRectGridSize
+    return: OSStatus
+    args:
+    - {name: inContext, type: DSpContextReference}
+    - {name: outCellPixelWidth, type: UInt32*}
+    - {name: outCellPixelHeight, type: UInt32*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: DSpContext_GetDirtyRectGridUnits
+    return: OSStatus
+    args:
+    - {name: inContext, type: DSpContextReference}
+    - {name: outCellPixelWidth, type: UInt32*}
+    - {name: outCellPixelHeight, type: UInt32*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: DSpContext_SetMaxFrameRate
+    return: OSStatus
+    args:
+    - {name: inContext, type: DSpContextReference}
+    - {name: inMaxFPS, type: UInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: DSpContext_GetMaxFrameRate
+    return: OSStatus
+    args:
+    - {name: inContext, type: DSpContextReference}
+    - {name: outMaxFPS, type: UInt32*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: DSpContext_GetMonitorFrequency
+    return: OSStatus
+    args:
+    - {name: inContext, type: DSpContextReference}
+    - {name: outFrequency, type: Fixed*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: DSpAltBuffer_New
+    return: OSStatus
+    args:
+    - {name: inContext, type: DSpContextReference}
+    - {name: inVRAMBuffer, type: Boolean}
+    - {name: outAltBuffer, type: DSpAltBufferReference*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: DSpAltBuffer_Dispose
+    return: OSStatus
+    args:
+    - {name: inAltBuffer, type: DSpAltBufferReference}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: DSpAltBuffer_GetCGrafPtr
+    return: OSStatus
+    args:
+    - {name: inAltBuffer, type: DSpAltBufferReference}
+    - {name: inBufferKind, type: DSpBufferKind}
+    - {name: outCGrafPtr, type: CGrafPtr*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: DSpContext_SetUnderlayAltBuffer
+    return: OSStatus
+    args:
+    - {name: inContext, type: DSpContextReference}
+    - {name: inNewUnderlay, type: DSpAltBufferReference}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: DSpContext_GetUnderlayAltBuffer
+    return: OSStatus
+    args:
+    - {name: inContext, type: DSpContextReference}
+    - {name: outUnderlay, type: DSpAltBufferReference*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: DSpAltBuffer_InvalRect
+    return: OSStatus
+    args:
+    - {name: inAltBuffer, type: DSpAltBufferReference}
+    - {name: inInvalidRect, type: const Rect*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: DSpFindContextFromPoint
+    return: OSStatus
+    args:
+    - {name: inGlobalPoint, type: Point}
+    - {name: outContext, type: DSpContextReference*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: DSpGetMouse
+    return: OSStatus
+    args:
+    - {name: outGlobalPoint, type: Point*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: DSpContext_GlobalToLocal
+    return: OSStatus
+    args:
+    - {name: inContext, type: DSpContextReference}
+    - {name: ioPoint, type: Point*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: DSpContext_LocalToGlobal
+    return: OSStatus
+    args:
+    - {name: inContext, type: DSpContextReference}
+    - {name: ioPoint, type: Point*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: DSpContext_SetCLUTEntries
+    return: OSStatus
+    args:
+    - {name: inContext, type: DSpContextReference}
+    - {name: inEntries, type: const ColorSpec*}
+    - {name: inStartingEntry, type: UInt16}
+    - {name: inEntryCount, type: UInt16}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: DSpContext_GetCLUTEntries
+    return: OSStatus
+    args:
+    - {name: inContext, type: DSpContextReference}
+    - {name: outEntries, type: ColorSpec*}
+    - {name: inStartingEntry, type: UInt16}
+    - {name: inEntryCount, type: UInt16}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: DSpProcessEvent
+    return: OSStatus
+    args:
+    - {name: inEvent, type: EventRecord*}
+    - {name: outEventWasProcessed, type: Boolean*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: DSpSetDebugMode
+    return: OSStatus
+    args:
+    - {name: inDebugMode, type: Boolean}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: DSpContext_SetVBLProc
+    return: OSStatus
+    args:
+    - {name: inContext, type: DSpContextReference}
+    - {name: inProcPtr, type: DSpCallbackProcPtr}
+    - {name: inRefCon, type: void*}
+    callconv: C
+    m68k: none

@@ -3,6 +3,8 @@
 #include <OpenTransport.h>
 #include <OpenTransportProviders.h>
 #include <OpenTptInternet.h>
+#include <NetSprocket.h>
+#include <SoundSprocket.h>
 #include <AGL/agl.h>
 #include <GL/gl.h>
 #include <GL/glext.h>
