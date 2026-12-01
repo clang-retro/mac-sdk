@@ -2000,3 +2000,13 @@
     - name: theDescriptor
       type: AEDesc*
     m68k: none
+
+# ####
+
+- enum:
+    comment: 'AEResumeTheCurrentEvent dispatcher values.'
+    values:
+    - name: kAENoDispatch
+      value: 0
+    - name: kAEUseStandardDispatch
+      value: -1

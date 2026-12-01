@@ -585,6 +585,12 @@ pascal OSErr CreateObjSpecifier(DescType desiredClass, AEDesc *theContainer, Des
 pascal OSErr CreateRangeDescriptor(AEDesc *rangeStart, AEDesc *rangeStop, Boolean disposeInputs, AEDesc *theDescriptor) MAC_IMPORT(CreateRangeDescriptor);
 #endif
 
+// AEResumeTheCurrentEvent dispatcher values.
+enum {
+    kAENoDispatch = 0,
+    kAEUseStandardDispatch = -1,
+};
+
 #ifdef __cplusplus
 }
 #endif

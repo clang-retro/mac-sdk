@@ -75,6 +75,7 @@
 #include "mv/Multiprocessing.h"
 #include "mv/NameRegistry.h"
 #include "mv/Navigation.h"
+#include "mv/OSA.h"
 #include "mv/PCI.h"
 #include "mv/PEFBinaryFormat.h"
 #include "mv/Package.h"
