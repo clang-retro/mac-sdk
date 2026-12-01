@@ -1,0 +1,565 @@
+
+# ####
+
+- typedef:
+    name: SRSpeechObject
+    type: struct OpaqueSRSpeechObject*
+    comment: 'Speech Recognition Manager (SpeechRecognitionLib on PowerPC). Speech Recognition Manager reference.'
+
+# ####
+
+- typedef:
+    name: SRObject
+    type: SRSpeechObject
+
+# ####
+
+- typedef:
+    name: SRRecognitionSystem
+    type: SRSpeechObject
+
+# ####
+
+- typedef:
+    name: SRRecognizer
+    type: SRSpeechObject
+
+# ####
+
+- typedef:
+    name: SRSpeechSource
+    type: SRSpeechObject
+
+# ####
+
+- typedef:
+    name: SRRecognitionResult
+    type: SRSpeechObject
+
+# ####
+
+- typedef:
+    name: SRLanguageObject
+    type: SRSpeechObject
+
+# ####
+
+- typedef:
+    name: SRLanguageModel
+    type: SRSpeechObject
+
+# ####
+
+- typedef:
+    name: SRPath
+    type: SRSpeechObject
+
+# ####
+
+- typedef:
+    name: SRPhrase
+    type: SRSpeechObject
+
+# ####
+
+- typedef:
+    name: SRWord
+    type: SRSpeechObject
+
+# ####
+
+- enum:
+    values:
+    - name: kSRDefaultRecognitionSystemID
+      value: 0
+    - name: kSRDefaultSpeechSource
+      value: 0
+
+# ####
+
+- function:
+    name: SROpenRecognitionSystem
+    return: OSErr
+    args:
+    - name: system
+      type: SRRecognitionSystem*
+    - name: systemID
+      type: OSType
+    m68k: none
+
+# ####
+
+- function:
+    name: SRCloseRecognitionSystem
+    return: OSErr
+    args:
+    - name: system
+      type: SRRecognitionSystem
+    m68k: none
+
+# ####
+
+- function:
+    name: SRSetProperty
+    return: OSErr
+    args:
+    - name: srObject
+      type: SRObject
+    - name: selector
+      type: OSType
+    - name: property
+      type: const void*
+    - name: propertyLen
+      type: Size
+    m68k: none
+
+# ####
+
+- function:
+    name: SRGetProperty
+    return: OSErr
+    args:
+    - name: srObject
+      type: SRObject
+    - name: selector
+      type: OSType
+    - name: property
+      type: void*
+    - name: propertyLen
+      type: Size*
+    m68k: none
+
+# ####
+
+- function:
+    name: SRReleaseObject
+    return: OSErr
+    args:
+    - name: srObject
+      type: SRObject
+    m68k: none
+
+# ####
+
+- function:
+    name: SRGetReference
+    return: OSErr
+    args:
+    - name: srObject
+      type: SRObject
+    - name: newObjectRef
+      type: SRObject*
+    m68k: none
+
+# ####
+
+- function:
+    name: SRNewRecognizer
+    return: OSErr
+    args:
+    - name: system
+      type: SRRecognitionSystem
+    - name: recognizer
+      type: SRRecognizer*
+    - name: sourceID
+      type: OSType
+    m68k: none
+
+# ####
+
+- function:
+    name: SRStartListening
+    return: OSErr
+    args:
+    - name: recognizer
+      type: SRRecognizer
+    m68k: none
+
+# ####
+
+- function:
+    name: SRStopListening
+    return: OSErr
+    args:
+    - name: recognizer
+      type: SRRecognizer
+    m68k: none
+
+# ####
+
+- function:
+    name: SRSetLanguageModel
+    return: OSErr
+    args:
+    - name: recognizer
+      type: SRRecognizer
+    - name: languageModel
+      type: SRLanguageModel
+    m68k: none
+
+# ####
+
+- function:
+    name: SRGetLanguageModel
+    return: OSErr
+    args:
+    - name: recognizer
+      type: SRRecognizer
+    - name: languageModel
+      type: SRLanguageModel*
+    m68k: none
+
+# ####
+
+- function:
+    name: SRContinueRecognition
+    return: OSErr
+    args:
+    - name: recognizer
+      type: SRRecognizer
+    m68k: none
+
+# ####
+
+- function:
+    name: SRCancelRecognition
+    return: OSErr
+    args:
+    - name: recognizer
+      type: SRRecognizer
+    m68k: none
+
+# ####
+
+- function:
+    name: SRIdle
+    return: OSErr
+    m68k: none
+
+# ####
+
+- function:
+    name: SRNewLanguageModel
+    return: OSErr
+    args:
+    - name: system
+      type: SRRecognitionSystem
+    - name: model
+      type: SRLanguageModel*
+    - name: name
+      type: const void*
+    - name: nameLength
+      type: Size
+    m68k: none
+
+# ####
+
+- function:
+    name: SRNewPath
+    return: OSErr
+    args:
+    - name: system
+      type: SRRecognitionSystem
+    - name: path
+      type: SRPath*
+    m68k: none
+
+# ####
+
+- function:
+    name: SRNewPhrase
+    return: OSErr
+    args:
+    - name: system
+      type: SRRecognitionSystem
+    - name: phrase
+      type: SRPhrase*
+    - name: text
+      type: const void*
+    - name: textLength
+      type: Size
+    m68k: none
+
+# ####
+
+- function:
+    name: SRNewWord
+    return: OSErr
+    args:
+    - name: system
+      type: SRRecognitionSystem
+    - name: word
+      type: SRWord*
+    - name: text
+      type: const void*
+    - name: textLength
+      type: Size
+    m68k: none
+
+# ####
+
+- function:
+    name: SRPutLanguageObjectIntoHandle
+    return: OSErr
+    args:
+    - name: languageObject
+      type: SRLanguageObject
+    - name: lobjHandle
+      type: Handle
+    m68k: none
+
+# ####
+
+- function:
+    name: SRPutLanguageObjectIntoDataFile
+    return: OSErr
+    args:
+    - name: languageObject
+      type: SRLanguageObject
+    - name: fRefNum
+      type: short
+    m68k: none
+
+# ####
+
+- function:
+    name: SRNewLanguageObjectFromHandle
+    return: OSErr
+    args:
+    - name: system
+      type: SRRecognitionSystem
+    - name: languageObject
+      type: SRLanguageObject*
+    - name: lObjHandle
+      type: Handle
+    m68k: none
+
+# ####
+
+- function:
+    name: SRNewLanguageObjectFromDataFile
+    return: OSErr
+    args:
+    - name: system
+      type: SRRecognitionSystem
+    - name: languageObject
+      type: SRLanguageObject*
+    - name: fRefNum
+      type: short
+    m68k: none
+
+# ####
+
+- function:
+    name: SREmptyLanguageObject
+    return: OSErr
+    args:
+    - name: languageObject
+      type: SRLanguageObject
+    m68k: none
+
+# ####
+
+- function:
+    name: SRChangeLanguageObject
+    return: OSErr
+    args:
+    - name: languageObject
+      type: SRLanguageObject
+    - name: text
+      type: const void*
+    - name: textLength
+      type: Size
+    m68k: none
+
+# ####
+
+- function:
+    name: SRAddLanguageObject
+    return: OSErr
+    args:
+    - name: base
+      type: SRLanguageObject
+    - name: addon
+      type: SRLanguageObject
+    m68k: none
+
+# ####
+
+- function:
+    name: SRAddText
+    return: OSErr
+    args:
+    - name: base
+      type: SRLanguageObject
+    - name: text
+      type: const void*
+    - name: textLength
+      type: Size
+    - name: refCon
+      type: long
+    m68k: none
+
+# ####
+
+- function:
+    name: SRRemoveLanguageObject
+    return: OSErr
+    args:
+    - name: base
+      type: SRLanguageObject
+    - name: toRemove
+      type: SRLanguageObject
+    m68k: none
+
+# ####
+
+- function:
+    name: SRCountItems
+    return: OSErr
+    args:
+    - name: container
+      type: SRSpeechObject
+    - name: count
+      type: long*
+    m68k: none
+
+# ####
+
+- function:
+    name: SRGetIndexedItem
+    return: OSErr
+    args:
+    - name: container
+      type: SRSpeechObject
+    - name: item
+      type: SRSpeechObject*
+    - name: index
+      type: long
+    m68k: none
+
+# ####
+
+- function:
+    name: SRSetIndexedItem
+    return: OSErr
+    args:
+    - name: container
+      type: SRSpeechObject
+    - name: item
+      type: SRSpeechObject
+    - name: index
+      type: long
+    m68k: none
+
+# ####
+
+- function:
+    name: SRRemoveIndexedItem
+    return: OSErr
+    args:
+    - name: container
+      type: SRSpeechObject
+    - name: index
+      type: long
+    m68k: none
+
+# ####
+
+- function:
+    name: SRDrawText
+    return: OSErr
+    args:
+    - name: recognizer
+      type: SRRecognizer
+    - name: dispText
+      type: const void*
+    - name: dispLength
+      type: Size
+    m68k: none
+
+# ####
+
+- function:
+    name: SRDrawRecognizedText
+    return: OSErr
+    args:
+    - name: recognizer
+      type: SRRecognizer
+    - name: dispText
+      type: const void*
+    - name: dispLength
+      type: Size
+    m68k: none
+
+# ####
+
+- function:
+    name: SRSpeakText
+    return: OSErr
+    args:
+    - name: recognizer
+      type: SRRecognizer
+    - name: speakText
+      type: const void*
+    - name: speakLength
+      type: Size
+    m68k: none
+
+# ####
+
+- function:
+    name: SRSpeakAndDrawText
+    return: OSErr
+    args:
+    - name: recognizer
+      type: SRRecognizer
+    - name: text
+      type: const void*
+    - name: textLength
+      type: Size
+    m68k: none
+
+# ####
+
+- function:
+    name: SRStopSpeech
+    return: OSErr
+    args:
+    - name: recognizer
+      type: SRRecognizer
+    m68k: none
+
+# ####
+
+- function:
+    name: SRSpeechBusy
+    return: Boolean
+    args:
+    - name: recognizer
+      type: SRRecognizer
+    m68k: none
+
+# ####
+
+- function:
+    name: SRProcessBegin
+    return: OSErr
+    args:
+    - name: recognizer
+      type: SRRecognizer
+    - name: failed
+      type: Boolean
+    m68k: none
+
+# ####
+
+- function:
+    name: SRProcessEnd
+    return: OSErr
+    args:
+    - name: recognizer
+      type: SRRecognizer
+    - name: failed
+      type: Boolean
+    m68k: none

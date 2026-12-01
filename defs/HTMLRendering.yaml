@@ -1,0 +1,533 @@
+
+# ####
+
+- typedef:
+    name: HRReference
+    type: struct OpaqueHRReference*
+    comment: 'HTML Rendering Library (Mac OS 9; HTMLRenderingLib on PowerPC). HTML Rendering Library reference.'
+
+# ####
+
+- enum:
+    values:
+    - name: kHRRendererHTML32Type
+      value: 0x68743332
+
+# ####
+
+- enum:
+    values:
+    - name: hrHTMLRenderingLibNotInstalledErr
+      value: -5360
+    - name: hrMiscellaneousExceptionErr
+      value: -5361
+    - name: hrUnableToResizeHandleErr
+      value: -5362
+    - name: hrURLNotHandledErr
+      value: -5363
+
+# ####
+
+- typedef:
+    name: HRScrollbarState
+    type: SInt16
+
+# ####
+
+- enum:
+    values:
+    - name: eHRScrollbarOn
+      value: 0
+    - name: eHRScrollbarOff
+      value: 1
+    - name: eHRScrollbarAuto
+      value: 2
+
+# ####
+
+- typedef:
+    name: URLSourceType
+    type: UInt16
+
+# ####
+
+- enum:
+    values:
+    - name: kHRLookingForHTMLSource
+      value: 1
+    - name: kHRLookingForImage
+      value: 2
+    - name: kHRLookingForEmbedded
+      value: 3
+    - name: kHRLookingForImageMap
+      value: 4
+    - name: kHRLookingForFrame
+      value: 5
+
+# ####
+
+- funptr:
+    name: HRWasURLVisitedProcPtr
+    return: Boolean
+    args:
+    - name: url
+      type: const char*
+    - name: refCon
+      type: void*
+
+# ####
+
+- funptr:
+    name: HRNewURLProcPtr
+    return: OSStatus
+    args:
+    - name: url
+      type: const char*
+    - name: targetFrame
+      type: const char*
+    - name: addToHistory
+      type: Boolean
+    - name: refCon
+      type: void*
+
+# ####
+
+- funptr:
+    name: HRURLToFSSpecProcPtr
+    return: OSStatus
+    args:
+    - name: rootURL
+      type: const char*
+    - name: linkURL
+      type: const char*
+    - name: fsspec
+      type: FSSpec*
+    - name: urlSourceType
+      type: URLSourceType
+    - name: refCon
+      type: void*
+
+# ####
+
+- function:
+    name: HRGetHTMLRenderingLibVersion
+    return: OSStatus
+    args:
+    - name: returnVers
+      type: NumVersion*
+    m68k: none
+
+# ####
+
+- function:
+    name: HRNewReference
+    return: OSStatus
+    args:
+    - name: hrRef
+      type: HRReference*
+    - name: rendererType
+      type: OSType
+    - name: grafPtr
+      type: GrafPtr
+    m68k: none
+
+# ####
+
+- function:
+    name: HRDisposeReference
+    return: OSStatus
+    args:
+    - name: hrRef
+      type: HRReference
+    m68k: none
+
+# ####
+
+- function:
+    name: HRFreeMemory
+    return: SInt32
+    args:
+    - name: inBytesNeeded
+      type: Size
+    m68k: none
+
+# ####
+
+- function:
+    name: HRScreenConfigurationChanged
+    return: void
+    m68k: none
+
+# ####
+
+- function:
+    name: HRIsHREvent
+    return: Boolean
+    args:
+    - name: eventRecord
+      type: const EventRecord*
+    m68k: none
+
+# ####
+
+- function:
+    name: HRSetGrafPtr
+    return: OSStatus
+    args:
+    - name: hrRef
+      type: HRReference
+    - name: grafPtr
+      type: GrafPtr
+    m68k: none
+
+# ####
+
+- function:
+    name: HRActivate
+    return: OSStatus
+    args:
+    - name: hrRef
+      type: HRReference
+    m68k: none
+
+# ####
+
+- function:
+    name: HRDeactivate
+    return: OSStatus
+    args:
+    - name: hrRef
+      type: HRReference
+    m68k: none
+
+# ####
+
+- function:
+    name: HRDraw
+    return: OSStatus
+    args:
+    - name: hrRef
+      type: HRReference
+    - name: updateRgnH
+      type: RgnHandle
+    m68k: none
+
+# ####
+
+- function:
+    name: HRSetRenderingRect
+    return: OSStatus
+    args:
+    - name: hrRef
+      type: HRReference
+    - name: renderingRect
+      type: const Rect*
+    m68k: none
+
+# ####
+
+- function:
+    name: HRGetRenderedImageSize
+    return: OSStatus
+    args:
+    - name: hrRef
+      type: HRReference
+    - name: renderingSize
+      type: Point*
+    m68k: none
+
+# ####
+
+- function:
+    name: HRScrollToLocation
+    return: OSStatus
+    args:
+    - name: hrRef
+      type: HRReference
+    - name: location
+      type: Point*
+    m68k: none
+
+# ####
+
+- function:
+    name: HRForceQuickdraw
+    return: OSStatus
+    args:
+    - name: hrRef
+      type: HRReference
+    - name: forceQuickdraw
+      type: Boolean
+    m68k: none
+
+# ####
+
+- function:
+    name: HRSetScrollbarState
+    return: OSStatus
+    args:
+    - name: hrRef
+      type: HRReference
+    - name: hScrollbarState
+      type: HRScrollbarState
+    - name: vScrollbarState
+      type: HRScrollbarState
+    m68k: none
+
+# ####
+
+- function:
+    name: HRSetDrawBorder
+    return: OSStatus
+    args:
+    - name: hrRef
+      type: HRReference
+    - name: drawBorder
+      type: Boolean
+    m68k: none
+
+# ####
+
+- function:
+    name: HRSetGrowboxCutout
+    return: OSStatus
+    args:
+    - name: hrRef
+      type: HRReference
+    - name: allowCutout
+      type: Boolean
+    m68k: none
+
+# ####
+
+- function:
+    name: HRGoToFile
+    return: OSStatus
+    args:
+    - name: hrRef
+      type: HRReference
+    - name: fsspec
+      type: const FSSpec*
+    - name: addToHistory
+      type: Boolean
+    - name: forceRefresh
+      type: Boolean
+    m68k: none
+
+# ####
+
+- function:
+    name: HRGoToURL
+    return: OSStatus
+    args:
+    - name: hrRef
+      type: HRReference
+    - name: url
+      type: const char*
+    - name: addToHistory
+      type: Boolean
+    - name: forceRefresh
+      type: Boolean
+    m68k: none
+
+# ####
+
+- function:
+    name: HRGoToAnchor
+    return: OSStatus
+    args:
+    - name: hrRef
+      type: HRReference
+    - name: anchorName
+      type: const char*
+    m68k: none
+
+# ####
+
+- function:
+    name: HRGoToPtr
+    return: OSStatus
+    args:
+    - name: hrRef
+      type: HRReference
+    - name: buffer
+      type: char*
+    - name: bufferSize
+      type: UInt32
+    - name: addToHistory
+      type: Boolean
+    - name: forceRefresh
+      type: Boolean
+    m68k: none
+
+# ####
+
+- function:
+    name: HRGetRootURL
+    return: OSStatus
+    args:
+    - name: hrRef
+      type: HRReference
+    - name: rootURLH
+      type: Handle
+    m68k: none
+
+# ####
+
+- function:
+    name: HRGetBaseURL
+    return: OSStatus
+    args:
+    - name: hrRef
+      type: HRReference
+    - name: baseURLH
+      type: Handle
+    m68k: none
+
+# ####
+
+- function:
+    name: HRGetHTMLURL
+    return: OSStatus
+    args:
+    - name: hrRef
+      type: HRReference
+    - name: HTMLURLH
+      type: Handle
+    m68k: none
+
+# ####
+
+- function:
+    name: HRGetTitle
+    return: OSStatus
+    args:
+    - name: hrRef
+      type: HRReference
+    - name: title
+      type: StringPtr
+    m68k: none
+
+# ####
+
+- function:
+    name: HRGetHTMLFile
+    return: OSStatus
+    args:
+    - name: hrRef
+      type: HRReference
+    - name: fsspec
+      type: FSSpec*
+    m68k: none
+
+# ####
+
+- function:
+    name: HRUtilCreateFullURL
+    return: OSStatus
+    args:
+    - name: rootURL
+      type: const char*
+    - name: linkURL
+      type: const char*
+    - name: fullURLH
+      type: Handle
+    m68k: none
+
+# ####
+
+- function:
+    name: HRUtilGetFSSpecFromURL
+    return: OSStatus
+    args:
+    - name: rootURL
+      type: const char*
+    - name: linkURL
+      type: const char*
+    - name: destSpec
+      type: FSSpec*
+    m68k: none
+
+# ####
+
+- function:
+    name: HRUtilGetURLFromFSSpec
+    return: OSStatus
+    args:
+    - name: fsspec
+      type: const FSSpec*
+    - name: urlHandle
+      type: Handle
+    m68k: none
+
+# ####
+
+- function:
+    name: HRRegisterWasURLVisitedUPP
+    return: void
+    args:
+    - name: inProc
+      type: HRWasURLVisitedUPP
+    - name: hrRef
+      type: HRReference
+    - name: inRefCon
+      type: void*
+    m68k: none
+
+# ####
+
+- function:
+    name: HRUnregisterWasURLVisitedUPP
+    return: void
+    args:
+    - name: hrRef
+      type: HRReference
+    m68k: none
+
+# ####
+
+- function:
+    name: HRRegisterNewURLUPP
+    return: void
+    args:
+    - name: inProc
+      type: HRNewURLUPP
+    - name: hrRef
+      type: HRReference
+    - name: inRefCon
+      type: void*
+    m68k: none
+
+# ####
+
+- function:
+    name: HRUnregisterNewURLUPP
+    return: void
+    args:
+    - name: hrRef
+      type: HRReference
+    m68k: none
+
+# ####
+
+- function:
+    name: HRRegisterURLToFSSpecUPP
+    return: void
+    args:
+    - name: inProc
+      type: HRURLToFSSpecUPP
+    - name: hrRef
+      type: HRReference
+    - name: inRefCon
+      type: void*
+    m68k: none
+
+# ####
+
+- function:
+    name: HRUnregisterURLToFSSpecUPP
+    return: void
+    args:
+    - name: hrRef
+      type: HRReference
+    m68k: none
