@@ -266,6 +266,10 @@ pascal OSErr NavCreatePreview(AEDesc *theObject, OSType previewDataType, const v
 
 pascal OSErr NavCustomControl(NavContext context, NavCustomControlMessage selector, void *parms) MAC_IMPORT(NavCustomControl);
 
+#if !TARGET_CPU_68K
+pascal OSErr NavGetDefaultDialogOptions(NavDialogOptions *dialogOptions) MAC_IMPORT(NavGetDefaultDialogOptions);
+#endif
+
 #ifdef __cplusplus
 }
 #endif

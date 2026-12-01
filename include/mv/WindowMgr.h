@@ -823,6 +823,19 @@ pascal Boolean AreFloatingWindowsVisible(void) MAC_IMPORT(AreFloatingWindowsVisi
 pascal WindowRef FrontNonFloatingWindow(void) MAC_IMPORT(FrontNonFloatingWindow);
 #endif
 
+// Window Manager 2.0 (Mac OS 8.5 and later).
+#if !TARGET_CPU_68K
+pascal OSStatus GetWindowStructureWidths(WindowRef inWindow, Rect *outRect) MAC_IMPORT(GetWindowStructureWidths);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus GetWindowWidgetHilite(WindowRef inWindow, WindowDefPartCode *outHilite) MAC_IMPORT(GetWindowWidgetHilite);
+#endif
+
+#if !TARGET_CPU_68K
+pascal Boolean IsValidWindowPtr(WindowRef possibleWindow) MAC_IMPORT(IsValidWindowPtr);
+#endif
+
 #if TARGET_CPU_68K
 #if TARGET_API_MAC_CARBON
 static __inline__ CGrafPtr GetWindowPort(WindowRef w) {

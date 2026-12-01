@@ -2230,3 +2230,16 @@
       value: 1
     - name: smTruncErr
       value: -1
+
+# ####
+
+- function:
+    name: StandardGlyphs
+    return: OSErr
+    args:
+    - name: dataStream
+      type: void*
+    - name: size
+      type: ByteCount
+    m68k: none
+    comment: 'QuickDraw Text (Mac OS 8.5 and later).'

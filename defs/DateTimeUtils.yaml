@@ -1,0 +1,104 @@
+
+# ####
+
+- enum:
+    values:
+    - name: kUTCDefaultOptions
+      value: 0
+    comment: 'UTC date-time utilities (Mac OS 8.6 and later; UTCUtils on PowerPC). Mac OS 8.6 Toolbox Reference.'
+
+# ####
+
+- function:
+    name: ConvertLocalTimeToUTC
+    return: OSStatus
+    args:
+    - name: localSeconds
+      type: UInt32
+    - name: utcSeconds
+      type: UInt32*
+    m68k: none
+
+# ####
+
+- function:
+    name: ConvertUTCToLocalTime
+    return: OSStatus
+    args:
+    - name: utcSeconds
+      type: UInt32
+    - name: localSeconds
+      type: UInt32*
+    m68k: none
+
+# ####
+
+- function:
+    name: ConvertUTCToLocalDateTime
+    return: OSStatus
+    args:
+    - name: utcDateTime
+      type: const UTCDateTime*
+    - name: localDateTime
+      type: LocalDateTime*
+    m68k: none
+
+# ####
+
+- function:
+    name: ConvertLocalToUTCDateTime
+    return: OSStatus
+    args:
+    - name: localDateTime
+      type: const LocalDateTime*
+    - name: utcDateTime
+      type: UTCDateTime*
+    m68k: none
+
+# ####
+
+- function:
+    name: GetUTCDateTime
+    return: OSStatus
+    args:
+    - name: utcDateTime
+      type: UTCDateTime*
+    - name: options
+      type: OptionBits
+    m68k: none
+
+# ####
+
+- function:
+    name: SetUTCDateTime
+    return: OSStatus
+    args:
+    - name: utcDateTime
+      type: const UTCDateTime*
+    - name: options
+      type: OptionBits
+    m68k: none
+
+# ####
+
+- function:
+    name: GetLocalDateTime
+    return: OSStatus
+    args:
+    - name: localDateTime
+      type: LocalDateTime*
+    - name: options
+      type: OptionBits
+    m68k: none
+
+# ####
+
+- function:
+    name: SetLocalDateTime
+    return: OSStatus
+    args:
+    - name: localDateTime
+      type: const LocalDateTime*
+    - name: options
+      type: OptionBits
+    m68k: none

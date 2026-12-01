@@ -4,8 +4,10 @@
 
 #include "../ConditionalMacros.h"
 #include "DriverServices.h"
+#include "FileMgr.h"
 #include "MacTypes.h"
 #include "QuickDraw.h"
+#include "TextCommon.h"
 
 #pragma options align=mac68k
 /* The headers' own inline code may call newer calls behind a
@@ -359,6 +361,213 @@ pascal Boolean IsAntiAliasedTextEnabled(SInt16 *oMinFontSize) MAC_IMPORT(IsAntiA
 pascal void QDTextBounds(INTEGER byteCount, const void *textAddr, Rect *bounds) MAC_IMPORT(QDTextBounds) M68K_INLINE(0x7013, 0xA854);
 
 pascal OSErr FetchFontInfo(SInt16 fontID, SInt16 fontSize, SInt16 fontStyle, FontInfo *info) MAC_IMPORT(FetchFontInfo) M68K_INLINE(0x7014, 0xA854);
+
+// Font Manager font family and font iteration (Mac OS 9; FontManager on PowerPC). Mac OS 9 Font Manager Reference.
+typedef SInt16 FMFontFamily;
+
+typedef SInt16 FMFontStyle;
+
+typedef SInt16 FMFontSize;
+
+typedef UInt32 FMFont;
+
+typedef UInt32 FMGeneration;
+
+typedef UInt32 FMFilterSelector;
+
+typedef struct FMFontFamilyInstance FMFontFamilyInstance;
+struct FMFontFamilyInstance {
+    FMFontFamily fontFamily;
+    FMFontStyle fontStyle;
+};
+
+typedef struct FMFontFamilyIterator FMFontFamilyIterator;
+struct FMFontFamilyIterator {
+    UInt32 reserved[16];
+};
+
+typedef struct FMFontIterator FMFontIterator;
+struct FMFontIterator {
+    UInt32 reserved[16];
+};
+
+typedef struct FMFontFamilyInstanceIterator FMFontFamilyInstanceIterator;
+struct FMFontFamilyInstanceIterator {
+    UInt32 reserved[16];
+};
+
+enum {
+    kInvalidGeneration = 0,
+    kInvalidFontFamily = -1,
+    kInvalidFont = 0,
+};
+
+enum {
+    kFMCurrentFilterFormat = 0,
+};
+
+enum {
+    kFMFontTechnologyFilterSelector = 1,
+    kFMFontContainerFilterSelector = 2,
+    kFMGenerationFilterSelector = 3,
+    kFMFontFamilyCallbackFilterSelector = 4,
+    kFMFontCallbackFilterSelector = 5,
+};
+
+enum {
+    kFMTrueTypeFontTechnology = 1953658213,
+    kFMPostScriptFontTechnology = 1954115633,
+};
+
+enum {
+    kFMDefaultOptions = 0,
+    kFMUseGlobalScopeOption = 1,
+};
+
+typedef pascal OSStatus (*FMFontFamilyCallbackFilterProcPtr)(FMFontFamily iFontFamily, void *iRefCon);
+#if TARGET_RT_MAC_CFM
+typedef UniversalProcPtr FMFontFamilyCallbackFilterUPP;
+enum { uppFMFontFamilyCallbackFilterProcInfo = 0x000003B0 };
+#define NewFMFontFamilyCallbackFilterUPP(proc) ((FMFontFamilyCallbackFilterUPP)NewRoutineDescriptor((ProcPtr)(proc), uppFMFontFamilyCallbackFilterProcInfo, GetCurrentArchitecture()))
+#define DisposeFMFontFamilyCallbackFilterUPP(upp) DisposeRoutineDescriptor((UniversalProcPtr)(upp))
+#else
+typedef FMFontFamilyCallbackFilterProcPtr FMFontFamilyCallbackFilterUPP;
+#define NewFMFontFamilyCallbackFilterUPP(proc) (proc)
+#define DisposeFMFontFamilyCallbackFilterUPP(upp) ((void)0)
+#endif
+#define NewFMFontFamilyCallbackFilterProc(proc) NewFMFontFamilyCallbackFilterUPP(proc)
+#define DisposeFMFontFamilyCallbackFilterProc(proc) DisposeFMFontFamilyCallbackFilterUPP(proc)
+
+typedef pascal OSStatus (*FMFontCallbackFilterProcPtr)(FMFont iFont, void *iRefCon);
+#if TARGET_RT_MAC_CFM
+typedef UniversalProcPtr FMFontCallbackFilterUPP;
+enum { uppFMFontCallbackFilterProcInfo = 0x000003F0 };
+#define NewFMFontCallbackFilterUPP(proc) ((FMFontCallbackFilterUPP)NewRoutineDescriptor((ProcPtr)(proc), uppFMFontCallbackFilterProcInfo, GetCurrentArchitecture()))
+#define DisposeFMFontCallbackFilterUPP(upp) DisposeRoutineDescriptor((UniversalProcPtr)(upp))
+#else
+typedef FMFontCallbackFilterProcPtr FMFontCallbackFilterUPP;
+#define NewFMFontCallbackFilterUPP(proc) (proc)
+#define DisposeFMFontCallbackFilterUPP(upp) ((void)0)
+#endif
+#define NewFMFontCallbackFilterProc(proc) NewFMFontCallbackFilterUPP(proc)
+#define DisposeFMFontCallbackFilterProc(proc) DisposeFMFontCallbackFilterUPP(proc)
+
+typedef struct FMFilter FMFilter;
+struct FMFilter {
+    UInt32 format;
+    FMFilterSelector selector;
+union {
+    FourCharCode fontTechnologyFilter;
+    FSSpec fontContainerFilter;
+    FMGeneration generationFilter;
+    FMFontFamilyCallbackFilterUPP fontFamilyCallbackFilter;
+    FMFontCallbackFilterUPP fontCallbackFilter;
+} filter;
+};
+
+#if !TARGET_CPU_68K
+pascal OSStatus FMCreateFontFamilyIterator(const FMFilter *iFilter, void *iRefCon, OptionBits iOptions, FMFontFamilyIterator *ioIterator) MAC_IMPORT(FMCreateFontFamilyIterator);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus FMDisposeFontFamilyIterator(FMFontFamilyIterator *ioIterator) MAC_IMPORT(FMDisposeFontFamilyIterator);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus FMResetFontFamilyIterator(const FMFilter *iFilter, void *iRefCon, OptionBits iOptions, FMFontFamilyIterator *ioIterator) MAC_IMPORT(FMResetFontFamilyIterator);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus FMGetNextFontFamily(FMFontFamilyIterator *ioIterator, FMFontFamily *oFontFamily) MAC_IMPORT(FMGetNextFontFamily);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus FMCreateFontIterator(const FMFilter *iFilter, void *iRefCon, OptionBits iOptions, FMFontIterator *ioIterator) MAC_IMPORT(FMCreateFontIterator);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus FMDisposeFontIterator(FMFontIterator *ioIterator) MAC_IMPORT(FMDisposeFontIterator);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus FMResetFontIterator(const FMFilter *iFilter, void *iRefCon, OptionBits iOptions, FMFontIterator *ioIterator) MAC_IMPORT(FMResetFontIterator);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus FMGetNextFont(FMFontIterator *ioIterator, FMFont *oFont) MAC_IMPORT(FMGetNextFont);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus FMCreateFontFamilyInstanceIterator(FMFontFamily iFontFamily, FMFontFamilyInstanceIterator *ioIterator) MAC_IMPORT(FMCreateFontFamilyInstanceIterator);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus FMDisposeFontFamilyInstanceIterator(FMFontFamilyInstanceIterator *ioIterator) MAC_IMPORT(FMDisposeFontFamilyInstanceIterator);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus FMResetFontFamilyInstanceIterator(FMFontFamily iFontFamily, FMFontFamilyInstanceIterator *ioIterator) MAC_IMPORT(FMResetFontFamilyInstanceIterator);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus FMGetNextFontFamilyInstance(FMFontFamilyInstanceIterator *ioIterator, FMFont *oFont, FMFontStyle *oStyle, FMFontSize *oSize) MAC_IMPORT(FMGetNextFontFamilyInstance);
+#endif
+
+#if !TARGET_CPU_68K
+pascal FMFontFamily FMGetFontFamilyFromName(ConstStr255Param iName) MAC_IMPORT(FMGetFontFamilyFromName);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus FMGetFontFamilyName(FMFontFamily iFontFamily, Str255 oName) MAC_IMPORT(FMGetFontFamilyName);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus FMGetFontFamilyTextEncoding(FMFontFamily iFontFamily, TextEncoding *oTextEncoding) MAC_IMPORT(FMGetFontFamilyTextEncoding);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus FMGetFontFamilyGeneration(FMFontFamily iFontFamily, FMGeneration *oGeneration) MAC_IMPORT(FMGetFontFamilyGeneration);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus FMGetFontFormat(FMFont iFont, FourCharCode *oFormat) MAC_IMPORT(FMGetFontFormat);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus FMGetFontTableDirectory(FMFont iFont, ByteCount iLength, void *iBuffer, ByteCount *oActualLength) MAC_IMPORT(FMGetFontTableDirectory);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus FMGetFontTable(FMFont iFont, FourCharCode iTag, ByteOffset iOffset, ByteCount iLength, void *iBuffer, ByteCount *oActualLength) MAC_IMPORT(FMGetFontTable);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus FMGetFontGeneration(FMFont iFont, FMGeneration *oGeneration) MAC_IMPORT(FMGetFontGeneration);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus FMGetFontContainer(FMFont iFont, FSSpec *oFontContainer) MAC_IMPORT(FMGetFontContainer);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus FMGetFontFamilyInstanceFromFont(FMFont iFont, FMFontFamily *oFontFamily, FMFontStyle *oStyle) MAC_IMPORT(FMGetFontFamilyInstanceFromFont);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus FMGetFontFromFontFamilyInstance(FMFontFamily iFontFamily, FMFontStyle iStyle, FMFont *oFont, FMFontStyle *oIntrinsicStyle) MAC_IMPORT(FMGetFontFromFontFamilyInstance);
+#endif
+
+#if !TARGET_CPU_68K
+pascal FMGeneration FMGetGeneration(void) MAC_IMPORT(FMGetGeneration);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus FMActivateFonts(const FSSpec *iFontContainer, const FMFilter *iFilter, void *iRefCon, OptionBits iOptions) MAC_IMPORT(FMActivateFonts);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus FMDeactivateFonts(const FSSpec *iFontContainer, const FMFilter *iFilter, void *iRefCon, OptionBits iOptions) MAC_IMPORT(FMDeactivateFonts);
+#endif
 
 #ifdef __cplusplus
 }

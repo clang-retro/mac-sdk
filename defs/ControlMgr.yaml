@@ -2545,3 +2545,21 @@
       type: SInt16
     m68k-body: |
       return SetControlData(inTabControl, 0, kControlTriangleLastValueTag, sizeof(SInt16), (Ptr)&inValue);
+
+# ####
+
+- function:
+    name: InvokeControlColorUPP
+    return: OSStatus
+    args:
+    - name: inControl
+      type: ControlRef
+    - name: inMessage
+      type: SInt16
+    - name: inDrawDepth
+      type: SInt16
+    - name: inDrawInColor
+      type: Boolean
+    - name: userUPP
+      type: ControlColorUPP
+    m68k: none

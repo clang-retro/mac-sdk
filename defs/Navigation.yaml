@@ -540,3 +540,13 @@
       - name: parms
         type: void *
     cfm: NavigationLib
+
+# ####
+
+- function:
+    name: NavGetDefaultDialogOptions
+    return: OSErr
+    args:
+    - name: dialogOptions
+      type: NavDialogOptions*
+    m68k: none
