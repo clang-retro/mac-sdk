@@ -1,0 +1,625 @@
+
+# ####
+
+- funptr:
+    name: ISpEventProcPtr
+    return: Boolean
+    args:
+    - {name: inEvent, type: EventRecord*}
+    callconv: C
+    comment: 'InputSprocket (InputSprocketLib). From Inside Macintosh: Apple Game Sprockets Guide (1996).
+      PowerPC only; structures use PowerPC alignment.'
+
+# ####
+
+- enum:
+    values:
+    - {name: kIspDeviceClass_SpeechRecognition, value: 1952541803}
+    - {name: kISpDeviceClass_Mouse, value: 1836021107}
+    - {name: kISpDeviceClass_Keyboard, value: 1801812324}
+    - {name: kISpDeviceClass_Joystick, value: 1785690483}
+    - {name: kISpDeviceClass_Wheel, value: 2003330412}
+    - {name: kISpDeviceClass_Pedals, value: 1885693036}
+    - {name: kISpDeviceClass_Levers, value: 1818588786}
+
+# ####
+
+- enum:
+    values:
+    - {name: kISpElementKind_Button, value: 1651864686}
+    - {name: kISpElementKind_DPad, value: 1685086564}
+    - {name: kISpElementKind_Axis, value: 1635281267}
+    - {name: kISpElementKind_Movement, value: 1836021349}
+    - {name: kISpElementKind_Virtual, value: 1986622068}
+
+# ####
+
+- enum:
+    values:
+    - {name: kISpElementLabel_None, value: 1852796517}
+    - {name: kISpElementLabel_XAxis, value: 2019653737}
+    - {name: kISpElementLabel_YAxis, value: 2036430953}
+    - {name: kISpElementLabel_ZAxis, value: 2053208169}
+    - {name: kISpElementLabel_Rx, value: 1920491896}
+    - {name: kISpElementLabel_Ry, value: 1920557432}
+    - {name: kISpElementLabel_Rz, value: 1920622968}
+    - {name: kISpElementLabel_Gas, value: 1734439792}
+    - {name: kISpElementLabel_Brake, value: 1651663211}
+    - {name: kISpElementLabel_Clutch, value: 1668052067}
+    - {name: kISpElementLabel_Throttle, value: 1953002100}
+    - {name: kISpElementLabel_Trim, value: 1953655149}
+    - {name: kISpElementLabel_POVHat, value: 1886353000}
+    - {name: kISpElementLabel_PadMove, value: 1836021349}
+    - {name: kISpElementLabel_Fire, value: 1718186597}
+    - {name: kISpElementLabel_Start, value: 1937011316}
+    - {name: kISpElementLabel_Select, value: 1869640814}
+
+# ####
+
+- enum:
+    values:
+    - {name: kISpButtonUp, value: 0}
+    - {name: kISpButtonDown, value: 1}
+
+# ####
+
+- typedef: {name: ISpButtonData, type: uint32_t}
+
+# ####
+
+- enum:
+    values:
+    - {name: kISpPadIdle, value: 0}
+    - {name: kISpPadLeft, value: 1}
+    - {name: kISpPadUpLeft, value: 2}
+    - {name: kISpPadUp, value: 3}
+    - {name: kISpPadUpRight, value: 4}
+    - {name: kISpPadRight, value: 5}
+    - {name: kISpPadDownRight, value: 6}
+    - {name: kISpPadDown, value: 7}
+    - {name: kISpPadDownLeft, value: 8}
+
+# ####
+
+- typedef: {name: ISpDPadData, type: uint32_t}
+
+# ####
+
+- enum:
+    values:
+    - {name: kISpNeedFlag_NoMultiConfig, value: 1}
+
+# ####
+
+- enum:
+    values:
+    - {name: kISpVirtualElementFlag_UseTempMem, value: 1}
+
+# ####
+
+- enum:
+    values:
+    - {name: kISpElementListFlag_UseTempMem, value: 1}
+
+# ####
+
+- enum:
+    values:
+    - {name: kISpSetListResourceType, value: 1936028780}
+    - {name: kISpSetDataResourceType, value: 1936028772}
+
+# ####
+
+- typedef: {name: ISpDeviceReference, type: struct ISpDevicePrivate*}
+
+# ####
+
+- typedef: {name: ISpElementReference, type: struct ISpElementPrivate*}
+
+# ####
+
+- typedef: {name: ISpElementListReference, type: struct ISpElementListPrivate*}
+
+# ####
+
+- typedef: {name: ISpDeviceClass, type: OSType}
+
+# ####
+
+- typedef: {name: ISpDeviceIdentifier, type: OSType}
+
+# ####
+
+- typedef: {name: ISpElementLabel, type: OSType}
+
+# ####
+
+- typedef: {name: ISpElementKind, type: OSType}
+
+# ####
+
+- struct:
+    name: ISpDeviceDefinition
+    members:
+    - {name: deviceName, type: Str63}
+    - {name: theDeviceClass, type: ISpDeviceClass}
+    - {name: theDeviceIdentifier, type: ISpDeviceIdentifier}
+    - {name: permanentId, type: UInt32}
+    - {name: flags, type: UInt32}
+    - {name: reserved1, type: UInt32}
+    - {name: reserved2, type: UInt32}
+    - {name: reserved3, type: UInt32}
+    align: power
+    size: 92
+
+# ####
+
+- struct:
+    name: ISpElementInfo
+    members:
+    - {name: theLabel, type: ISpElementLabel}
+    - {name: theKind, type: ISpElementKind}
+    - {name: theString, type: Str63}
+    - {name: reserved1, type: UInt32}
+    - {name: reserved2, type: UInt32}
+    align: power
+    size: 80
+
+# ####
+
+- typedef: {name: ISpElementInfoPtr, type: struct ISpElementInfo*}
+
+# ####
+
+- struct:
+    name: ISpButtonConfigurationInfo
+    members:
+    - {name: id, type: UInt32}
+    align: power
+    size: 4
+
+# ####
+
+- struct:
+    name: ISpDPadConfigurationInfo
+    members:
+    - {name: id, type: UInt32}
+    - {name: fourWayPad, type: Boolean}
+    align: power
+
+# ####
+
+- struct:
+    name: ISpAxisConfigurationInfo
+    members:
+    - {name: SymetricAxis, type: Boolean}
+    align: power
+    size: 1
+
+# ####
+
+- struct:
+    name: ISpMovementData
+    members:
+    - {name: xAxis, type: UInt32}
+    - {name: yAxis, type: UInt32}
+    - {name: direction, type: UInt32}
+    align: power
+    size: 12
+
+# ####
+
+- struct:
+    name: ISpElementEvent
+    members:
+    - {name: when, type: AbsoluteTime}
+    - {name: element, type: ISpElementReference}
+    - {name: refCon, type: UInt32}
+    - {name: data, type: UInt32}
+    align: power
+    size: 20
+
+# ####
+
+- typedef: {name: ISpElementEventPtr, type: struct ISpElementEvent*}
+
+# ####
+
+- struct:
+    name: ISpNeed
+    members:
+    - {name: name, type: Str63}
+    - {name: iconSuiteResourceId, type: INTEGER}
+    - {name: theKind, type: ISpElementKind}
+    - {name: theLabel, type: ISpElementLabel}
+    - {name: flags, type: UInt32}
+    - {name: emulateHow, type: UInt32}
+    - {name: emulationData1, type: UInt32}
+    - {name: emulationData2, type: UInt32}
+    align: power
+
+# ####
+
+- function:
+    name: ISpInit
+    return: OSStatus
+    args:
+    - {name: count, type: UInt32}
+    - {name: needs, type: ISpNeed*}
+    - {name: inReferences, type: ISpElementReference*}
+    - {name: appCreatorCode, type: OSType}
+    - {name: subCreatorCode, type: OSType}
+    - {name: flags, type: UInt32}
+    - {name: setListResourceID, type: INTEGER}
+    - {name: version, type: UInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: ISpConfigure
+    return: OSStatus
+    args:
+    - {name: inEventProcPtr, type: ISpEventProcPtr}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function: {name: ISpStop, return: OSStatus, callconv: C, m68k: none}
+
+# ####
+
+- function: {name: ISpSuspend, return: OSStatus, callconv: C, m68k: none}
+
+# ####
+
+- function: {name: ISpResume, return: OSStatus, callconv: C, m68k: none}
+
+# ####
+
+- function: {name: ISpGetVersion, return: NumVersion, callconv: C, m68k: none}
+
+# ####
+
+- function:
+    name: ISpElement_NewVirtual
+    return: OSStatus
+    args:
+    - {name: dataSize, type: UInt32}
+    - {name: outElement, type: ISpElementReference*}
+    - {name: flags, type: UInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: ISpElement_NewVirtualFromNeeds
+    return: OSStatus
+    args:
+    - {name: count, type: UInt32}
+    - {name: needs, type: ISpNeed*}
+    - {name: outElements, type: ISpElementReference*}
+    - {name: flags, type: UInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: ISpElement_DisposeVirtual
+    return: OSStatus
+    args:
+    - {name: count, type: UInt32}
+    - {name: inElements, type: ISpElementReference*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: ISpDevices_Extract
+    return: OSStatus
+    args:
+    - {name: inBufferCount, type: UInt32}
+    - {name: outCount, type: UInt32*}
+    - {name: buffer, type: ISpDeviceReference*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: ISpDevices_ExtractByClass
+    return: OSStatus
+    args:
+    - {name: theClass, type: ISpDeviceClass}
+    - {name: inBufferCount, type: UInt32}
+    - {name: outCount, type: UInt32*}
+    - {name: buffer, type: ISpDeviceReference*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: ISpDevices_ExtractByIdentifier
+    return: OSStatus
+    args:
+    - {name: theIdentifier, type: ISpDeviceIdentifier}
+    - {name: inBufferCount, type: UInt32}
+    - {name: outCount, type: UInt32*}
+    - {name: buffer, type: ISpDeviceReference*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: ISpDevices_Activate
+    return: OSStatus
+    args:
+    - {name: inDeviceCount, type: UInt32}
+    - {name: inDevicesToActivate, type: ISpDeviceReference*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: ISpDevices_Deactivate
+    return: OSStatus
+    args:
+    - {name: inDeviceCount, type: UInt32}
+    - {name: inDevicesToDeactivate, type: ISpDeviceReference*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: ISpDevice_IsActive
+    return: OSStatus
+    args:
+    - {name: inDevice, type: ISpDeviceReference}
+    - {name: outIsActive, type: Boolean*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: ISpDevice_GetDefinition
+    return: OSStatus
+    args:
+    - {name: inDevice, type: const ISpDeviceReference}
+    - {name: buflen, type: UInt32}
+    - {name: outStruct, type: ISpDeviceDefinition*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: ISpDevice_GetElementList
+    return: OSStatus
+    args:
+    - {name: inDevice, type: const ISpDeviceReference}
+    - {name: outElementList, type: ISpElementListReference*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: ISpElement_GetDevice
+    return: OSStatus
+    args:
+    - {name: inElement, type: const ISpElementReference}
+    - {name: outDevice, type: ISpDeviceReference*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: ISpElement_GetGroup
+    return: OSStatus
+    args:
+    - {name: inElement, type: const ISpElementReference}
+    - {name: outGroup, type: UInt32*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: ISpElement_GetInfo
+    return: OSStatus
+    args:
+    - {name: inElement, type: const ISpElementReference}
+    - {name: outInfo, type: ISpElementInfoPtr}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: ISpElement_GetConfigurationInfo
+    return: OSStatus
+    args:
+    - {name: inElement, type: const ISpElementReference}
+    - {name: buflen, type: UInt32}
+    - {name: configInfo, type: void*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: ISpElement_GetSimpleState
+    return: OSStatus
+    args:
+    - {name: inElement, type: const ISpElementReference}
+    - {name: state, type: UInt32*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: ISpElement_GetComplexState
+    return: OSStatus
+    args:
+    - {name: inElement, type: const ISpElementReference}
+    - {name: buflen, type: UInt32}
+    - {name: state, type: void*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: ISpElement_GetNextEvent
+    return: OSStatus
+    args:
+    - {name: inElement, type: ISpElementReference}
+    - {name: bufSize, type: UInt32}
+    - {name: event, type: ISpElementEventPtr}
+    - {name: wasEvent, type: Boolean*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: ISpElementList_GetNextEvent
+    return: OSStatus
+    args:
+    - {name: inElementList, type: ISpElementListReference}
+    - {name: bufSize, type: UInt32}
+    - {name: event, type: ISpElementEventPtr}
+    - {name: wasEvent, type: Boolean*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: ISpElement_Flush
+    return: OSStatus
+    args:
+    - {name: inElement, type: ISpElementReference}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: ISpElementList_Flush
+    return: OSStatus
+    args:
+    - {name: inElementList, type: ISpElementListReference}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: ISpElementList_New
+    return: OSStatus
+    args:
+    - {name: inCount, type: UInt32}
+    - {name: inElements, type: ISpElementReference*}
+    - {name: outElementList, type: ISpElementListReference*}
+    - {name: flags, type: UInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: ISpElementList_Dispose
+    return: OSStatus
+    args:
+    - {name: inElementList, type: ISpElementListReference}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: ISpGetGlobalElementList
+    return: OSStatus
+    args:
+    - {name: outElementList, type: ISpElementListReference*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: ISpElementList_AddElements
+    return: OSStatus
+    args:
+    - {name: inElementList, type: ISpElementListReference}
+    - {name: refCon, type: UInt32}
+    - {name: count, type: UInt32}
+    - {name: newElements, type: ISpElementReference*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: ISpElementList_RemoveElements
+    return: OSStatus
+    args:
+    - {name: inElementList, type: ISpElementListReference}
+    - {name: count, type: UInt32}
+    - {name: oldElement, type: ISpElementReference*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: ISpElementList_Extract
+    return: OSStatus
+    args:
+    - {name: inElementList, type: ISpElementListReference}
+    - {name: inBufferCount, type: UInt32}
+    - {name: outCount, type: UInt32*}
+    - {name: buffer, type: ISpElementReference*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: ISpElementList_ExtractByKind
+    return: OSStatus
+    args:
+    - {name: inElementList, type: ISpElementListReference}
+    - {name: theKind, type: ISpElementKind}
+    - {name: inBufferCount, type: UInt32}
+    - {name: outCount, type: UInt32*}
+    - {name: buffer, type: ISpElementReference*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: ISpElementList_ExtractByLabel
+    return: OSStatus
+    args:
+    - {name: inElementList, type: ISpElementListReference}
+    - {name: theLabel, type: ISpElementLabel}
+    - {name: inBufferCount, type: UInt32}
+    - {name: outCount, type: UInt32*}
+    - {name: buffer, type: ISpElementReference*}
+    callconv: C
+    m68k: none

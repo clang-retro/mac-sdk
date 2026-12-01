@@ -51,6 +51,9 @@ STANDALONE = {
     "OpenTransport": ["OpenTransport"],
     "OpenTransportProviders": ["OpenTransportProviders", "OpenTptInternet"],
     "LibraryManager": ["LibraryManager"],
+    # They need Open Transport and QuickDraw 3D, as Apple's headers do.
+    "NetSprocket": ["NetSprocket"],
+    "SoundSprocket": ["SoundSprocket"],
 }
 
 # Headers from Apple's Universal Interfaces that programs include. Each
@@ -59,7 +62,7 @@ APPLE_NAMES = [
     "AppleEvents", "Aliases", "CodeFragments", "Components", "CursorDevices", "DatabaseAccess",
     "ConditionalMacros", "Connections", "CommResources", "CTBUtilities", "Displays", "ADSP", "ENET", "FileTransfers", "Terminals", "AppleTalk", "Dictionary", "MIDI", "Power", "PPCToolbox", "SCSI", "Slots", "TextServices",
     "Appearance", "Collections", "ControlDefinitions", "ContextualMenu", "Controls", "ControlStrip", "Devices", "Dialogs", "DiskInit", "Drag", "DriverServices", "Multiprocessing", "Threads", "TextCommon", "TextEncodingConverter", "UnicodeConverter", "URLAccess", "Keychain", "DateTimeUtils", "MacLocales", "UnicodeUtilities", "HTMLRendering", "SpeechRecognition",
-    "OSA", "OSAComp", "OSAGeneric", "AppleScript",
+    "OSA", "OSAComp", "OSAGeneric", "AppleScript", "DrawSprocket", "InputSprocket",
     "Movies", "ImageCompression", "QuickTimeComponents", "MediaHandler", "ImageCodec", "MoviesFormat",
     "Errors", "Events", "Files", "Finder", "FixMath", "Folders", "Fonts",
     "Gestalt", "Icons", "Interrupts", "Kernel", "Lists", "LowMem",

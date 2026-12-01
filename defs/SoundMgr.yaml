@@ -1697,3 +1697,10 @@
       type: ComponentInstance
     dispatcher: SoundDispatch
     selector: 35127320
+
+# ####
+
+- typedef:
+    name: SoundSource
+    type: struct privateSoundSource*
+    comment: 'A source of a sound component (Sound Manager 3.0; Inside Macintosh: Sound, Summary of Sound Components).'

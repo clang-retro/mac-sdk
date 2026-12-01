@@ -470,6 +470,9 @@ MAC_SINCE(0x0608, "6.0.8") pascal OSErr OpenMixerSoundComponent(SoundComponentDa
 
 MAC_SINCE(0x0608, "6.0.8") pascal OSErr CloseMixerSoundComponent(ComponentInstance ci) MAC_IMPORT(CloseMixerSoundComponent) M68K_INLINE(0x203C, 0x0218, 0x0018, 0xA800);
 
+// A source of a sound component (Sound Manager 3.0; Inside Macintosh: Sound, Summary of Sound Components).
+typedef struct privateSoundSource *SoundSource;
+
 #ifdef __cplusplus
 }
 #endif

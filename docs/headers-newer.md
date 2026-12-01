@@ -58,6 +58,27 @@ they use `_ComponentDispatch` with the selectors from Inside Macintosh:
 Interapplication Communication. On PowerPC they link to
 `AppleScriptLib`. The handler, property, terminology and debugger calls
 of AppleScript 1.1 and later are not declared yet.
+Game Sprockets (`<DrawSprocket.h>`, `<InputSprocket.h>`,
+`<NetSprocket.h>`, `<SoundSprocket.h>`) are declared for PowerPC only,
+from Inside Macintosh: Apple Game Sprockets Guide (1996). Their
+structures use PowerPC alignment. Some notes:
+
+- `<NetSprocket.h>` includes Open Transport, and `<SoundSprocket.h>`
+  uses QuickDraw 3D types. Multiverse.h does not include these two
+  headers.
+- `<SoundSprocket.h>` declares `TQ3Point3D`, `TQ3Vector3D`,
+  `TQ3Matrix4x4` and `TQ3CameraPlacement` without their fields. Include
+  Quesa's `<QD3D.h>` and `<QD3DCamera.h>` to get the fields (see
+  QuickDraw 3D).
+- Some calls have the names of the shipped libraries, not the names in
+  the 1996 book: `SSpConfigureSpeakerSetup`, `NSpGame_Dispose`,
+  `NSpProtocol_New`, `NSpProtocol_Dispose`, `NSpProtocolList_New`,
+  `NSpProtocolList_Dispose`, `NSpGroup_New` and `NSpGroup_Dispose`.
+  The book's `DSpContext_SetScale`, `DSpContext_GetScale`, the overlay
+  calls and `DSpAltBuffer_RebuildTransparencyMask` are not in the
+  libraries, so they are not declared.
+- Calls that came after the book (`DSpGetVersion`, `ISpStartup`, the
+  SoundSprocket `3f` and `fv` calls, and others) are not declared yet.
 
 - Mac OS 9 still runs 68k applications in its emulator, and the
   PowerPC glue in 9.2.1's InterfaceLib and its other libraries still
