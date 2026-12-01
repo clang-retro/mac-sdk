@@ -8,6 +8,8 @@ PowerPC export (Universal Interfaces 3.4.2, the last classic Mac OS
 interfaces). tools/link/imports.json holds those names, one list for each
 shared library. Libraries in EXCLUDED are not in the reference.
 
+Private names (PRIVATE) are not in the reference.
+
 A symbol is declared when the headers, compiled for PowerPC by clang
 (CLANG, default clang), declare a function or variable with that name,
 or define a function-like macro with that name. The tool writes
@@ -31,10 +33,17 @@ EXCLUDED = {
 }
 
 
+# Names that are not part of the C API: names that end in "Priv" (private
+# to Apple's software), names that start with "_" (internal symbols) and
+# names that contain "__" (C++ member functions, which a C header cannot
+# declare by name). They are not in the reference.
+PRIVATE = re.compile(r"Priv$|^_|__")
+
+
 def reference():
-    """Return {library: set of symbol names} for the whole reference."""
+    """Return {library: set of public symbol names} for the reference."""
     imports = json.load(open(IMPORTS))
-    return {lib: set(d["func"]) | set(d["data"])
+    return {lib: {n for n in set(d["func"]) | set(d["data"]) if not PRIVATE.search(n)}
             for lib, d in imports.items() if lib not in EXCLUDED}
 
 
@@ -77,7 +86,10 @@ def main():
            "3.4.2, the last interfaces for classic Mac OS. An application links "
            "against them, so they hold only the public API. "
            "`tools/link/imports.json` has the names, one list for each shared "
-           "library. The linker uses the same file.",
+           "library. The linker uses the same file. These names are not in the "
+           "reference: names that end in `Priv` and names that start with `_` "
+           "(private to Apple's software), and names that contain `__` (C++ "
+           "member functions).",
            "",
            "2. A symbol is declared when the headers, compiled for PowerPC by "
            "clang, declare a function or a variable with that name, or define "
