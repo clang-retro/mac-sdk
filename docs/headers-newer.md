@@ -48,6 +48,9 @@ iterators (`<Fonts.h>`), the UTC date and time calls
 Unicode utilities for key translation, collation and text breaks
 (`<UnicodeUtilities.h>`), window proxy drags and the Object Support
 Library (`CreateObjSpecifier` and the other descriptor calls).
+The HTML Rendering Library (`<HTMLRendering.h>`) and the Speech
+Recognition Manager (`<SpeechRecognition.h>`) are declared for PowerPC
+only.
 
 - Mac OS 9 still runs 68k applications in its emulator, and the
   PowerPC glue in 9.2.1's InterfaceLib and its other libraries still
