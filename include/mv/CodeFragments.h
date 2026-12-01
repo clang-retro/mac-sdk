@@ -3,6 +3,7 @@
 #define __MV_CODEFRAGMENTS__
 
 #include "../ConditionalMacros.h"
+#include "DriverServices.h"
 #include "FileMgr.h"
 #include "MacTypes.h"
 
@@ -254,6 +255,15 @@ MAC_SINCE_GESTALT(0x0761, "7.6.1", "'cfrg'") pascal OSErr GetMemFragment(void *a
 MAC_SINCE_GESTALT(0x0761, "7.6.1", "'cfrg'") pascal OSErr CountSymbols(ConnectionID id, LONGINT *countp) MAC_IMPORT(CountSymbols) M68K_INLINE(0x3F3C, 0x0006, 0xAA5A);
 
 MAC_SINCE_GESTALT(0x0761, "7.6.1", "'cfrg'") pascal OSErr GetIndSymbol(ConnectionID id, LONGINT index, Str255 name, Ptr *addrp, SymClass *classp) MAC_IMPORT(GetIndSymbol) M68K_INLINE(0x3F3C, 0x0007, 0xAA5A);
+
+// IconServicesLib initialization and termination routines, called by the Code Fragment Manager.
+#if !TARGET_CPU_68K
+pascal OSStatus IconServicesInit(CFragInitBlockPtr initBlockPtr) MAC_IMPORT(IconServicesInit);
+#endif
+
+#if !TARGET_CPU_68K
+pascal void IconServicesTerminate(void) MAC_IMPORT(IconServicesTerminate);
+#endif
 
 #ifdef __cplusplus
 }

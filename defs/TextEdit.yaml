@@ -1147,3 +1147,16 @@
     dispatcher: TEDispatch
     selector: 0x000E
     executor: C_
+
+# ####
+
+- function:
+    name: TEGetHiliteRgn
+    return: OSErr
+    args:
+    - name: region
+      type: RgnHandle
+    - name: hTE
+      type: TEHandle
+    m68k: none
+    comment: 'Drag Manager support for TextEdit.'

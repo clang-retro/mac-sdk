@@ -779,3 +779,519 @@
       type: FontInfo*
     dispatcher: FontDispatch
     selector: 20
+
+# ####
+
+- typedef:
+    name: FMFontFamily
+    type: SInt16
+    comment: 'Font Manager font family and font iteration (Mac OS 9; FontManager on PowerPC). Mac OS 9 Font Manager Reference.'
+
+# ####
+
+- typedef:
+    name: FMFontStyle
+    type: SInt16
+
+# ####
+
+- typedef:
+    name: FMFontSize
+    type: SInt16
+
+# ####
+
+- typedef:
+    name: FMFont
+    type: UInt32
+
+# ####
+
+- typedef:
+    name: FMGeneration
+    type: UInt32
+
+# ####
+
+- typedef:
+    name: FMFilterSelector
+    type: UInt32
+
+# ####
+
+- struct:
+    name: FMFontFamilyInstance
+    size: 4
+    members:
+    - name: fontFamily
+      type: FMFontFamily
+    - name: fontStyle
+      type: FMFontStyle
+
+# ####
+
+- struct:
+    name: FMFontFamilyIterator
+    size: 64
+    members:
+    - name: reserved
+      type: UInt32[16]
+
+# ####
+
+- struct:
+    name: FMFontIterator
+    size: 64
+    members:
+    - name: reserved
+      type: UInt32[16]
+
+# ####
+
+- struct:
+    name: FMFontFamilyInstanceIterator
+    size: 64
+    members:
+    - name: reserved
+      type: UInt32[16]
+
+# ####
+
+- enum:
+    values:
+    - name: kInvalidGeneration
+      value: 0
+    - name: kInvalidFontFamily
+      value: -1
+    - name: kInvalidFont
+      value: 0
+
+# ####
+
+- enum:
+    values:
+    - name: kFMCurrentFilterFormat
+      value: 0
+
+# ####
+
+- enum:
+    values:
+    - name: kFMFontTechnologyFilterSelector
+      value: 1
+    - name: kFMFontContainerFilterSelector
+      value: 2
+    - name: kFMGenerationFilterSelector
+      value: 3
+    - name: kFMFontFamilyCallbackFilterSelector
+      value: 4
+    - name: kFMFontCallbackFilterSelector
+      value: 5
+
+# ####
+
+- enum:
+    values:
+    - name: kFMTrueTypeFontTechnology
+      value: 0x74727565
+    - name: kFMPostScriptFontTechnology
+      value: 0x74797031
+
+# ####
+
+- enum:
+    values:
+    - name: kFMDefaultOptions
+      value: 0
+    - name: kFMUseGlobalScopeOption
+      value: 1
+
+# ####
+
+- funptr:
+    name: FMFontFamilyCallbackFilterProcPtr
+    return: OSStatus
+    args:
+    - name: iFontFamily
+      type: FMFontFamily
+    - name: iRefCon
+      type: void*
+
+# ####
+
+- funptr:
+    name: FMFontCallbackFilterProcPtr
+    return: OSStatus
+    args:
+    - name: iFont
+      type: FMFont
+    - name: iRefCon
+      type: void*
+
+# ####
+
+- struct:
+    name: FMFilter
+    size: 78
+    members:
+    - name: format
+      type: UInt32
+    - name: selector
+      type: FMFilterSelector
+    - name: filter
+      union:
+      - name: fontTechnologyFilter
+        type: FourCharCode
+      - name: fontContainerFilter
+        type: FSSpec
+      - name: generationFilter
+        type: FMGeneration
+      - name: fontFamilyCallbackFilter
+        type: FMFontFamilyCallbackFilterUPP
+      - name: fontCallbackFilter
+        type: FMFontCallbackFilterUPP
+
+# ####
+
+- function:
+    name: FMCreateFontFamilyIterator
+    return: OSStatus
+    args:
+    - name: iFilter
+      type: const FMFilter*
+    - name: iRefCon
+      type: void*
+    - name: iOptions
+      type: OptionBits
+    - name: ioIterator
+      type: FMFontFamilyIterator*
+    m68k: none
+
+# ####
+
+- function:
+    name: FMDisposeFontFamilyIterator
+    return: OSStatus
+    args:
+    - name: ioIterator
+      type: FMFontFamilyIterator*
+    m68k: none
+
+# ####
+
+- function:
+    name: FMResetFontFamilyIterator
+    return: OSStatus
+    args:
+    - name: iFilter
+      type: const FMFilter*
+    - name: iRefCon
+      type: void*
+    - name: iOptions
+      type: OptionBits
+    - name: ioIterator
+      type: FMFontFamilyIterator*
+    m68k: none
+
+# ####
+
+- function:
+    name: FMGetNextFontFamily
+    return: OSStatus
+    args:
+    - name: ioIterator
+      type: FMFontFamilyIterator*
+    - name: oFontFamily
+      type: FMFontFamily*
+    m68k: none
+
+# ####
+
+- function:
+    name: FMCreateFontIterator
+    return: OSStatus
+    args:
+    - name: iFilter
+      type: const FMFilter*
+    - name: iRefCon
+      type: void*
+    - name: iOptions
+      type: OptionBits
+    - name: ioIterator
+      type: FMFontIterator*
+    m68k: none
+
+# ####
+
+- function:
+    name: FMDisposeFontIterator
+    return: OSStatus
+    args:
+    - name: ioIterator
+      type: FMFontIterator*
+    m68k: none
+
+# ####
+
+- function:
+    name: FMResetFontIterator
+    return: OSStatus
+    args:
+    - name: iFilter
+      type: const FMFilter*
+    - name: iRefCon
+      type: void*
+    - name: iOptions
+      type: OptionBits
+    - name: ioIterator
+      type: FMFontIterator*
+    m68k: none
+
+# ####
+
+- function:
+    name: FMGetNextFont
+    return: OSStatus
+    args:
+    - name: ioIterator
+      type: FMFontIterator*
+    - name: oFont
+      type: FMFont*
+    m68k: none
+
+# ####
+
+- function:
+    name: FMCreateFontFamilyInstanceIterator
+    return: OSStatus
+    args:
+    - name: iFontFamily
+      type: FMFontFamily
+    - name: ioIterator
+      type: FMFontFamilyInstanceIterator*
+    m68k: none
+
+# ####
+
+- function:
+    name: FMDisposeFontFamilyInstanceIterator
+    return: OSStatus
+    args:
+    - name: ioIterator
+      type: FMFontFamilyInstanceIterator*
+    m68k: none
+
+# ####
+
+- function:
+    name: FMResetFontFamilyInstanceIterator
+    return: OSStatus
+    args:
+    - name: iFontFamily
+      type: FMFontFamily
+    - name: ioIterator
+      type: FMFontFamilyInstanceIterator*
+    m68k: none
+
+# ####
+
+- function:
+    name: FMGetNextFontFamilyInstance
+    return: OSStatus
+    args:
+    - name: ioIterator
+      type: FMFontFamilyInstanceIterator*
+    - name: oFont
+      type: FMFont*
+    - name: oStyle
+      type: FMFontStyle*
+    - name: oSize
+      type: FMFontSize*
+    m68k: none
+
+# ####
+
+- function:
+    name: FMGetFontFamilyFromName
+    return: FMFontFamily
+    args:
+    - name: iName
+      type: ConstStr255Param
+    m68k: none
+
+# ####
+
+- function:
+    name: FMGetFontFamilyName
+    return: OSStatus
+    args:
+    - name: iFontFamily
+      type: FMFontFamily
+    - name: oName
+      type: Str255
+    m68k: none
+
+# ####
+
+- function:
+    name: FMGetFontFamilyTextEncoding
+    return: OSStatus
+    args:
+    - name: iFontFamily
+      type: FMFontFamily
+    - name: oTextEncoding
+      type: TextEncoding*
+    m68k: none
+
+# ####
+
+- function:
+    name: FMGetFontFamilyGeneration
+    return: OSStatus
+    args:
+    - name: iFontFamily
+      type: FMFontFamily
+    - name: oGeneration
+      type: FMGeneration*
+    m68k: none
+
+# ####
+
+- function:
+    name: FMGetFontFormat
+    return: OSStatus
+    args:
+    - name: iFont
+      type: FMFont
+    - name: oFormat
+      type: FourCharCode*
+    m68k: none
+
+# ####
+
+- function:
+    name: FMGetFontTableDirectory
+    return: OSStatus
+    args:
+    - name: iFont
+      type: FMFont
+    - name: iLength
+      type: ByteCount
+    - name: iBuffer
+      type: void*
+    - name: oActualLength
+      type: ByteCount*
+    m68k: none
+
+# ####
+
+- function:
+    name: FMGetFontTable
+    return: OSStatus
+    args:
+    - name: iFont
+      type: FMFont
+    - name: iTag
+      type: FourCharCode
+    - name: iOffset
+      type: ByteOffset
+    - name: iLength
+      type: ByteCount
+    - name: iBuffer
+      type: void*
+    - name: oActualLength
+      type: ByteCount*
+    m68k: none
+
+# ####
+
+- function:
+    name: FMGetFontGeneration
+    return: OSStatus
+    args:
+    - name: iFont
+      type: FMFont
+    - name: oGeneration
+      type: FMGeneration*
+    m68k: none
+
+# ####
+
+- function:
+    name: FMGetFontContainer
+    return: OSStatus
+    args:
+    - name: iFont
+      type: FMFont
+    - name: oFontContainer
+      type: FSSpec*
+    m68k: none
+
+# ####
+
+- function:
+    name: FMGetFontFamilyInstanceFromFont
+    return: OSStatus
+    args:
+    - name: iFont
+      type: FMFont
+    - name: oFontFamily
+      type: FMFontFamily*
+    - name: oStyle
+      type: FMFontStyle*
+    m68k: none
+
+# ####
+
+- function:
+    name: FMGetFontFromFontFamilyInstance
+    return: OSStatus
+    args:
+    - name: iFontFamily
+      type: FMFontFamily
+    - name: iStyle
+      type: FMFontStyle
+    - name: oFont
+      type: FMFont*
+    - name: oIntrinsicStyle
+      type: FMFontStyle*
+    m68k: none
+
+# ####
+
+- function:
+    name: FMGetGeneration
+    return: FMGeneration
+    m68k: none
+
+# ####
+
+- function:
+    name: FMActivateFonts
+    return: OSStatus
+    args:
+    - name: iFontContainer
+      type: const FSSpec*
+    - name: iFilter
+      type: const FMFilter*
+    - name: iRefCon
+      type: void*
+    - name: iOptions
+      type: OptionBits
+    m68k: none
+
+# ####
+
+- function:
+    name: FMDeactivateFonts
+    return: OSStatus
+    args:
+    - name: iFontContainer
+      type: const FSSpec*
+    - name: iFilter
+      type: const FMFilter*
+    - name: iRefCon
+      type: void*
+    - name: iOptions
+      type: OptionBits
+    m68k: none

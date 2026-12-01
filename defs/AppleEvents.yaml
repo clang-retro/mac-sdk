@@ -1910,3 +1910,93 @@
 - typedef:
     name: AEFilterUPP
     type: EventFilterUPP
+
+# ####
+
+- function:
+    name: AEObjectInit
+    return: OSErr
+    m68k: none
+    comment: 'Object Support Library (ObjectSupportLib on PowerPC). Inside Macintosh: Interapplication Communication, chapter 6.'
+
+# ####
+
+- function:
+    name: CreateOffsetDescriptor
+    return: OSErr
+    args:
+    - name: theOffset
+      type: long
+    - name: theDescriptor
+      type: AEDesc*
+    m68k: none
+
+# ####
+
+- function:
+    name: CreateCompDescriptor
+    return: OSErr
+    args:
+    - name: comparisonOperator
+      type: DescType
+    - name: operand1
+      type: AEDesc*
+    - name: operand2
+      type: AEDesc*
+    - name: disposeInputs
+      type: Boolean
+    - name: theDescriptor
+      type: AEDesc*
+    m68k: none
+
+# ####
+
+- function:
+    name: CreateLogicalDescriptor
+    return: OSErr
+    args:
+    - name: theLogicalTerms
+      type: AEDescList*
+    - name: theLogicOperator
+      type: DescType
+    - name: disposeInputs
+      type: Boolean
+    - name: theDescriptor
+      type: AEDesc*
+    m68k: none
+
+# ####
+
+- function:
+    name: CreateObjSpecifier
+    return: OSErr
+    args:
+    - name: desiredClass
+      type: DescType
+    - name: theContainer
+      type: AEDesc*
+    - name: keyForm
+      type: DescType
+    - name: keyData
+      type: AEDesc*
+    - name: disposeInputs
+      type: Boolean
+    - name: objSpecifier
+      type: AEDesc*
+    m68k: none
+
+# ####
+
+- function:
+    name: CreateRangeDescriptor
+    return: OSErr
+    args:
+    - name: rangeStart
+      type: AEDesc*
+    - name: rangeStop
+      type: AEDesc*
+    - name: disposeInputs
+      type: Boolean
+    - name: theDescriptor
+      type: AEDesc*
+    m68k: none

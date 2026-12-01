@@ -981,3 +981,45 @@
         type: DragBehaviors
     dispatcher: DragDispatch
     selector: 0x0028
+
+# ####
+
+- function:
+    name: BeginWindowProxyDrag
+    return: OSStatus
+    args:
+    - name: window
+      type: WindowRef
+    - name: outNewDrag
+      type: DragReference*
+    - name: outDragOutlineRgn
+      type: RgnHandle
+    m68k: none
+
+# ####
+
+- function:
+    name: EndWindowProxyDrag
+    return: OSStatus
+    args:
+    - name: window
+      type: WindowRef
+    - name: theDrag
+      type: DragReference
+    m68k: none
+
+# ####
+
+- function:
+    name: TrackWindowProxyFromExistingDrag
+    return: OSStatus
+    args:
+    - name: window
+      type: WindowRef
+    - name: startPt
+      type: Point
+    - name: drag
+      type: DragReference
+    - name: inDragOutlineRgn
+      type: RgnHandle
+    m68k: none

@@ -1085,6 +1085,10 @@ static __inline__ OSErr SetDisclosureTriangleLastValue(ControlRef inTabControl, 
 pascal OSErr SetDisclosureTriangleLastValue(ControlRef inTabControl, SInt16 inValue) MAC_IMPORT(SetDisclosureTriangleLastValue);
 #endif
 
+#if !TARGET_CPU_68K
+pascal OSStatus InvokeControlColorUPP(ControlRef inControl, SInt16 inMessage, SInt16 inDrawDepth, Boolean inDrawInColor, ControlColorUPP userUPP) MAC_IMPORT(InvokeControlColorUPP);
+#endif
+
 #if TARGET_CPU_68K
 static __inline__ OSErr GetBevelButtonMenuValue(ControlRef inButton, SInt16 *outValue) {
     return GetControlData(inButton, 0, kControlBevelButtonMenuValueTag, sizeof(SInt16), (Ptr)outValue, 0);

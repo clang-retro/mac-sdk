@@ -156,6 +156,10 @@ pascal OSStatus TECDisposeSniffer(TECSnifferObjectRef encodingSniffer) MAC_IMPOR
 pascal OSStatus TECClearSnifferContextInfo(TECSnifferObjectRef encodingSniffer) MAC_IMPORT(TECClearSnifferContextInfo);
 #endif
 
+#if !TARGET_CPU_68K
+pascal OSStatus TECSetBasicOptions(TECObjectRef encodingConverter, OptionBits controlFlags) MAC_IMPORT(TECSetBasicOptions);
+#endif
+
 #ifdef __cplusplus
 }
 #endif

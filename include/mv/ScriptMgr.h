@@ -3,6 +3,7 @@
 #define __MV_SCRIPTMGR__
 
 #include "../ConditionalMacros.h"
+#include "DriverServices.h"
 #include "EventMgr.h"
 #include "IntlUtil.h"
 #include "MacTypes.h"
@@ -730,6 +731,11 @@ enum {
     smTruncated = 1,
     smTruncErr = -1,
 };
+
+// QuickDraw Text (Mac OS 8.5 and later).
+#if !TARGET_CPU_68K
+pascal OSErr StandardGlyphs(void *dataStream, ByteCount size) MAC_IMPORT(StandardGlyphs);
+#endif
 
 #if TARGET_CPU_68K
 static __inline__ INTEGER GetSysDirection(void) {

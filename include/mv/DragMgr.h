@@ -4,6 +4,7 @@
 
 #include "../ConditionalMacros.h"
 #include "AppleEvents.h"
+#include "DriverServices.h"
 #include "EventMgr.h"
 #include "FileMgr.h"
 #include "MacTypes.h"
@@ -300,6 +301,18 @@ MAC_SINCE_GESTALT(0x0761, "7.6.1", "'drag'") pascal OSErr GetDragHiliteColor(Win
 MAC_SINCE_GESTALT(0x0761, "7.6.1", "'drag'") pascal OSErr SetDragImage(DragRef theDrag, PixMapHandle imagePixMap, RgnHandle imageRgn, Point imageOffsetPt, DragImageFlags theImageFlags) MAC_IMPORT(SetDragImage) M68K_INLINE(0x7027, 0xABED);
 
 MAC_SINCE_GESTALT(0x0761, "7.6.1", "'drag'") pascal OSErr ChangeDragBehaviors(DragRef theDrag, DragBehaviors inBehaviorsToSet, DragBehaviors inBehaviorsToClear) MAC_IMPORT(ChangeDragBehaviors) M68K_INLINE(0x7028, 0xABED);
+
+#if !TARGET_CPU_68K
+pascal OSStatus BeginWindowProxyDrag(WindowRef window, DragReference *outNewDrag, RgnHandle outDragOutlineRgn) MAC_IMPORT(BeginWindowProxyDrag);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus EndWindowProxyDrag(WindowRef window, DragReference theDrag) MAC_IMPORT(EndWindowProxyDrag);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus TrackWindowProxyFromExistingDrag(WindowRef window, Point startPt, DragReference drag, RgnHandle inDragOutlineRgn) MAC_IMPORT(TrackWindowProxyFromExistingDrag);
+#endif
 
 #ifdef __cplusplus
 }

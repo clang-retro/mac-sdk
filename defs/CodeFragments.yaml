@@ -536,3 +536,21 @@
     dispatcher: CodeFragmentDispatch
     selector: 0x0007
     executor: C_
+
+# ####
+
+- function:
+    name: IconServicesInit
+    return: OSStatus
+    args:
+    - name: initBlockPtr
+      type: CFragInitBlockPtr
+    m68k: none
+    comment: 'IconServicesLib initialization and termination routines, called by the Code Fragment Manager.'
+
+# ####
+
+- function:
+    name: IconServicesTerminate
+    return: void
+    m68k: none

@@ -560,6 +560,31 @@ typedef IdleUPP AEIdleUPP;
 
 typedef EventFilterUPP AEFilterUPP;
 
+// Object Support Library (ObjectSupportLib on PowerPC). Inside Macintosh: Interapplication Communication, chapter 6.
+#if !TARGET_CPU_68K
+pascal OSErr AEObjectInit(void) MAC_IMPORT(AEObjectInit);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSErr CreateOffsetDescriptor(long theOffset, AEDesc *theDescriptor) MAC_IMPORT(CreateOffsetDescriptor);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSErr CreateCompDescriptor(DescType comparisonOperator, AEDesc *operand1, AEDesc *operand2, Boolean disposeInputs, AEDesc *theDescriptor) MAC_IMPORT(CreateCompDescriptor);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSErr CreateLogicalDescriptor(AEDescList *theLogicalTerms, DescType theLogicOperator, Boolean disposeInputs, AEDesc *theDescriptor) MAC_IMPORT(CreateLogicalDescriptor);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSErr CreateObjSpecifier(DescType desiredClass, AEDesc *theContainer, DescType keyForm, AEDesc *keyData, Boolean disposeInputs, AEDesc *objSpecifier) MAC_IMPORT(CreateObjSpecifier);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSErr CreateRangeDescriptor(AEDesc *rangeStart, AEDesc *rangeStop, Boolean disposeInputs, AEDesc *theDescriptor) MAC_IMPORT(CreateRangeDescriptor);
+#endif
+
 #ifdef __cplusplus
 }
 #endif

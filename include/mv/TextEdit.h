@@ -420,6 +420,11 @@ pascal void TESetScrapLength(LONGINT ln) MAC_IMPORT(TESetScrapLength);
 
 MAC_SINCE(0x0200, "2.0") pascal int16_t TEFeatureFlag(int16_t feature, int16_t action, TEHandle te) MAC_IMPORT(TEFeatureFlag) M68K_INLINE(0x3F3C, 0x000E, 0xA83D);
 
+// Drag Manager support for TextEdit.
+#if !TARGET_CPU_68K
+pascal OSErr TEGetHiliteRgn(RgnHandle region, TEHandle hTE) MAC_IMPORT(TEGetHiliteRgn);
+#endif
+
 #if TARGET_CPU_68K
 static __inline__ void TESetWordBreak(ProcPtr wb, TEHandle teh) {
     /* TextEdit calls the word-break routine with the text in A0 and the

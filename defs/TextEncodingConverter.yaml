@@ -473,3 +473,15 @@
     - name: encodingSniffer
       type: TECSnifferObjectRef
     m68k: none
+
+# ####
+
+- function:
+    name: TECSetBasicOptions
+    return: OSStatus
+    args:
+    - name: encodingConverter
+      type: TECObjectRef
+    - name: controlFlags
+      type: OptionBits
+    m68k: none

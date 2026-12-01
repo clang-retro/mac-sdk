@@ -1,0 +1,350 @@
+
+# ####
+
+- struct:
+    name: UCKeyboardTypeHeader
+    size: 28
+    comment: 'Unicode utilities (Mac OS 9; UnicodeUtilitiesLib on PowerPC): key translation, collation and text breaks.'
+    members:
+    - name: keyboardTypeFirst
+      type: UInt32
+    - name: keyboardTypeLast
+      type: UInt32
+    - name: keyModifiersToTableNumOffset
+      type: ByteOffset
+    - name: keyToCharTableIndexOffset
+      type: ByteOffset
+    - name: keyStateRecordsIndexOffset
+      type: ByteOffset
+    - name: keyStateTerminatorsOffset
+      type: ByteOffset
+    - name: keySequenceDataIndexOffset
+      type: ByteOffset
+
+# ####
+
+- struct:
+    name: UCKeyboardLayout
+    size: 40
+    members:
+    - name: keyLayoutHeaderFormat
+      type: UInt16
+    - name: keyLayoutDataVersion
+      type: UInt16
+    - name: keyLayoutFeatureInfoOffset
+      type: ByteOffset
+    - name: keyboardTypeCount
+      type: ItemCount
+    - name: keyboardTypeList
+      type: UCKeyboardTypeHeader[1]
+
+# ####
+
+- enum:
+    values:
+    - name: kUCKeyActionDown
+      value: 0
+    - name: kUCKeyActionUp
+      value: 1
+    - name: kUCKeyActionAutoKey
+      value: 2
+    - name: kUCKeyActionDisplay
+      value: 3
+
+# ####
+
+- enum:
+    values:
+    - name: kUCKeyTranslateNoDeadKeysBit
+      value: 0
+    - name: kUCKeyTranslateNoDeadKeysMask
+      value: 1
+
+# ####
+
+- typedef:
+    name: UCCollateOptions
+    type: UInt32
+
+# ####
+
+- typedef:
+    name: UCCollationValue
+    type: UInt32
+
+# ####
+
+- typedef:
+    name: CollatorRef
+    type: struct OpaqueCollatorRef*
+
+# ####
+
+- enum:
+    values:
+    - name: kUCCollateComposeInsensitiveMask
+      value: 0x00000002
+    - name: kUCCollateWidthInsensitiveMask
+      value: 0x00000004
+    - name: kUCCollateCaseInsensitiveMask
+      value: 0x00000008
+    - name: kUCCollateDiacritInsensitiveMask
+      value: 0x00000010
+    - name: kUCCollatePunctuationSignificantMask
+      value: 0x00008000
+    - name: kUCCollateDigitsOverrideMask
+      value: 0x00010000
+    - name: kUCCollateDigitsAsNumberMask
+      value: 0x00020000
+    - name: kUCCollateStandardOptions
+      value: 0x00000006
+
+# ####
+
+- typedef:
+    name: UCTextBreakType
+    type: UInt32
+
+# ####
+
+- typedef:
+    name: UCTextBreakOptions
+    type: UInt32
+
+# ####
+
+- typedef:
+    name: TextBreakLocatorRef
+    type: struct OpaqueTextBreakLocatorRef*
+
+# ####
+
+- enum:
+    values:
+    - name: kUCTextBreakCharMask
+      value: 0x01
+    - name: kUCTextBreakClusterMask
+      value: 0x04
+    - name: kUCTextBreakWordMask
+      value: 0x10
+    - name: kUCTextBreakLineMask
+      value: 0x40
+
+# ####
+
+- enum:
+    values:
+    - name: kUCTextBreakLeadingEdgeMask
+      value: 0x01
+    - name: kUCTextBreakGoBackwardsMask
+      value: 0x02
+    - name: kUCTextBreakIterateMask
+      value: 0x04
+
+# ####
+
+- function:
+    name: UCKeyTranslate
+    return: OSStatus
+    args:
+    - name: keyLayoutPtr
+      type: const UCKeyboardLayout*
+    - name: virtualKeyCode
+      type: UInt16
+    - name: keyAction
+      type: UInt16
+    - name: modifierKeyState
+      type: UInt32
+    - name: keyboardType
+      type: UInt32
+    - name: keyTranslateOptions
+      type: OptionBits
+    - name: deadKeyState
+      type: UInt32*
+    - name: maxStringLength
+      type: UniCharCount
+    - name: actualStringLength
+      type: UniCharCount*
+    - name: unicodeString
+      type: UniChar*
+    m68k: none
+
+# ####
+
+- function:
+    name: UCCreateCollator
+    return: OSStatus
+    args:
+    - name: locale
+      type: LocaleRef
+    - name: opVariant
+      type: LocaleOperationVariant
+    - name: options
+      type: UCCollateOptions
+    - name: collatorRef
+      type: CollatorRef*
+    m68k: none
+
+# ####
+
+- function:
+    name: UCGetCollationKey
+    return: OSStatus
+    args:
+    - name: collatorRef
+      type: CollatorRef
+    - name: textPtr
+      type: const UniChar*
+    - name: textLength
+      type: UniCharCount
+    - name: maxKeySize
+      type: ItemCount
+    - name: actualKeySize
+      type: ItemCount*
+    - name: collationKey
+      type: UCCollationValue*
+    m68k: none
+
+# ####
+
+- function:
+    name: UCCompareCollationKeys
+    return: OSStatus
+    args:
+    - name: key1Ptr
+      type: const UCCollationValue*
+    - name: key1Length
+      type: ItemCount
+    - name: key2Ptr
+      type: const UCCollationValue*
+    - name: key2Length
+      type: ItemCount
+    - name: equivalent
+      type: Boolean*
+    - name: order
+      type: SInt32*
+    m68k: none
+
+# ####
+
+- function:
+    name: UCCompareText
+    return: OSStatus
+    args:
+    - name: collatorRef
+      type: CollatorRef
+    - name: text1Ptr
+      type: const UniChar*
+    - name: text1Length
+      type: UniCharCount
+    - name: text2Ptr
+      type: const UniChar*
+    - name: text2Length
+      type: UniCharCount
+    - name: equivalent
+      type: Boolean*
+    - name: order
+      type: SInt32*
+    m68k: none
+
+# ####
+
+- function:
+    name: UCDisposeCollator
+    return: OSStatus
+    args:
+    - name: collatorRef
+      type: CollatorRef*
+    m68k: none
+
+# ####
+
+- function:
+    name: UCCompareTextDefault
+    return: OSStatus
+    args:
+    - name: options
+      type: UCCollateOptions
+    - name: text1Ptr
+      type: const UniChar*
+    - name: text1Length
+      type: UniCharCount
+    - name: text2Ptr
+      type: const UniChar*
+    - name: text2Length
+      type: UniCharCount
+    - name: equivalent
+      type: Boolean*
+    - name: order
+      type: SInt32*
+    m68k: none
+
+# ####
+
+- function:
+    name: UCCompareTextNoLocale
+    return: OSStatus
+    args:
+    - name: options
+      type: UCCollateOptions
+    - name: text1Ptr
+      type: const UniChar*
+    - name: text1Length
+      type: UniCharCount
+    - name: text2Ptr
+      type: const UniChar*
+    - name: text2Length
+      type: UniCharCount
+    - name: equivalent
+      type: Boolean*
+    - name: order
+      type: SInt32*
+    m68k: none
+
+# ####
+
+- function:
+    name: UCCreateTextBreakLocator
+    return: OSStatus
+    args:
+    - name: locale
+      type: LocaleRef
+    - name: opVariant
+      type: LocaleOperationVariant
+    - name: breakTypes
+      type: UCTextBreakType
+    - name: breakRef
+      type: TextBreakLocatorRef*
+    m68k: none
+
+# ####
+
+- function:
+    name: UCFindTextBreak
+    return: OSStatus
+    args:
+    - name: breakRef
+      type: TextBreakLocatorRef
+    - name: breakType
+      type: UCTextBreakType
+    - name: options
+      type: UCTextBreakOptions
+    - name: textPtr
+      type: const UniChar*
+    - name: textLength
+      type: UniCharCount
+    - name: startOffset
+      type: UniCharArrayOffset
+    - name: breakOffset
+      type: UniCharArrayOffset*
+    m68k: none
+
+# ####
+
+- function:
+    name: UCDisposeTextBreakLocator
+    return: OSStatus
+    args:
+    - name: breakRef
+      type: TextBreakLocatorRef*
+    m68k: none

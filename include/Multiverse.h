@@ -34,6 +34,7 @@
 #include "mv/TextEdit.h"
 #include "mv/DialogMgr.h"
 #include "mv/DiskInit.h"
+#include "mv/TextCommon.h"
 #include "mv/FontMgr.h"
 #include "mv/IntlUtil.h"
 #include "mv/ListMgr.h"
@@ -54,6 +55,7 @@
 #include "mv/ControlStrip.h"
 #include "mv/CursorDevices.h"
 #include "mv/DatabaseAccess.h"
+#include "mv/DateTimeUtils.h"
 #include "mv/Dictionary.h"
 #include "mv/Disk.h"
 #include "mv/Displays.h"
@@ -67,6 +69,7 @@
 #include "mv/Keychain.h"
 #include "mv/LowMem.h"
 #include "mv/MIDI.h"
+#include "mv/MacLocales.h"
 #include "mv/MixedMode.h"
 #include "mv/Multiprocessing.h"
 #include "mv/NameRegistry.h"
@@ -87,7 +90,6 @@
 #include "mv/StartMgr.h"
 #include "mv/SysErr.h"
 #include "mv/Terminals.h"
-#include "mv/TextCommon.h"
 #include "mv/TextEncodingConverter.h"
 #include "mv/TextServices.h"
 #include "mv/Threads.h"
@@ -95,6 +97,7 @@
 #include "mv/ToolboxEvent.h"
 #include "mv/URLAccess.h"
 #include "mv/UnicodeConverter.h"
+#include "mv/UnicodeUtilities.h"
 
 #ifdef __cplusplus
 extern "C" QDGlobals qd;

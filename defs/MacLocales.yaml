@@ -1,0 +1,280 @@
+
+# ####
+
+- typedef:
+    name: LocaleRef
+    type: struct OpaqueLocaleRef*
+    comment: 'Locale utilities (Mac OS 9; LocalesLib on PowerPC). Mac OS 9 Text Encoding and Locale reference.'
+
+# ####
+
+- typedef:
+    name: LocalePartMask
+    type: UInt32
+
+# ####
+
+- typedef:
+    name: LocaleOperationClass
+    type: FourCharCode
+
+# ####
+
+- typedef:
+    name: LocaleOperationVariant
+    type: FourCharCode
+
+# ####
+
+- typedef:
+    name: LocaleNameMask
+    type: UInt32
+
+# ####
+
+- enum:
+    values:
+    - name: kLocaleLanguageMask
+      value: 0x01
+    - name: kLocaleLanguageVariantMask
+      value: 0x02
+    - name: kLocaleScriptMask
+      value: 0x04
+    - name: kLocaleScriptVariantMask
+      value: 0x08
+    - name: kLocaleRegionMask
+      value: 0x10
+    - name: kLocaleRegionVariantMask
+      value: 0x20
+    - name: kLocaleAllPartsMask
+      value: 0x3F
+
+# ####
+
+- enum:
+    values:
+    - name: kLocaleNameMask
+      value: 1
+    - name: kLocaleOperationVariantNameMask
+      value: 2
+    - name: kLocaleAndVariantNameMask
+      value: 3
+
+# ####
+
+- struct:
+    name: LocaleAndVariant
+    size: 8
+    members:
+    - name: locale
+      type: LocaleRef
+    - name: opVariant
+      type: LocaleOperationVariant
+
+# ####
+
+- function:
+    name: LocaleRefFromLangOrRegionCode
+    return: OSStatus
+    args:
+    - name: lang
+      type: LangCode
+    - name: region
+      type: RegionCode
+    - name: locale
+      type: LocaleRef*
+    m68k: none
+
+# ####
+
+- function:
+    name: LocaleRefFromLocaleString
+    return: OSStatus
+    args:
+    - name: localeString
+      type: const char*
+    - name: locale
+      type: LocaleRef*
+    m68k: none
+
+# ####
+
+- function:
+    name: LocaleRefGetPartString
+    return: OSStatus
+    args:
+    - name: locale
+      type: LocaleRef
+    - name: partMask
+      type: LocalePartMask
+    - name: maxStringLen
+      type: ByteCount
+    - name: partString
+      type: char*
+    m68k: none
+
+# ####
+
+- function:
+    name: LocaleStringToLangAndRegionCodes
+    return: OSStatus
+    args:
+    - name: localeString
+      type: const char*
+    - name: lang
+      type: LangCode*
+    - name: region
+      type: RegionCode*
+    m68k: none
+
+# ####
+
+- function:
+    name: LocaleOperationCountLocales
+    return: OSStatus
+    args:
+    - name: opClass
+      type: LocaleOperationClass
+    - name: localeCount
+      type: ItemCount*
+    m68k: none
+
+# ####
+
+- function:
+    name: LocaleOperationGetLocales
+    return: OSStatus
+    args:
+    - name: opClass
+      type: LocaleOperationClass
+    - name: maxLocaleCount
+      type: ItemCount
+    - name: actualLocaleCount
+      type: ItemCount*
+    - name: localeVariantList
+      type: LocaleAndVariant*
+    m68k: none
+
+# ####
+
+- function:
+    name: LocaleGetName
+    return: OSStatus
+    args:
+    - name: locale
+      type: LocaleRef
+    - name: opVariant
+      type: LocaleOperationVariant
+    - name: nameMask
+      type: LocaleNameMask
+    - name: displayLocale
+      type: LocaleRef
+    - name: maxNameLen
+      type: UniCharCount
+    - name: actualNameLen
+      type: UniCharCount*
+    - name: displayName
+      type: UniChar*
+    m68k: none
+
+# ####
+
+- function:
+    name: LocaleCountNames
+    return: OSStatus
+    args:
+    - name: locale
+      type: LocaleRef
+    - name: opVariant
+      type: LocaleOperationVariant
+    - name: nameMask
+      type: LocaleNameMask
+    - name: nameCount
+      type: ItemCount*
+    m68k: none
+
+# ####
+
+- function:
+    name: LocaleGetIndName
+    return: OSStatus
+    args:
+    - name: locale
+      type: LocaleRef
+    - name: opVariant
+      type: LocaleOperationVariant
+    - name: nameMask
+      type: LocaleNameMask
+    - name: nameIndex
+      type: ItemCount
+    - name: maxNameLen
+      type: UniCharCount
+    - name: actualNameLen
+      type: UniCharCount*
+    - name: displayName
+      type: UniChar*
+    - name: displayLocale
+      type: LocaleRef*
+    m68k: none
+
+# ####
+
+- function:
+    name: LocaleGetRegionLanguageName
+    return: OSStatus
+    args:
+    - name: region
+      type: RegionCode
+    - name: languageName
+      type: Str255
+    m68k: none
+
+# ####
+
+- function:
+    name: LocaleOperationGetName
+    return: OSStatus
+    args:
+    - name: opClass
+      type: LocaleOperationClass
+    - name: displayLocale
+      type: LocaleRef
+    - name: maxNameLen
+      type: UniCharCount
+    - name: actualNameLen
+      type: UniCharCount*
+    - name: displayName
+      type: UniChar*
+    m68k: none
+
+# ####
+
+- function:
+    name: LocaleOperationCountNames
+    return: OSStatus
+    args:
+    - name: opClass
+      type: LocaleOperationClass
+    - name: nameCount
+      type: ItemCount*
+    m68k: none
+
+# ####
+
+- function:
+    name: LocaleOperationGetIndName
+    return: OSStatus
+    args:
+    - name: opClass
+      type: LocaleOperationClass
+    - name: nameIndex
+      type: ItemCount
+    - name: maxNameLen
+      type: UniCharCount
+    - name: actualNameLen
+      type: UniCharCount*
+    - name: displayName
+      type: UniChar*
+    - name: displayLocale
+      type: LocaleRef*
+    m68k: none

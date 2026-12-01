@@ -2189,3 +2189,38 @@
     name: FrontNonFloatingWindow
     return: WindowRef
     m68k: none
+
+# ####
+
+- function:
+    name: GetWindowStructureWidths
+    return: OSStatus
+    args:
+    - name: inWindow
+      type: WindowRef
+    - name: outRect
+      type: Rect*
+    m68k: none
+    comment: 'Window Manager 2.0 (Mac OS 8.5 and later).'
+
+# ####
+
+- function:
+    name: GetWindowWidgetHilite
+    return: OSStatus
+    args:
+    - name: inWindow
+      type: WindowRef
+    - name: outHilite
+      type: WindowDefPartCode*
+    m68k: none
+
+# ####
+
+- function:
+    name: IsValidWindowPtr
+    return: Boolean
+    args:
+    - name: possibleWindow
+      type: WindowRef
+    m68k: none

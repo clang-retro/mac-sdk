@@ -42,6 +42,12 @@ Thread Manager (`<Threads.h>`), Multiprocessing Services
 (`<Multiprocessing.h>`), the Text Encoding and Unicode Converters
 (`<TextCommon.h>`, `<TextEncodingConverter.h>`, `<UnicodeConverter.h>`),
 URL Access (`<URLAccess.h>`) and the Keychain Manager (`<Keychain.h>`).
+These are declared too: the Font Manager font and font family
+iterators (`<Fonts.h>`), the UTC date and time calls
+(`<DateTimeUtils.h>`), the Locale utilities (`<MacLocales.h>`), the
+Unicode utilities for key translation, collation and text breaks
+(`<UnicodeUtilities.h>`), window proxy drags and the Object Support
+Library (`CreateObjSpecifier` and the other descriptor calls).
 
 - Mac OS 9 still runs 68k applications in its emulator, and the
   PowerPC glue in 9.2.1's InterfaceLib and its other libraries still
