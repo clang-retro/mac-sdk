@@ -1,4 +1,5 @@
 """Mac resource forks and MacBinary files, shared by peflink and codelink."""
+import os
 import struct
 import time
 
@@ -74,12 +75,15 @@ def crc16_xmodem(b):
 
 
 def macbinary(name, ftype, creator, dfork, rfork):
+    """Return a MacBinary II file. The creation and modification dates
+    are the time now, or SOURCE_DATE_EPOCH (seconds since 1970) when it
+    is set, so that two builds of the same input can be the same."""
     h = bytearray(128)
     nm = name.encode("mac_roman")[:63]
     h[1] = len(nm)
     h[2:2 + len(nm)] = nm
     h[65:69], h[69:73] = ftype, creator
-    now = int(time.time()) + 2082844800       # seconds since 1904
+    now = int(os.environ.get("SOURCE_DATE_EPOCH") or time.time()) + 2082844800  # since 1904
     struct.pack_into(">II", h, 83, len(dfork), len(rfork))
     struct.pack_into(">II", h, 91, now & 0xFFFFFFFF, now & 0xFFFFFFFF)
     h[122] = h[123] = 129

@@ -10,7 +10,9 @@ hmount disk.img && hcopy -m Hello.bin :Hello && humount
 ```
 
 Flags after `--` go to clang. The output is MacBinary II, for
-hfsutils' `hcopy -m`. `--name`, `--creator` and `--size` (the memory
+hfsutils' `hcopy -m`. The MacBinary dates are the time of the build.
+Set `SOURCE_DATE_EPOCH` (seconds since 1970) to use a fixed date.
+`--name`, `--creator` and `--size` (the memory
 partition in KB) set the Finder name, the creator code and the `SIZE`
 resource; `--carbon` imports from CarbonLib first on PowerPC;
 `--console window` puts the C library's `stdin`, `stdout` and `stderr`

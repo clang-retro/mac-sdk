@@ -1,0 +1,1002 @@
+# ####
+
+- typedef:
+    name: OSAID
+    type: uint32_t
+    comment: 'Open Scripting Architecture (System 7 with AppleScript; AppleScriptLib on PowerPC). Script ID.'
+
+# ####
+
+- typedef:
+    name: OSAError
+    type: ComponentResult
+
+# ####
+
+- enum:
+    values:
+    - name: kOSAComponentType
+      value: 0x6F736120
+    - name: kOSAGenericScriptingComponentSubtype
+      value: 0x73637074
+    - name: kOSASuite
+      value: 0x61736372
+    - name: kOSARecordedText
+      value: 0x72656364
+    - name: kOSAScriptIsModified
+      value: 0x6D6F6469
+    - name: kOSAScriptIsTypeCompiledScript
+      value: 0x63736372
+    - name: kOSAScriptIsTypeScriptValue
+      value: 0x76616C75
+    - name: kOSAScriptIsTypeScriptContext
+      value: 0x636E7478
+    - name: kOSAScriptBestType
+      value: 0x62657374
+    - name: kOSACanGetSource
+      value: 0x67737263
+    - name: typeOSADialectInfo
+      value: 0x6469666F
+    - name: keyOSADialectName
+      value: 0x646E616D
+    - name: keyOSADialectCode
+      value: 0x64636F64
+    - name: keyOSADialectLangCode
+      value: 0x646C6364
+    - name: keyOSADialectScriptCode
+      value: 0x64736364
+    - name: kOSAErrorNumber
+      value: 0x6572726E
+    - name: kOSAErrorMessage
+      value: 0x65727273
+    - name: kOSAErrorBriefMessage
+      value: 0x65727262
+    - name: kOSAErrorApp
+      value: 0x65726170
+    - name: kOSAErrorPartialResult
+      value: 0x70746C72
+    - name: kOSAErrorOffendingObject
+      value: 0x65726F62
+    - name: kOSAErrorRange
+      value: 0x65726E67
+    - name: typeOSAErrorRange
+      value: 0x65726E67
+    - name: keyOSASourceStart
+      value: 0x73726373
+    - name: keyOSASourceEnd
+      value: 0x73726365
+
+# ####
+
+- enum:
+    values:
+    - name: kOSAScriptResourceType
+      value: kOSAGenericScriptingComponentSubtype
+    - name: typeOSAGenericStorage
+      value: kOSAScriptResourceType
+
+# ####
+
+- enum:
+    values:
+    - name: kOSANullScript
+      value: 0
+    - name: kOSANullMode
+      value: 0
+    - name: kOSAModeNull
+      value: 0
+    - name: kOSAModePreventGetSource
+      value: 0x00000001
+    - name: kOSAModeNeverInteract
+      value: kAENeverInteract
+    - name: kOSAModeCanInteract
+      value: kAECanInteract
+    - name: kOSAModeAlwaysInteract
+      value: kAEAlwaysInteract
+    - name: kOSAModeDontReconnect
+      value: kAEDontReconnect
+    - name: kOSAModeCantSwitchLayer
+      value: 0x00000040
+    - name: kOSAModeDoRecord
+      value: 0x00001000
+    - name: kOSAModeCompileIntoContext
+      value: 0x00000002
+    - name: kOSAModeAugmentContext
+      value: 0x00000004
+    - name: kOSAModeDisplayForHumans
+      value: 0x00000008
+    - name: kOSAModeDontStoreParent
+      value: 0x00010000
+      comment: 'AppleScript 1.1 and later. Inside Macintosh (1993) gives 0x00004000, the AppleScript 1.0 value.'
+
+# ####
+
+- enum:
+    values:
+    - name: errOSACantCoerce
+      value: errAECoercionFail
+    - name: errOSACantAccess
+      value: errAENoSuchObject
+    - name: errOSAGeneralError
+      value: -2700
+    - name: errOSADivideByZero
+      value: -2701
+    - name: errOSANumericOverflow
+      value: -2702
+    - name: errOSACantLaunch
+      value: -2703
+    - name: errOSAAppNotHighLevelEventAware
+      value: -2704
+    - name: errOSACorruptTerminology
+      value: -2705
+    - name: errOSAStackOverflow
+      value: -2706
+    - name: errOSAInternalTableOverflow
+      value: -2707
+    - name: errOSADataBlockTooLarge
+      value: -2708
+    - name: errOSATypeError
+      value: errAEWrongDataType
+    - name: errOSAMessageNotUnderstood
+      value: errAEEventNotHandled
+    - name: errOSAUndefinedHandler
+      value: errAEHandlerNotFound
+    - name: errOSAIllegalIndex
+      value: errAEIllegalIndex
+    - name: errOSAIllegalRange
+      value: errAEImpossibleRange
+    - name: errOSASyntaxError
+      value: -2740
+    - name: errOSASyntaxTypeError
+      value: -2741
+    - name: errOSATokenTooLong
+      value: -2742
+    - name: errOSAMissingParameter
+      value: errAEDescNotFound
+    - name: errOSAParameterMismatch
+      value: errAEWrongNumberArgs
+    - name: errOSADuplicateParameter
+      value: -2750
+    - name: errOSADuplicateProperty
+      value: -2751
+    - name: errOSADuplicateHandler
+      value: -2752
+    - name: errOSAUndefinedVariable
+      value: -2753
+    - name: errOSAInconsistentDeclarations
+      value: -2754
+    - name: errOSAControlFlowError
+      value: -2755
+
+# ####
+
+- enum:
+    values:
+    - name: kOSAUseStandardDispatch
+      value: kAEUseStandardDispatch
+    - name: kOSANoDispatch
+      value: kAENoDispatch
+    - name: kOSADontUsePhac
+      value: 0x0001
+
+# ####
+
+- enum:
+    values:
+    - name: kOSASupportsCompiling
+      value: 0x0002
+    - name: kOSASupportsGetSource
+      value: 0x0004
+    - name: kOSASupportsAECoercion
+      value: 0x0008
+    - name: kOSASupportsAESending
+      value: 0x0010
+    - name: kOSASupportsRecording
+      value: 0x0020
+    - name: kOSASupportsConvenience
+      value: 0x0040
+    - name: kOSASupportsDialects
+      value: 0x0080
+    - name: kOSASupportsEventHandling
+      value: 0x0100
+
+# ####
+
+- enum:
+    values:
+    - name: kOSASelectLoad
+      value: 0x0001
+    - name: kOSASelectStore
+      value: 0x0002
+    - name: kOSASelectExecute
+      value: 0x0003
+    - name: kOSASelectDisplay
+      value: 0x0004
+    - name: kOSASelectScriptError
+      value: 0x0005
+    - name: kOSASelectDispose
+      value: 0x0006
+    - name: kOSASelectSetScriptInfo
+      value: 0x0007
+    - name: kOSASelectGetScriptInfo
+      value: 0x0008
+    - name: kOSASelectSetActiveProc
+      value: 0x0009
+    - name: kOSASelectGetActiveProc
+      value: 0x000A
+    - name: kOSASelectScriptingComponentName
+      value: 0x0102
+    - name: kOSASelectCompile
+      value: 0x0103
+    - name: kOSASelectCopyID
+      value: 0x0104
+    - name: kOSASelectGetSource
+      value: 0x0201
+    - name: kOSASelectCoerceFromDesc
+      value: 0x0301
+    - name: kOSASelectCoerceToDesc
+      value: 0x0302
+    - name: kOSASelectSetSendProc
+      value: 0x0401
+    - name: kOSASelectGetSendProc
+      value: 0x0402
+    - name: kOSASelectSetCreateProc
+      value: 0x0403
+    - name: kOSASelectGetCreateProc
+      value: 0x0404
+    - name: kOSASelectSetDefaultTarget
+      value: 0x0405
+    - name: kOSASelectStartRecording
+      value: 0x0501
+    - name: kOSASelectStopRecording
+      value: 0x0502
+    - name: kOSASelectLoadExecute
+      value: 0x0601
+    - name: kOSASelectCompileExecute
+      value: 0x0602
+    - name: kOSASelectDoScript
+      value: 0x0603
+    - name: kOSASelectSetCurrentDialect
+      value: 0x0701
+    - name: kOSASelectGetCurrentDialect
+      value: 0x0702
+    - name: kOSASelectAvailableDialects
+      value: 0x0703
+    - name: kOSASelectGetDialectInfo
+      value: 0x0704
+    - name: kOSASelectAvailableDialectCodeList
+      value: 0x0705
+    - name: kOSASelectSetResumeDispatchProc
+      value: 0x0801
+    - name: kOSASelectGetResumeDispatchProc
+      value: 0x0802
+    - name: kOSASelectExecuteEvent
+      value: 0x0803
+    - name: kOSASelectDoEvent
+      value: 0x0804
+    - name: kOSASelectMakeContext
+      value: 0x0805
+    - name: kOSASelectComponentSpecificStart
+      value: 0x1001
+
+# ####
+
+- funptr:
+    name: OSAActiveUPP
+    return: OSErr
+    args:
+    - {name: refCon, type: 'int32_t'}
+
+# ####
+
+- funptr:
+    name: OSACreateAppleEventUPP
+    return: OSErr
+    args:
+    - {name: theAEEventClass, type: 'AEEventClass'}
+    - {name: theAEEventID, type: 'AEEventID'}
+    - {name: target, type: 'const AEAddressDesc*'}
+    - {name: returnID, type: 'short'}
+    - {name: transactionID, type: 'int32_t'}
+    - {name: result, type: 'AppleEvent*'}
+    - {name: refCon, type: 'int32_t'}
+
+# ####
+
+- funptr:
+    name: OSASendUPP
+    return: OSErr
+    args:
+    - {name: theAppleEvent, type: 'const AppleEvent*'}
+    - {name: reply, type: 'AppleEvent*'}
+    - {name: sendMode, type: 'AESendMode'}
+    - {name: sendPriority, type: 'AESendPriority'}
+    - {name: timeOutInTicks, type: 'int32_t'}
+    - {name: idleProc, type: 'AEIdleUPP'}
+    - {name: filterProc, type: 'AEFilterUPP'}
+    - {name: refCon, type: 'int32_t'}
+
+# ####
+
+- typedef:
+    name: AESendProcPtr
+    type: OSASendProcPtr
+
+# ####
+
+- typedef:
+    name: AECreateAppleEventProcPtr
+    type: OSACreateAppleEventProcPtr
+
+# ####
+
+- typedef:
+    name: AEHandlerProcPtr
+    type: AEEventHandlerProcPtr
+
+# ####
+
+- function:
+    name: OSALoad
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: 'ComponentInstance'}
+    - {name: scriptData, type: 'const AEDesc*'}
+    - {name: modeFlags, type: 'int32_t'}
+    - {name: resultingScriptID, type: 'OSAID*'}
+    m68k-inline: [12092, 12, 1, 28672, 43050]
+
+# ####
+
+- function:
+    name: OSAStore
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: 'ComponentInstance'}
+    - {name: scriptID, type: 'OSAID'}
+    - {name: desiredType, type: 'DescType'}
+    - {name: modeFlags, type: 'int32_t'}
+    - {name: resultingScriptData, type: 'AEDesc*'}
+    m68k-inline: [12092, 16, 2, 28672, 43050]
+
+# ####
+
+- function:
+    name: OSAExecute
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: 'ComponentInstance'}
+    - {name: compiledScriptID, type: 'OSAID'}
+    - {name: contextID, type: 'OSAID'}
+    - {name: modeFlags, type: 'int32_t'}
+    - {name: resultingScriptValueID, type: 'OSAID*'}
+    m68k-inline: [12092, 16, 3, 28672, 43050]
+
+# ####
+
+- function:
+    name: OSADisplay
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: 'ComponentInstance'}
+    - {name: scriptValueID, type: 'OSAID'}
+    - {name: desiredType, type: 'DescType'}
+    - {name: modeFlags, type: 'int32_t'}
+    - {name: resultingText, type: 'AEDesc*'}
+    m68k-inline: [12092, 16, 4, 28672, 43050]
+
+# ####
+
+- function:
+    name: OSAScriptError
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: 'ComponentInstance'}
+    - {name: selector, type: 'OSType'}
+    - {name: desiredType, type: 'DescType'}
+    - {name: resultingErrorDescription, type: 'AEDesc*'}
+    m68k-inline: [12092, 12, 5, 28672, 43050]
+
+# ####
+
+- function:
+    name: OSADispose
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: 'ComponentInstance'}
+    - {name: scriptID, type: 'OSAID'}
+    m68k-inline: [12092, 4, 6, 28672, 43050]
+
+# ####
+
+- function:
+    name: OSASetScriptInfo
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: 'ComponentInstance'}
+    - {name: scriptID, type: 'OSAID'}
+    - {name: selector, type: 'OSType'}
+    - {name: value, type: 'int32_t'}
+    m68k-inline: [12092, 12, 7, 28672, 43050]
+
+# ####
+
+- function:
+    name: OSAGetScriptInfo
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: 'ComponentInstance'}
+    - {name: scriptID, type: 'OSAID'}
+    - {name: selector, type: 'OSType'}
+    - {name: result, type: 'int32_t*'}
+    m68k-inline: [12092, 12, 8, 28672, 43050]
+
+# ####
+
+- function:
+    name: OSASetActiveProc
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: 'ComponentInstance'}
+    - {name: activeProc, type: 'OSAActiveUPP'}
+    - {name: refCon, type: 'int32_t'}
+    m68k-inline: [12092, 8, 9, 28672, 43050]
+
+# ####
+
+- function:
+    name: OSAGetActiveProc
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: 'ComponentInstance'}
+    - {name: activeProc, type: 'OSAActiveUPP*'}
+    - {name: refCon, type: 'int32_t*'}
+    m68k-inline: [12092, 8, 10, 28672, 43050]
+
+# ####
+
+- function:
+    name: OSAScriptingComponentName
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: 'ComponentInstance'}
+    - {name: resultingScriptingComponentName, type: 'AEDesc*'}
+    m68k-inline: [12092, 4, 258, 28672, 43050]
+
+# ####
+
+- function:
+    name: OSACompile
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: 'ComponentInstance'}
+    - {name: sourceData, type: 'const AEDesc*'}
+    - {name: modeFlags, type: 'int32_t'}
+    - {name: previousAndResultingScriptID, type: 'OSAID*'}
+    m68k-inline: [12092, 12, 259, 28672, 43050]
+
+# ####
+
+- function:
+    name: OSACopyID
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: 'ComponentInstance'}
+    - {name: fromID, type: 'OSAID'}
+    - {name: toID, type: 'OSAID*'}
+    m68k-inline: [12092, 8, 260, 28672, 43050]
+
+# ####
+
+- function:
+    name: OSAGetSource
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: 'ComponentInstance'}
+    - {name: scriptID, type: 'OSAID'}
+    - {name: desiredType, type: 'DescType'}
+    - {name: resultingSourceData, type: 'AEDesc*'}
+    m68k-inline: [12092, 12, 513, 28672, 43050]
+
+# ####
+
+- function:
+    name: OSACoerceFromDesc
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: 'ComponentInstance'}
+    - {name: scriptData, type: 'const AEDesc*'}
+    - {name: modeFlags, type: 'int32_t'}
+    - {name: resultingScriptID, type: 'OSAID*'}
+    m68k-inline: [12092, 12, 769, 28672, 43050]
+
+# ####
+
+- function:
+    name: OSACoerceToDesc
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: 'ComponentInstance'}
+    - {name: scriptID, type: 'OSAID'}
+    - {name: desiredType, type: 'DescType'}
+    - {name: modeFlags, type: 'int32_t'}
+    - {name: result, type: 'AEDesc*'}
+    m68k-inline: [12092, 16, 770, 28672, 43050]
+
+# ####
+
+- function:
+    name: OSASetSendProc
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: 'ComponentInstance'}
+    - {name: sendProc, type: 'OSASendUPP'}
+    - {name: refCon, type: 'int32_t'}
+    m68k-inline: [12092, 8, 1025, 28672, 43050]
+
+# ####
+
+- function:
+    name: OSAGetSendProc
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: 'ComponentInstance'}
+    - {name: sendProc, type: 'OSASendUPP*'}
+    - {name: refCon, type: 'int32_t*'}
+    m68k-inline: [12092, 8, 1026, 28672, 43050]
+
+# ####
+
+- function:
+    name: OSASetCreateProc
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: 'ComponentInstance'}
+    - {name: createProc, type: 'OSACreateAppleEventUPP'}
+    - {name: refCon, type: 'int32_t'}
+    m68k-inline: [12092, 8, 1027, 28672, 43050]
+
+# ####
+
+- function:
+    name: OSAGetCreateProc
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: 'ComponentInstance'}
+    - {name: createProc, type: 'OSACreateAppleEventUPP*'}
+    - {name: refCon, type: 'int32_t*'}
+    m68k-inline: [12092, 8, 1028, 28672, 43050]
+
+# ####
+
+- function:
+    name: OSASetDefaultTarget
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: 'ComponentInstance'}
+    - {name: target, type: 'const AEAddressDesc*'}
+    m68k-inline: [12092, 4, 1029, 28672, 43050]
+
+# ####
+
+- function:
+    name: OSAStartRecording
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: 'ComponentInstance'}
+    - {name: compiledScriptToModifyID, type: 'OSAID*'}
+    m68k-inline: [12092, 4, 1281, 28672, 43050]
+
+# ####
+
+- function:
+    name: OSAStopRecording
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: 'ComponentInstance'}
+    - {name: compiledScriptID, type: 'OSAID'}
+    m68k-inline: [12092, 4, 1282, 28672, 43050]
+
+# ####
+
+- function:
+    name: OSALoadExecute
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: 'ComponentInstance'}
+    - {name: scriptData, type: 'const AEDesc*'}
+    - {name: contextID, type: 'OSAID'}
+    - {name: modeFlags, type: 'int32_t'}
+    - {name: resultingScriptValueID, type: 'OSAID*'}
+    m68k-inline: [12092, 16, 1537, 28672, 43050]
+
+# ####
+
+- function:
+    name: OSACompileExecute
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: 'ComponentInstance'}
+    - {name: sourceData, type: 'const AEDesc*'}
+    - {name: contextID, type: 'OSAID'}
+    - {name: modeFlags, type: 'int32_t'}
+    - {name: resultingScriptValueID, type: 'OSAID*'}
+    m68k-inline: [12092, 16, 1538, 28672, 43050]
+
+# ####
+
+- function:
+    name: OSADoScript
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: 'ComponentInstance'}
+    - {name: sourceData, type: 'const AEDesc*'}
+    - {name: contextID, type: 'OSAID'}
+    - {name: desiredType, type: 'DescType'}
+    - {name: modeFlags, type: 'int32_t'}
+    - {name: resultingText, type: 'AEDesc*'}
+    m68k-inline: [12092, 20, 1539, 28672, 43050]
+
+# ####
+
+- function:
+    name: OSASetCurrentDialect
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: 'ComponentInstance'}
+    - {name: dialectCode, type: 'short'}
+    m68k-inline: [12092, 2, 1793, 28672, 43050]
+
+# ####
+
+- function:
+    name: OSAGetCurrentDialect
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: 'ComponentInstance'}
+    - {name: resultingDialectCode, type: 'short*'}
+    m68k-inline: [12092, 4, 1794, 28672, 43050]
+
+# ####
+
+- function:
+    name: OSAAvailableDialects
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: 'ComponentInstance'}
+    - {name: resultingDialectInfoList, type: 'AEDesc*'}
+    m68k-inline: [12092, 4, 1795, 28672, 43050]
+
+# ####
+
+- function:
+    name: OSAGetDialectInfo
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: 'ComponentInstance'}
+    - {name: dialectCode, type: 'short'}
+    - {name: selector, type: 'OSType'}
+    - {name: resultingDialectInfo, type: 'AEDesc*'}
+    m68k-inline: [12092, 10, 1796, 28672, 43050]
+
+# ####
+
+- function:
+    name: OSAAvailableDialectCodeList
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: 'ComponentInstance'}
+    - {name: resultingDialectCodeList, type: 'AEDesc*'}
+    m68k-inline: [12092, 4, 1797, 28672, 43050]
+
+# ####
+
+- function:
+    name: OSASetResumeDispatchProc
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: 'ComponentInstance'}
+    - {name: resumeDispatchProc, type: 'AEEventHandlerUPP'}
+    - {name: refCon, type: 'int32_t'}
+    m68k-inline: [12092, 8, 2049, 28672, 43050]
+
+# ####
+
+- function:
+    name: OSAGetResumeDispatchProc
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: 'ComponentInstance'}
+    - {name: resumeDispatchProc, type: 'AEEventHandlerUPP*'}
+    - {name: refCon, type: 'int32_t*'}
+    m68k-inline: [12092, 8, 2050, 28672, 43050]
+
+# ####
+
+- function:
+    name: OSAExecuteEvent
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: 'ComponentInstance'}
+    - {name: theAppleEvent, type: 'const AppleEvent*'}
+    - {name: contextID, type: 'OSAID'}
+    - {name: modeFlags, type: 'int32_t'}
+    - {name: resultingScriptValueID, type: 'OSAID*'}
+    m68k-inline: [12092, 16, 2051, 28672, 43050]
+
+# ####
+
+- function:
+    name: OSADoEvent
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: 'ComponentInstance'}
+    - {name: theAppleEvent, type: 'const AppleEvent*'}
+    - {name: contextID, type: 'OSAID'}
+    - {name: modeFlags, type: 'int32_t'}
+    - {name: reply, type: 'AppleEvent*'}
+    m68k-inline: [12092, 16, 2052, 28672, 43050]
+
+# ####
+
+- function:
+    name: OSAMakeContext
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: 'ComponentInstance'}
+    - {name: contextName, type: 'const AEDesc*'}
+    - {name: parentContext, type: 'OSAID'}
+    - {name: resultingContextID, type: 'OSAID*'}
+    m68k-inline: [12092, 12, 2053, 28672, 43050]
+
+# ####
+
+- function:
+    name: OSAGetStorageType
+    return: OSErr
+    args:
+    - {name: scriptData, type: 'Handle'}
+    - {name: dscType, type: 'DescType*'}
+    comment: 'Script data storage type (glue code; no 68k trap).'
+
+# ####
+
+- function:
+    name: OSAAddStorageType
+    return: OSErr
+    args:
+    - {name: scriptData, type: 'Handle'}
+    - {name: dscType, type: 'DescType'}
+
+# ####
+
+- function:
+    name: OSARemoveStorageType
+    return: OSErr
+    args:
+    - {name: scriptData, type: 'Handle'}
+
+# ####
+
+- enum:
+    comment: 'AppleScript component.'
+    values:
+    - name: typeAppleScript
+      value: 0x61736372
+    - name: kAppleScriptSubtype
+      value: typeAppleScript
+    - name: typeASStorage
+      value: typeAppleScript
+    - name: kASHasOpenHandler
+      value: 0x68736F64
+
+# ####
+
+- enum:
+    values:
+    - name: kASSelectInit
+      value: 0x1001
+    - name: kASSelectSetSourceStyles
+      value: 0x1002
+    - name: kASSelectGetSourceStyles
+      value: 0x1003
+    - name: kASSelectGetSourceStyleNames
+      value: 0x1004
+
+# ####
+
+- enum:
+    values:
+    - name: kASDefaultMinStackSize
+      value: 1024
+    - name: kASDefaultPreferredStackSize
+      value: 4096
+    - name: kASDefaultMaxStackSize
+      value: 16384
+    - name: kASDefaultMinHeapSize
+      value: 4096
+    - name: kASDefaultPreferredHeapSize
+      value: 65536
+    - name: kASDefaultMaxHeapSize
+      value: 33554432
+
+# ####
+
+- enum:
+    values:
+    - name: kASSourceStyleUncompiledText
+      value: 0
+    - name: kASSourceStyleNormalText
+      value: 1
+    - name: kASSourceStyleLanguageKeyword
+      value: 2
+    - name: kASSourceStyleApplicationKeyword
+      value: 3
+    - name: kASSourceStyleComment
+      value: 4
+    - name: kASSourceStyleLiteral
+      value: 5
+    - name: kASSourceStyleUserSymbol
+      value: 6
+    - name: kASSourceStyleObjectSpecifier
+      value: 7
+    - name: kASNumberOfSourceStyles
+      value: 8
+
+# ####
+
+- enum:
+    values:
+    - name: errASCantConsiderAndIgnore
+      value: -2720
+    - name: errASCantCompareMoreThan32k
+      value: -2721
+    - name: errASCantCompareMixedScripts
+      value: -2722
+    - name: errASTerminologyNestingTooDeep
+      value: -2760
+    - name: errASInconsistentNames
+      value: -2780
+
+# ####
+
+- function:
+    name: ASInit
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: 'ComponentInstance'}
+    - {name: modeFlags, type: 'int32_t'}
+    - {name: minStackSize, type: 'int32_t'}
+    - {name: preferredStackSize, type: 'int32_t'}
+    - {name: maxStackSize, type: 'int32_t'}
+    - {name: minHeapSize, type: 'int32_t'}
+    - {name: preferredHeapSize, type: 'int32_t'}
+    - {name: maxHeapSize, type: 'int32_t'}
+    m68k-inline: [12092, 28, 4097, 28672, 43050]
+
+# ####
+
+- function:
+    name: ASSetSourceStyles
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: 'ComponentInstance'}
+    - {name: sourceStyles, type: 'STHandle'}
+    m68k-inline: [12092, 4, 4098, 28672, 43050]
+
+# ####
+
+- function:
+    name: ASGetSourceStyles
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: 'ComponentInstance'}
+    - {name: resultingSourceStyles, type: 'STHandle*'}
+    m68k-inline: [12092, 4, 4099, 28672, 43050]
+
+# ####
+
+- function:
+    name: ASGetSourceStyleNames
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: 'ComponentInstance'}
+    - {name: modeFlags, type: 'int32_t'}
+    - {name: resultingSourceStyleNamesList, type: 'AEDescList*'}
+    m68k-inline: [12092, 8, 4100, 28672, 43050]
+
+# ####
+
+- typedef:
+    name: ScriptingComponentSelector
+    type: OSType
+    comment: 'Generic scripting component.'
+
+# ####
+
+- typedef:
+    name: GenericID
+    type: OSAID
+
+# ####
+
+- enum:
+    values:
+    - name: kGenericComponentVersion
+      value: 0x0100
+    - name: kGSSSelectGetDefaultScriptingComponent
+      value: 0x1001
+    - name: kGSSSelectSetDefaultScriptingComponent
+      value: 0x1002
+    - name: kGSSSelectGetScriptingComponent
+      value: 0x1003
+    - name: kGSSSelectGetScriptingComponentFromStored
+      value: 0x1004
+    - name: kGSSSelectGenericToRealID
+      value: 0x1005
+    - name: kGSSSelectRealToGenericID
+      value: 0x1006
+
+# ####
+
+- function:
+    name: OSAGetDefaultScriptingComponent
+    return: OSAError
+    args:
+    - {name: genericScriptingComponent, type: 'ComponentInstance'}
+    - {name: scriptingSubType, type: 'ScriptingComponentSelector*'}
+    m68k-inline: [12092, 4, 4097, 28672, 43050]
+
+# ####
+
+- function:
+    name: OSASetDefaultScriptingComponent
+    return: OSAError
+    args:
+    - {name: genericScriptingComponent, type: 'ComponentInstance'}
+    - {name: scriptingSubType, type: 'ScriptingComponentSelector'}
+    m68k-inline: [12092, 4, 4098, 28672, 43050]
+
+# ####
+
+- function:
+    name: OSAGetScriptingComponent
+    return: OSAError
+    args:
+    - {name: genericScriptingComponent, type: 'ComponentInstance'}
+    - {name: scriptingSubType, type: 'ScriptingComponentSelector'}
+    - {name: scriptingInstance, type: 'ComponentInstance*'}
+    m68k-inline: [12092, 8, 4099, 28672, 43050]
+
+# ####
+
+- function:
+    name: OSAGetScriptingComponentFromStored
+    return: OSAError
+    args:
+    - {name: genericScriptingComponent, type: 'ComponentInstance'}
+    - {name: scriptData, type: 'const AEDesc*'}
+    - {name: scriptingSubType, type: 'ScriptingComponentSelector*'}
+    m68k-inline: [12092, 8, 4100, 28672, 43050]
+
+# ####
+
+- function:
+    name: OSAGenericToRealID
+    return: OSAError
+    args:
+    - {name: genericScriptingComponent, type: 'ComponentInstance'}
+    - {name: theScriptID, type: 'OSAID*'}
+    - {name: theExactComponent, type: 'ComponentInstance*'}
+    m68k-inline: [12092, 8, 4101, 28672, 43050]
+
+# ####
+
+- function:
+    name: OSARealToGenericID
+    return: OSAError
+    args:
+    - {name: genericScriptingComponent, type: 'ComponentInstance'}
+    - {name: theScriptID, type: 'OSAID*'}
+    - {name: theExactComponent, type: 'ComponentInstance'}
+    m68k-inline: [12092, 8, 4102, 28672, 43050]

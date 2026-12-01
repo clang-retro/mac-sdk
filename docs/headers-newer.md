@@ -51,6 +51,13 @@ Library (`CreateObjSpecifier` and the other descriptor calls).
 The HTML Rendering Library (`<HTMLRendering.h>`) and the Speech
 Recognition Manager (`<SpeechRecognition.h>`) are declared for PowerPC
 only.
+The Open Scripting Architecture (`<OSA.h>`, `<OSAComp.h>`,
+`<OSAGeneric.h>`) and the AppleScript component (`<AppleScript.h>`) are
+declared for both processors. These calls are component calls. On 68k
+they use `_ComponentDispatch` with the selectors from Inside Macintosh:
+Interapplication Communication. On PowerPC they link to
+`AppleScriptLib`. The handler, property, terminology and debugger calls
+of AppleScript 1.1 and later are not declared yet.
 
 - Mac OS 9 still runs 68k applications in its emulator, and the
   PowerPC glue in 9.2.1's InterfaceLib and its other libraries still

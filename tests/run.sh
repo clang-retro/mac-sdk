@@ -52,6 +52,9 @@ echo "examples: linked"
 # (-gdwarf-4 is explicit so that a clang older than DWARF v4 by default on
 # XCOFF can also run this.)
 mkdir "$APPS/nodebug" "$APPS/debug"
+# The MacBinary dates come from the clock; fix them, so that the two
+# builds can be compared.
+export SOURCE_DATE_EPOCH=0
 CLANG="$CLANG" python3 tools/macapp.py --cpu ppc -o "$APPS/nodebug/hello.bin" \
   -- -Wall -Werror examples/hello.c >/dev/null
 CLANG="$CLANG" python3 tools/macapp.py --cpu ppc -o "$APPS/debug/hello.bin" \
@@ -59,6 +62,7 @@ CLANG="$CLANG" python3 tools/macapp.py --cpu ppc -o "$APPS/debug/hello.bin" \
 cmp -s "$APPS/nodebug/hello.bin" "$APPS/debug/hello.bin" || {
   echo "debug: the application made with -g is not the same as without"; exit 1; }
 echo "debug: ok"
+unset SOURCE_DATE_EPOCH
 # A 68k code resource and a faceless background application: the file
 # types, the resource and the SIZE flags.
 CLANG="$CLANG" python3 tools/macapp.py --cpu 68k --no-libc --no-runtime \
