@@ -3,6 +3,8 @@
 [![built with clang-retro](https://clang-retro.github.io/assets/brand/badges/built-with.svg)](https://clang-retro.github.io/)
 [![target: Mac OS](https://clang-retro.github.io/assets/brand/badges/macos.svg)](https://clang-retro.github.io/mac-sdk/)
 
+Completeness: 58% ([how we measure](docs/completeness.md))
+
 The classic Mac OS SDK lets you make applications for System 0.1 to
 Mac OS 9, on 68k and PowerPC, with clang from
 [clang-retro/llvm](https://github.com/clang-retro/llvm). It has Toolbox
@@ -27,6 +29,7 @@ clang --target=powerpc-apple-macos9 -O2 -Iinclude -c hello.c   # PowerPC
 - [The Toolbox headers](docs/headers.md)
 - [Which System has which call](docs/availability.md)
 - [Tests](docs/tests.md)
+- [Completeness](docs/completeness.md)
 - [Not done yet](docs/status.md)
 - [Documentation site](https://clang-retro.github.io/mac-sdk/)
 

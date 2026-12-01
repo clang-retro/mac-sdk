@@ -37,6 +37,7 @@ nav:
   - "Soft float on the 68000": softfloat.md
   - "QuickDraw 3D (Quesa)": quesa.md
   - "Coverage": coverage.md
+  - "Completeness": completeness.md
   - "Tests": tests.md
   - "Not done yet": status.md
   - "Contributing": contributing.md
