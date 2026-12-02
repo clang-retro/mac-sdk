@@ -80,6 +80,16 @@ structures use PowerPC alignment. Some notes:
 - Calls that came after the book (`DSpGetVersion`, `ISpStartup`, the
   SoundSprocket `3f` and `fv` calls, and others) are not declared yet.
 
+JManager 2.0 (`<JManager.h>`) is declared for PowerPC only, from Inside
+Macintosh: Programming With JManager. The calls and the callbacks use
+the C calling convention. These calls are not declared:
+
+- The calls that use JNI or JRI types (`JMExecJNIMethodInContext`,
+  `JMGetSessionObject`, and others). These types come from the Java
+  headers (`<jni.h>`, `<jri.h>`), which are not part of this SDK.
+- The JManager 2.1 and later calls (`JMGetTextLength`,
+  `JMNewAppletPage`, and others). The book does not document them.
+
 - Mac OS 9 still runs 68k applications in its emulator, and the
   PowerPC glue in 9.2.1's InterfaceLib and its other libraries still
   calls a 68k trap for many of these. Those calls have that trap and

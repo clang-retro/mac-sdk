@@ -69,6 +69,7 @@
 #include "mv/HTMLRendering.h"
 #include "mv/HelpMgr.h"
 #include "mv/InputSprocket.h"
+#include "mv/JManager.h"
 #include "mv/Keychain.h"
 #include "mv/LowMem.h"
 #include "mv/MIDI.h"
