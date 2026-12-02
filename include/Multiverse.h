@@ -80,6 +80,7 @@
 #include "mv/LowMem.h"
 #include "mv/MIDI.h"
 #include "mv/MacLocales.h"
+#include "mv/MacTextEditor.h"
 #include "mv/MixedMode.h"
 #include "mv/Multiprocessing.h"
 #include "mv/NameRegistry.h"

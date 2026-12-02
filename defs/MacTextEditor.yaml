@@ -1,0 +1,1214 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Copyright (C) clang-retro contributors.
+#
+# Written for clang-retro from the Multilingual Text Engine (MLTE)
+# documentation (Apple, preliminary draft of 19 October 1999), for
+# MLTE 1.0. The calls are for PowerPC only (m68k: none).
+
+# ####
+
+# The book does not give the parameters of the find callback.
+- typedef: {name: TXNFindUPP, type: UniversalProcPtr}
+
+# ####
+
+- typedef: {name: TXNFrameType, type: UInt32}
+
+# ####
+
+- typedef: {name: TXNMatchTextRecord, type: struct TXNMatchTextRecord}
+
+# ####
+
+- typedef: {name: TXNObject, type: struct OpaqueTXNObject*}
+
+# ####
+
+- typedef: {name: TXNFontMenuObject, type: struct OpaqueTXNFontMenuObject*}
+
+# ####
+
+- typedef: {name: TXNFrameID, type: UInt32}
+
+# ####
+
+- typedef: {name: TXNVersionValue, type: UInt32}
+
+# ####
+
+- typedef: {name: TXNFeatureBits, type: OptionBits}
+
+# ####
+
+- enum:
+    values:
+    - {name: kTXNWillDefaultToATSUIBit, value: 0}
+
+# ####
+
+- enum:
+    values:
+    - {name: kTXNWillDefaultToATSUIMask, value: 1}
+
+# ####
+
+- typedef: {name: TXNInitOptions, type: OptionBits}
+
+# ####
+
+- enum:
+    values:
+    - {name: kTXNWantMoviesBit, value: 0}
+    - {name: kTXNWantSoundBit, value: 1}
+    - {name: kTXNWantGraphicsBit, value: 2}
+    - {name: kTXNAlwaysUseQuickDrawBit, value: 3}
+    - {name: kTXNUseTemporaryMemoryBit, value: 4}
+
+# ####
+
+- enum:
+    values:
+    - {name: kTXNWantMoviesMask, value: 1}
+    - {name: kTXNWantSoundMask, value: 2}
+    - {name: kTXNWantGraphicsMask, value: 4}
+    - {name: kTXNAlwaysUseQuickDrawMask, value: 8}
+    - {name: kTXNUseTemporaryMemoryMask, value: 16}
+
+# ####
+
+- typedef: {name: TXNFrameOptions, type: OptionBits}
+
+# ####
+
+- enum:
+    values:
+    - {name: kTXNDrawGrowIconBit, value: 0}
+    - {name: kTXNShowWindowBit, value: 1}
+    - {name: kTXNWantHScrollBarBit, value: 2}
+    - {name: kTXNWantVScrollBarBit, value: 3}
+    - {name: kTXNNoTSMEverBit, value: 4}
+    - {name: kTXNReadOnlyBit, value: 5}
+    - {name: kTXNNoKeyboardSyncBit, value: 6}
+    - {name: kTXNNoSelectionBit, value: 7}
+    - {name: kTXNSaveStylesAsSTYLResourceBit, value: 8}
+    - {name: kOutputTextInUnicodeEncodingBit, value: 9}
+    - {name: kTXNDoNotInstallDragProcsBit, value: 10}
+    - {name: kTXNAlwaysWrapAtViewEdgeBit, value: 11}
+
+# ####
+
+- enum:
+    values:
+    - {name: kTXNDrawGrowIconMask, value: 1}
+    - {name: kTXNShowWindowMask, value: 2}
+    - {name: kTXNWantHScrollBarMask, value: 4}
+    - {name: kTXNWantVScrollBarMask, value: 8}
+    - {name: kTXNNoTSMEverMask, value: 16}
+    - {name: kTXNReadOnlyMask, value: 32}
+    - {name: kTXNNoKeyboardSyncMask, value: 64}
+    - {name: kTXNNoSelectionMask, value: 128}
+    - {name: kTXNSaveStylesAsSTYLResourceMask, value: 256}
+    - {name: kOutputTextInUnicodeEncodingMask, value: 512}
+    - {name: kTXNDoNotInstallDragProcsMask, value: 1024}
+    - {name: kTXNAlwaysWrapAtViewEdgeMask, value: 2048}
+
+# ####
+
+- typedef: {name: TXNContinuousFlags, type: OptionBits}
+
+# ####
+
+- enum:
+    values:
+    - {name: kTXNFontContinuousBit, value: 0}
+    - {name: kTXNSizeContinuousBit, value: 1}
+    - {name: kTXNStyleContinuousBit, value: 2}
+    - {name: kTXNColorContinuousBit, value: 3}
+
+# ####
+
+- enum:
+    values:
+    - {name: kTXNFontContinuousMask, value: 1}
+    - {name: kTXNSizeContinuousMask, value: 2}
+    - {name: kTXNStyleContinuousMask, value: 4}
+    - {name: kTXNColorContinuousMask, value: 8}
+
+# ####
+
+- typedef: {name: TXNMatchOptions, type: OptionBits}
+
+# ####
+
+- enum:
+    values:
+    - {name: kTXNIgnoreCaseBit, value: 0}
+    - {name: kTXNEntireWordBit, value: 1}
+    - {name: kTXNUseEncodingWordRulesBit, value: 31}
+
+# ####
+
+- enum:
+    values:
+    - {name: kTXNIgnoreCaseMask, value: 1}
+    - {name: kTXNEntireWordMask, value: 2}
+    - {name: kTXNUseEncodingWordRulesMask, value: -2147483648}
+
+# ####
+
+- typedef: {name: TXNFileType, type: OSType}
+
+# ####
+
+- enum:
+    values:
+    - {name: kTXNTextensionFile, value: 1954051182}
+    - {name: kTXNTextFile, value: 1413830740}
+    - {name: kTXNPictureFile, value: 1346978644}
+    - {name: kTXNMovieFile, value: 1299148630}
+    - {name: kTXNSoundFile, value: 1936091500}
+    - {name: kTXNAIFFFile, value: 1095321158}
+
+# ####
+
+- typedef: {name: TXNDataType, type: OSType}
+
+# ####
+
+- enum:
+    values:
+    - {name: kTXNTextData, value: 1413830740}
+    - {name: kTXNPictureData, value: 1346978644}
+    - {name: kTXNMovieData, value: 1836019574}
+    - {name: kTXNSoundData, value: 1936614432}
+    - {name: kTXNUnicodeTextData, value: 1970567284}
+
+# ####
+
+- typedef: {name: TXNControlTag, type: FourCharCode}
+
+# ####
+
+- enum:
+    values:
+    - {name: kTXNLineDirectionTag, value: 1819174002}
+    - {name: kTXNJustificationTag, value: 1786082164}
+    - {name: kTXNIOPrivilegesTag, value: 1768910966}
+    - {name: kTXNSelectionStateTag, value: 1936487284}
+    - {name: kTXNInlineStateTag, value: 1768846196}
+    - {name: kTXNWordWrapStateTag, value: 2004316787}
+    - {name: kTXNKeyboardSyncStateTag, value: 1801614201}
+    - {name: kTXNAutoIndentStateTag, value: 1635084654}
+    - {name: kTXNTabSettingsTag, value: 1952539251}
+    - {name: kTXNRefConTag, value: 1919312750}
+    - {name: kTXNMarginsTag, value: 1835102823}
+    - {name: kTXNNoUserIOTag, value: 1853188463}
+
+# ####
+
+- typedef: {name: TXNActionKey, type: UInt32}
+
+# ####
+
+- enum:
+    values:
+    - {name: kTXNTypingAction, value: 0}
+    - {name: kTXNCutAction, value: 1}
+    - {name: kTXNPasteAction, value: 2}
+    - {name: kTXNClearAction, value: 3}
+    - {name: kTXNChangeFontAction, value: 4}
+    - {name: kTXNChangeFontColorAction, value: 5}
+    - {name: kTXNChangeFontSizeAction, value: 6}
+    - {name: kTXNChangeStyleAction, value: 7}
+    - {name: kTXNAlignLeftAction, value: 8}
+    - {name: kTXNAlignCenterAction, value: 9}
+    - {name: kTXNAlignRightAction, value: 10}
+    - {name: kTXNDropAction, value: 11}
+    - {name: kTXNMoveAction, value: 12}
+    - {name: kTXNFontFeatureAction, value: 13}
+    - {name: kTXNFontVariationAction, value: 14}
+    - {name: kTXNUndoLastAction, value: 1024}
+
+# ####
+
+- enum:
+    values:
+    - {name: kTXNClearThisControl, value: -1}
+    - {name: kTXNClearTheseFontFeatures, value: -2147483648}
+
+# ####
+
+- enum:
+    values:
+    - {name: kTXNLeftToRight, value: 0}
+    - {name: kTXNRightToLeft, value: 1}
+
+# ####
+
+- enum:
+    values:
+    - {name: kTXNFlushDefault, value: 0}
+    - {name: kTXNFlushLeft, value: 1}
+    - {name: kTXNFlushRight, value: 2}
+    - {name: kTXNCenter, value: 4}
+    - {name: kTXNFullJust, value: 8}
+    - {name: kTXNForceFullJust, value: 16}
+
+# ####
+
+- enum:
+    values:
+    - {name: kTXNReadWrite, value: 0}
+    - {name: kTXNReadOnly, value: 1}
+
+# ####
+
+- enum:
+    values:
+    - {name: kTXNSelectionOn, value: 1}
+    - {name: kTXNSelectionOff, value: 0}
+
+# ####
+
+- enum:
+    values:
+    - {name: kTXNUseInline, value: 0}
+    - {name: kTXNUseBottomline, value: 1}
+
+# ####
+
+- enum:
+    values:
+    - {name: kTXNAutoWrap, value: 0}
+    - {name: kTXNNoAutoWrap, value: 1}
+
+# ####
+
+- enum:
+    values:
+    - {name: kTXNSyncKeyboard, value: 0}
+    - {name: kTXNNoSyncKeyboard, value: 1}
+
+# ####
+
+- enum:
+    values:
+    - {name: kTXNAutoIndentOff, value: 0}
+    - {name: kTXNAutoIndentOn, value: 1}
+
+# ####
+
+- typedef: {name: TXNScrollBarState, type: Boolean}
+
+# ####
+
+- enum:
+    values:
+    - {name: kScrollBarsAlwaysActive, value: 1}
+    - {name: kScrollBarsSyncWithFocus, value: 0}
+
+# ####
+
+- typedef: {name: TXNTabType, type: SInt8}
+
+# ####
+
+- enum:
+    values:
+    - {name: kTXNRightTab, value: -1}
+    - {name: kTXNLeftTab, value: 0}
+    - {name: kTXNCenterTab, value: 1}
+
+# ####
+
+- struct:
+    name: TXNTab
+    members:
+    - {name: value, type: SInt16}
+    - {name: tabType, type: TXNTabType}
+    - {name: filler, type: UInt8}
+    size: 4
+
+# ####
+
+- struct:
+    name: TXNMargins
+    members:
+    - {name: topMargin, type: SInt16}
+    - {name: leftMargin, type: SInt16}
+    - {name: bottomMargin, type: SInt16}
+    - {name: rightMargin, type: SInt16}
+    size: 8
+
+# ####
+
+- union:
+    name: TXNControlData
+    members:
+    - {name: uValue, type: UInt32}
+    - {name: sValue, type: SInt32}
+    - {name: tabValue, type: TXNTab}
+    - {name: marginsPtr, type: TXNMargins*}
+    size: 4
+
+# ####
+
+- enum:
+    values:
+    - {name: kTXNDontCareTypeSize, value: -1}
+    - {name: kTXNDontCareTypeStyle, value: 255}
+    - {name: kTXNIncrementTypeSize, value: 1}
+    - {name: kTXNDecrementTypeSize, value: -2147483648}
+
+# ####
+
+- typedef: {name: TXNOffset, type: UInt32}
+
+# ####
+
+- enum:
+    values:
+    - {name: kTXNUseCurrentSelection, value: 4294967295}
+    - {name: kTXNStartOffset, value: 0}
+    - {name: kTXNEndOffset, value: 2147483647}
+
+# ####
+
+- typedef: {name: TXNObjectRefcon, type: void*}
+
+# ####
+
+- enum:
+    values:
+    - {name: kTXNShowStart, value: 0}
+    - {name: kTXNShowEnd, value: 1}
+
+# ####
+
+- typedef: {name: TXNTypeRunAttributes, type: FourCharCode}
+
+# ####
+
+- enum:
+    values:
+    - {name: kTXNQDFontNameAttribute, value: 1718514798}
+    - {name: kTXNQDFontFamilyIDAttribute, value: 1718578804}
+    - {name: kTXNQDFontSizeAttribute, value: 1936292453}
+    - {name: kTXNQDFontStyleAttribute, value: 1717658469}
+    - {name: kTXNQDFontColorAttribute, value: 1802268530}
+    - {name: kTXNTextEncodingAttribute, value: 1701733220}
+
+# ####
+
+- typedef: {name: TXNTypeRunAttributeSizes, type: ByteCount}
+
+# ####
+
+- enum:
+    values:
+    - {name: kTXNQDFontNameAttributeSize, value: 256}
+    - {name: kTXNQDFontFamilyIDAttributeSize, value: 2}
+    - {name: kTXNQDFontSizeAttributeSize, value: 2}
+    - {name: kTXNQDFontStyleAttributeSize, value: 1}
+    - {name: kTXNQDFontColorAttributeSize, value: 6}
+    - {name: kTXNTextEncodingAttributeSize, value: 4}
+
+# ####
+
+- typedef: {name: TXNPermanentTextEncodingType, type: UInt32}
+
+# ####
+
+- enum:
+    values:
+    - {name: kTXNSystemDefaultEncoding, value: 0}
+    - {name: kTXNMacOSEncoding, value: 1}
+    - {name: kTXNUnicodeEncoding, value: 2}
+
+# ####
+
+- typedef: {name: TXTNTag, type: FourCharCode}
+
+# ####
+
+- struct:
+    name: TXNATSUIFeatures
+    members:
+    - {name: featureCount, type: ItemCount}
+    - {name: featureTypes, type: ATSUFontFeatureType*}
+    - {name: featureSelectors, type: ATSUFontFeatureSelector*}
+    size: 12
+
+# ####
+
+- struct:
+    name: TXNATSUIVariations
+    members:
+    - {name: variationCount, type: ItemCount}
+    - {name: variationAxis, type: ATSUFontVariationAxis*}
+    - {name: variationValues, type: ATSUFontVariationValue*}
+    size: 12
+
+# ####
+
+- union:
+    name: TXNAttributeData
+    members:
+    - {name: dataPtr, type: void*}
+    - {name: dataValue, type: UInt32}
+    - {name: atsuFeatures, type: TXNATSUIFeatures*}
+    - {name: atsuVariations, type: TXNATSUIVariations*}
+    size: 4
+
+# ####
+
+- struct:
+    name: TXNTypeAttributes
+    members:
+    - {name: tag, type: TXTNTag}
+    - {name: size, type: ByteCount}
+    - {name: data, type: TXNAttributeData}
+    size: 12
+
+# ####
+
+- struct:
+    name: TXNMacOSPreferredFontDescription
+    members:
+    - {name: fontID, type: UInt32}
+    - {name: pointSize, type: Fixed}
+    - {name: encoding, type: TextEncoding}
+    - {name: fontStyle, type: Style}
+    size: 14
+
+# ####
+
+- typedef: {name: TXNBackgroundType, type: UInt32}
+
+# ####
+
+- enum:
+    values:
+    - {name: kTXNBackgroundTypeRGB, value: 1}
+
+# ####
+
+- union:
+    name: TXNBackgroundData
+    members:
+    - {name: color, type: RGBColor}
+    size: 6
+
+# ####
+
+- struct:
+    name: TXNBackground
+    members:
+    - {name: bgType, type: TXNBackgroundType}
+    - {name: bg, type: TXNBackgroundData}
+    size: 10
+
+# ####
+
+- typedef: {name: TXNErrors, type: OSStatus}
+
+# ####
+
+- enum:
+    values:
+    - {name: kTXNEndIterationErr, value: -22000}
+    - {name: kTXNCannotAddFrameErr, value: -22001}
+    - {name: kTXNInvalidFrameIDErr, value: -22002}
+    - {name: kTXNIllegalToCrossDataBoundariesErr, value: -22003}
+    - {name: kTXNUserCanceledOperationErr, value: -22004}
+    - {name: kTXNBadDefaultFileTypeWarning, value: -22005}
+    - {name: kTXNCannotSetAutoIndentErr, value: -22006}
+    - {name: kTXNRunIndexOutofBoundsErr, value: -22007}
+    - {name: kTXNNoMatchErr, value: -22008}
+    - {name: kTXNAttributeTagInvalidForRunErr, value: -22009}
+    - {name: kTXNSomeOrAllTagsInvalidForRunErr, value: -22010}
+    - {name: kTXNInvalidRunIndex, value: -22011}
+    - {name: kTXNAlreadyInitializedErr, value: -22012}
+    - {name: kTXNCannotTurnTSMOffWhenUsingUnicodeErr, value: -22013}
+    - {name: kTXNCopyNotAllowedInEchoModeErr, value: -22014}
+
+# ####
+
+- function:
+    name: TXNActivate
+    return: OSStatus
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    - {name: iTXNFrameID, type: TXNFrameID}
+    - {name: iActiveState, type: TXNScrollBarState}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNAdjustCursor
+    return: void
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    - {name: ioCursorRgn, type: RgnHandle}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNAttachObjectToWindow
+    return: OSStatus
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    - {name: iWindow, type: GWorldPtr}
+    - {name: iIsActualWindow, type: Boolean}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNCanRedo
+    return: Boolean
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    - {name: oActionKey, type: TXNActionKey*}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNCanUndo
+    return: Boolean
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    - {name: oActionKey, type: TXNActionKey*}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNClear
+    return: OSStatus
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNClick
+    return: void
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    - {name: iEvent, type: const EventRecord*}
+    m68k: none
+
+# ####
+
+- function: {name: TXNConvertFromPublicScrap, return: OSStatus, m68k: none}
+
+# ####
+
+- function: {name: TXNConvertToPublicScrap, return: OSStatus, m68k: none}
+
+# ####
+
+- function:
+    name: TXNCopy
+    return: OSStatus
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNCountRunsInRange
+    return: OSStatus
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    - {name: iStartOffset, type: UInt32}
+    - {name: iEndOffset, type: UInt32}
+    - {name: oRunCount, type: ItemCount*}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNCut
+    return: OSStatus
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNDataSize
+    return: ByteCount
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNDeleteObject
+    return: void
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNDisposeFontMenuObject
+    return: OSStatus
+    args:
+    - {name: iTXNFontMenuObject, type: TXNFontMenuObject}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNDoFontMenuSelection
+    return: OSStatus
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    - {name: iTXNFontMenuObject, type: TXNFontMenuObject}
+    - {name: iMenuID, type: SInt16}
+    - {name: iMenuItem, type: SInt16}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNDragReceiver
+    return: OSErr
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    - {name: iTXNFrameID, type: TXNFrameID}
+    - {name: iWindow, type: WindowPtr}
+    - {name: iDragReference, type: DragReference}
+    - {name: iDifferentObjectSameWindow, type: Boolean}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNDragTracker
+    return: OSErr
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    - {name: iTXNFrameID, type: TXNFrameID}
+    - {name: iMessage, type: DragTrackingMessage}
+    - {name: iWindow, type: WindowPtr}
+    - {name: iDragReference, type: DragReference}
+    - {name: iDifferentObjectSameWindow, type: Boolean}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNDraw
+    return: void
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    - {name: iDrawPort, type: GWorldPtr}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNFind
+    return: OSStatus
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    - {name: iMatchTextDataPtr, type: const TXNMatchTextRecord*}
+    - {name: iDataType, type: TXNDataType}
+    - {name: iMatchOptions, type: TXNMatchOptions}
+    - {name: iStartSearchOffset, type: TXNOffset}
+    - {name: iEndSearchOffset, type: TXNOffset}
+    - {name: iFindProc, type: TXNFindUPP}
+    - {name: iRefCon, type: SInt32}
+    - {name: oStartMatchOffset, type: TXNOffset*}
+    - {name: oEndMatchOffset, type: TXNOffset*}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNFocus
+    return: void
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    - {name: iBecomingFocused, type: Boolean}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNForceUpdate
+    return: void
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNGetChangeCount
+    return: ItemCount
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNGetContinuousTypeAttributes
+    return: OSStatus
+    args:
+    - {name: iTxnObject, type: TXNObject}
+    - {name: oContinuousFlags, type: TXNContinuousFlags*}
+    - {name: ioCount, type: ItemCount}
+    - {name: ioTypeAttributes, type: TXNTypeAttributes*}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNGetData
+    return: OSStatus
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    - {name: iStartOffset, type: TXNOffset}
+    - {name: iEndOffset, type: TXNOffset}
+    - {name: oDataHandle, type: Handle*}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNGetDataEncoded
+    return: OSStatus
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    - {name: iStartOffset, type: TXNOffset}
+    - {name: iEndOffset, type: TXNOffset}
+    - {name: oDataHandle, type: Handle*}
+    - {name: encoding, type: TXNDataType}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNGetFontDefaults
+    return: OSStatus
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    - {name: ioCount, type: ItemCount*}
+    - {name: iFontDefaults, type: TXNMacOSPreferredFontDescription*}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNGetFontMenuHandle
+    return: OSStatus
+    args:
+    - {name: iTXNFontMenuObject, type: TXNFontMenuObject}
+    - {name: oFontMenuHandle, type: MenuHandle*}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNGetIndexedRunInfoFromRange
+    return: OSStatus
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    - {name: iIndex, type: ItemCount}
+    - {name: iStartOffset, type: UInt32}
+    - {name: iEndOffset, type: UInt32}
+    - {name: oRunStartOffset, type: UInt32*}
+    - {name: oRunEndOffset, type: UInt32*}
+    - {name: oCollection, type: Collection*}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNGetSelection
+    return: void
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    - {name: oStartOffset, type: TXNOffset*}
+    - {name: oEndOffset, type: TXNOffset*}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNGetSleepTicks
+    return: UInt32
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNGetTXNObjectControls
+    return: OSStatus
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    - {name: iControlCount, type: ItemCount}
+    - {name: iControlTags, type: TXNControlTag*}
+    - {name: oControlData, type: TXNControlData*}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNGetViewRect
+    return: void
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    - {name: oViewRect, type: Rect*}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNGrowWindow
+    return: void
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    - {name: iEvent, type: const EventRecord*}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNIdle
+    return: void
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNInitTextension
+    return: OSStatus
+    args:
+    - {name: iDefaultFonts, type: const TXNMacOSPreferredFontDescription*}
+    - {name: iCountDefaultFonts, type: ItemCount}
+    - {name: iUsageFlags, type: TXNInitOptions}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNIsObjectAttachedToWindow
+    return: Boolean
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    m68k: none
+
+# ####
+
+- function: {name: TXNIsScrapPastable, return: Boolean, m68k: none}
+
+# ####
+
+- function:
+    name: TXNIsSelectionEmpty
+    return: Boolean
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNKeyDown
+    return: void
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    - {name: iEvent, type: const EventRecord*}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNNewFontMenuObject
+    return: OSStatus
+    args:
+    - {name: iFontMenuHandle, type: MenuHandle}
+    - {name: iFontMenuID, type: SInt16}
+    - {name: iStartHierMenuID, type: SInt16}
+    - {name: oTXNFontMenuObject, type: TXNFontMenuObject*}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNNewObject
+    return: OSStatus
+    args:
+    - {name: iFileSpec, type: const FSSpec*}
+    - {name: iWindow, type: WindowPtr}
+    - {name: iFrame, type: Rect*}
+    - {name: iFrameOptions, type: TXNFrameOptions}
+    - {name: iFrameType, type: TXNFrameType}
+    - {name: iFileType, type: TXNFileType}
+    - {name: iPermanentEncoding, type: TXNPermanentTextEncodingType}
+    - {name: oTXNObject, type: TXNObject*}
+    - {name: oTXNFrameID, type: TXNFrameID*}
+    - {name: iRefCon, type: TXNObjectRefcon}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNPageSetup
+    return: OSStatus
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNPaste
+    return: OSStatus
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNPrepareFontMenu
+    return: OSStatus
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    - {name: iTXNFontMenuObject, type: TXNFontMenuObject}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNPrint
+    return: OSStatus
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNRedo
+    return: void
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNResizeFrame
+    return: void
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    - {name: iWidth, type: UInt32}
+    - {name: iHeight, type: UInt32}
+    - {name: iTXNFrameID, type: TXNFrameID}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNRevert
+    return: OSStatus
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNSave
+    return: OSStatus
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    - {name: iType, type: OSType}
+    - {name: iResType, type: OSType}
+    - {name: iPermanentEncoding, type: TXNPermanentTextEncodingType}
+    - {name: iFileSpecification, type: FSSpec*}
+    - {name: iDataReference, type: SInt16}
+    - {name: iResourceReference, type: SInt16}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNSelectAll
+    return: void
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNSetBackground
+    return: OSStatus
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    - {name: iBackgroundInfo, type: TXNBackground*}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNSetData
+    return: OSStatus
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    - {name: iDataType, type: TXNDataType}
+    - {name: iDataPtr, type: void*}
+    - {name: iDataSize, type: ByteCount}
+    - {name: iStartOffset, type: TXNOffset}
+    - {name: iEndOffset, type: TXNOffset}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNSetDataFromFile
+    return: OSStatus
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    - {name: iFileRefNum, type: SInt16}
+    - {name: iFileType, type: OSType}
+    - {name: iFileLength, type: ByteCount}
+    - {name: iStartOffset, type: TXNOffset}
+    - {name: iEndOffset, type: TXNOffset}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNSetFontDefaults
+    return: OSStatus
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    - {name: iCount, type: ItemCount}
+    - {name: iFontDefaults, type: TXNMacOSPreferredFontDescription*}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNSetFrameBounds
+    return: void
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    - {name: iTop, type: SInt32}
+    - {name: iLeft, type: SInt32}
+    - {name: iBottom, type: SInt32}
+    - {name: iRight, type: SInt32}
+    - {name: iTXNFrameID, type: TXNFrameID}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNSetSelection
+    return: OSStatus
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    - {name: iStartOffset, type: TXNOffset}
+    - {name: iEndOffset, type: TXNOffset}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNSetTXNObjectControls
+    return: OSStatus
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    - {name: iClearAll, type: Boolean}
+    - {name: iControlCount, type: ItemCount}
+    - {name: iControlTags, type: TXNControlTag*}
+    - {name: iControlData, type: TXNControlData*}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNSetTypeAttributes
+    return: OSStatus
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    - {name: iAttrCount, type: ItemCount}
+    - {name: iAttributes, type: TXNTypeAttributes*}
+    - {name: iStartOffset, type: TXNOffset}
+    - {name: iEndOffset, type: TXNOffset}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNShowSelection
+    return: void
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    - {name: iShowEnd, type: Boolean}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNTSMCheck
+    return: Boolean
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    - {name: iEvent, type: EventRecord*}
+    m68k: none
+
+# ####
+
+- function: {name: TXNTerminateTextension, return: void, m68k: none}
+
+# ####
+
+- function:
+    name: TXNUndo
+    return: void
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNUpdate
+    return: void
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNZoomWindow
+    return: void
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    - {name: iPart, type: INTEGER}
+    m68k: none
