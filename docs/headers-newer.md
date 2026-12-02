@@ -505,6 +505,22 @@ The header declares both names. The book does not document
 `AudioGetOutputDevice` and `AudioMuteOnEvent`, so they are not
 declared.
 
+## Control Strip
+
+`<ControlStrip.h>` declares `SBIsControlStripVisible` and
+`SBShowHideControlStrip` for both processors (trap 0xAAF2). It also
+declares the module messages (`sdevInitModule`, ...), the feature and
+result bits, the bar graph directions, `ControlStripModuleProcPtr` and
+12 utility calls for modules (`SBLoadPreferences`, `SBTrackSlider`,
+`SBDrawBarGraph`, ...). The source is Technote OS 06, "Control Strip
+Modules". The technote does not give the 68k selectors of the utility
+calls, so they are declared for PowerPC only (`ControlStripLib`). The
+technote spells one call `SBTrackpopupMenu`. The library exports it as
+`SBTrackPopupMenu`, and the header uses that name. The technote does
+not document the font and hot key calls of Control Strip 1.4
+(`SBGetControlStripFontID`, `SBSetShowHideHotKey`, ...), so they are
+not declared.
+
 ## Native drivers
 
 `<DriverServices.h>`, `<NameRegistry.h>` and `<Devices.h>` declare the
