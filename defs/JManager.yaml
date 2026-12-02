@@ -1141,3 +1141,210 @@
     - {name: bufferLengthInBytes, type: UInt32}
     callconv: C
     m68k: none
+
+# ####
+
+- verbatim: |
+    /* JManager 2.1 calls, from "JManager 2.1" (Apple, 1998). */
+
+# ####
+
+- typedef: {name: JMAppletPageRef, type: struct JMAppletPage*}
+
+# ####
+
+- function:
+    name: JMNewAppletPage
+    return: OSStatus
+    args:
+    - {name: page, type: JMAppletPageRef*}
+    - {name: session, type: JMSessionRef}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMDisposeAppletPage
+    return: OSStatus
+    args:
+    - {name: page, type: JMAppletPageRef}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMNewAWTContextInPage
+    return: OSStatus
+    args:
+    - {name: context, type: JMAWTContextRef*}
+    - {name: session, type: JMSessionRef}
+    - {name: page, type: JMAppletPageRef}
+    - {name: callbacks, type: const JMAWTContextCallbacks*}
+    - {name: data, type: JMClientData}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMCopyTextRef
+    return: OSStatus
+    args:
+    - {name: textRefSrc, type: const JMTextRef}
+    - {name: textRefDst, type: JMTextRef*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMGetTextLength
+    return: OSStatus
+    args:
+    - {name: textRef, type: const JMTextRef}
+    - {name: textLengthInCharacters, type: UInt32*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMGetTextBytes
+    return: OSStatus
+    args:
+    - {name: textRef, type: const JMTextRef}
+    - {name: dstEncoding, type: JMTextEncoding}
+    - {name: textBuffer, type: void*}
+    - {name: textBufferLength, type: UInt32}
+    - {name: numCharsCopied, type: UInt32*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMTextToMacOSCStringHandle
+    return: Handle
+    args:
+    - {name: textRef, type: const JMTextRef}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMGetSessionProperty
+    return: OSStatus
+    args:
+    - {name: session, type: JMSessionRef}
+    - {name: propertyName, type: const JMTextRef}
+    - {name: propertyValue, type: JMTextRef*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function: {name: JMGetMRJRuntimeVersion, return: UInt32, callconv: C, m68k: none}
+
+# ####
+
+- function:
+    name: JMRegisterLibrary
+    return: Boolean
+    args:
+    - {name: session, type: JMSessionRef}
+    - {name: libraryName, type: ConstStr63Param}
+    - {name: connID, type: CFragConnectionID}
+    - {name: javaShouldClose, type: Boolean}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMFrameClickWithEventRecord
+    return: OSStatus
+    args:
+    - {name: frame, type: JMFrameRef}
+    - {name: localPos, type: Point}
+    - {name: event, type: const EventRecord*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMFrameDragTracking
+    return: OSStatus
+    args:
+    - {name: frame, type: JMFrameRef}
+    - {name: message, type: DragTrackingMessage}
+    - {name: theDragRef, type: DragReference}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMFrameDragReceive
+    return: OSStatus
+    args:
+    - {name: frame, type: JMFrameRef}
+    - {name: theDragRef, type: DragReference}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMMenuSelectedWithModifiers
+    return: OSStatus
+    args:
+    - {name: context, type: JMAWTContextRef}
+    - {name: hMenu, type: MenuHandle}
+    - {name: menuItem, type: INTEGER}
+    - {name: modifiers, type: INTEGER}
+    callconv: C
+    m68k: none
+
+# ####
+
+- verbatim: |
+    /* The JManager 2.1 calls that take JNI types. They are declared
+       only when <jni.h> was included before this header (PowerPC only). */
+    #if defined(JNI_VERSION_1_1) && !TARGET_CPU_68K
+    OSStatus JMExecJNIMethodInContext(JMAWTContextRef context, JNIEnv *env, jobject objref, jmethodID methodID, UInt32 argCount, jvalue args[]) MAC_IMPORT(JMExecJNIMethodInContext);
+    OSStatus JMExecJNIStaticMethodInContext(JMAWTContextRef context, JNIEnv *env, jclass classID, jmethodID methodID, UInt32 argCount, jvalue args[]) MAC_IMPORT(JMExecJNIStaticMethodInContext);
+    JNIEnv *JMGetCurrentEnv(JMSessionRef session) MAC_IMPORT(JMGetCurrentEnv);
+    jobject JMGetSessionJNIObject(JMSessionRef session, JNIEnv *env) MAC_IMPORT(JMGetSessionJNIObject);
+    jobject JMGetAwtContextJNIObject(JMAWTContextRef context, JNIEnv *env) MAC_IMPORT(JMGetAwtContextJNIObject);
+    jobject JMGetAppletViewerJNIObject(JMAppletViewerRef viewer, JNIEnv *env) MAC_IMPORT(JMGetAppletViewerJNIObject);
+    jobject JMGetAppletJNIObject(JMAppletViewerRef viewer, JNIEnv *env) MAC_IMPORT(JMGetAppletJNIObject);
+    jobject JMGetJMFrameJNIObject(JMFrameRef frame, JNIEnv *env) MAC_IMPORT(JMGetJMFrameJNIObject);
+    jobject JMGetAWTFrameJNIObject(JMFrameRef frame, JNIEnv *env) MAC_IMPORT(JMGetAWTFrameJNIObject);
+    JMAWTContextRef JMJNIToAWTContext(JMSessionRef session, JNIEnv *env) MAC_IMPORT(JMJNIToAWTContext);
+    jstring JMTextToJNIJavaString(JMTextRef textRef, JMSessionRef session, JNIEnv *env) MAC_IMPORT(JMTextToJNIJavaString);
+    #endif
+
+# ####
+
+- verbatim: |
+    /* The JManager 2.1 calls that take JRI types. They are declared
+       only when <jri.h> was included before this header (PowerPC only). */
+    #if defined(JRI_H) && !TARGET_CPU_68K
+    OSStatus JMExecMethodInContext(JMAWTContextRef context, jref objref, JRIMethodID methodID, UInt32 argCount, JRIValue args[]) MAC_IMPORT(JMExecMethodInContext);
+    OSStatus JMExecStaticMethodInContext(JMAWTContextRef context, JRIClassID classID, JRIMethodID methodID, UInt32 argCount, JRIValue args[]) MAC_IMPORT(JMExecStaticMethodInContext);
+    jref JMGetSessionObject(JMSessionRef session) MAC_IMPORT(JMGetSessionObject);
+    jref JMGetAwtContextObject(JMAWTContextRef context) MAC_IMPORT(JMGetAwtContextObject);
+    jref JMGetAppletViewerObject(JMAppletViewerRef viewer) MAC_IMPORT(JMGetAppletViewerObject);
+    jref JMGetAppletObject(JMAppletViewerRef viewer) MAC_IMPORT(JMGetAppletObject);
+    jref JMGetJMFrameObject(JMFrameRef frame) MAC_IMPORT(JMGetJMFrameObject);
+    jref JMGetAWTFrameObject(JMFrameRef frame) MAC_IMPORT(JMGetAWTFrameObject);
+    jref JMTextToJavaString(const JMTextRef textRef) MAC_IMPORT(JMTextToJavaString);
+    #ifdef JNI_VERSION_1_1
+    jref JMJNIObjectToJRIRef(JMSessionRef session, JNIEnv *env, jobject jniObject) MAC_IMPORT(JMJNIObjectToJRIRef);
+    jobject JMJRIRefToJNIObject(JMSessionRef session, JNIEnv *env, jref jriRef) MAC_IMPORT(JMJRIRefToJNIObject);
+    #endif
+    #endif

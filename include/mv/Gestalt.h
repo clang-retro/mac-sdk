@@ -66,7 +66,7 @@ enum {
     gestaltTermMgrAttr = 'term',
     gestaltTextEditVersion = 'te  ',
     gestaltTimeMgrVersion = 'tmgr',
-    gestaltToolboxTable = 'tbbt',
+    gestaltToolboxTable = 'tbtt',
     gestaltVersion = 'vers',
     gestaltVMAttr = 'vm  ',
     gestaltMachineIcon = 'micn',
@@ -111,7 +111,7 @@ enum {
 };
 
 enum {
-    gestaltEasyAccessOff = 1 << 0,
+    gestaltEasyAccessOff = 0,
     gestalt68881 = 1,
     gestaltMacKbd = 1,
     gestalt68040MMu = 4,
@@ -149,7 +149,7 @@ enum {
 
 enum {
     gestaltStandardTimeMgr = 1,
-    gestaltVMPresent = 1 << 0,
+    gestaltVMPresent = 0,
 };
 
 enum {
@@ -171,11 +171,11 @@ enum {
 };
 
 enum {
-    gestaltHasFSSpecCalls = 1 << 1,
+    gestaltHasFSSpecCalls = 1,
 };
 
 enum {
-    gestaltStandardFile58 = 1 << 0,
+    gestaltStandardFile58 = 0,
 };
 
 enum {

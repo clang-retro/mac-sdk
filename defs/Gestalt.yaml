@@ -99,7 +99,7 @@
       - name: gestaltTimeMgrVersion
         value: "'tmgr'"
       - name: gestaltToolboxTable
-        value: "'tbbt'"
+        value: "'tbtt'"
       - name: gestaltVersion
         value: "'vers'"
       - name: gestaltVMAttr
@@ -189,7 +189,7 @@
 - enum:
     values:
       - name: gestaltEasyAccessOff
-        value: 1 << 0
+        value: 0
       - name: gestalt68881
         value: 1
       - name: gestaltMacKbd
@@ -260,7 +260,7 @@
       - name: gestaltStandardTimeMgr
         value: 1
       - name: gestaltVMPresent
-        value: 1 << 0
+        value: 0
 
 # ####
 
@@ -302,14 +302,14 @@
 - enum:
     values:
       - name: gestaltHasFSSpecCalls
-        value: 1 << 1
+        value: 1
 
 # ####
 
 - enum:
     values:
       - name: gestaltStandardFile58
-        value: 1 << 0
+        value: 0
 
 # ####
 

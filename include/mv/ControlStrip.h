@@ -3,7 +3,10 @@
 #define __MV_CONTROLSTRIP__
 
 #include "../ConditionalMacros.h"
+#include "DialogMgr.h"
 #include "MacTypes.h"
+#include "MenuMgr.h"
+#include "QuickDraw.h"
 
 #pragma options align=mac68k
 /* The headers' own inline code may call newer calls behind a
@@ -32,6 +35,105 @@ enum { _ControlStripDispatch = 0xAAF2 };
 pascal Boolean SBIsControlStripVisible(void) MAC_IMPORT(SBIsControlStripVisible) M68K_INLINE(0x7000, 0xAAF2);
 
 pascal void SBShowHideControlStrip(Boolean showIt) MAC_IMPORT(SBShowHideControlStrip) M68K_INLINE(0x303C, 0x0101, 0xAAF2);
+
+/* Control strip modules and their utility calls, from Technote OS 06,
+   "Control Strip Modules". The book does not give the 68k selectors
+   of the utility calls, so they are declared for PowerPC only
+   (ControlStripLib). */
+
+enum {
+    sdevInitModule = 0,
+    sdevCloseModule = 1,
+    sdevFeatures = 2,
+    sdevGetDisplayWidth = 3,
+    sdevPeriodicTickle = 4,
+    sdevDrawStatus = 5,
+    sdevMouseClick = 6,
+    sdevSaveSettings = 7,
+    sdevShowBalloonHelp = 8,
+};
+
+enum {
+    sdevWantMouseClicks = 0,
+    sdevDontAutoTrack = 1,
+    sdevHasCustomHelp = 2,
+    sdevKeepModuleLocked = 3,
+};
+
+enum {
+    sdevResizeDisplay = 0,
+    sdevNeedToSave = 1,
+    sdevHelpStateChange = 2,
+    sdevCloseNow = 3,
+};
+
+enum {
+    BarGraphSlopeLeft = -1,
+    BarGraphFlatRight = 0,
+    BarGraphSlopeRight = 1,
+};
+
+typedef pascal long (*ControlStripModuleProcPtr)(long message, long params, Rect *statusRect, GrafPtr statusPort);
+#if TARGET_RT_MAC_CFM
+typedef UniversalProcPtr ControlStripModuleUPP;
+enum { uppControlStripModuleProcInfo = 0x00003FF0 };
+#define NewControlStripModuleUPP(proc) ((ControlStripModuleUPP)NewRoutineDescriptor((ProcPtr)(proc), uppControlStripModuleProcInfo, GetCurrentArchitecture()))
+#define DisposeControlStripModuleUPP(upp) DisposeRoutineDescriptor((UniversalProcPtr)(upp))
+#else
+typedef ControlStripModuleProcPtr ControlStripModuleUPP;
+#define NewControlStripModuleUPP(proc) (proc)
+#define DisposeControlStripModuleUPP(upp) ((void)0)
+#endif
+#define NewControlStripModuleProc(proc) NewControlStripModuleUPP(proc)
+#define DisposeControlStripModuleProc(proc) DisposeControlStripModuleUPP(proc)
+
+#if !TARGET_CPU_68K
+pascal Boolean SBSafeToAccessStartupDisk(void) MAC_IMPORT(SBSafeToAccessStartupDisk);
+#endif
+
+#if !TARGET_CPU_68K
+pascal INTEGER SBOpenModuleResourceFile(OSType fileCreator) MAC_IMPORT(SBOpenModuleResourceFile);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSErr SBLoadPreferences(ConstStr255Param prefsResourceName, Handle *preferences) MAC_IMPORT(SBLoadPreferences);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSErr SBSavePreferences(ConstStr255Param prefsResourceName, Handle preferences) MAC_IMPORT(SBSavePreferences);
+#endif
+
+#if !TARGET_CPU_68K
+pascal void SBGetDetachedIndString(StringPtr theString, Handle stringList, INTEGER whichString) MAC_IMPORT(SBGetDetachedIndString);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSErr SBGetDetachIconSuite(Handle *theIconSuite, INTEGER theResID, unsigned long selector) MAC_IMPORT(SBGetDetachIconSuite);
+#endif
+
+#if !TARGET_CPU_68K
+pascal INTEGER SBTrackPopupMenu(const Rect *moduleRect, MenuHandle theMenu) MAC_IMPORT(SBTrackPopupMenu);
+#endif
+
+#if !TARGET_CPU_68K
+pascal INTEGER SBTrackSlider(const Rect *moduleRect, INTEGER ticksOnSlider, INTEGER initialValue) MAC_IMPORT(SBTrackSlider);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSErr SBShowHelpString(const Rect *moduleRect, StringPtr helpString) MAC_IMPORT(SBShowHelpString);
+#endif
+
+#if !TARGET_CPU_68K
+pascal INTEGER SBGetBarGraphWidth(INTEGER barCount) MAC_IMPORT(SBGetBarGraphWidth);
+#endif
+
+#if !TARGET_CPU_68K
+pascal void SBDrawBarGraph(INTEGER level, INTEGER barCount, INTEGER direction, Point barGraphTopLeft) MAC_IMPORT(SBDrawBarGraph);
+#endif
+
+#if !TARGET_CPU_68K
+pascal void SBModalDialogInContext(ModalFilterUPP filterProc, INTEGER *itemHit) MAC_IMPORT(SBModalDialogInContext);
+#endif
 
 #ifdef __cplusplus
 }

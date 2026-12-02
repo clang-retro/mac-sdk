@@ -95,11 +95,21 @@ JManager 2.0 (`<JManager.h>`) is declared for PowerPC only, from Inside
 Macintosh: Programming With JManager. The calls and the callbacks use
 the C calling convention. These calls are not declared:
 
-- The calls that use JNI or JRI types (`JMExecJNIMethodInContext`,
-  `JMGetSessionObject`, and others). These types come from the Java
-  headers (`<jni.h>`, `<jri.h>`), which are not part of this SDK.
-- The JManager 2.1 and later calls (`JMGetTextLength`,
-  `JMNewAppletPage`, and others). The book does not document them.
+- The calls that the books do not document (`JMDrawFrameInPort`,
+  `JMFrameFocus`, `JMGetTextLengthInBytes`).
+
+The JManager 2.1 calls are declared too, from "JManager 2.1" (1998):
+applet pages (`JMNewAppletPage`, `JMNewAWTContextInPage`, ...), the
+text calls (`JMGetTextLength`, `JMGetTextBytes`, `JMCopyTextRef`, ...),
+`JMGetSessionProperty`, `JMRegisterLibrary`, `JMGetMRJRuntimeVersion`
+and the frame and menu calls. Some calls use JNI or JRI types. These
+types come from the Java headers (`<jni.h>`, `<jri.h>`), which are not
+part of this SDK. Thus the header declares these calls only when the
+program includes `<jni.h>` or `<jri.h>` before `<JManager.h>`.
+
+`JMFrameCallbacks` has the eight fields of JManager 2.1 (32 bytes).
+Universal Interfaces 3.4 adds more fields, which the books do not
+document. Set `fVersion` to `kJMVersion`.
 
 The Telephone Manager (`<Telephones.h>`) is declared for PowerPC only,
 from Inside Macintosh: Telephony (1996). The book does not give the 68k
@@ -466,6 +476,50 @@ values are the same, with these differences from RAVE 1.6:
 - The RAVE 1.6 calls (`QAInit`, `QAExit`, `QAAccessTexture`,
   `QABigMemoryNew`, `QARegisterEngineWithRefCon`, ...) are not in the
   book, so they are not declared.
+
+## Sound components
+
+`<Sound.h>` declares the calls that a sound component and an audio
+component supply, from Inside Macintosh: Sound, chapters 5 and 6:
+
+- The sound component calls (`SoundComponentInitOutputDevice`,
+  `SoundComponentSetOutput`, `SoundComponentAddSource`,
+  `SoundComponentGetInfo`, `SoundComponentPlaySourceBuffer`, ...), the
+  selectors, the information selectors (`siSampleRate`, `siVolume`,
+  ...), the flags, `SoundParamBlock`, `SoundInfoList` and
+  `CompressionInfo`.
+- The audio component calls (`AudioGetVolume`, `AudioSetMute`,
+  `AudioGetInfo`, ...), the selectors, the channel and mute values and
+  `AudioInfo`.
+
+These calls are component calls. On 68k each call is a
+`_ComponentDispatch` trap with the selector and the parameter size. On
+PowerPC the calls are in `SoundLib`.
+
+`CompressionInfoPtr` is now a pointer to `CompressionInfo`, not a
+`Ptr`. `kClassicSubType` is `'clas'`, as in the book. Some names in the
+book are not in Universal Interfaces 3.4, which uses other names for
+them (for example `kSoundHardwareType` is `kSoundOutputDeviceType`).
+The header declares both names. The book does not document
+`AudioGetBass`, `AudioSetBass`, `AudioGetTreble`, `AudioSetTreble`,
+`AudioGetOutputDevice` and `AudioMuteOnEvent`, so they are not
+declared.
+
+## Control Strip
+
+`<ControlStrip.h>` declares `SBIsControlStripVisible` and
+`SBShowHideControlStrip` for both processors (trap 0xAAF2). It also
+declares the module messages (`sdevInitModule`, ...), the feature and
+result bits, the bar graph directions, `ControlStripModuleProcPtr` and
+12 utility calls for modules (`SBLoadPreferences`, `SBTrackSlider`,
+`SBDrawBarGraph`, ...). The source is Technote OS 06, "Control Strip
+Modules". The technote does not give the 68k selectors of the utility
+calls, so they are declared for PowerPC only (`ControlStripLib`). The
+technote spells one call `SBTrackpopupMenu`. The library exports it as
+`SBTrackPopupMenu`, and the header uses that name. The technote does
+not document the font and hot key calls of Control Strip 1.4
+(`SBGetControlStripFontID`, `SBSetShowHideHotKey`, ...), so they are
+not declared.
 
 ## Native drivers
 

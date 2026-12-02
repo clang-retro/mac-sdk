@@ -39,3 +39,179 @@
       type: Boolean
     dispatcher: ControlStripDispatch
     selector: 0x0101
+
+# ####
+
+- verbatim: |
+    /* Control strip modules and their utility calls, from Technote OS 06,
+       "Control Strip Modules". The book does not give the 68k selectors
+       of the utility calls, so they are declared for PowerPC only
+       (ControlStripLib). */
+
+# ####
+
+- enum:
+    values:
+    - {name: sdevInitModule, value: 0}
+    - {name: sdevCloseModule, value: 1}
+    - {name: sdevFeatures, value: 2}
+    - {name: sdevGetDisplayWidth, value: 3}
+    - {name: sdevPeriodicTickle, value: 4}
+    - {name: sdevDrawStatus, value: 5}
+    - {name: sdevMouseClick, value: 6}
+    - {name: sdevSaveSettings, value: 7}
+    - {name: sdevShowBalloonHelp, value: 8}
+
+# ####
+
+- enum:
+    values:
+    - {name: sdevWantMouseClicks, value: 0}
+    - {name: sdevDontAutoTrack, value: 1}
+    - {name: sdevHasCustomHelp, value: 2}
+    - {name: sdevKeepModuleLocked, value: 3}
+
+# ####
+
+- enum:
+    values:
+    - {name: sdevResizeDisplay, value: 0}
+    - {name: sdevNeedToSave, value: 1}
+    - {name: sdevHelpStateChange, value: 2}
+    - {name: sdevCloseNow, value: 3}
+
+# ####
+
+- enum:
+    values:
+    - {name: BarGraphSlopeLeft, value: -1}
+    - {name: BarGraphFlatRight, value: 0}
+    - {name: BarGraphSlopeRight, value: 1}
+
+# ####
+
+- funptr:
+    name: ControlStripModuleProcPtr
+    return: int32_t
+    args:
+    - {name: message, type: int32_t}
+    - {name: params, type: int32_t}
+    - {name: statusRect, type: Rect*}
+    - {name: statusPort, type: GrafPtr}
+
+# ####
+
+- function: {name: SBSafeToAccessStartupDisk, return: Boolean, m68k: none}
+
+# ####
+
+- function:
+    name: SBOpenModuleResourceFile
+    return: INTEGER
+    args:
+    - {name: fileCreator, type: OSType}
+    m68k: none
+
+# ####
+
+- function:
+    name: SBLoadPreferences
+    return: OSErr
+    args:
+    - {name: prefsResourceName, type: ConstStr255Param}
+    - {name: preferences, type: Handle*}
+    m68k: none
+
+# ####
+
+- function:
+    name: SBSavePreferences
+    return: OSErr
+    args:
+    - {name: prefsResourceName, type: ConstStr255Param}
+    - {name: preferences, type: Handle}
+    m68k: none
+
+# ####
+
+- function:
+    name: SBGetDetachedIndString
+    return: void
+    args:
+    - {name: theString, type: StringPtr}
+    - {name: stringList, type: Handle}
+    - {name: whichString, type: INTEGER}
+    m68k: none
+
+# ####
+
+- function:
+    name: SBGetDetachIconSuite
+    return: OSErr
+    args:
+    - {name: theIconSuite, type: Handle*}
+    - {name: theResID, type: INTEGER}
+    - {name: selector, type: uint32_t}
+    m68k: none
+
+# ####
+
+- function:
+    name: SBTrackPopupMenu
+    return: INTEGER
+    args:
+    - {name: moduleRect, type: const Rect*}
+    - {name: theMenu, type: MenuHandle}
+    m68k: none
+
+# ####
+
+- function:
+    name: SBTrackSlider
+    return: INTEGER
+    args:
+    - {name: moduleRect, type: const Rect*}
+    - {name: ticksOnSlider, type: INTEGER}
+    - {name: initialValue, type: INTEGER}
+    m68k: none
+
+# ####
+
+- function:
+    name: SBShowHelpString
+    return: OSErr
+    args:
+    - {name: moduleRect, type: const Rect*}
+    - {name: helpString, type: StringPtr}
+    m68k: none
+
+# ####
+
+- function:
+    name: SBGetBarGraphWidth
+    return: INTEGER
+    args:
+    - {name: barCount, type: INTEGER}
+    m68k: none
+
+# ####
+
+- function:
+    name: SBDrawBarGraph
+    return: void
+    args:
+    - {name: level, type: INTEGER}
+    - {name: barCount, type: INTEGER}
+    - {name: direction, type: INTEGER}
+    - {name: barGraphTopLeft, type: Point}
+    m68k: none
+
+# ####
+
+- function:
+    name: SBModalDialogInContext
+    return: void
+    args:
+    - {name: filterProc, type: ModalFilterUPP}
+    - {name: itemHit, type: INTEGER*}
+    m68k: none

@@ -452,9 +452,25 @@
 
 # ####
 
-- typedef:
-    name: CompressionInfoPtr
-    type: Ptr
+- struct:
+    name: CompressionInfo
+    members:
+    - {name: recordSize, type: int32_t}
+    - {name: format, type: OSType}
+    - {name: compressionID, type: INTEGER}
+    - {name: samplesPerPacket, type: INTEGER}
+    - {name: bytesPerPacket, type: INTEGER}
+    - {name: bytesPerFrame, type: INTEGER}
+    - {name: bytesPerSample, type: INTEGER}
+    - {name: futureUse1, type: INTEGER}
+
+# ####
+
+- typedef: {name: CompressionInfoPtr, type: struct CompressionInfo*}
+
+# ####
+
+- typedef: {name: CompressionInfoHandle, type: struct CompressionInfo**}
 
 # ####
 
@@ -1402,7 +1418,7 @@
     - name: kSoundOutputDeviceType
       value: '''sdev'''
     - name: kClassicSubType
-      value: '''clsc'''
+      value: '''clas'''
     - name: kASCSubType
       value: '''asc '''
     - name: kDSPSubType
@@ -1717,3 +1733,431 @@
     name: SoundSource
     type: struct privateSoundSource*
     comment: 'A source of a sound component (Sound Manager 3.0; Inside Macintosh: Sound, Summary of Sound Components).'
+
+# ####
+
+- verbatim: |
+    /* Sound components and audio components (Inside Macintosh: Sound,
+       chapters 5 and 6). */
+
+# ####
+
+- enum:
+    values:
+    - {name: kSoundHardwareType, value: '''sdev'''}
+    - {name: kMace3SubType, value: '''MAC3'''}
+    - {name: kMace6SubType, value: '''MAC6'''}
+    - {name: kCDXA4SubType, value: '''CDX4'''}
+    - {name: kCDXA2SubType, value: '''CDX2'''}
+    - {name: kSoundComponentCodeType, value: '''sift'''}
+
+# ####
+
+- enum:
+    values:
+    - {name: kDelegatedSoundComponentSelectors, value: 256}
+
+# ####
+
+- enum:
+    values:
+    - {name: kSoundComponentInitOutputDeviceSelect, value: 1}
+    - {name: kSoundComponentSetSourceSelect, value: 2}
+    - {name: kSoundComponentGetSourceSelect, value: 3}
+    - {name: kSoundComponentGetSourceDataSelect, value: 4}
+    - {name: kSoundComponentSetOutputSelect, value: 5}
+    - {name: kSoundComponentAddSourceSelect, value: 257}
+    - {name: kSoundComponentRemoveSourceSelect, value: 258}
+    - {name: kSoundComponentGetInfoSelect, value: 259}
+    - {name: kSoundComponentSetInfoSelect, value: 260}
+    - {name: kSoundComponentStartSourceSelect, value: 261}
+    - {name: kSoundComponentStopSourceSelect, value: 262}
+    - {name: kSoundComponentPauseSourceSelect, value: 263}
+    - {name: kSoundComponentPlaySourceBufferSelect, value: 264}
+
+# ####
+
+- enum:
+    values:
+    - {name: siChannelAvailable, value: '''chav'''}
+    - {name: siCompressionAvailable, value: '''cmav'''}
+    - {name: siCompressionFactor, value: '''cmfa'''}
+    - {name: siCompressionType, value: '''comp'''}
+    - {name: siHardwareMute, value: '''hmut'''}
+    - {name: siHardwareVolume, value: '''hvol'''}
+    - {name: siHardwareVolumeSteps, value: '''hstp'''}
+    - {name: siHeadphoneMute, value: '''pmut'''}
+    - {name: siHeadphoneVolume, value: '''pvol'''}
+    - {name: siHeadphoneVolumeSteps, value: '''hdst'''}
+    - {name: siNumberChannels, value: '''chan'''}
+    - {name: siQuality, value: '''qual'''}
+    - {name: siRateMultiplier, value: '''rmul'''}
+    - {name: siSampleRate, value: '''srat'''}
+    - {name: siSampleRateAvailable, value: '''srav'''}
+    - {name: siSampleSize, value: '''ssiz'''}
+    - {name: siSampleSizeAvailable, value: '''ssav'''}
+    - {name: siSpeakerMute, value: '''smut'''}
+    - {name: siSpeakerVolume, value: '''svol'''}
+    - {name: siVolume, value: '''volu'''}
+
+# ####
+
+- enum:
+    values:
+    - {name: kOffsetBinary, value: '''raw '''}
+    - {name: kTwosComplement, value: '''twos'''}
+    - {name: kMACE3Compression, value: '''MAC3'''}
+    - {name: kMACE6Compression, value: '''MAC6'''}
+
+# ####
+
+- enum:
+    values:
+    - {name: k8BitRawIn, value: 1}
+    - {name: k8BitTwosIn, value: 2}
+    - {name: k16BitIn, value: 4}
+    - {name: kStereoIn, value: 8}
+    - {name: k8BitRawOut, value: 256}
+    - {name: k8BitTwosOut, value: 512}
+    - {name: k16BitOut, value: 1024}
+    - {name: kStereoOut, value: 2048}
+    - {name: kReverse, value: 65536}
+    - {name: kRateConvert, value: 131072}
+    - {name: kCreateSoundSource, value: 262144}
+    - {name: kHighQuality, value: 4194304}
+    - {name: kRealTime, value: 8388608}
+
+# ####
+
+- enum:
+    values:
+    - {name: kSourcePaused, value: 1}
+    - {name: kPassThrough, value: 65536}
+    - {name: kNoSoundComponentChain, value: 131072}
+
+# ####
+
+- enum:
+    values:
+    - {name: kNoMixing, value: 1}
+    - {name: kNoSampleRateConversion, value: 2}
+    - {name: kNoSampleSizeConversion, value: 4}
+    - {name: kNoSampleFormatConversion, value: 8}
+    - {name: kNoChannelConversion, value: 16}
+    - {name: kNoDecompression, value: 32}
+    - {name: kNoVolumeConversion, value: 64}
+    - {name: kNoRealtimeProcessing, value: 128}
+
+# ####
+
+- enum:
+    values:
+    - {name: kBestQuality, value: 1}
+
+# ####
+
+- enum:
+    values:
+    - {name: kSilenceByte, value: 128}
+
+# ####
+
+- typedef: {name: SoundParamBlockPtr, type: struct SoundParamBlock*}
+
+# ####
+
+- funptr:
+    name: SoundParamProcPtr
+    return: Boolean
+    args:
+    - {name: pb, type: SoundParamBlockPtr*}
+
+# ####
+
+- struct:
+    name: SoundParamBlock
+    members:
+    - {name: recordSize, type: int32_t}
+    - {name: desc, type: SoundComponentData}
+    - {name: rateMultiplier, type: UnsignedFixed}
+    - {name: leftVolume, type: INTEGER}
+    - {name: rightVolume, type: INTEGER}
+    - {name: quality, type: int32_t}
+    - {name: filter, type: ComponentInstance}
+    - {name: moreRtn, type: SoundParamProcPtr}
+    - {name: completionRtn, type: SoundParamProcPtr}
+    - {name: refCon, type: int32_t}
+    - {name: result, type: INTEGER}
+
+# ####
+
+- struct:
+    name: SoundInfoList
+    members:
+    - {name: count, type: INTEGER}
+    - {name: infoHandle, type: Handle}
+
+# ####
+
+- typedef: {name: SoundInfoListPtr, type: struct SoundInfoList*}
+
+# ####
+
+- function:
+    name: SoundComponentInitOutputDevice
+    return: ComponentResult
+    args:
+    - {name: ti, type: ComponentInstance}
+    - {name: actions, type: int32_t}
+    m68k-inline: [0x2F3C, 0x4, 0x1, 0x7000, 0xA82A]
+
+# ####
+
+- function:
+    name: SoundComponentSetSource
+    return: ComponentResult
+    args:
+    - {name: ti, type: ComponentInstance}
+    - {name: sourceID, type: SoundSource}
+    - {name: source, type: ComponentInstance}
+    m68k-inline: [0x2F3C, 0x8, 0x2, 0x7000, 0xA82A]
+
+# ####
+
+- function:
+    name: SoundComponentGetSource
+    return: ComponentResult
+    args:
+    - {name: ti, type: ComponentInstance}
+    - {name: sourceID, type: SoundSource}
+    - {name: source, type: ComponentInstance*}
+    m68k-inline: [0x2F3C, 0x8, 0x3, 0x7000, 0xA82A]
+
+# ####
+
+- function:
+    name: SoundComponentGetSourceData
+    return: ComponentResult
+    args:
+    - {name: ti, type: ComponentInstance}
+    - {name: sourceData, type: SoundComponentDataPtr*}
+    m68k-inline: [0x2F3C, 0x4, 0x4, 0x7000, 0xA82A]
+
+# ####
+
+- function:
+    name: SoundComponentSetOutput
+    return: ComponentResult
+    args:
+    - {name: ti, type: ComponentInstance}
+    - {name: requested, type: SoundComponentDataPtr}
+    - {name: actual, type: SoundComponentDataPtr*}
+    m68k-inline: [0x2F3C, 0x8, 0x5, 0x7000, 0xA82A]
+
+# ####
+
+- function:
+    name: SoundComponentAddSource
+    return: ComponentResult
+    args:
+    - {name: ti, type: ComponentInstance}
+    - {name: sourceID, type: SoundSource*}
+    m68k-inline: [0x2F3C, 0x4, 0x101, 0x7000, 0xA82A]
+
+# ####
+
+- function:
+    name: SoundComponentRemoveSource
+    return: ComponentResult
+    args:
+    - {name: ti, type: ComponentInstance}
+    - {name: sourceID, type: SoundSource}
+    m68k-inline: [0x2F3C, 0x4, 0x102, 0x7000, 0xA82A]
+
+# ####
+
+- function:
+    name: SoundComponentGetInfo
+    return: ComponentResult
+    args:
+    - {name: ti, type: ComponentInstance}
+    - {name: sourceID, type: SoundSource}
+    - {name: selector, type: OSType}
+    - {name: infoPtr, type: void*}
+    m68k-inline: [0x2F3C, 0xc, 0x103, 0x7000, 0xA82A]
+
+# ####
+
+- function:
+    name: SoundComponentSetInfo
+    return: ComponentResult
+    args:
+    - {name: ti, type: ComponentInstance}
+    - {name: sourceID, type: SoundSource}
+    - {name: selector, type: OSType}
+    - {name: infoPtr, type: void*}
+    m68k-inline: [0x2F3C, 0xc, 0x104, 0x7000, 0xA82A]
+
+# ####
+
+- function:
+    name: SoundComponentStartSource
+    return: ComponentResult
+    args:
+    - {name: ti, type: ComponentInstance}
+    - {name: count, type: INTEGER}
+    - {name: sources, type: SoundSource*}
+    m68k-inline: [0x2F3C, 0x6, 0x105, 0x7000, 0xA82A]
+
+# ####
+
+- function:
+    name: SoundComponentStopSource
+    return: ComponentResult
+    args:
+    - {name: ti, type: ComponentInstance}
+    - {name: count, type: INTEGER}
+    - {name: sources, type: SoundSource*}
+    m68k-inline: [0x2F3C, 0x6, 0x106, 0x7000, 0xA82A]
+
+# ####
+
+- function:
+    name: SoundComponentPauseSource
+    return: ComponentResult
+    args:
+    - {name: ti, type: ComponentInstance}
+    - {name: count, type: INTEGER}
+    - {name: sources, type: SoundSource*}
+    m68k-inline: [0x2F3C, 0x6, 0x107, 0x7000, 0xA82A]
+
+# ####
+
+- function:
+    name: SoundComponentPlaySourceBuffer
+    return: ComponentResult
+    args:
+    - {name: ti, type: ComponentInstance}
+    - {name: sourceID, type: SoundSource}
+    - {name: pb, type: SoundParamBlockPtr}
+    - {name: actions, type: int32_t}
+    m68k-inline: [0x2F3C, 0xc, 0x108, 0x7000, 0xA82A]
+
+# ####
+
+- enum:
+    values:
+    - {name: kAudioComponentType, value: '''adio'''}
+    - {name: kAwacsPhoneSubType, value: '''hphn'''}
+    - {name: kAudioVisionSpeakerSubType, value: '''telc'''}
+    - {name: kAudioVisionHeadphoneSubType, value: '''telh'''}
+    - {name: kAudioCodeType, value: '''adio'''}
+
+# ####
+
+- enum:
+    values:
+    - {name: kAudioGetVolumeSelect, value: 0}
+    - {name: kAudioSetVolumeSelect, value: 1}
+    - {name: kAudioGetMuteSelect, value: 2}
+    - {name: kAudioSetMuteSelect, value: 3}
+    - {name: kAudioSetToDefaultsSelect, value: 4}
+    - {name: kAudioGetInfoSelect, value: 5}
+
+# ####
+
+- enum:
+    values:
+    - {name: audioAllChannels, value: 0}
+    - {name: audioLeftChannel, value: 1}
+    - {name: audioRightChannel, value: 2}
+    - {name: audioUnmuted, value: 0}
+    - {name: audioMuted, value: 1}
+    - {name: audioDoesMono, value: 1}
+    - {name: audioDoesStereo, value: 2}
+    - {name: audioDoesIndependentChannels, value: 4}
+
+# ####
+
+- typedef: {name: ShortFixed, type: INTEGER}
+
+# ####
+
+- struct:
+    name: AudioInfo
+    members:
+    - {name: capabilitiesFlags, type: int32_t}
+    - {name: reserved, type: int32_t}
+    - {name: numVolumeSteps, type: uint16_t}
+
+# ####
+
+- typedef: {name: AudioInfoPtr, type: struct AudioInfo*}
+
+# ####
+
+- function:
+    name: AudioGetVolume
+    return: ComponentResult
+    args:
+    - {name: ac, type: ComponentInstance}
+    - {name: whichChannel, type: INTEGER}
+    - {name: volume, type: ShortFixed*}
+    m68k-inline: [0x2F3C, 0x6, 0x0, 0x7000, 0xA82A]
+
+# ####
+
+- function:
+    name: AudioSetVolume
+    return: ComponentResult
+    args:
+    - {name: ac, type: ComponentInstance}
+    - {name: whichChannel, type: INTEGER}
+    - {name: volume, type: ShortFixed}
+    m68k-inline: [0x2F3C, 0x4, 0x1, 0x7000, 0xA82A]
+
+# ####
+
+- function:
+    name: AudioGetMute
+    return: ComponentResult
+    args:
+    - {name: ac, type: ComponentInstance}
+    - {name: whichChannel, type: INTEGER}
+    - {name: mute, type: INTEGER*}
+    m68k-inline: [0x2F3C, 0x6, 0x2, 0x7000, 0xA82A]
+
+# ####
+
+- function:
+    name: AudioSetMute
+    return: ComponentResult
+    args:
+    - {name: ac, type: ComponentInstance}
+    - {name: whichChannel, type: INTEGER}
+    - {name: mute, type: INTEGER}
+    m68k-inline: [0x2F3C, 0x4, 0x3, 0x7000, 0xA82A]
+
+# ####
+
+- function:
+    name: AudioSetToDefaults
+    return: ComponentResult
+    args:
+    - {name: ac, type: ComponentInstance}
+    m68k-inline: [0x2F3C, 0x0, 0x4, 0x7000, 0xA82A]
+
+# ####
+
+- function:
+    name: AudioGetInfo
+    return: ComponentResult
+    args:
+    - {name: ac, type: ComponentInstance}
+    - {name: info, type: AudioInfoPtr}
+    m68k-inline: [0x2F3C, 0x4, 0x5, 0x7000, 0xA82A]
+
+# ####
+
+- verbatim: |
+    #define kSilenceLong 0x80808080UL

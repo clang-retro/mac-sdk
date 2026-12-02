@@ -257,7 +257,21 @@ typedef void *SPBPtr;
 
 typedef unsigned long UnsignedFixed;
 
-typedef Ptr CompressionInfoPtr;
+typedef struct CompressionInfo CompressionInfo;
+struct CompressionInfo {
+    long recordSize;
+    OSType format;
+    INTEGER compressionID;
+    INTEGER samplesPerPacket;
+    INTEGER bytesPerPacket;
+    INTEGER bytesPerFrame;
+    INTEGER bytesPerSample;
+    INTEGER futureUse1;
+};
+
+typedef struct CompressionInfo *CompressionInfoPtr;
+
+typedef struct CompressionInfo **CompressionInfoHandle;
 
 enum { _SoundDispatch = 0xA800 };
 
@@ -425,7 +439,7 @@ enum {
     kMixer8SubType = 'mixb',
     kMixer16SubType = 'mixw',
     kSoundOutputDeviceType = 'sdev',
-    kClassicSubType = 'clsc',
+    kClassicSubType = 'clas',
     kASCSubType = 'asc ',
     kDSPSubType = 'dsp ',
     kAwacsSubType = 'awac',
@@ -481,6 +495,227 @@ MAC_SINCE(0x0608, "6.0.8") pascal OSErr CloseMixerSoundComponent(ComponentInstan
 
 // A source of a sound component (Sound Manager 3.0; Inside Macintosh: Sound, Summary of Sound Components).
 typedef struct privateSoundSource *SoundSource;
+
+/* Sound components and audio components (Inside Macintosh: Sound,
+   chapters 5 and 6). */
+
+enum {
+    kSoundHardwareType = 'sdev',
+    kMace3SubType = 'MAC3',
+    kMace6SubType = 'MAC6',
+    kCDXA4SubType = 'CDX4',
+    kCDXA2SubType = 'CDX2',
+    kSoundComponentCodeType = 'sift',
+};
+
+enum {
+    kDelegatedSoundComponentSelectors = 256,
+};
+
+enum {
+    kSoundComponentInitOutputDeviceSelect = 1,
+    kSoundComponentSetSourceSelect = 2,
+    kSoundComponentGetSourceSelect = 3,
+    kSoundComponentGetSourceDataSelect = 4,
+    kSoundComponentSetOutputSelect = 5,
+    kSoundComponentAddSourceSelect = 257,
+    kSoundComponentRemoveSourceSelect = 258,
+    kSoundComponentGetInfoSelect = 259,
+    kSoundComponentSetInfoSelect = 260,
+    kSoundComponentStartSourceSelect = 261,
+    kSoundComponentStopSourceSelect = 262,
+    kSoundComponentPauseSourceSelect = 263,
+    kSoundComponentPlaySourceBufferSelect = 264,
+};
+
+enum {
+    siChannelAvailable = 'chav',
+    siCompressionAvailable = 'cmav',
+    siCompressionFactor = 'cmfa',
+    siCompressionType = 'comp',
+    siHardwareMute = 'hmut',
+    siHardwareVolume = 'hvol',
+    siHardwareVolumeSteps = 'hstp',
+    siHeadphoneMute = 'pmut',
+    siHeadphoneVolume = 'pvol',
+    siHeadphoneVolumeSteps = 'hdst',
+    siNumberChannels = 'chan',
+    siQuality = 'qual',
+    siRateMultiplier = 'rmul',
+    siSampleRate = 'srat',
+    siSampleRateAvailable = 'srav',
+    siSampleSize = 'ssiz',
+    siSampleSizeAvailable = 'ssav',
+    siSpeakerMute = 'smut',
+    siSpeakerVolume = 'svol',
+    siVolume = 'volu',
+};
+
+enum {
+    kOffsetBinary = 'raw ',
+    kTwosComplement = 'twos',
+    kMACE3Compression = 'MAC3',
+    kMACE6Compression = 'MAC6',
+};
+
+enum {
+    k8BitRawIn = 1,
+    k8BitTwosIn = 2,
+    k16BitIn = 4,
+    kStereoIn = 8,
+    k8BitRawOut = 256,
+    k8BitTwosOut = 512,
+    k16BitOut = 1024,
+    kStereoOut = 2048,
+    kReverse = 65536,
+    kRateConvert = 131072,
+    kCreateSoundSource = 262144,
+    kHighQuality = 4194304,
+    kRealTime = 8388608,
+};
+
+enum {
+    kSourcePaused = 1,
+    kPassThrough = 65536,
+    kNoSoundComponentChain = 131072,
+};
+
+enum {
+    kNoMixing = 1,
+    kNoSampleRateConversion = 2,
+    kNoSampleSizeConversion = 4,
+    kNoSampleFormatConversion = 8,
+    kNoChannelConversion = 16,
+    kNoDecompression = 32,
+    kNoVolumeConversion = 64,
+    kNoRealtimeProcessing = 128,
+};
+
+enum {
+    kBestQuality = 1,
+};
+
+enum {
+    kSilenceByte = 128,
+};
+
+typedef struct SoundParamBlock *SoundParamBlockPtr;
+
+typedef pascal Boolean (*SoundParamProcPtr)(SoundParamBlockPtr *pb);
+#if TARGET_RT_MAC_CFM
+typedef UniversalProcPtr SoundParamUPP;
+enum { uppSoundParamProcInfo = 0x000000D0 };
+#define NewSoundParamUPP(proc) ((SoundParamUPP)NewRoutineDescriptor((ProcPtr)(proc), uppSoundParamProcInfo, GetCurrentArchitecture()))
+#define DisposeSoundParamUPP(upp) DisposeRoutineDescriptor((UniversalProcPtr)(upp))
+#else
+typedef SoundParamProcPtr SoundParamUPP;
+#define NewSoundParamUPP(proc) (proc)
+#define DisposeSoundParamUPP(upp) ((void)0)
+#endif
+#define NewSoundParamProc(proc) NewSoundParamUPP(proc)
+#define DisposeSoundParamProc(proc) DisposeSoundParamUPP(proc)
+
+typedef struct SoundParamBlock SoundParamBlock;
+struct SoundParamBlock {
+    long recordSize;
+    SoundComponentData desc;
+    UnsignedFixed rateMultiplier;
+    INTEGER leftVolume;
+    INTEGER rightVolume;
+    long quality;
+    ComponentInstance filter;
+    SoundParamProcPtr moreRtn;
+    SoundParamProcPtr completionRtn;
+    long refCon;
+    INTEGER result;
+};
+
+typedef struct SoundInfoList SoundInfoList;
+struct SoundInfoList {
+    INTEGER count;
+    Handle infoHandle;
+};
+
+typedef struct SoundInfoList *SoundInfoListPtr;
+
+pascal ComponentResult SoundComponentInitOutputDevice(ComponentInstance ti, long actions) MAC_IMPORT(SoundComponentInitOutputDevice) M68K_INLINE(0x2F3C, 0x0004, 0x0001, 0x7000, 0xA82A);
+
+pascal ComponentResult SoundComponentSetSource(ComponentInstance ti, SoundSource sourceID, ComponentInstance source) MAC_IMPORT(SoundComponentSetSource) M68K_INLINE(0x2F3C, 0x0008, 0x0002, 0x7000, 0xA82A);
+
+pascal ComponentResult SoundComponentGetSource(ComponentInstance ti, SoundSource sourceID, ComponentInstance *source) MAC_IMPORT(SoundComponentGetSource) M68K_INLINE(0x2F3C, 0x0008, 0x0003, 0x7000, 0xA82A);
+
+pascal ComponentResult SoundComponentGetSourceData(ComponentInstance ti, SoundComponentDataPtr *sourceData) MAC_IMPORT(SoundComponentGetSourceData) M68K_INLINE(0x2F3C, 0x0004, 0x0004, 0x7000, 0xA82A);
+
+pascal ComponentResult SoundComponentSetOutput(ComponentInstance ti, SoundComponentDataPtr requested, SoundComponentDataPtr *actual) MAC_IMPORT(SoundComponentSetOutput) M68K_INLINE(0x2F3C, 0x0008, 0x0005, 0x7000, 0xA82A);
+
+pascal ComponentResult SoundComponentAddSource(ComponentInstance ti, SoundSource *sourceID) MAC_IMPORT(SoundComponentAddSource) M68K_INLINE(0x2F3C, 0x0004, 0x0101, 0x7000, 0xA82A);
+
+pascal ComponentResult SoundComponentRemoveSource(ComponentInstance ti, SoundSource sourceID) MAC_IMPORT(SoundComponentRemoveSource) M68K_INLINE(0x2F3C, 0x0004, 0x0102, 0x7000, 0xA82A);
+
+pascal ComponentResult SoundComponentGetInfo(ComponentInstance ti, SoundSource sourceID, OSType selector, void *infoPtr) MAC_IMPORT(SoundComponentGetInfo) M68K_INLINE(0x2F3C, 0x000C, 0x0103, 0x7000, 0xA82A);
+
+pascal ComponentResult SoundComponentSetInfo(ComponentInstance ti, SoundSource sourceID, OSType selector, void *infoPtr) MAC_IMPORT(SoundComponentSetInfo) M68K_INLINE(0x2F3C, 0x000C, 0x0104, 0x7000, 0xA82A);
+
+pascal ComponentResult SoundComponentStartSource(ComponentInstance ti, INTEGER count, SoundSource *sources) MAC_IMPORT(SoundComponentStartSource) M68K_INLINE(0x2F3C, 0x0006, 0x0105, 0x7000, 0xA82A);
+
+pascal ComponentResult SoundComponentStopSource(ComponentInstance ti, INTEGER count, SoundSource *sources) MAC_IMPORT(SoundComponentStopSource) M68K_INLINE(0x2F3C, 0x0006, 0x0106, 0x7000, 0xA82A);
+
+pascal ComponentResult SoundComponentPauseSource(ComponentInstance ti, INTEGER count, SoundSource *sources) MAC_IMPORT(SoundComponentPauseSource) M68K_INLINE(0x2F3C, 0x0006, 0x0107, 0x7000, 0xA82A);
+
+pascal ComponentResult SoundComponentPlaySourceBuffer(ComponentInstance ti, SoundSource sourceID, SoundParamBlockPtr pb, long actions) MAC_IMPORT(SoundComponentPlaySourceBuffer) M68K_INLINE(0x2F3C, 0x000C, 0x0108, 0x7000, 0xA82A);
+
+enum {
+    kAudioComponentType = 'adio',
+    kAwacsPhoneSubType = 'hphn',
+    kAudioVisionSpeakerSubType = 'telc',
+    kAudioVisionHeadphoneSubType = 'telh',
+    kAudioCodeType = 'adio',
+};
+
+enum {
+    kAudioGetVolumeSelect = 0,
+    kAudioSetVolumeSelect = 1,
+    kAudioGetMuteSelect = 2,
+    kAudioSetMuteSelect = 3,
+    kAudioSetToDefaultsSelect = 4,
+    kAudioGetInfoSelect = 5,
+};
+
+enum {
+    audioAllChannels = 0,
+    audioLeftChannel = 1,
+    audioRightChannel = 2,
+    audioUnmuted = 0,
+    audioMuted = 1,
+    audioDoesMono = 1,
+    audioDoesStereo = 2,
+    audioDoesIndependentChannels = 4,
+};
+
+typedef INTEGER ShortFixed;
+
+typedef struct AudioInfo AudioInfo;
+struct AudioInfo {
+    long capabilitiesFlags;
+    long reserved;
+    uint16_t numVolumeSteps;
+};
+
+typedef struct AudioInfo *AudioInfoPtr;
+
+pascal ComponentResult AudioGetVolume(ComponentInstance ac, INTEGER whichChannel, ShortFixed *volume) MAC_IMPORT(AudioGetVolume) M68K_INLINE(0x2F3C, 0x0006, 0x0000, 0x7000, 0xA82A);
+
+pascal ComponentResult AudioSetVolume(ComponentInstance ac, INTEGER whichChannel, ShortFixed volume) MAC_IMPORT(AudioSetVolume) M68K_INLINE(0x2F3C, 0x0004, 0x0001, 0x7000, 0xA82A);
+
+pascal ComponentResult AudioGetMute(ComponentInstance ac, INTEGER whichChannel, INTEGER *mute) MAC_IMPORT(AudioGetMute) M68K_INLINE(0x2F3C, 0x0006, 0x0002, 0x7000, 0xA82A);
+
+pascal ComponentResult AudioSetMute(ComponentInstance ac, INTEGER whichChannel, INTEGER mute) MAC_IMPORT(AudioSetMute) M68K_INLINE(0x2F3C, 0x0004, 0x0003, 0x7000, 0xA82A);
+
+pascal ComponentResult AudioSetToDefaults(ComponentInstance ac) MAC_IMPORT(AudioSetToDefaults) M68K_INLINE(0x2F3C, 0x0000, 0x0004, 0x7000, 0xA82A);
+
+pascal ComponentResult AudioGetInfo(ComponentInstance ac, AudioInfoPtr info) MAC_IMPORT(AudioGetInfo) M68K_INLINE(0x2F3C, 0x0004, 0x0005, 0x7000, 0xA82A);
+
+#define kSilenceLong 0x80808080UL
 
 #ifdef __cplusplus
 }
