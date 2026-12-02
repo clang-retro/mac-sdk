@@ -523,7 +523,7 @@
 
 # ####
 
-- typedef: {name: gxGraphicsClient, type: struct gxPrivateGraphicsClientRecord*}
+- typedef: {name: gxGraphicsClient, type: struct OpaquegxGraphicsClient*}
 
 # ####
 
@@ -1265,7 +1265,7 @@
 
 # ####
 
-- typedef: {name: gxShape, type: struct gxPrivateShapeRecord*}
+- typedef: {name: gxShape, type: struct OpaquegxShape*}
 
 # ####
 
@@ -1410,7 +1410,7 @@
 
 # ####
 
-- typedef: {name: gxStyle, type: struct gxPrivateStyleRecord*}
+- typedef: {name: gxStyle, type: struct OpaquegxStyle*}
 
 # ####
 
@@ -1529,7 +1529,7 @@
 
 # ####
 
-- typedef: {name: gxColorSet, type: struct gxPrivateColorSetRecord*}
+- typedef: {name: gxColorSet, type: struct OpaquegxColorSet*}
 
 # ####
 
@@ -1542,7 +1542,7 @@
 
 # ####
 
-- typedef: {name: gxColorProfile, type: struct gxPrivateProfileRecord*}
+- typedef: {name: gxColorProfile, type: struct OpaquegxColorProfile*}
 
 # ####
 
@@ -1648,7 +1648,7 @@
 
 # ####
 
-- typedef: {name: gxInk, type: struct gxPrivateInkRecord*}
+- typedef: {name: gxInk, type: struct OpaquegxInk*}
 
 # ####
 
@@ -1746,7 +1746,7 @@
 
 # ####
 
-- typedef: {name: gxTransform, type: struct gxPrivateTransformRecord*}
+- typedef: {name: gxTransform, type: struct OpaquegxTransform*}
 
 # ####
 
@@ -1772,7 +1772,7 @@
 
 # ####
 
-- typedef: {name: gxViewPort, type: struct gxPrivateViewPortRecord*}
+- typedef: {name: gxViewPort, type: struct OpaquegxViewPort*}
 
 # ####
 
@@ -1835,7 +1835,7 @@
 
 # ####
 
-- typedef: {name: gxViewDevice, type: struct gxPrivateViewDeviceRecord*}
+- typedef: {name: gxViewDevice, type: struct OpaquegxViewDevice*}
 
 # ####
 
@@ -1851,7 +1851,7 @@
 
 # ####
 
-- typedef: {name: gxViewGroup, type: struct gxPrivateViewGroupRecord*}
+- typedef: {name: gxViewGroup, type: struct OpaquegxViewGroup*}
 
 # ####
 
@@ -2173,7 +2173,7 @@
 
 # ####
 
-- typedef: {name: gxFont, type: struct gxPrivateFontRecord*}
+- typedef: {name: gxFont, type: struct OpaquegxFont*}
 
 # ####
 
@@ -2665,7 +2665,7 @@
 
 # ####
 
-- typedef: {name: gxTag, type: struct gxPrivateTagRecord*}
+- typedef: {name: gxTag, type: struct OpaquegxTag*}
 
 # ####
 

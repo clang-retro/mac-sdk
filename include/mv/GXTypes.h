@@ -508,7 +508,7 @@ enum {
 
 typedef long gxTranslationStatistic;
 
-typedef struct gxPrivateGraphicsClientRecord *gxGraphicsClient;
+typedef struct OpaquegxGraphicsClient *gxGraphicsClient;
 
 enum {
     gxStaticHeapClient = 1,
@@ -1069,7 +1069,7 @@ enum {
     gxOmitOverrideTransformShift = 0,
 };
 
-typedef struct gxPrivateShapeRecord *gxShape;
+typedef struct OpaquegxShape *gxShape;
 
 enum {
     gxEmptyType = 1,
@@ -1173,7 +1173,7 @@ enum {
     gxCloseSpool = 5,
 };
 
-typedef struct gxPrivateStyleRecord *gxStyle;
+typedef struct OpaquegxStyle *gxStyle;
 
 typedef struct gxCMYKColor gxCMYKColor;
 struct gxCMYKColor {
@@ -1255,7 +1255,7 @@ struct gxGrayAColor {
 
 typedef long gxColorIndex;
 
-typedef struct gxPrivateColorSetRecord *gxColorSet;
+typedef struct OpaquegxColorSet *gxColorSet;
 
 typedef struct gxIndexedColor gxIndexedColor;
 struct gxIndexedColor {
@@ -1263,7 +1263,7 @@ struct gxIndexedColor {
     gxColorSet set;
 };
 
-typedef struct gxPrivateProfileRecord *gxColorProfile;
+typedef struct OpaquegxColorProfile *gxColorProfile;
 
 typedef long gxColorSpace;
 
@@ -1354,7 +1354,7 @@ union gxSetColor {
     gxColorValue component[4];
 };
 
-typedef struct gxPrivateInkRecord *gxInk;
+typedef struct OpaquegxInk *gxInk;
 
 enum {
     gxPortAlignDitherInk = 1,
@@ -1428,7 +1428,7 @@ enum {
     gxReverseComponent = 2,
 };
 
-typedef struct gxPrivateTransformRecord *gxTransform;
+typedef struct OpaquegxTransform *gxTransform;
 
 enum {
     gxNoPart = 0,
@@ -1450,7 +1450,7 @@ enum {
     gxAnyPart = 2047,
 };
 
-typedef struct gxPrivateViewPortRecord *gxViewPort;
+typedef struct OpaquegxViewPort *gxViewPort;
 
 typedef long gxDotType;
 
@@ -1496,7 +1496,7 @@ enum {
 
 typedef long gxPortAttribute;
 
-typedef struct gxPrivateViewDeviceRecord *gxViewDevice;
+typedef struct OpaquegxViewDevice *gxViewDevice;
 
 enum {
     gxDirectDevice = 1,
@@ -1506,7 +1506,7 @@ enum {
 
 typedef long gxDeviceAttribute;
 
-typedef struct gxPrivateViewGroupRecord *gxViewGroup;
+typedef struct OpaquegxViewGroup *gxViewGroup;
 
 typedef struct gxLine gxLine;
 struct gxLine {
@@ -1732,7 +1732,7 @@ struct gxTextFace {
     gxFaceLayer gxFaceLayer[1];
 };
 
-typedef struct gxPrivateFontRecord *gxFont;
+typedef struct OpaquegxFont *gxFont;
 
 typedef long gxFontVariationTag;
 
@@ -2113,7 +2113,7 @@ struct gxLayoutHitInfo {
     Boolean inLoose;
 };
 
-typedef struct gxPrivateTagRecord *gxTag;
+typedef struct OpaquegxTag *gxTag;
 
 typedef void (*gxUserViewPortFilterProcPtr)(gxShape toFilter, gxViewPort portOrder, long refCon);
 
