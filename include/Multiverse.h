@@ -72,6 +72,7 @@
 #include "mv/EditionMgr.h"
 #include "mv/Executor.h"
 #include "mv/FileTransfers.h"
+#include "mv/FindByContent.h"
 #include "mv/Finder.h"
 #include "mv/FontSync.h"
 #include "mv/Gestalt.h"

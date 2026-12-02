@@ -2,8 +2,9 @@
 # Copyright (C) clang-retro contributors.
 #
 # Written for clang-retro from Managing Color With ColorSync
-# (Apple, 1998) for ColorSync 2.5 and 2.6. The calls are for
-# PowerPC only (m68k: none).
+# (Apple, 1998) for ColorSync 2.5 and 2.6, and from Technote 1160,
+# "ColorSync 2.6" (Apple, 1999), for the calls that the book does not
+# have. The calls are for PowerPC only (m68k: none).
 
 
 # ####
@@ -1794,4 +1795,283 @@
     - {name: cw, type: CMWorldRef*}
     - {name: src, type: CMProfileRef}
     - {name: dst, type: CMProfileRef}
+    m68k: none
+
+# ####
+
+# ColorSync 2.6 additions and the ColorSync scripting calls, from
+# Technote 1160, "ColorSync 2.6" (Apple, 1999). The scripting calls
+# (CMValidImage ... CMSetIndImageProfile) are exported by the ColorSync
+# scripting plug-in library (CSScriptingLib).
+
+# ####
+
+- enum:
+    values:
+    - {name: kColorSync26, value: 0x00000260}
+
+# ####
+
+- struct:
+    name: NCMConcatProfileSpec
+    members:
+    - {name: renderingIntent, type: uint32_t}
+    - {name: transformTag, type: uint32_t}
+    - {name: profile, type: CMProfileRef}
+
+# ####
+
+- struct:
+    name: NCMConcatProfileSet
+    members:
+    - {name: cmm, type: OSType}
+    - {name: flags, type: uint32_t}
+    - {name: flagsMask, type: uint32_t}
+    - {name: profileCount, type: uint32_t}
+    - {name: profileSpecs, type: 'NCMConcatProfileSpec[1]'}
+
+# ####
+
+- enum:
+    values:
+    - {name: kNoTransform, value: 0}
+    - {name: kUseAtoB, value: 1}
+    - {name: kUseBtoA, value: 2}
+    - {name: kUseBtoB, value: 3}
+    - {name: kDeviceToPCS, value: 1}
+    - {name: kPCSToDevice, value: 2}
+    - {name: kPCSToPCS, value: 3}
+    - {name: kUseProfileIntent, value: -1}
+
+# ####
+
+- funptr:
+    name: CMConcatCallBackProcPtr
+    return: Boolean
+    args:
+    - {name: progress, type: int32_t}
+    - {name: refCon, type: void*}
+
+# ####
+
+- struct:
+    name: CMMInfo
+    members:
+    - {name: dataSize, type: uint32_t}
+    - {name: CMMType, type: OSType}
+    - {name: CMMMfr, type: OSType}
+    - {name: CMMVersion, type: uint32_t}
+    - {name: ASCIIName, type: 'uint8_t[32]'}
+    - {name: ASCIIDesc, type: 'uint8_t[256]'}
+    - {name: UniCodeNameCount, type: UniCharCount}
+    - {name: UniCodeName, type: 'UniChar[32]'}
+    - {name: UniCodeDescCount, type: UniCharCount}
+    - {name: UniCodeDesc, type: 'UniChar[256]'}
+
+# ####
+
+- funptr:
+    name: CMMIterateProcPtr
+    return: OSErr
+    args:
+    - {name: iterateData, type: CMMInfo*}
+    - {name: refCon, type: void*}
+
+# ####
+
+- function:
+    name: CMGetProfileDescriptions
+    return: CMError
+    args:
+    - {name: prof, type: CMProfileRef}
+    - {name: aName, type: char*}
+    - {name: aCount, type: UInt32*}
+    - {name: mName, type: Byte*}
+    - {name: mCode, type: ScriptCode*}
+    - {name: uName, type: UniChar*}
+    - {name: uCount, type: UniCharCount*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMSetProfileDescriptions
+    return: CMError
+    args:
+    - {name: prof, type: CMProfileRef}
+    - {name: aName, type: const char*}
+    - {name: aCount, type: UInt32}
+    - {name: mName, type: ConstStr255Param}
+    - {name: mCode, type: ScriptCode}
+    - {name: uName, type: const UniChar*}
+    - {name: uCount, type: UniCharCount}
+    m68k: none
+
+# ####
+
+- function:
+    name: NCWConcatColorWorld
+    return: CMError
+    args:
+    - {name: cw, type: CMWorldRef*}
+    - {name: profileSet, type: NCMConcatProfileSet*}
+    - {name: proc, type: CMConcatCallBackUPP}
+    - {name: refCon, type: void*}
+    m68k: none
+
+# ####
+
+- function:
+    name: NCWNewLinkProfile
+    return: CMError
+    args:
+    - {name: prof, type: CMProfileRef*}
+    - {name: targetLocation, type: const CMProfileLocation*}
+    - {name: profileSet, type: NCMConcatProfileSet*}
+    - {name: proc, type: CMConcatCallBackUPP}
+    - {name: refCon, type: void*}
+    m68k: none
+
+# ####
+
+- function:
+    name: NCMUnflattenProfile
+    return: CMError
+    args:
+    - {name: targetLocation, type: CMProfileLocation*}
+    - {name: proc, type: CMFlattenUPP}
+    - {name: refCon, type: void*}
+    - {name: preferredCMMnotfound, type: Boolean*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMIterateCMMInfo
+    return: CMError
+    args:
+    - {name: proc, type: CMMIterateUPP}
+    - {name: count, type: UInt32*}
+    - {name: refCon, type: void*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMValidImage
+    return: CMError
+    args:
+    - {name: spec, type: const FSSpec*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMGetImageSpace
+    return: CMError
+    args:
+    - {name: spec, type: const FSSpec*}
+    - {name: space, type: OSType*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMEmbedImage
+    return: CMError
+    args:
+    - {name: specFrom, type: const FSSpec*}
+    - {name: specInto, type: const FSSpec*}
+    - {name: repl, type: Boolean}
+    - {name: embProf, type: CMProfileRef}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMUnembedImage
+    return: CMError
+    args:
+    - {name: specFrom, type: const FSSpec*}
+    - {name: specInto, type: const FSSpec*}
+    - {name: repl, type: Boolean}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMMatchImage
+    return: CMError
+    args:
+    - {name: specFrom, type: const FSSpec*}
+    - {name: specInto, type: const FSSpec*}
+    - {name: repl, type: Boolean}
+    - {name: qual, type: UInt32}
+    - {name: srcProf, type: CMProfileRef}
+    - {name: srcIntent, type: UInt32}
+    - {name: dstProf, type: CMProfileRef}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMProofImage
+    return: CMError
+    args:
+    - {name: specFrom, type: const FSSpec*}
+    - {name: specInto, type: const FSSpec*}
+    - {name: repl, type: Boolean}
+    - {name: qual, type: UInt32}
+    - {name: srcProf, type: CMProfileRef}
+    - {name: srcIntent, type: UInt32}
+    - {name: dstProf, type: CMProfileRef}
+    - {name: prfProf, type: CMProfileRef}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMLinkImage
+    return: CMError
+    args:
+    - {name: specFrom, type: const FSSpec*}
+    - {name: specInto, type: const FSSpec*}
+    - {name: repl, type: Boolean}
+    - {name: qual, type: UInt32}
+    - {name: lnkProf, type: CMProfileRef}
+    - {name: lnkIntent, type: UInt32}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMCountImageProfiles
+    return: CMError
+    args:
+    - {name: spec, type: const FSSpec*}
+    - {name: count, type: UInt32*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMGetIndImageProfile
+    return: CMError
+    args:
+    - {name: spec, type: const FSSpec*}
+    - {name: index, type: UInt32}
+    - {name: prof, type: CMProfileRef*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMSetIndImageProfile
+    return: CMError
+    args:
+    - {name: specFrom, type: const FSSpec*}
+    - {name: specInto, type: const FSSpec*}
+    - {name: repl, type: Boolean}
+    - {name: index, type: UInt32}
+    - {name: prof, type: CMProfileRef}
     m68k: none

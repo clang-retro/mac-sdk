@@ -1038,6 +1038,143 @@ pascal CMError NCMUseProfileComment(CMProfileRef prof, unsigned long flags) MAC_
 pascal CMError NCWNewColorWorld(CMWorldRef *cw, CMProfileRef src, CMProfileRef dst) MAC_IMPORT(NCWNewColorWorld);
 #endif
 
+enum {
+    kColorSync26 = 608,
+};
+
+typedef struct NCMConcatProfileSpec NCMConcatProfileSpec;
+struct NCMConcatProfileSpec {
+    unsigned long renderingIntent;
+    unsigned long transformTag;
+    CMProfileRef profile;
+};
+
+typedef struct NCMConcatProfileSet NCMConcatProfileSet;
+struct NCMConcatProfileSet {
+    OSType cmm;
+    unsigned long flags;
+    unsigned long flagsMask;
+    unsigned long profileCount;
+    NCMConcatProfileSpec profileSpecs[1];
+};
+
+enum {
+    kNoTransform = 0,
+    kUseAtoB = 1,
+    kUseBtoA = 2,
+    kUseBtoB = 3,
+    kDeviceToPCS = 1,
+    kPCSToDevice = 2,
+    kPCSToPCS = 3,
+    kUseProfileIntent = -1,
+};
+
+typedef pascal Boolean (*CMConcatCallBackProcPtr)(long progress, void *refCon);
+#if TARGET_RT_MAC_CFM
+typedef UniversalProcPtr CMConcatCallBackUPP;
+enum { uppCMConcatCallBackProcInfo = 0x000003D0 };
+#define NewCMConcatCallBackUPP(proc) ((CMConcatCallBackUPP)NewRoutineDescriptor((ProcPtr)(proc), uppCMConcatCallBackProcInfo, GetCurrentArchitecture()))
+#define DisposeCMConcatCallBackUPP(upp) DisposeRoutineDescriptor((UniversalProcPtr)(upp))
+#else
+typedef CMConcatCallBackProcPtr CMConcatCallBackUPP;
+#define NewCMConcatCallBackUPP(proc) (proc)
+#define DisposeCMConcatCallBackUPP(upp) ((void)0)
+#endif
+#define NewCMConcatCallBackProc(proc) NewCMConcatCallBackUPP(proc)
+#define DisposeCMConcatCallBackProc(proc) DisposeCMConcatCallBackUPP(proc)
+
+typedef struct CMMInfo CMMInfo;
+struct CMMInfo {
+    unsigned long dataSize;
+    OSType CMMType;
+    OSType CMMMfr;
+    unsigned long CMMVersion;
+    uint8_t ASCIIName[32];
+    uint8_t ASCIIDesc[256];
+    UniCharCount UniCodeNameCount;
+    UniChar UniCodeName[32];
+    UniCharCount UniCodeDescCount;
+    UniChar UniCodeDesc[256];
+};
+
+typedef pascal OSErr (*CMMIterateProcPtr)(CMMInfo *iterateData, void *refCon);
+#if TARGET_RT_MAC_CFM
+typedef UniversalProcPtr CMMIterateUPP;
+enum { uppCMMIterateProcInfo = 0x000003E0 };
+#define NewCMMIterateUPP(proc) ((CMMIterateUPP)NewRoutineDescriptor((ProcPtr)(proc), uppCMMIterateProcInfo, GetCurrentArchitecture()))
+#define DisposeCMMIterateUPP(upp) DisposeRoutineDescriptor((UniversalProcPtr)(upp))
+#else
+typedef CMMIterateProcPtr CMMIterateUPP;
+#define NewCMMIterateUPP(proc) (proc)
+#define DisposeCMMIterateUPP(upp) ((void)0)
+#endif
+#define NewCMMIterateProc(proc) NewCMMIterateUPP(proc)
+#define DisposeCMMIterateProc(proc) DisposeCMMIterateUPP(proc)
+
+#if !TARGET_CPU_68K
+pascal CMError CMGetProfileDescriptions(CMProfileRef prof, char *aName, UInt32 *aCount, Byte *mName, ScriptCode *mCode, UniChar *uName, UniCharCount *uCount) MAC_IMPORT(CMGetProfileDescriptions);
+#endif
+
+#if !TARGET_CPU_68K
+pascal CMError CMSetProfileDescriptions(CMProfileRef prof, const char *aName, UInt32 aCount, ConstStr255Param mName, ScriptCode mCode, const UniChar *uName, UniCharCount uCount) MAC_IMPORT(CMSetProfileDescriptions);
+#endif
+
+#if !TARGET_CPU_68K
+pascal CMError NCWConcatColorWorld(CMWorldRef *cw, NCMConcatProfileSet *profileSet, CMConcatCallBackUPP proc, void *refCon) MAC_IMPORT(NCWConcatColorWorld);
+#endif
+
+#if !TARGET_CPU_68K
+pascal CMError NCWNewLinkProfile(CMProfileRef *prof, const CMProfileLocation *targetLocation, NCMConcatProfileSet *profileSet, CMConcatCallBackUPP proc, void *refCon) MAC_IMPORT(NCWNewLinkProfile);
+#endif
+
+#if !TARGET_CPU_68K
+pascal CMError NCMUnflattenProfile(CMProfileLocation *targetLocation, CMFlattenUPP proc, void *refCon, Boolean *preferredCMMnotfound) MAC_IMPORT(NCMUnflattenProfile);
+#endif
+
+#if !TARGET_CPU_68K
+pascal CMError CMIterateCMMInfo(CMMIterateUPP proc, UInt32 *count, void *refCon) MAC_IMPORT(CMIterateCMMInfo);
+#endif
+
+#if !TARGET_CPU_68K
+pascal CMError CMValidImage(const FSSpec *spec) MAC_IMPORT(CMValidImage);
+#endif
+
+#if !TARGET_CPU_68K
+pascal CMError CMGetImageSpace(const FSSpec *spec, OSType *space) MAC_IMPORT(CMGetImageSpace);
+#endif
+
+#if !TARGET_CPU_68K
+pascal CMError CMEmbedImage(const FSSpec *specFrom, const FSSpec *specInto, Boolean repl, CMProfileRef embProf) MAC_IMPORT(CMEmbedImage);
+#endif
+
+#if !TARGET_CPU_68K
+pascal CMError CMUnembedImage(const FSSpec *specFrom, const FSSpec *specInto, Boolean repl) MAC_IMPORT(CMUnembedImage);
+#endif
+
+#if !TARGET_CPU_68K
+pascal CMError CMMatchImage(const FSSpec *specFrom, const FSSpec *specInto, Boolean repl, UInt32 qual, CMProfileRef srcProf, UInt32 srcIntent, CMProfileRef dstProf) MAC_IMPORT(CMMatchImage);
+#endif
+
+#if !TARGET_CPU_68K
+pascal CMError CMProofImage(const FSSpec *specFrom, const FSSpec *specInto, Boolean repl, UInt32 qual, CMProfileRef srcProf, UInt32 srcIntent, CMProfileRef dstProf, CMProfileRef prfProf) MAC_IMPORT(CMProofImage);
+#endif
+
+#if !TARGET_CPU_68K
+pascal CMError CMLinkImage(const FSSpec *specFrom, const FSSpec *specInto, Boolean repl, UInt32 qual, CMProfileRef lnkProf, UInt32 lnkIntent) MAC_IMPORT(CMLinkImage);
+#endif
+
+#if !TARGET_CPU_68K
+pascal CMError CMCountImageProfiles(const FSSpec *spec, UInt32 *count) MAC_IMPORT(CMCountImageProfiles);
+#endif
+
+#if !TARGET_CPU_68K
+pascal CMError CMGetIndImageProfile(const FSSpec *spec, UInt32 index, CMProfileRef *prof) MAC_IMPORT(CMGetIndImageProfile);
+#endif
+
+#if !TARGET_CPU_68K
+pascal CMError CMSetIndImageProfile(const FSSpec *specFrom, const FSSpec *specInto, Boolean repl, UInt32 index, CMProfileRef prof) MAC_IMPORT(CMSetIndImageProfile);
+#endif
+
 #ifdef __cplusplus
 }
 #endif

@@ -118,6 +118,18 @@ and we corrected them:
   44 reserved bytes, as the reference chapter shows. The summary chapter
   shows the older form with 48 reserved bytes. The size is the same.
 
+Technote 1160, "ColorSync 2.6" (1999), gives the calls that the book
+does not have: `CMGetProfileDescriptions`, `CMSetProfileDescriptions`,
+`NCWConcatColorWorld`, `NCWNewLinkProfile`, `NCMUnflattenProfile`,
+`CMIterateCMMInfo` and the image calls of the ColorSync scripting
+plug-in (`CMValidImage`, `CMMatchImage`, ...). `<CMScriptingPlugin.h>`
+includes the same declarations. A local check against Universal
+Interfaces 3.4 found two errors in the technote, and we corrected them:
+
+- `CMMInfo` has no `CMMIcons` field (888 bytes).
+- The profile specification structure is `NCMConcatProfileSpec`. The
+  technote spells it `NCWConcatProfileSpec` once.
+
 Apple Guide (`<AppleGuide.h>`) is declared for PowerPC only, from
 Inside Macintosh: Apple Guide Complete (1996). The book does not give
 the 68k dispatch code. A local check against Apple's Universal
@@ -481,3 +493,14 @@ The book does not document the power management calls
 `SetPersistentTimer`, `InPrivilegedMode`, `RegistryEntryCopy`,
 `RegistryPropertyRename` and some newer Driver Loader calls, so they are
 not declared.
+
+## Find By Content
+
+`<FindByContent.h>` declares the Find By Content library of Mac OS 8.6
+and later, which Sherlock uses to index and search the contents of
+files. The source is Technote 1180, "Sherlock's Find By Content
+Library" (1999). The header has the Gestalt selectors, the result
+codes, the callback phase codes and all 27 calls. The calls use the C
+calling convention and are for PowerPC only. A local check against
+Universal Interfaces 3.4 found no differences.
+

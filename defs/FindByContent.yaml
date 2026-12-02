@@ -1,0 +1,400 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Copyright (C) clang-retro contributors.
+#
+# Written for clang-retro from Technote 1180, "Sherlock's Find By
+# Content Library" (Apple, 1999), section "Find By Content C Summary".
+# The calls are in the Find By Content library of Mac OS 8.6 and later.
+# They use the C calling convention and are for PowerPC only
+# (m68k: none).
+
+
+# ####
+
+- enum:
+    values:
+    - {name: gestaltFBCIndexingState, value: '''fbci'''}
+    - {name: gestaltFBCindexingSafe, value: 0}
+    - {name: gestaltFBCindexingCritical, value: 1}
+
+# ####
+
+- enum:
+    values:
+    - {name: gestaltFBCVersion, value: '''fbcv'''}
+    - {name: gestaltFBCCurrentVersion, value: 0x0011}
+
+# ####
+
+- enum:
+    values:
+    - {name: kFBCvTwinExceptionErr, value: -30500}
+    - {name: kFBCnoIndexesFound, value: -30501}
+    - {name: kFBCallocFailed, value: -30502}
+    - {name: kFBCbadParam, value: -30503}
+    - {name: kFBCfileNotIndexed, value: -30504}
+    - {name: kFBCbadIndexFile, value: -30505}
+    - {name: kFBCtokenizationFailed, value: -30512}
+    - {name: kFBCindexNotFound, value: -30518}
+    - {name: kFBCnoSearchSession, value: -30519}
+    - {name: kFBCaccessCanceled, value: -30521}
+    - {name: kFBCindexNotAvailable, value: -30523}
+    - {name: kFBCsearchFailed, value: -30524}
+    - {name: kFBCsomeFilesNotIndexed, value: -30525}
+    - {name: kFBCillegalSessionChange, value: -30526}
+    - {name: kFBCanalysisNotAvailable, value: -30527}
+    - {name: kFBCbadIndexFileVersion, value: -30528}
+    - {name: kFBCsummarizationCanceled, value: -30529}
+    - {name: kFBCbadSearchSession, value: -30531}
+    - {name: kFBCnoSuchHit, value: -30532}
+
+# ####
+
+- enum:
+    values:
+    - {name: kFBCphSearching, value: 6}
+    - {name: kFBCphMakingAccessAccessor, value: 7}
+    - {name: kFBCphAccessWaiting, value: 8}
+    - {name: kFBCphSummarizing, value: 9}
+    - {name: kFBCphIdle, value: 10}
+    - {name: kFBCphCanceling, value: 11}
+
+# ####
+
+- typedef: {name: FBCSearchSession, type: struct OpaqueFBCSearchSession*}
+
+# ####
+
+- typedef: {name: FBCWordItem, type: char*}
+
+# ####
+
+- typedef: {name: FBCWordList, type: FBCWordItem*}
+
+# ####
+
+- function:
+    name: FBCCreateSearchSession
+    return: OSErr
+    args:
+    - {name: searchSession, type: FBCSearchSession*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: FBCDestroySearchSession
+    return: OSErr
+    args:
+    - {name: theSession, type: FBCSearchSession}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: FBCCloneSearchSession
+    return: OSErr
+    args:
+    - {name: original, type: FBCSearchSession}
+    - {name: clone, type: FBCSearchSession*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: FBCAddAllVolumesToSession
+    return: OSErr
+    args:
+    - {name: theSession, type: FBCSearchSession}
+    - {name: includeRemote, type: Boolean}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: FBCSetSessionVolumes
+    return: OSErr
+    args:
+    - {name: theSession, type: FBCSearchSession}
+    - {name: vRefNums, type: const SInt16*}
+    - {name: numVolumes, type: UInt16}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: FBCAddVolumeToSession
+    return: OSErr
+    args:
+    - {name: theSession, type: FBCSearchSession}
+    - {name: vRefNum, type: SInt16}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: FBCRemoveVolumeFromSession
+    return: OSErr
+    args:
+    - {name: theSession, type: FBCSearchSession}
+    - {name: vRefNum, type: SInt16}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: FBCGetSessionVolumeCount
+    return: OSErr
+    args:
+    - {name: theSession, type: FBCSearchSession}
+    - {name: count, type: UInt16*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: FBCGetSessionVolumes
+    return: OSErr
+    args:
+    - {name: theSession, type: FBCSearchSession}
+    - {name: vRefNums, type: SInt16*}
+    - {name: numVolumes, type: UInt16*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: FBCDoQuerySearch
+    return: OSErr
+    args:
+    - {name: theSession, type: FBCSearchSession}
+    - {name: queryText, type: char*}
+    - {name: targetDirs, type: const FSSpec*}
+    - {name: numTargets, type: UInt32}
+    - {name: maxHits, type: UInt32}
+    - {name: maxHitWords, type: UInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: FBCDoExampleSearch
+    return: OSErr
+    args:
+    - {name: theSession, type: FBCSearchSession}
+    - {name: exampleHitNums, type: const UInt32*}
+    - {name: numExamples, type: UInt32}
+    - {name: targetDirs, type: const FSSpec*}
+    - {name: numTargets, type: UInt32}
+    - {name: maxHits, type: UInt32}
+    - {name: maxHitWords, type: UInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: FBCBlindExampleSearch
+    return: OSErr
+    args:
+    - {name: examples, type: FSSpec*}
+    - {name: numExamples, type: UInt32}
+    - {name: targetDirs, type: const FSSpec*}
+    - {name: numTargets, type: UInt32}
+    - {name: maxHits, type: UInt32}
+    - {name: maxHitWords, type: UInt32}
+    - {name: allIndexes, type: Boolean}
+    - {name: includeRemote, type: Boolean}
+    - {name: theSession, type: FBCSearchSession*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: FBCGetHitCount
+    return: OSErr
+    args:
+    - {name: theSession, type: FBCSearchSession}
+    - {name: count, type: UInt32*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: FBCGetHitDocument
+    return: OSErr
+    args:
+    - {name: theSession, type: FBCSearchSession}
+    - {name: hitNumber, type: UInt32}
+    - {name: theDocument, type: FSSpec*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: FBCGetHitScore
+    return: OSErr
+    args:
+    - {name: theSession, type: FBCSearchSession}
+    - {name: hitNumber, type: UInt32}
+    - {name: score, type: float*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: FBCGetMatchedWords
+    return: OSErr
+    args:
+    - {name: theSession, type: FBCSearchSession}
+    - {name: hitNumber, type: UInt32}
+    - {name: wordCount, type: UInt32*}
+    - {name: list, type: FBCWordList*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: FBCGetTopicWords
+    return: OSErr
+    args:
+    - {name: theSession, type: FBCSearchSession}
+    - {name: hitNumber, type: UInt32}
+    - {name: wordCount, type: UInt32*}
+    - {name: list, type: FBCWordList*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: FBCDestroyWordList
+    return: OSErr
+    args:
+    - {name: theList, type: FBCWordList}
+    - {name: wordCount, type: UInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: FBCReleaseSessionHits
+    return: OSErr
+    args:
+    - {name: theSession, type: FBCSearchSession}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: FBCSummarize
+    return: OSErr
+    args:
+    - {name: inBuf, type: void*}
+    - {name: inLength, type: UInt32}
+    - {name: outBuf, type: void*}
+    - {name: outLength, type: UInt32*}
+    - {name: numSentences, type: UInt32*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: FBCVolumeIsIndexed
+    return: Boolean
+    args:
+    - {name: theVRefNum, type: SInt16}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: FBCVolumeIsRemote
+    return: Boolean
+    args:
+    - {name: theVRefNum, type: SInt16}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: FBCVolumeIndexTimeStamp
+    return: OSErr
+    args:
+    - {name: theVRefNum, type: SInt16}
+    - {name: timeStamp, type: UInt32*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: FBCVolumeIndexPhysicalSize
+    return: OSErr
+    args:
+    - {name: theVRefNum, type: SInt16}
+    - {name: size, type: UInt32*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: FBCIndexItems
+    return: OSErr
+    args:
+    - {name: theItems, type: FSSpecArrayPtr}
+    - {name: itemCount, type: UInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: FBCSetHeapReservation
+    return: void
+    args:
+    - {name: bytes, type: UInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- funptr:
+    name: FBCCallbackProcPtr
+    return: Boolean
+    args:
+    - {name: phase, type: UInt16}
+    - {name: percentDone, type: float}
+    - {name: data, type: void*}
+    callconv: C
+
+# ####
+
+- function:
+    name: FBCSetCallback
+    return: void
+    args:
+    - {name: fn, type: FBCCallbackProcPtr}
+    - {name: data, type: void*}
+    callconv: C
+    m68k: none
