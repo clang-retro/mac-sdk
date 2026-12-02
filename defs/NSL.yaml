@@ -1,0 +1,568 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Copyright (C) clang-retro contributors.
+#
+# Written for clang-retro from "Network Services Location Manager 1.1
+# Developer's Kit" (Apple, 1998-1999), chapter 3, "Network Services
+# Location Manager Reference". The calls are in the NSL library (Mac OS
+# 9) and are for PowerPC only (m68k: none).
+
+
+# ####
+
+- enum:
+    values:
+    - {name: kNSLNotInitialized, value: -4199}
+    - {name: kNSLInsufficientSysVer, value: -4198}
+    - {name: kNSLInsufficientOTVer, value: -4197}
+    - {name: kNSLNoElementsInList, value: -4196}
+    - {name: kNSLBadReferenceErr, value: -4195}
+    - {name: kNSLBadServiceTypeErr, value: -4194}
+    - {name: kNSLBadDataTypeErr, value: -4193}
+    - {name: kNSLBadNetConnection, value: -4192}
+    - {name: kNSLNoSupportForService, value: -4191}
+    - {name: kNSLInvalidPluginSpec, value: -4190}
+    - {name: kNSLRequestBufferAlreadyInList, value: -4189}
+    - {name: kNSLNoContextAvailable, value: -4188}
+    - {name: kNSLBufferTooSmallForData, value: -4187}
+    - {name: kNSLCannotContinueLookup, value: -4186}
+    - {name: kNSLBadClientInfoPtr, value: -4185}
+    - {name: kNSLNullListPtr, value: -4184}
+    - {name: kNSLBadProtocolTypeErr, value: -4183}
+    - {name: kNSLPluginLoadFailed, value: -4182}
+    - {name: kNSLNoPluginsFound, value: -4181}
+    - {name: kNSLSearchAlreadyInProgress, value: -4180}
+    - {name: kNSLNoPluginsForSearch, value: -4179}
+    - {name: kNSLNullNeighborhoodPtr, value: -4178}
+    - {name: kNSLSomePluginsFailedToLoad, value: -4177}
+    - {name: kNSLErrNullPtrError, value: -4176}
+    - {name: kNSLUILibraryNotAvailable, value: -4174}
+    - {name: kNSLBadURLSyntax, value: -4172}
+    - {name: kNSLSchedulerError, value: -4171}
+    - {name: kNSL68kContextNotSupported, value: -4170}
+
+# ####
+
+- struct:
+    name: NSLError
+    members:
+    - {name: theErr, type: OSStatus}
+    - {name: theContext, type: UInt32}
+
+# ####
+
+- typedef: {name: NSLErrorPtr, type: NSLError*}
+
+# ####
+
+- typedef: {name: NSLSearchState, type: UInt16}
+
+# ####
+
+- enum:
+    values:
+    - {name: kNSLSearchStateBufferFull, value: 1}
+    - {name: kNSLSearchStateOnGoing, value: 2}
+    - {name: kNSLSearchStateComplete, value: 3}
+    - {name: kNSLSearchStateStalled, value: 4}
+    - {name: kNSLWaitingForContinue, value: 5}
+
+# ####
+
+- typedef: {name: NSLEventCode, type: UInt32}
+
+# ####
+
+- typedef: {name: NSLClientRef, type: UInt32}
+
+# ####
+
+- typedef: {name: NSLRequestRef, type: UInt32}
+
+# ####
+
+- typedef: {name: NSLPath, type: char*}
+
+# ####
+
+- typedef: {name: NSLServiceType, type: char*}
+
+# ####
+
+- typedef: {name: NSLServicesList, type: Handle}
+
+# ####
+
+- typedef: {name: NSLNeighborhood, type: uint8_t*}
+
+# ####
+
+- typedef: {name: NSLTypedData, type: struct NSLTypedData}
+
+# ####
+
+- typedef: {name: NSLTypedDataPtr, type: NSLTypedData*}
+
+# ####
+
+- struct:
+    name: NSLClientAsyncInfo
+    members:
+    - {name: clientContextPtr, type: void*}
+    - {name: mgrContextPtr, type: void*}
+    - {name: resultBuffer, type: char*}
+    - {name: bufferLen, type: int32_t}
+    - {name: maxBufferSize, type: int32_t}
+    - {name: startTime, type: UInt32}
+    - {name: intStartTime, type: UInt32}
+    - {name: maxSearchTime, type: UInt32}
+    - {name: alertInterval, type: UInt32}
+    - {name: totalItems, type: UInt32}
+    - {name: alertThreshold, type: UInt32}
+    - {name: searchState, type: NSLSearchState}
+    - {name: searchResult, type: NSLError}
+    - {name: searchDataType, type: NSLEventCode}
+
+# ####
+
+- typedef: {name: NSLClientAsyncInfoPtr, type: NSLClientAsyncInfo*}
+
+# ####
+
+- struct:
+    name: NSLPluginAsyncInfo
+    members:
+    - {name: mgrContextPtr, type: void*}
+    - {name: pluginContextPtr, type: void*}
+    - {name: pluginPtr, type: void*}
+    - {name: resultBuffer, type: char*}
+    - {name: bufferLen, type: int32_t}
+    - {name: maxBufferSize, type: int32_t}
+    - {name: maxSearchTime, type: UInt32}
+    - {name: reserved1, type: UInt32}
+    - {name: reserved2, type: UInt32}
+    - {name: reserved3, type: UInt32}
+    - {name: clientRef, type: NSLClientRef}
+    - {name: requestRef, type: NSLRequestRef}
+    - {name: searchState, type: NSLSearchState}
+    - {name: searchResult, type: OSStatus}
+
+# ####
+
+- typedef: {name: NSLPluginAsyncInfoPtr, type: NSLPluginAsyncInfo*}
+
+# ####
+
+- funptr:
+    name: NSLClientNotifyProcPtr
+    return: void
+    args:
+    - {name: theClientAsyncInfo, type: NSLClientAsyncInfo*}
+
+# ####
+
+- typedef: {name: NSLDialogOptionFlags, type: UInt32}
+
+# ####
+
+- enum:
+    values:
+    - {name: kNSLDefaultNSLDlogOptions, value: 0}
+    - {name: kNSLNoURLTEField, value: 1}
+
+# ####
+
+- struct:
+    name: NSLDialogOptions
+    members:
+    - {name: version, type: UInt16}
+    - {name: dialogOptionFlags, type: NSLDialogOptionFlags}
+    - {name: windowTitle, type: Str255}
+    - {name: actionButtonLabel, type: Str255}
+    - {name: cancelButtonLabel, type: Str255}
+    - {name: message, type: Str255}
+
+# ####
+
+- funptr:
+    name: NSLURLFilterProcPtr
+    return: Boolean
+    args:
+    - {name: url, type: char*}
+    - {name: displayString, type: Str255}
+
+# ####
+
+- funptr:
+    name: NSLEventProcPtr
+    return: void
+    args:
+    - {name: newEvent, type: EventRecord*}
+    - {name: userContext, type: void*}
+
+# ####
+
+- function:
+    name: NSLAddServiceToServicesList
+    return: NSLError
+    args:
+    - {name: serviceList, type: NSLServicesList}
+    - {name: serviceType, type: NSLServiceType}
+    m68k: none
+
+# ####
+
+- function:
+    name: NSLCancelRequest
+    return: NSLError
+    args:
+    - {name: ref, type: NSLRequestRef}
+    m68k: none
+
+# ####
+
+- function:
+    name: NSLCloseNavigationAPI
+    return: void
+    args:
+    - {name: theClient, type: NSLClientRef}
+    m68k: none
+
+# ####
+
+- function:
+    name: NSLContinueLookup
+    return: NSLError
+    args:
+    - {name: asyncInfo, type: NSLClientAsyncInfo*}
+    m68k: none
+
+# ####
+
+- function:
+    name: NSLCopyNeighborhood
+    return: NSLNeighborhood
+    args:
+    - {name: neighborhood, type: NSLNeighborhood}
+    m68k: none
+
+# ####
+
+- function:
+    name: NSLDeleteRequest
+    return: NSLError
+    args:
+    - {name: ref, type: NSLRequestRef}
+    m68k: none
+
+# ####
+
+- function:
+    name: NSLDisposeServicesList
+    return: void
+    args:
+    - {name: theList, type: NSLServicesList}
+    m68k: none
+
+# ####
+
+- function:
+    name: NSLDisposeThread
+    return: OSErr
+    args:
+    - {name: threadToDump, type: ThreadID}
+    - {name: threadResult, type: void*}
+    - {name: recycleThread, type: Boolean}
+    m68k: none
+
+# ####
+
+- function:
+    name: NSLErrorToString
+    return: OSStatus
+    args:
+    - {name: theErr, type: NSLError}
+    - {name: errorString, type: char*}
+    - {name: solutionString, type: char*}
+    m68k: none
+
+# ####
+
+- function:
+    name: NSLFreeNeighborhood
+    return: NSLNeighborhood
+    args:
+    - {name: neighborhood, type: NSLNeighborhood}
+    m68k: none
+
+# ####
+
+- function:
+    name: NSLFreeTypedDataPtr
+    return: NSLTypedDataPtr
+    args:
+    - {name: nslTypeData, type: NSLTypedDataPtr}
+    m68k: none
+
+# ####
+
+- function:
+    name: NSLGetDefaultDialogOptions
+    return: OSStatus
+    args:
+    - {name: dialogOptions, type: NSLDialogOptions*}
+    m68k: none
+
+# ####
+
+- function:
+    name: NSLGetErrorStringsFromResource
+    return: OSStatus
+    args:
+    - {name: theErr, type: OSStatus}
+    - {name: fileSpecPtr, type: FSSpecPtr}
+    - {name: errorResID, type: SInt16}
+    - {name: errorString, type: char*}
+    - {name: solutionString, type: char*}
+    m68k: none
+
+# ####
+
+- function:
+    name: NSLGetNameFromNeighborhood
+    return: void
+    args:
+    - {name: neighborhood, type: NSLNeighborhood}
+    - {name: name, type: char**}
+    - {name: length, type: int32_t*}
+    m68k: none
+
+# ####
+
+- function:
+    name: NSLGetNeighborhoodLength
+    return: int32_t
+    args:
+    - {name: neighborhood, type: NSLNeighborhood}
+    m68k: none
+
+# ####
+
+- function:
+    name: NSLGetNextNeighborhood
+    return: Boolean
+    args:
+    - {name: infoPtr, type: NSLClientAsyncInfoPtr}
+    - {name: neighborhood, type: NSLNeighborhood*}
+    - {name: neighborhoodlength, type: int32_t*}
+    m68k: none
+
+# ####
+
+- function:
+    name: NSLGetNextUrl
+    return: Boolean
+    args:
+    - {name: infoPtr, type: NSLClientAsyncInfoPtr}
+    - {name: urlPtr, type: char**}
+    - {name: urlLength, type: int32_t*}
+    m68k: none
+
+# ####
+
+- function:
+    name: NSLGetServiceFromURL
+    return: OSStatus
+    args:
+    - {name: theURL, type: char*}
+    - {name: svcString, type: char**}
+    - {name: svcLen, type: UInt16*}
+    m68k: none
+
+# ####
+
+- function:
+    name: NSLHexDecodeText
+    return: OSStatus
+    args:
+    - {name: encodedText, type: char*}
+    - {name: encodedTextLen, type: UInt16}
+    - {name: decodedTextBuffer, type: char*}
+    - {name: decodedTextBufferLen, type: UInt16*}
+    - {name: textChanged, type: Boolean*}
+    m68k: none
+
+# ####
+
+- function:
+    name: NSLHexEncodeText
+    return: OSStatus
+    args:
+    - {name: rawText, type: char*}
+    - {name: rawTextLen, type: UInt16}
+    - {name: newTextBuffer, type: char*}
+    - {name: newTextBufferLen, type: UInt16*}
+    - {name: textChanged, type: Boolean*}
+    m68k: none
+
+# ####
+
+- function: {name: NSLLibraryVersion, return: UInt32, m68k: none}
+
+# ####
+
+- function:
+    name: NSLMakeNewNeighborhood
+    return: NSLNeighborhood
+    args:
+    - {name: name, type: char*}
+    - {name: protocolList, type: char*}
+    m68k: none
+
+# ####
+
+- function:
+    name: NSLMakeNewServicesList
+    return: NSLServicesList
+    args:
+    - {name: initialServiceList, type: char*}
+    m68k: none
+
+# ####
+
+- function:
+    name: NSLMakeServicesRequestPB
+    return: OSStatus
+    args:
+    - {name: serviceList, type: NSLServicesList}
+    - {name: newDataPtr, type: NSLTypedDataPtr*}
+    m68k: none
+
+# ####
+
+- function:
+    name: NSLNewThread
+    return: OSErr
+    args:
+    - {name: threadStyle, type: ThreadStyle}
+    - {name: threadEntry, type: ThreadEntryProcPtr}
+    - {name: threadParam, type: void*}
+    - {name: stackSize, type: Size}
+    - {name: options, type: ThreadOptions}
+    - {name: threadResult, type: void**}
+    - {name: threadMade, type: ThreadID*}
+    m68k: none
+
+# ####
+
+- function:
+    name: NSLOpenNavigationAPI
+    return: OSStatus
+    args:
+    - {name: newref, type: NSLClientRef*}
+    m68k: none
+
+# ####
+
+- function:
+    name: NSLParseServiceRegistrationPB
+    return: OSStatus
+    args:
+    - {name: newDataPtr, type: NSLTypedDataPtr}
+    - {name: neighborhoodPtr, type: NSLNeighborhood*}
+    - {name: neighborhoodLen, type: UInt16*}
+    - {name: urlPtr, type: char**}
+    - {name: urlLen, type: UInt16*}
+    m68k: none
+
+# ####
+
+- function:
+    name: NSLParseServicesRequestPB
+    return: OSStatus
+    args:
+    - {name: newDataPtr, type: NSLTypedDataPtr}
+    - {name: serviceListPtr, type: char**}
+    - {name: serviceListLen, type: UInt16*}
+    m68k: none
+
+# ####
+
+- function:
+    name: NSLPrepareRequest
+    return: NSLError
+    args:
+    - {name: notifier, type: NSLClientNotifyUPP}
+    - {name: contextPtr, type: void*}
+    - {name: theClient, type: NSLClientRef}
+    - {name: ref, type: NSLRequestRef*}
+    - {name: bufPtr, type: char*}
+    - {name: bufLen, type: uint32_t}
+    - {name: infoPtr, type: NSLClientAsyncInfoPtr*}
+    m68k: none
+
+# ####
+
+- function:
+    name: NSLServiceIsInServiceList
+    return: Boolean
+    args:
+    - {name: serviceList, type: NSLServicesList}
+    - {name: svcToFind, type: NSLServiceType}
+    m68k: none
+
+# ####
+
+- function:
+    name: NSLStandardDeregisterURL
+    return: NSLError
+    args:
+    - {name: urlToDeregister, type: NSLPath}
+    - {name: neighborhoodToDeregisterIn, type: NSLNeighborhood}
+    m68k: none
+
+# ####
+
+- function:
+    name: NSLStandardGetURL
+    return: OSStatus
+    args:
+    - {name: dialogOptions, type: NSLDialogOptions*}
+    - {name: eventproc, type: NSLEventUPP}
+    - {name: eventProcContextPtr, type: void*}
+    - {name: filterproc, type: NSLURLFilterUPP}
+    - {name: serviceTypeList, type: char*}
+    - {name: urlSelectedURL, type: char**}
+    m68k: none
+
+# ####
+
+- function:
+    name: NSLStandardRegisterURL
+    return: NSLError
+    args:
+    - {name: urlToRegister, type: NSLPath}
+    - {name: neighborhoodToRegisterIn, type: NSLNeighborhood}
+    m68k: none
+
+# ####
+
+- function:
+    name: NSLStartNeighborhoodLookup
+    return: NSLError
+    args:
+    - {name: ref, type: NSLRequestRef}
+    - {name: neighborhood, type: NSLNeighborhood}
+    - {name: asyncInfo, type: NSLClientAsyncInfo*}
+    m68k: none
+
+# ####
+
+- function:
+    name: NSLStartServicesLookup
+    return: NSLError
+    args:
+    - {name: ref, type: NSLRequestRef}
+    - {name: neighborhood, type: NSLNeighborhood}
+    - {name: requestData, type: NSLTypedDataPtr}
+    - {name: asyncInfo, type: NSLClientAsyncInfo*}
+    m68k: none

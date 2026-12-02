@@ -504,3 +504,25 @@ codes, the callback phase codes and all 27 calls. The calls use the C
 calling convention and are for PowerPC only. A local check against
 Universal Interfaces 3.4 found no differences.
 
+
+## Network Services Location Manager
+
+`<NSL.h>` and `<NSLCore.h>` declare the Network Services Location (NSL)
+Manager of Mac OS 9, which finds network services (for example web,
+FTP and AppleShare servers) in neighborhoods. The source is "Network
+Services Location Manager 1.1 Developer's Kit" (1998-1999), chapter 3.
+The header has the result codes, the search states, the structures,
+the callbacks and 35 calls. The calls use the Pascal calling convention
+and are for PowerPC only.
+
+The book does not give the types of `NSLClientRef`, `NSLRequestRef`,
+`NSLPath`, `NSLServiceType`, `NSLServicesList`, `NSLNeighborhood`,
+`NSLSearchState` and `NSLEventCode`. The definitions use the types that
+a local check against Apple's Universal Interfaces 3.4 headers found.
+`NSLTypedData` is declared without fields. Use a pointer to it.
+
+The local check also found that `NSLStandardRegisterURL` and
+`NSLStandardDeregisterURL` return an `NSLError` structure, not an
+`OSStatus`. The header follows Universal Interfaces 3.4. The book does
+not document `NSLFreeURL` and `NSLSaveURLAliasToFolder`, so they are
+not declared.
