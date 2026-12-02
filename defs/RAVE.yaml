@@ -1,0 +1,1649 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Copyright (C) clang-retro contributors.
+#
+# Written for clang-retro from "3D Graphics Programming with QuickDraw
+# 3D 1.5.4" (Apple, 1997), chapter "QuickDraw 3D RAVE", section
+# "Summary of QuickDraw 3D RAVE". It declares RAVE 1.1 for the Mac OS
+# platform. The calls are in the QuickDraw 3D Accelerator library, are
+# for PowerPC only (m68k: none) and use the C calling convention. The
+# structures use PowerPC alignment.
+
+
+# ####
+
+- define: {name: kQAMacOS, value: '1'}
+
+# ####
+
+- define: {name: kQAGeneric, value: '2'}
+
+# ####
+
+- define: {name: kQAWin32, value: '3'}
+
+# ####
+
+- define: {name: kQAZFunction_None, value: '0'}
+
+# ####
+
+- define: {name: kQAZFunction_LT, value: '1'}
+
+# ####
+
+- define: {name: kQAZFunction_EQ, value: '2'}
+
+# ####
+
+- define: {name: kQAZFunction_LE, value: '3'}
+
+# ####
+
+- define: {name: kQAZFunction_GT, value: '4'}
+
+# ####
+
+- define: {name: kQAZFunction_NE, value: '5'}
+
+# ####
+
+- define: {name: kQAZFunction_GE, value: '6'}
+
+# ####
+
+- define: {name: kQAZFunction_True, value: '7'}
+
+# ####
+
+- define: {name: kQAAntiAlias_Off, value: '0'}
+
+# ####
+
+- define: {name: kQAAntiAlias_Fast, value: '1'}
+
+# ####
+
+- define: {name: kQAAntiAlias_Mid, value: '2'}
+
+# ####
+
+- define: {name: kQAAntiAlias_Best, value: '3'}
+
+# ####
+
+- define: {name: kQABlend_PreMultiply, value: '0'}
+
+# ####
+
+- define: {name: kQABlend_Interpolate, value: '1'}
+
+# ####
+
+- define: {name: kQABlend_OpenGL, value: '2'}
+
+# ####
+
+- define: {name: kQAPerspectiveZ_Off, value: '0'}
+
+# ####
+
+- define: {name: kQAPerspectiveZ_On, value: '1'}
+
+# ####
+
+- define: {name: kQATextureFilter_Fast, value: '0'}
+
+# ####
+
+- define: {name: kQATextureFilter_Mid, value: '1'}
+
+# ####
+
+- define: {name: kQATextureFilter_Best, value: '2'}
+
+# ####
+
+- define: {name: kQATextureOp_None, value: '0'}
+
+# ####
+
+- define: {name: kQATextureOp_Modulate, value: '(1 << 0)'}
+
+# ####
+
+- define: {name: kQATextureOp_Highlight, value: '(1 << 1)'}
+
+# ####
+
+- define: {name: kQATextureOp_Decal, value: '(1 << 2)'}
+
+# ####
+
+- define: {name: kQATextureOp_Shrink, value: '(1 << 3)'}
+
+# ####
+
+- verbatim: |
+    #define kQACSGTag_None 0xffffffffUL
+
+# ####
+
+- define: {name: kQACSGTag_0, value: '0'}
+
+# ####
+
+- define: {name: kQACSGTag_1, value: '1'}
+
+# ####
+
+- define: {name: kQACSGTag_2, value: '2'}
+
+# ####
+
+- define: {name: kQACSGTag_3, value: '3'}
+
+# ####
+
+- define: {name: kQACSGTag_4, value: '4'}
+
+# ####
+
+- define: {name: kQABufferComposite_None, value: '0'}
+
+# ####
+
+- define: {name: kQABufferComposite_PreMultiply, value: '1'}
+
+# ####
+
+- define: {name: kQABufferComposite_Interpolate, value: '2'}
+
+# ####
+
+- define: {name: kQAGL_Repeat, value: '0'}
+
+# ####
+
+- define: {name: kQAGL_Clamp, value: '1'}
+
+# ####
+
+- define: {name: kQAGL_SourceBlend_XXX, value: '0'}
+
+# ####
+
+- define: {name: kQAGL_DestBlend_XXX, value: '0'}
+
+# ####
+
+- define: {name: kQAGL_DrawBuffer_None, value: '0'}
+
+# ####
+
+- define: {name: kQAGL_DrawBuffer_FrontLeft, value: '(1 << 0)'}
+
+# ####
+
+- define: {name: kQAGL_DrawBuffer_FrontRight, value: '(1 << 1)'}
+
+# ####
+
+- define: {name: kQAGL_DrawBuffer_BackLeft, value: '(1 << 2)'}
+
+# ####
+
+- define: {name: kQAGL_DrawBuffer_BackRight, value: '(1 << 3)'}
+
+# ####
+
+- define:
+    name: 'kQAGL_DrawBuffer_Front'
+    value: '(kQAGL_DrawBuffer_FrontLeft | kQAGL_DrawBuffer_FrontRight)'
+
+# ####
+
+- define:
+    name: 'kQAGL_DrawBuffer_Back'
+    value: '(kQAGL_DrawBuffer_BackLeft | kQAGL_DrawBuffer_BackRight)'
+
+# ####
+
+- define:
+    name: 'kQAMaxWidth'
+    value: '128.0'
+
+# ####
+
+- define: {name: kQAOptional_None, value: '0'}
+
+# ####
+
+- define: {name: kQAOptional_DeepZ, value: '(1 << 0)'}
+
+# ####
+
+- define: {name: kQAOptional_Texture, value: '(1 << 1)'}
+
+# ####
+
+- define: {name: kQAOptional_TextureHQ, value: '(1 << 2)'}
+
+# ####
+
+- define: {name: kQAOptional_TextureColor, value: '(1 << 3)'}
+
+# ####
+
+- define: {name: kQAOptional_Blend, value: '(1 << 4)'}
+
+# ####
+
+- define: {name: kQAOptional_BlendAlpha, value: '(1 << 5)'}
+
+# ####
+
+- define: {name: kQAOptional_Antialias, value: '(1 << 6)'}
+
+# ####
+
+- define: {name: kQAOptional_ZSorted, value: '(1 << 7)'}
+
+# ####
+
+- define: {name: kQAOptional_PerspectiveZ, value: '(1 << 8)'}
+
+# ####
+
+- define: {name: kQAOptional_OpenGL, value: '(1 << 9)'}
+
+# ####
+
+- define: {name: kQAOptional_NoClear, value: '(1 << 10)'}
+
+# ####
+
+- define: {name: kQAOptional_CSG, value: '(1 << 11)'}
+
+# ####
+
+- define: {name: kQAOptional_BoundToDevice, value: '(1 << 12)'}
+
+# ####
+
+- define: {name: kQAOptional_CL4, value: '(1 << 13)'}
+
+# ####
+
+- define: {name: kQAOptional_CL8, value: '(1 << 14)'}
+
+# ####
+
+- define: {name: kQAOptional_BufferComposite, value: '(1 << 15)'}
+
+# ####
+
+- define: {name: kQAFast_None, value: '0'}
+
+# ####
+
+- define: {name: kQAFast_Line, value: '(1 << 0)'}
+
+# ####
+
+- define: {name: kQAFast_Gouraud, value: '(1 << 1)'}
+
+# ####
+
+- define: {name: kQAFast_Texture, value: '(1 << 2)'}
+
+# ####
+
+- define: {name: kQAFast_TextureHQ, value: '(1 << 3)'}
+
+# ####
+
+- define: {name: kQAFast_Blend, value: '(1 << 4)'}
+
+# ####
+
+- define: {name: kQAFast_Antialiasing, value: '(1 << 5)'}
+
+# ####
+
+- define: {name: kQAFast_ZSorted, value: '(1 << 6)'}
+
+# ####
+
+- define: {name: kQAFast_CL4, value: '(1 << 7)'}
+
+# ####
+
+- define: {name: kQAFast_CL8, value: '(1 << 8)'}
+
+# ####
+
+- define: {name: kQAVendor_BestChoice, value: '(-1)'}
+
+# ####
+
+- define: {name: kQAVendor_Apple, value: '0'}
+
+# ####
+
+- define: {name: kQAVendor_ATI, value: '1'}
+
+# ####
+
+- define: {name: kQAVendor_Radius, value: '2'}
+
+# ####
+
+- define: {name: kQAVendor_Mentor, value: '3'}
+
+# ####
+
+- define: {name: kQAVendor_Matrox, value: '4'}
+
+# ####
+
+- define: {name: kQAVendor_Yarc, value: '5'}
+
+# ####
+
+- define: {name: kQAVendor_DiamondMM, value: '6'}
+
+# ####
+
+- define: {name: kQAEngine_AppleSW, value: '0'}
+
+# ####
+
+- define: {name: kQAEngine_AppleHW, value: '(-1)'}
+
+# ####
+
+- define: {name: kQAEngine_AppleHW2, value: '1'}
+
+# ####
+
+- define: {name: kQATriFlags_None, value: '0'}
+
+# ####
+
+- define: {name: kQATriFlags_Backfacing, value: '(1 << 0)'}
+
+# ####
+
+- define: {name: kQATexture_None, value: '0'}
+
+# ####
+
+- define: {name: kQATexture_Lock, value: '(1 << 0)'}
+
+# ####
+
+- define: {name: kQATexture_Mipmap, value: '(1 << 1)'}
+
+# ####
+
+- define: {name: kQATexture_NoCompression, value: '(1 << 2)'}
+
+# ####
+
+- define: {name: kQATexture_HighCompression, value: '(1 << 3)'}
+
+# ####
+
+- define: {name: kQABitmap_None, value: '0'}
+
+# ####
+
+- define: {name: kQABitmap_Lock, value: '(1 << 1)'}
+
+# ####
+
+- define: {name: kQABitmap_NoCompression, value: '(1 << 2)'}
+
+# ####
+
+- define: {name: kQABitmap_HighCompression, value: '(1 << 3)'}
+
+# ####
+
+- define: {name: kQAContext_None, value: '0'}
+
+# ####
+
+- define: {name: kQAContext_NoZBuffer, value: '(1 << 0)'}
+
+# ####
+
+- define: {name: kQAContext_DeepZ, value: '(1 << 1)'}
+
+# ####
+
+- define: {name: kQAContext_DoubleBuffer, value: '(1 << 2)'}
+
+# ####
+
+- define: {name: kQAContext_Cache, value: '(1 << 3)'}
+
+# ####
+
+- enum:
+    values:
+    - {name: kQAVersion_Prerelease, value: 0}
+    - {name: kQAVersion_1_0, value: 1}
+    - {name: kQAVersion_1_0_5, value: 2}
+    - {name: kQAVersion_1_1, value: 3}
+
+# ####
+
+- typedef: {name: TQAVersion, type: uint32_t}
+
+# ####
+
+- enum:
+    values:
+    - {name: kQAPixel_Alpha1, value: 0}
+    - {name: kQAPixel_RGB16, value: 1}
+    - {name: kQAPixel_ARGB16, value: 2}
+    - {name: kQAPixel_RGB32, value: 3}
+    - {name: kQAPixel_ARGB32, value: 4}
+    - {name: kQAPixel_CL4, value: 5}
+    - {name: kQAPixel_CL8, value: 6}
+    - {name: kQAPixel_RGB16_565, value: 7}
+    - {name: kQAPixel_RGB24, value: 8}
+
+# ####
+
+- typedef: {name: TQAImagePixelType, type: uint32_t}
+
+# ####
+
+- enum:
+    values:
+    - {name: kQAColorTable_CL8_RGB32, value: 0}
+    - {name: kQAColorTable_CL4_RGB32, value: 1}
+
+# ####
+
+- typedef: {name: TQAColorTableType, type: uint32_t}
+
+# ####
+
+- enum:
+    values:
+    - {name: kQADeviceMemory, value: 0}
+    - {name: kQADeviceGDevice, value: 1}
+    - {name: kQADeviceWin32DC, value: 2}
+    - {name: kQADeviceDDSurface, value: 3}
+
+# ####
+
+- typedef: {name: TQADeviceType, type: uint32_t}
+
+# ####
+
+- enum:
+    values:
+    - {name: kQAClipRgn, value: 0}
+    - {name: kQAClipWin32Rgn, value: 1}
+
+# ####
+
+- typedef: {name: TQAClipType, type: uint32_t}
+
+# ####
+
+- enum:
+    values:
+    - {name: kQATag_ZFunction, value: 0}
+    - {name: kQATag_Antialias, value: 8}
+    - {name: kQATag_Blend, value: 9}
+    - {name: kQATag_PerspectiveZ, value: 10}
+    - {name: kQATag_TextureFilter, value: 11}
+    - {name: kQATag_TextureOp, value: 12}
+    - {name: kQATag_CSGTag, value: 14}
+    - {name: kQATag_CSGEquation, value: 15}
+    - {name: kQATag_BufferComposite, value: 16}
+    - {name: kQATagGL_DrawBuffer, value: 100}
+    - {name: kQATagGL_TextureWrapU, value: 101}
+    - {name: kQATagGL_TextureWrapV, value: 102}
+    - {name: kQATagGL_TextureMagFilter, value: 103}
+    - {name: kQATagGL_TextureMinFilter, value: 104}
+    - {name: kQATagGL_ScissorXMin, value: 105}
+    - {name: kQATagGL_ScissorYMin, value: 106}
+    - {name: kQATagGL_ScissorXMax, value: 107}
+    - {name: kQATagGL_ScissorYMax, value: 108}
+    - {name: kQATagGL_BlendSrc, value: 109}
+    - {name: kQATagGL_BlendDst, value: 110}
+    - {name: kQATagGL_LinePattern, value: 111}
+    - {name: kQATagGL_AreaPattern0, value: 117}
+    - {name: kQATagGL_AreaPattern31, value: 148}
+    - {name: kQATag_EngineSpecific_Minimum, value: 1000}
+
+# ####
+
+- typedef: {name: TQATagInt, type: uint32_t}
+
+# ####
+
+- enum:
+    values:
+    - {name: kQATag_ColorBG_a, value: 1}
+    - {name: kQATag_ColorBG_r, value: 2}
+    - {name: kQATag_ColorBG_g, value: 3}
+    - {name: kQATag_ColorBG_b, value: 4}
+    - {name: kQATag_Width, value: 5}
+    - {name: kQATag_ZMinOffset, value: 6}
+    - {name: kQATag_ZMinScale, value: 7}
+    - {name: kQATagGL_DepthBG, value: 112}
+    - {name: kQATagGL_TextureBorder_a, value: 113}
+    - {name: kQATagGL_TextureBorder_r, value: 114}
+    - {name: kQATagGL_TextureBorder_g, value: 115}
+    - {name: kQATagGL_TextureBorder_b, value: 116}
+
+# ####
+
+- typedef: {name: TQATagFloat, type: uint32_t}
+
+# ####
+
+- enum:
+    values:
+    - {name: kQATag_Texture, value: 13}
+
+# ####
+
+- typedef: {name: TQATagPtr, type: uint32_t}
+
+# ####
+
+- enum:
+    values:
+    - {name: kQAVertexMode_Point, value: 0}
+    - {name: kQAVertexMode_Line, value: 1}
+    - {name: kQAVertexMode_Polyline, value: 2}
+    - {name: kQAVertexMode_Tri, value: 3}
+    - {name: kQAVertexMode_Strip, value: 4}
+    - {name: kQAVertexMode_Fan, value: 5}
+    - {name: kQAVertexMode_NumModes, value: 6}
+
+# ####
+
+- typedef: {name: TQAVertexMode, type: uint32_t}
+
+# ####
+
+- enum:
+    values:
+    - {name: kQAGestalt_OptionalFeatures, value: 0}
+    - {name: kQAGestalt_FastFeatures, value: 1}
+    - {name: kQAGestalt_VendorID, value: 2}
+    - {name: kQAGestalt_EngineID, value: 3}
+    - {name: kQAGestalt_Revision, value: 4}
+    - {name: kQAGestalt_ASCIINameLength, value: 5}
+    - {name: kQAGestalt_ASCIIName, value: 6}
+    - {name: kQAGestalt_TextureMemory, value: 7}
+    - {name: kQAGestalt_FastTextureMemory, value: 8}
+    - {name: kQAGestalt_NumSelectors, value: 9}
+
+# ####
+
+- typedef: {name: TQAGestaltSelector, type: uint32_t}
+
+# ####
+
+- enum:
+    values:
+    - {name: kQADrawPrivateNew, value: 0}
+    - {name: kQADrawPrivateDelete, value: 1}
+    - {name: kQAEngineCheckDevice, value: 2}
+    - {name: kQAEngineGestalt, value: 3}
+    - {name: kQATextureNew, value: 4}
+    - {name: kQATextureDetach, value: 5}
+    - {name: kQATextureDelete, value: 6}
+    - {name: kQABitmapNew, value: 7}
+    - {name: kQABitmapDetach, value: 8}
+    - {name: kQABitmapDelete, value: 9}
+    - {name: kQAColorTableNew, value: 10}
+    - {name: kQAColorTableDelete, value: 11}
+    - {name: kQATextureBindColorTable, value: 12}
+    - {name: kQABitmapBindColorTable, value: 13}
+
+# ####
+
+- typedef: {name: TQAEngineMethodTag, type: uint32_t}
+
+# ####
+
+- enum:
+    values:
+    - {name: kQASetFloat, value: 0}
+    - {name: kQASetInt, value: 1}
+    - {name: kQASetPtr, value: 2}
+    - {name: kQAGetFloat, value: 3}
+    - {name: kQAGetInt, value: 4}
+    - {name: kQAGetPtr, value: 5}
+    - {name: kQADrawPoint, value: 6}
+    - {name: kQADrawLine, value: 7}
+    - {name: kQADrawTriGouraud, value: 8}
+    - {name: kQADrawTriTexture, value: 9}
+    - {name: kQADrawVGouraud, value: 10}
+    - {name: kQADrawVTexture, value: 11}
+    - {name: kQADrawBitmap, value: 12}
+    - {name: kQARenderStart, value: 13}
+    - {name: kQARenderEnd, value: 14}
+    - {name: kQARenderAbort, value: 15}
+    - {name: kQAFlush, value: 16}
+    - {name: kQASync, value: 17}
+    - {name: kQASubmitVerticesGouraud, value: 18}
+    - {name: kQASubmitVerticesTexture, value: 19}
+    - {name: kQADrawTriMeshGouraud, value: 20}
+    - {name: kQADrawTriMeshTexture, value: 21}
+    - {name: kQASetNoticeMethod, value: 22}
+    - {name: kQAGetNoticeMethod, value: 23}
+
+# ####
+
+- typedef: {name: TQADrawMethodTag, type: uint32_t}
+
+# ####
+
+- enum:
+    values:
+    - {name: kQAMethod_RenderCompletion, value: 0}
+    - {name: kQAMethod_DisplayModeChanged, value: 1}
+    - {name: kQAMethod_ReloadTextures, value: 2}
+    - {name: kQAMethod_BufferInitialize, value: 3}
+    - {name: kQAMethod_BufferComposite, value: 4}
+    - {name: kQAMethod_NumSelectors, value: 5}
+
+# ####
+
+- typedef: {name: TQAMethodSelector, type: uint32_t}
+
+# ####
+
+- enum:
+    values:
+    - {name: kQANoErr, value: 0}
+    - {name: kQAError, value: 1}
+    - {name: kQAOutOfMemory, value: 2}
+    - {name: kQANotSupported, value: 3}
+    - {name: kQAOutOfDate, value: 4}
+    - {name: kQAParamErr, value: 5}
+    - {name: kQAGestaltUnknown, value: 6}
+    - {name: kQADisplayModeUnsupported, value: 7}
+
+# ####
+
+- typedef: {name: TQAError, type: uint32_t}
+
+# ####
+
+- typedef: {name: TQAEngine, type: struct TQAEngine}
+
+# ####
+
+- typedef: {name: TQATexture, type: struct TQATexture}
+
+# ####
+
+- typedef: {name: TQABitmap, type: struct TQABitmap}
+
+# ####
+
+- typedef: {name: TQAColorTable, type: struct TQAColorTable}
+
+# ####
+
+- typedef: {name: TQADrawPrivate, type: struct TQADrawPrivate}
+
+# ####
+
+- struct: {name: TQAEngine}
+
+# ####
+
+- struct: {name: TQATexture}
+
+# ####
+
+- struct: {name: TQABitmap}
+
+# ####
+
+- struct: {name: TQAColorTable}
+
+# ####
+
+- struct: {name: TQADrawPrivate}
+
+# ####
+
+- struct: {name: TQADrawContext}
+
+# ####
+
+- struct:
+    name: TQADeviceMemory
+    members:
+    - {name: rowBytes, type: int32_t}
+    - {name: pixelType, type: TQAImagePixelType}
+    - {name: width, type: int32_t}
+    - {name: height, type: int32_t}
+    - {name: baseAddr, type: void*}
+    align: power
+    size: 20
+
+# ####
+
+- struct:
+    name: TQARect
+    members:
+    - {name: left, type: int32_t}
+    - {name: right, type: int32_t}
+    - {name: top, type: int32_t}
+    - {name: bottom, type: int32_t}
+    align: power
+    size: 16
+
+# ####
+
+- union:
+    name: TQAPlatformDevice
+    members:
+    - {name: memoryDevice, type: TQADeviceMemory}
+    - {name: gDevice, type: GDHandle}
+    align: power
+    size: 20
+
+# ####
+
+- union:
+    name: TQAPlatformClip
+    members:
+    - {name: clipRgn, type: RgnHandle}
+    align: power
+    size: 4
+
+# ####
+
+- struct:
+    name: TQADevice
+    members:
+    - {name: deviceType, type: TQADeviceType}
+    - {name: device, type: TQAPlatformDevice}
+    align: power
+    size: 24
+
+# ####
+
+- struct:
+    name: TQAClip
+    members:
+    - {name: clipType, type: TQAClipType}
+    - {name: clip, type: TQAPlatformClip}
+    align: power
+    size: 8
+
+# ####
+
+- struct:
+    name: TQAImage
+    members:
+    - {name: width, type: int32_t}
+    - {name: height, type: int32_t}
+    - {name: rowBytes, type: int32_t}
+    - {name: pixmap, type: void*}
+    align: power
+    size: 16
+
+# ####
+
+- struct:
+    name: TQAVGouraud
+    members:
+    - {name: x, type: float}
+    - {name: y, type: float}
+    - {name: z, type: float}
+    - {name: invW, type: float}
+    - {name: r, type: float}
+    - {name: g, type: float}
+    - {name: b, type: float}
+    - {name: a, type: float}
+    align: power
+    size: 32
+
+# ####
+
+- struct:
+    name: TQAVTexture
+    members:
+    - {name: x, type: float}
+    - {name: y, type: float}
+    - {name: z, type: float}
+    - {name: invW, type: float}
+    - {name: r, type: float}
+    - {name: g, type: float}
+    - {name: b, type: float}
+    - {name: a, type: float}
+    - {name: uOverW, type: float}
+    - {name: vOverW, type: float}
+    - {name: kd_r, type: float}
+    - {name: kd_g, type: float}
+    - {name: kd_b, type: float}
+    - {name: ks_r, type: float}
+    - {name: ks_g, type: float}
+    - {name: ks_b, type: float}
+    align: power
+    size: 64
+
+# ####
+
+- struct:
+    name: TQAIndexedTriangle
+    members:
+    - {name: triangleFlags, type: uint32_t}
+    - {name: vertices, type: 'uint32_t[3]'}
+    align: power
+    size: 16
+
+# ####
+
+- funptr:
+    name: TQAStandardNoticeMethod
+    return: void
+    args:
+    - {name: drawContext, type: const TQADrawContext*}
+    - {name: refCon, type: void*}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: TQABufferNoticeMethod
+    return: void
+    args:
+    - {name: drawContext, type: const TQADrawContext*}
+    - {name: buffer, type: const TQADevice*}
+    - {name: dirtyRect, type: const TQARect*}
+    - {name: refCon, type: void*}
+    callconv: C
+
+# ####
+
+- union:
+    name: TQANoticeMethod
+    members:
+    - {name: standardNoticeMethod, type: TQAStandardNoticeMethod}
+    - {name: bufferNoticeMethod, type: TQABufferNoticeMethod}
+    align: power
+    size: 4
+
+# ####
+
+- funptr:
+    name: TQAGetFloat
+    return: float
+    args:
+    - {name: drawContext, type: const TQADrawContext*}
+    - {name: tag, type: TQATagFloat}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: TQASetFloat
+    return: void
+    args:
+    - {name: drawContext, type: TQADrawContext*}
+    - {name: tag, type: TQATagFloat}
+    - {name: newValue, type: float}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: TQAGetInt
+    return: uint32_t
+    args:
+    - {name: drawContext, type: const TQADrawContext*}
+    - {name: tag, type: TQATagInt}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: TQASetInt
+    return: void
+    args:
+    - {name: drawContext, type: TQADrawContext*}
+    - {name: tag, type: TQATagInt}
+    - {name: newValue, type: uint32_t}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: TQAGetPtr
+    return: void*
+    args:
+    - {name: drawContext, type: const TQADrawContext*}
+    - {name: tag, type: TQATagPtr}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: TQASetPtr
+    return: void
+    args:
+    - {name: drawContext, type: TQADrawContext*}
+    - {name: tag, type: TQATagPtr}
+    - {name: newValue, type: const void*}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: TQADrawPoint
+    return: void
+    args:
+    - {name: drawContext, type: const TQADrawContext*}
+    - {name: v, type: const TQAVGouraud*}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: TQADrawLine
+    return: void
+    args:
+    - {name: drawContext, type: const TQADrawContext*}
+    - {name: v0, type: const TQAVGouraud*}
+    - {name: v1, type: const TQAVGouraud*}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: TQADrawTriGouraud
+    return: void
+    args:
+    - {name: drawContext, type: const TQADrawContext*}
+    - {name: v0, type: const TQAVGouraud*}
+    - {name: v1, type: const TQAVGouraud*}
+    - {name: v2, type: const TQAVGouraud*}
+    - {name: flags, type: uint32_t}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: TQADrawTriTexture
+    return: void
+    args:
+    - {name: drawContext, type: const TQADrawContext*}
+    - {name: v0, type: const TQAVTexture*}
+    - {name: v1, type: const TQAVTexture*}
+    - {name: v2, type: const TQAVTexture*}
+    - {name: flags, type: uint32_t}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: TQASubmitVerticesGouraud
+    return: void
+    args:
+    - {name: drawContext, type: const TQADrawContext*}
+    - {name: nVertices, type: uint32_t}
+    - {name: vertices, type: const TQAVGouraud*}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: TQASubmitVerticesTexture
+    return: void
+    args:
+    - {name: drawContext, type: const TQADrawContext*}
+    - {name: nVertices, type: uint32_t}
+    - {name: vertices, type: const TQAVTexture*}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: TQADrawTriMeshGouraud
+    return: void
+    args:
+    - {name: drawContext, type: const TQADrawContext*}
+    - {name: nTriangles, type: uint32_t}
+    - {name: triangles, type: const TQAIndexedTriangle*}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: TQADrawTriMeshTexture
+    return: void
+    args:
+    - {name: drawContext, type: const TQADrawContext*}
+    - {name: nTriangles, type: uint32_t}
+    - {name: triangles, type: const TQAIndexedTriangle*}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: TQADrawVGouraud
+    return: void
+    args:
+    - {name: drawContext, type: const TQADrawContext*}
+    - {name: nVertices, type: uint32_t}
+    - {name: vertexMode, type: TQAVertexMode}
+    - {name: vertices, type: const TQAVGouraud*}
+    - {name: flags, type: const uint32_t*}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: TQADrawVTexture
+    return: void
+    args:
+    - {name: drawContext, type: const TQADrawContext*}
+    - {name: nVertices, type: uint32_t}
+    - {name: vertexMode, type: TQAVertexMode}
+    - {name: vertices, type: const TQAVTexture*}
+    - {name: flags, type: const uint32_t*}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: TQADrawBitmap
+    return: void
+    args:
+    - {name: drawContext, type: const TQADrawContext*}
+    - {name: v, type: const TQAVGouraud*}
+    - {name: bitmap, type: TQABitmap*}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: TQARenderStart
+    return: void
+    args:
+    - {name: drawContext, type: const TQADrawContext*}
+    - {name: dirtyRect, type: const TQARect*}
+    - {name: initialContext, type: const TQADrawContext*}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: TQARenderEnd
+    return: TQAError
+    args:
+    - {name: drawContext, type: const TQADrawContext*}
+    - {name: modifiedRect, type: const TQARect*}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: TQARenderAbort
+    return: TQAError
+    args:
+    - {name: drawContext, type: const TQADrawContext*}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: TQAFlush
+    return: TQAError
+    args:
+    - {name: drawContext, type: const TQADrawContext*}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: TQASync
+    return: TQAError
+    args:
+    - {name: drawContext, type: const TQADrawContext*}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: TQAGetNoticeMethod
+    return: TQAError
+    args:
+    - {name: drawContext, type: const TQADrawContext*}
+    - {name: method, type: TQAMethodSelector}
+    - {name: completionCallBack, type: TQANoticeMethod*}
+    - {name: refCon, type: void**}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: TQASetNoticeMethod
+    return: TQAError
+    args:
+    - {name: drawContext, type: const TQADrawContext*}
+    - {name: method, type: TQAMethodSelector}
+    - {name: completionCallBack, type: TQANoticeMethod}
+    - {name: refCon, type: void*}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: TQADrawPrivateNew
+    return: TQAError
+    args:
+    - {name: newDrawContext, type: TQADrawContext*}
+    - {name: device, type: const TQADevice*}
+    - {name: rect, type: const TQARect*}
+    - {name: clip, type: const TQAClip*}
+    - {name: flags, type: uint32_t}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: TQADrawPrivateDelete
+    return: void
+    args:
+    - {name: drawPrivate, type: TQADrawPrivate*}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: TQAEngineCheckDevice
+    return: TQAError
+    args:
+    - {name: device, type: const TQADevice*}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: TQAEngineGestalt
+    return: TQAError
+    args:
+    - {name: selector, type: TQAGestaltSelector}
+    - {name: response, type: void*}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: TQAColorTableNew
+    return: TQAError
+    args:
+    - {name: pixelType, type: TQAColorTableType}
+    - {name: pixelData, type: void*}
+    - {name: transparentIndex, type: int32_t}
+    - {name: newTable, type: TQAColorTable**}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: TQAColorTableDelete
+    return: void
+    args:
+    - {name: colorTable, type: TQAColorTable*}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: TQATextureNew
+    return: TQAError
+    args:
+    - {name: flags, type: uint32_t}
+    - {name: pixelType, type: TQAImagePixelType}
+    - {name: images, type: const TQAImage*}
+    - {name: newTexture, type: TQATexture**}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: TQATextureDetach
+    return: TQAError
+    args:
+    - {name: texture, type: TQATexture*}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: TQATextureBindColorTable
+    return: TQAError
+    args:
+    - {name: texture, type: TQATexture*}
+    - {name: colorTable, type: TQAColorTable*}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: TQATextureDelete
+    return: void
+    args:
+    - {name: texture, type: TQATexture*}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: TQABitmapNew
+    return: TQAError
+    args:
+    - {name: flags, type: uint32_t}
+    - {name: pixelType, type: TQAImagePixelType}
+    - {name: image, type: const TQAImage*}
+    - {name: newBitmap, type: TQABitmap**}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: TQABitmapDetach
+    return: TQAError
+    args:
+    - {name: bitmap, type: TQABitmap*}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: TQABitmapBindColorTable
+    return: TQAError
+    args:
+    - {name: bitmap, type: TQABitmap*}
+    - {name: colorTable, type: TQAColorTable*}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: TQABitmapDelete
+    return: void
+    args:
+    - {name: bitmap, type: TQABitmap*}
+    callconv: C
+
+# ####
+
+- struct:
+    name: TQADrawContext
+    members:
+    - {name: drawPrivate, type: TQADrawPrivate*}
+    - {name: version, type: const TQAVersion}
+    - {name: setFloat, type: TQASetFloat}
+    - {name: setInt, type: TQASetInt}
+    - {name: setPtr, type: TQASetPtr}
+    - {name: getFloat, type: TQAGetFloat}
+    - {name: getInt, type: TQAGetInt}
+    - {name: getPtr, type: TQAGetPtr}
+    - {name: drawPoint, type: TQADrawPoint}
+    - {name: drawLine, type: TQADrawLine}
+    - {name: drawTriGouraud, type: TQADrawTriGouraud}
+    - {name: drawTriTexture, type: TQADrawTriTexture}
+    - {name: drawVGouraud, type: TQADrawVGouraud}
+    - {name: drawVTexture, type: TQADrawVTexture}
+    - {name: drawBitmap, type: TQADrawBitmap}
+    - {name: renderStart, type: TQARenderStart}
+    - {name: renderEnd, type: TQARenderEnd}
+    - {name: renderAbort, type: TQARenderAbort}
+    - {name: flush, type: TQAFlush}
+    - {name: sync, type: TQASync}
+    - {name: submitVerticesGouraud, type: TQASubmitVerticesGouraud}
+    - {name: submitVerticesTexture, type: TQASubmitVerticesTexture}
+    - {name: drawTriMeshGouraud, type: TQADrawTriMeshGouraud}
+    - {name: drawTriMeshTexture, type: TQADrawTriMeshTexture}
+    - {name: setNoticeMethod, type: TQASetNoticeMethod}
+    - {name: getNoticeMethod, type: TQAGetNoticeMethod}
+    align: power
+    size: 104
+
+# ####
+
+- union:
+    name: TQAEngineMethod
+    members:
+    - {name: drawPrivateNew, type: TQADrawPrivateNew}
+    - {name: drawPrivateDelete, type: TQADrawPrivateDelete}
+    - {name: engineCheckDevice, type: TQAEngineCheckDevice}
+    - {name: engineGestalt, type: TQAEngineGestalt}
+    - {name: textureNew, type: TQATextureNew}
+    - {name: textureDetach, type: TQATextureDetach}
+    - {name: textureDelete, type: TQATextureDelete}
+    - {name: bitmapNew, type: TQABitmapNew}
+    - {name: bitmapDetach, type: TQABitmapDetach}
+    - {name: bitmapDelete, type: TQABitmapDelete}
+    - {name: colorTableNew, type: TQAColorTableNew}
+    - {name: colorTableDelete, type: TQAColorTableDelete}
+    - {name: textureBindColorTable, type: TQATextureBindColorTable}
+    - {name: bitmapBindColorTable, type: TQABitmapBindColorTable}
+    align: power
+    size: 4
+
+# ####
+
+- union:
+    name: TQADrawMethod
+    members:
+    - {name: setFloat, type: TQASetFloat}
+    - {name: setInt, type: TQASetInt}
+    - {name: setPtr, type: TQASetPtr}
+    - {name: getFloat, type: TQAGetFloat}
+    - {name: getInt, type: TQAGetInt}
+    - {name: getPtr, type: TQAGetPtr}
+    - {name: drawPoint, type: TQADrawPoint}
+    - {name: drawLine, type: TQADrawLine}
+    - {name: drawTriGouraud, type: TQADrawTriGouraud}
+    - {name: drawTriTexture, type: TQADrawTriTexture}
+    - {name: drawVGouraud, type: TQADrawVGouraud}
+    - {name: drawVTexture, type: TQADrawVTexture}
+    - {name: drawBitmap, type: TQADrawBitmap}
+    - {name: renderStart, type: TQARenderStart}
+    - {name: renderEnd, type: TQARenderEnd}
+    - {name: renderAbort, type: TQARenderAbort}
+    - {name: flush, type: TQAFlush}
+    - {name: sync, type: TQASync}
+    - {name: submitVerticesGouraud, type: TQASubmitVerticesGouraud}
+    - {name: submitVerticesTexture, type: TQASubmitVerticesTexture}
+    - {name: drawTriMeshGouraud, type: TQADrawTriMeshGouraud}
+    - {name: drawTriMeshTexture, type: TQADrawTriMeshTexture}
+    - {name: setNoticeMethod, type: TQASetNoticeMethod}
+    - {name: getNoticeMethod, type: TQAGetNoticeMethod}
+    align: power
+    size: 4
+
+# ####
+
+- funptr:
+    name: TQAEngineGetMethod
+    return: TQAError
+    args:
+    - {name: methodTag, type: TQAEngineMethodTag}
+    - {name: method, type: TQAEngineMethod*}
+    callconv: C
+
+# ####
+
+- function:
+    name: QADrawContextNew
+    return: TQAError
+    args:
+    - {name: device, type: const TQADevice*}
+    - {name: rect, type: const TQARect*}
+    - {name: clip, type: const TQAClip*}
+    - {name: engine, type: const TQAEngine*}
+    - {name: flags, type: uint32_t}
+    - {name: newDrawContext, type: TQADrawContext**}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: QADrawContextDelete
+    return: void
+    args:
+    - {name: drawContext, type: TQADrawContext*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: QAColorTableNew
+    return: TQAError
+    args:
+    - {name: engine, type: const TQAEngine*}
+    - {name: tableType, type: TQAColorTableType}
+    - {name: pixelData, type: void*}
+    - {name: transparentIndexFlag, type: int32_t}
+    - {name: newTable, type: TQAColorTable**}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: QAColorTableDelete
+    return: void
+    args:
+    - {name: engine, type: const TQAEngine*}
+    - {name: colorTable, type: TQAColorTable*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: QATextureNew
+    return: TQAError
+    args:
+    - {name: engine, type: const TQAEngine*}
+    - {name: flags, type: uint32_t}
+    - {name: pixelType, type: TQAImagePixelType}
+    - {name: images, type: const TQAImage*}
+    - {name: newTexture, type: TQATexture**}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: QATextureDetach
+    return: TQAError
+    args:
+    - {name: engine, type: const TQAEngine*}
+    - {name: texture, type: TQATexture*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: QATextureBindColorTable
+    return: TQAError
+    args:
+    - {name: engine, type: const TQAEngine*}
+    - {name: texture, type: TQATexture*}
+    - {name: colorTable, type: TQAColorTable*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: QATextureDelete
+    return: void
+    args:
+    - {name: engine, type: const TQAEngine*}
+    - {name: texture, type: TQATexture*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: QABitmapNew
+    return: TQAError
+    args:
+    - {name: engine, type: const TQAEngine*}
+    - {name: flags, type: uint32_t}
+    - {name: pixelType, type: TQAImagePixelType}
+    - {name: image, type: const TQAImage*}
+    - {name: newBitmap, type: TQABitmap**}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: QABitmapDetach
+    return: TQAError
+    args:
+    - {name: engine, type: const TQAEngine*}
+    - {name: bitmap, type: TQABitmap*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: QABitmapBindColorTable
+    return: TQAError
+    args:
+    - {name: engine, type: const TQAEngine*}
+    - {name: bitmap, type: TQABitmap*}
+    - {name: colorTable, type: TQAColorTable*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: QABitmapDelete
+    return: void
+    args:
+    - {name: engine, type: const TQAEngine*}
+    - {name: bitmap, type: TQABitmap*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: QADeviceGetFirstEngine
+    return: TQAEngine*
+    args:
+    - {name: device, type: const TQADevice*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: QADeviceGetNextEngine
+    return: TQAEngine*
+    args:
+    - {name: device, type: const TQADevice*}
+    - {name: currentEngine, type: const TQAEngine*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: QAEngineCheckDevice
+    return: TQAError
+    args:
+    - {name: engine, type: const TQAEngine*}
+    - {name: device, type: const TQADevice*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: QAEngineGestalt
+    return: TQAError
+    args:
+    - {name: engine, type: const TQAEngine*}
+    - {name: selector, type: TQAGestaltSelector}
+    - {name: response, type: void*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: QAEngineEnable
+    return: TQAError
+    args:
+    - {name: vendorID, type: int32_t}
+    - {name: engineID, type: int32_t}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: QAEngineDisable
+    return: TQAError
+    args:
+    - {name: vendorID, type: int32_t}
+    - {name: engineID, type: int32_t}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: QARegisterEngine
+    return: TQAError
+    args:
+    - {name: engineGetMethod, type: TQAEngineGetMethod}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: QARegisterDrawMethod
+    return: TQAError
+    args:
+    - {name: drawContext, type: TQADrawContext*}
+    - {name: methodTag, type: TQADrawMethodTag}
+    - {name: method, type: TQADrawMethod}
+    callconv: C
+    m68k: none
+
+# ####
+
+- verbatim: |
+    #define QAGetFloat(drawContext,tag) (drawContext)->getFloat (drawContext,tag)
+    #define QASetFloat(drawContext,tag,newValue) (drawContext)->setFloat (drawContext,tag,newValue)
+    #define QAGetInt(drawContext,tag) (drawContext)->getInt (drawContext,tag)
+    #define QASetInt(drawContext,tag,newValue) (drawContext)->setInt (drawContext,tag,newValue)
+    #define QAGetPtr(drawContext,tag) (drawContext)->getPtr (drawContext,tag)
+    #define QASetPtr(drawContext,tag,newValue) (drawContext)->setPtr (drawContext,tag,newValue)
+    #define QADrawPoint(drawContext,v) (drawContext)->drawPoint (drawContext,v)
+    #define QADrawLine(drawContext,v0,v1) (drawContext)->drawLine (drawContext,v0,v1)
+    #define QADrawTriGouraud(drawContext,v0,v1,v2,flags) (drawContext)->drawTriGouraud (drawContext,v0,v1,v2,flags)
+    #define QADrawTriTexture(drawContext,v0,v1,v2,flags) (drawContext)->drawTriTexture (drawContext,v0,v1,v2,flags)
+    #define QASubmitVerticesGouraud(drawContext,nVertices,vertices) (drawContext)->submitVerticesGouraud(drawContext,nVertices,vertices)
+    #define QASubmitVerticesTexture(drawContext,nVertices,vertices) (drawContext)->submitVerticesTexture(drawContext,nVertices,vertices)
+    #define QADrawTriMeshGouraud(drawContext,nTriangle,triangles) (drawContext)->drawTriMeshGouraud (drawContext,nTriangle,triangles)
+    #define QADrawTriMeshTexture(drawContext,nTriangle,triangles) (drawContext)->drawTriMeshTexture (drawContext,nTriangle,triangles)
+    #define QADrawVGouraud(drawContext,nVertices,vertexMode,vertices,flags) (drawContext)->drawVGouraud (drawContext,nVertices,vertexMode,vertices,flags)
+    #define QADrawVTexture(drawContext,nVertices,vertexMode,vertices,flags) (drawContext)->drawVTexture (drawContext,nVertices,vertexMode,vertices,flags)
+    #define QADrawBitmap(drawContext,v,bitmap) (drawContext)->drawBitmap (drawContext,v,bitmap)
+    #define QARenderStart(drawContext,dirtyRect,initialContext) (drawContext)->renderStart (drawContext,dirtyRect,initialContext)
+    #define QARenderEnd(drawContext,modifiedRect) (drawContext)->renderEnd (drawContext,modifiedRect)
+    #define QARenderAbort(drawContext) (drawContext)->renderAbort (drawContext)
+    #define QAFlush(drawContext) (drawContext)->flush (drawContext)
+    #define QASync(drawContext) (drawContext)->sync (drawContext)
+    #define QAGetNoticeMethod(drawContext,method,completionCallBack,refCon) (drawContext)->getNoticeMethod (drawContext, method, completionCallBack, refCon)
+    #define QASetNoticeMethod(drawContext,method,completionCallBack,refCon) (drawContext)->setNoticeMethod (drawContext, method, completionCallBack, refCon)
