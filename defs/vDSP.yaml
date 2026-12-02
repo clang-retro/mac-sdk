@@ -1,0 +1,709 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Copyright (C) clang-retro contributors.
+#
+# Written for clang-retro from Apple's public Accelerate reference
+# (developer.apple.com/documentation/accelerate, the vDSP_ function
+# pages) and the archived "vDSP Programming Guide". No Apple header text
+# is reproduced. vecLib for Mac OS 9 exports these calls without the
+# "vDSP_" prefix, so this header uses the short names. The calls are for
+# PowerPC only (vecLib). The FFTDirection and FFTRadix values come from
+# the guide (radix 2 is 0) and from the apple-accelerate crate (MIT or
+# Apache-2.0).
+
+# ####
+
+- typedef: {name: vDSP_Stride, type: long}
+
+# ####
+
+- typedef: {name: vDSP_Length, type: unsigned long}
+
+# ####
+
+- typedef: {name: FFTSetup, type: struct OpaqueFFTSetup*}
+
+# ####
+
+- typedef: {name: FFTDirection, type: SInt32}
+
+# ####
+
+- typedef: {name: FFTRadix, type: SInt32}
+
+# ####
+
+- enum:
+    values:
+    - {name: kFFTDirection_Forward, value: 1}
+    - {name: kFFTDirection_Inverse, value: -1}
+
+# ####
+
+- enum:
+    values:
+    - {name: kFFTRadix2, value: 0}
+    - {name: kFFTRadix3, value: 1}
+    - {name: kFFTRadix5, value: 2}
+
+# ####
+
+- verbatim: |
+    /* Short names that the vDSP guide uses in its examples. */
+    #define FFT_FORWARD kFFTDirection_Forward
+    #define FFT_INVERSE kFFTDirection_Inverse
+    #define FFT_RADIX2 kFFTRadix2
+    #define FFT_RADIX3 kFFTRadix3
+    #define FFT_RADIX5 kFFTRadix5
+
+# ####
+
+- struct:
+    name: DSPComplex
+    members:
+    - {name: real, type: float}
+    - {name: imag, type: float}
+    size: 8
+
+# ####
+
+- struct:
+    name: DSPSplitComplex
+    members:
+    - {name: realp, type: float*}
+    - {name: imagp, type: float*}
+    size: 8
+
+# ####
+
+- function:
+    name: conv
+    return: void
+    args:
+    - {name: A, type: const float*}
+    - {name: IA, type: vDSP_Stride}
+    - {name: F, type: const float*}
+    - {name: IF, type: vDSP_Stride}
+    - {name: C, type: float*}
+    - {name: IC, type: vDSP_Stride}
+    - {name: N, type: vDSP_Length}
+    - {name: P, type: vDSP_Length}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: create_fftsetup
+    return: FFTSetup
+    args:
+    - {name: Log2n, type: vDSP_Length}
+    - {name: Radix, type: FFTRadix}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: ctoz
+    return: void
+    args:
+    - {name: C, type: const DSPComplex*}
+    - {name: IC, type: vDSP_Stride}
+    - {name: Z, type: const DSPSplitComplex*}
+    - {name: IZ, type: vDSP_Stride}
+    - {name: N, type: vDSP_Length}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: destroy_fftsetup
+    return: void
+    args:
+    - {name: setup, type: FFTSetup}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: dotpr
+    return: void
+    args:
+    - {name: A, type: const float*}
+    - {name: IA, type: vDSP_Stride}
+    - {name: B, type: const float*}
+    - {name: IB, type: vDSP_Stride}
+    - {name: C, type: float*}
+    - {name: N, type: vDSP_Length}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: fft2d_zip
+    return: void
+    args:
+    - {name: Setup, type: FFTSetup}
+    - {name: C, type: const DSPSplitComplex*}
+    - {name: IC0, type: vDSP_Stride}
+    - {name: IC1, type: vDSP_Stride}
+    - {name: Log2N0, type: vDSP_Length}
+    - {name: Log2N1, type: vDSP_Length}
+    - {name: Direction, type: FFTDirection}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: fft2d_zipt
+    return: void
+    args:
+    - {name: Setup, type: FFTSetup}
+    - {name: C, type: const DSPSplitComplex*}
+    - {name: IC1, type: vDSP_Stride}
+    - {name: IC0, type: vDSP_Stride}
+    - {name: Buffer, type: const DSPSplitComplex*}
+    - {name: Log2N0, type: vDSP_Length}
+    - {name: Log2N1, type: vDSP_Length}
+    - {name: Direction, type: FFTDirection}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: fft2d_zop
+    return: void
+    args:
+    - {name: Setup, type: FFTSetup}
+    - {name: A, type: const DSPSplitComplex*}
+    - {name: IA0, type: vDSP_Stride}
+    - {name: IA1, type: vDSP_Stride}
+    - {name: C, type: const DSPSplitComplex*}
+    - {name: IC0, type: vDSP_Stride}
+    - {name: IC1, type: vDSP_Stride}
+    - {name: Log2N0, type: vDSP_Length}
+    - {name: Log2N1, type: vDSP_Length}
+    - {name: Direction, type: FFTDirection}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: fft2d_zopt
+    return: void
+    args:
+    - {name: Setup, type: FFTSetup}
+    - {name: A, type: const DSPSplitComplex*}
+    - {name: IA0, type: vDSP_Stride}
+    - {name: IA1, type: vDSP_Stride}
+    - {name: C, type: const DSPSplitComplex*}
+    - {name: IC0, type: vDSP_Stride}
+    - {name: IC1, type: vDSP_Stride}
+    - {name: Buffer, type: const DSPSplitComplex*}
+    - {name: Log2N0, type: vDSP_Length}
+    - {name: Log2N1, type: vDSP_Length}
+    - {name: Direction, type: FFTDirection}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: fft2d_zrip
+    return: void
+    args:
+    - {name: Setup, type: FFTSetup}
+    - {name: C, type: const DSPSplitComplex*}
+    - {name: IC0, type: vDSP_Stride}
+    - {name: IC1, type: vDSP_Stride}
+    - {name: Log2N0, type: vDSP_Length}
+    - {name: Log2N1, type: vDSP_Length}
+    - {name: Direction, type: FFTDirection}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: fft2d_zript
+    return: void
+    args:
+    - {name: Setup, type: FFTSetup}
+    - {name: C, type: const DSPSplitComplex*}
+    - {name: IC0, type: vDSP_Stride}
+    - {name: IC1, type: vDSP_Stride}
+    - {name: Buffer, type: const DSPSplitComplex*}
+    - {name: Log2N0, type: vDSP_Length}
+    - {name: Log2N1, type: vDSP_Length}
+    - {name: Direction, type: FFTDirection}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: fft2d_zrop
+    return: void
+    args:
+    - {name: Setup, type: FFTSetup}
+    - {name: A, type: const DSPSplitComplex*}
+    - {name: IA0, type: vDSP_Stride}
+    - {name: IA1, type: vDSP_Stride}
+    - {name: C, type: const DSPSplitComplex*}
+    - {name: IC0, type: vDSP_Stride}
+    - {name: IC1, type: vDSP_Stride}
+    - {name: Log2N0, type: vDSP_Length}
+    - {name: Log2N1, type: vDSP_Length}
+    - {name: Direction, type: FFTDirection}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: fft2d_zropt
+    return: void
+    args:
+    - {name: Setup, type: FFTSetup}
+    - {name: A, type: const DSPSplitComplex*}
+    - {name: IA0, type: vDSP_Stride}
+    - {name: IA1, type: vDSP_Stride}
+    - {name: C, type: const DSPSplitComplex*}
+    - {name: IC0, type: vDSP_Stride}
+    - {name: IC1, type: vDSP_Stride}
+    - {name: Buffer, type: const DSPSplitComplex*}
+    - {name: Log2N0, type: vDSP_Length}
+    - {name: Log2N1, type: vDSP_Length}
+    - {name: Direction, type: FFTDirection}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: fft_zip
+    return: void
+    args:
+    - {name: Setup, type: FFTSetup}
+    - {name: C, type: const DSPSplitComplex*}
+    - {name: IC, type: vDSP_Stride}
+    - {name: Log2N, type: vDSP_Length}
+    - {name: Direction, type: FFTDirection}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: fft_zipt
+    return: void
+    args:
+    - {name: Setup, type: FFTSetup}
+    - {name: C, type: const DSPSplitComplex*}
+    - {name: IC, type: vDSP_Stride}
+    - {name: Buffer, type: const DSPSplitComplex*}
+    - {name: Log2N, type: vDSP_Length}
+    - {name: Direction, type: FFTDirection}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: fft_zop
+    return: void
+    args:
+    - {name: Setup, type: FFTSetup}
+    - {name: A, type: const DSPSplitComplex*}
+    - {name: IA, type: vDSP_Stride}
+    - {name: C, type: const DSPSplitComplex*}
+    - {name: IC, type: vDSP_Stride}
+    - {name: Log2N, type: vDSP_Length}
+    - {name: Direction, type: FFTDirection}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: fft_zopt
+    return: void
+    args:
+    - {name: Setup, type: FFTSetup}
+    - {name: A, type: const DSPSplitComplex*}
+    - {name: IA, type: vDSP_Stride}
+    - {name: C, type: const DSPSplitComplex*}
+    - {name: IC, type: vDSP_Stride}
+    - {name: Buffer, type: const DSPSplitComplex*}
+    - {name: Log2N, type: vDSP_Length}
+    - {name: Direction, type: FFTDirection}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: fft_zrip
+    return: void
+    args:
+    - {name: Setup, type: FFTSetup}
+    - {name: C, type: const DSPSplitComplex*}
+    - {name: IC, type: vDSP_Stride}
+    - {name: Log2N, type: vDSP_Length}
+    - {name: Direction, type: FFTDirection}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: fft_zript
+    return: void
+    args:
+    - {name: Setup, type: FFTSetup}
+    - {name: C, type: const DSPSplitComplex*}
+    - {name: IC, type: vDSP_Stride}
+    - {name: Buffer, type: const DSPSplitComplex*}
+    - {name: Log2N, type: vDSP_Length}
+    - {name: Direction, type: FFTDirection}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: fft_zrop
+    return: void
+    args:
+    - {name: Setup, type: FFTSetup}
+    - {name: A, type: const DSPSplitComplex*}
+    - {name: IA, type: vDSP_Stride}
+    - {name: C, type: const DSPSplitComplex*}
+    - {name: IC, type: vDSP_Stride}
+    - {name: Log2N, type: vDSP_Length}
+    - {name: Direction, type: FFTDirection}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: fft_zropt
+    return: void
+    args:
+    - {name: Setup, type: FFTSetup}
+    - {name: A, type: const DSPSplitComplex*}
+    - {name: IA, type: vDSP_Stride}
+    - {name: C, type: const DSPSplitComplex*}
+    - {name: IC, type: vDSP_Stride}
+    - {name: Buffer, type: const DSPSplitComplex*}
+    - {name: Log2N, type: vDSP_Length}
+    - {name: Direction, type: FFTDirection}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vadd
+    return: void
+    args:
+    - {name: A, type: const float*}
+    - {name: IA, type: vDSP_Stride}
+    - {name: B, type: const float*}
+    - {name: IB, type: vDSP_Stride}
+    - {name: C, type: float*}
+    - {name: IC, type: vDSP_Stride}
+    - {name: N, type: vDSP_Length}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vam
+    return: void
+    args:
+    - {name: A, type: const float*}
+    - {name: IA, type: vDSP_Stride}
+    - {name: B, type: const float*}
+    - {name: IB, type: vDSP_Stride}
+    - {name: C, type: const float*}
+    - {name: IC, type: vDSP_Stride}
+    - {name: D, type: float*}
+    - {name: ID, type: vDSP_Stride}
+    - {name: N, type: vDSP_Length}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vmul
+    return: void
+    args:
+    - {name: A, type: const float*}
+    - {name: IA, type: vDSP_Stride}
+    - {name: B, type: const float*}
+    - {name: IB, type: vDSP_Stride}
+    - {name: C, type: float*}
+    - {name: IC, type: vDSP_Stride}
+    - {name: N, type: vDSP_Length}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vsmul
+    return: void
+    args:
+    - {name: A, type: const float*}
+    - {name: IA, type: vDSP_Stride}
+    - {name: B, type: const float*}
+    - {name: C, type: float*}
+    - {name: IC, type: vDSP_Stride}
+    - {name: N, type: vDSP_Length}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vsq
+    return: void
+    args:
+    - {name: A, type: const float*}
+    - {name: IA, type: vDSP_Stride}
+    - {name: C, type: float*}
+    - {name: IC, type: vDSP_Stride}
+    - {name: N, type: vDSP_Length}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vssq
+    return: void
+    args:
+    - {name: A, type: const float*}
+    - {name: IA, type: vDSP_Stride}
+    - {name: C, type: float*}
+    - {name: IC, type: vDSP_Stride}
+    - {name: N, type: vDSP_Length}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vsub
+    return: void
+    args:
+    - {name: B, type: const float*}
+    - {name: IB, type: vDSP_Stride}
+    - {name: A, type: const float*}
+    - {name: IA, type: vDSP_Stride}
+    - {name: C, type: float*}
+    - {name: IC, type: vDSP_Stride}
+    - {name: N, type: vDSP_Length}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: zconv
+    return: void
+    args:
+    - {name: A, type: const DSPSplitComplex*}
+    - {name: IA, type: vDSP_Stride}
+    - {name: F, type: const DSPSplitComplex*}
+    - {name: IF, type: vDSP_Stride}
+    - {name: C, type: const DSPSplitComplex*}
+    - {name: IC, type: vDSP_Stride}
+    - {name: N, type: vDSP_Length}
+    - {name: P, type: vDSP_Length}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: zdotpr
+    return: void
+    args:
+    - {name: A, type: const DSPSplitComplex*}
+    - {name: IA, type: vDSP_Stride}
+    - {name: B, type: const DSPSplitComplex*}
+    - {name: IB, type: vDSP_Stride}
+    - {name: C, type: const DSPSplitComplex*}
+    - {name: N, type: vDSP_Length}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: zidotpr
+    return: void
+    args:
+    - {name: A, type: const DSPSplitComplex*}
+    - {name: IA, type: vDSP_Stride}
+    - {name: B, type: const DSPSplitComplex*}
+    - {name: IB, type: vDSP_Stride}
+    - {name: C, type: const DSPSplitComplex*}
+    - {name: N, type: vDSP_Length}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: zrdotpr
+    return: void
+    args:
+    - {name: A, type: const DSPSplitComplex*}
+    - {name: IA, type: vDSP_Stride}
+    - {name: B, type: const float*}
+    - {name: IB, type: vDSP_Stride}
+    - {name: C, type: const DSPSplitComplex*}
+    - {name: N, type: vDSP_Length}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: zrvadd
+    return: void
+    args:
+    - {name: A, type: const DSPSplitComplex*}
+    - {name: IA, type: vDSP_Stride}
+    - {name: B, type: const float*}
+    - {name: IB, type: vDSP_Stride}
+    - {name: C, type: const DSPSplitComplex*}
+    - {name: IC, type: vDSP_Stride}
+    - {name: N, type: vDSP_Length}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: zrvmul
+    return: void
+    args:
+    - {name: A, type: const DSPSplitComplex*}
+    - {name: IA, type: vDSP_Stride}
+    - {name: B, type: const float*}
+    - {name: IB, type: vDSP_Stride}
+    - {name: C, type: const DSPSplitComplex*}
+    - {name: IC, type: vDSP_Stride}
+    - {name: N, type: vDSP_Length}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: zrvsub
+    return: void
+    args:
+    - {name: A, type: const DSPSplitComplex*}
+    - {name: IA, type: vDSP_Stride}
+    - {name: B, type: const float*}
+    - {name: IB, type: vDSP_Stride}
+    - {name: C, type: const DSPSplitComplex*}
+    - {name: IC, type: vDSP_Stride}
+    - {name: N, type: vDSP_Length}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: ztoc
+    return: void
+    args:
+    - {name: Z, type: const DSPSplitComplex*}
+    - {name: IZ, type: vDSP_Stride}
+    - {name: C, type: DSPComplex*}
+    - {name: IC, type: vDSP_Stride}
+    - {name: N, type: vDSP_Length}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: zvadd
+    return: void
+    args:
+    - {name: A, type: const DSPSplitComplex*}
+    - {name: IA, type: vDSP_Stride}
+    - {name: B, type: const DSPSplitComplex*}
+    - {name: IB, type: vDSP_Stride}
+    - {name: C, type: const DSPSplitComplex*}
+    - {name: IC, type: vDSP_Stride}
+    - {name: N, type: vDSP_Length}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: zvcma
+    return: void
+    args:
+    - {name: A, type: const DSPSplitComplex*}
+    - {name: IA, type: vDSP_Stride}
+    - {name: B, type: const DSPSplitComplex*}
+    - {name: IB, type: vDSP_Stride}
+    - {name: C, type: const DSPSplitComplex*}
+    - {name: IC, type: vDSP_Stride}
+    - {name: D, type: const DSPSplitComplex*}
+    - {name: ID, type: vDSP_Stride}
+    - {name: N, type: vDSP_Length}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: zvmul
+    return: void
+    args:
+    - {name: A, type: const DSPSplitComplex*}
+    - {name: IA, type: vDSP_Stride}
+    - {name: B, type: const DSPSplitComplex*}
+    - {name: IB, type: vDSP_Stride}
+    - {name: C, type: const DSPSplitComplex*}
+    - {name: IC, type: vDSP_Stride}
+    - {name: N, type: vDSP_Length}
+    - {name: Conjugate, type: int}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: zvsub
+    return: void
+    args:
+    - {name: A, type: const DSPSplitComplex*}
+    - {name: IA, type: vDSP_Stride}
+    - {name: B, type: const DSPSplitComplex*}
+    - {name: IB, type: vDSP_Stride}
+    - {name: C, type: const DSPSplitComplex*}
+    - {name: IC, type: vDSP_Stride}
+    - {name: N, type: vDSP_Length}
+    callconv: C
+    m68k: none

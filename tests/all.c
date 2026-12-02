@@ -12,6 +12,8 @@
 #include <NetSprocket.h>
 #include <SoundSprocket.h>
 #include <RAVE.h>
+#include <vDSP.h>
+#include <vBLAS.h>
 #include <AGL/agl.h>
 #include <GL/gl.h>
 #include <GL/glext.h>

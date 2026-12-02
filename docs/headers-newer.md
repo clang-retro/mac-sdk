@@ -705,3 +705,25 @@ The local check also found that `NSLStandardRegisterURL` and
 `OSStatus`. The header follows Universal Interfaces 3.4. The book does
 not document `NSLFreeURL` and `NSLSaveURLAliasToFolder`, so they are
 not declared.
+
+## vecLib signal processing and BLAS
+
+`<vDSP.h>` and `<vBLAS.h>` declare part of vecLib, the PowerPC math
+library of Mac OS 9. Multiverse.h does not include them, because the
+names are short (`conv`, `vadd`, `dotpr`).
+
+- `<vDSP.h>` declares the FFT, convolution, dot product and vector
+  calls. The source is Apple's Accelerate reference, which gives the
+  `vDSP_` names. vecLib exports the same calls without the `vDSP_`
+  prefix, so the header uses the short names. The arguments are the
+  same.
+- The Accelerate reference does not give the values of
+  `kFFTDirection_Forward`, `kFFTDirection_Inverse` and the `kFFTRadix`
+  constants. The values are from the "vDSP Programming Guide" (radix 2
+  is 0) and from the apple-accelerate crate (MIT or Apache-2.0).
+- `<vBLAS.h>` declares the single-precision CBLAS calls that vecLib
+  exports and `SetBLASParamErrorProc`. The source is the CBLAS standard
+  (Reference-LAPACK, BSD license) and the Accelerate reference.
+- The calls are for PowerPC only (`vecLib`).
+- The AltiVec calls of vecLib (`vBasicOps`, `vBigNum`, `vectorOps`,
+  `vfp` and the `vS...` BLAS calls) are not declared.

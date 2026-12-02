@@ -1,0 +1,211 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Copyright (C) clang-retro contributors.
+#
+# Written for clang-retro from the C interface to the BLAS (the BLAS
+# Technical Forum standard, as in the Reference-LAPACK CBLAS, BSD
+# license) and Apple's public Accelerate reference
+# (developer.apple.com/documentation/accelerate/setblasparamerrorproc).
+# No Apple header text is reproduced. The calls are for PowerPC only
+# (vecLib), which exports the single-precision subset declared here.
+
+# ####
+
+- verbatim: |
+    enum CBLAS_ORDER { CblasRowMajor = 101, CblasColMajor = 102 };
+    enum CBLAS_TRANSPOSE { CblasNoTrans = 111, CblasTrans = 112, CblasConjTrans = 113 };
+    enum CBLAS_UPLO { CblasUpper = 121, CblasLower = 122 };
+    enum CBLAS_DIAG { CblasNonUnit = 131, CblasUnit = 132 };
+    enum CBLAS_SIDE { CblasLeft = 141, CblasRight = 142 };
+    typedef enum CBLAS_ORDER CBLAS_ORDER;
+    typedef enum CBLAS_TRANSPOSE CBLAS_TRANSPOSE;
+    typedef enum CBLAS_UPLO CBLAS_UPLO;
+    typedef enum CBLAS_DIAG CBLAS_DIAG;
+    typedef enum CBLAS_SIDE CBLAS_SIDE;
+
+# ####
+
+- funptr:
+    name: BLASParamErrorProc
+    return: void
+    args:
+    - {name: funcName, type: const char*}
+    - {name: paramName, type: const char*}
+    - {name: paramPos, type: const int*}
+    - {name: paramValue, type: const int*}
+    callconv: C
+
+# ####
+
+- function:
+    name: SetBLASParamErrorProc
+    return: void
+    args:
+    - {name: ErrorProc, type: BLASParamErrorProc}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: cblas_sdot
+    return: float
+    args:
+    - {name: N, type: int}
+    - {name: X, type: const float*}
+    - {name: incX, type: int}
+    - {name: Y, type: const float*}
+    - {name: incY, type: int}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: cblas_snrm2
+    return: float
+    args:
+    - {name: N, type: int}
+    - {name: X, type: const float*}
+    - {name: incX, type: int}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: cblas_sasum
+    return: float
+    args:
+    - {name: N, type: int}
+    - {name: X, type: const float*}
+    - {name: incX, type: int}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: cblas_isamax
+    return: int
+    args:
+    - {name: N, type: int}
+    - {name: X, type: const float*}
+    - {name: incX, type: int}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: cblas_sswap
+    return: void
+    args:
+    - {name: N, type: int}
+    - {name: X, type: float*}
+    - {name: incX, type: int}
+    - {name: Y, type: float*}
+    - {name: incY, type: int}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: cblas_scopy
+    return: void
+    args:
+    - {name: N, type: int}
+    - {name: X, type: const float*}
+    - {name: incX, type: int}
+    - {name: Y, type: float*}
+    - {name: incY, type: int}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: cblas_saxpy
+    return: void
+    args:
+    - {name: N, type: int}
+    - {name: alpha, type: float}
+    - {name: X, type: const float*}
+    - {name: incX, type: int}
+    - {name: Y, type: float*}
+    - {name: incY, type: int}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: cblas_srot
+    return: void
+    args:
+    - {name: N, type: int}
+    - {name: X, type: float*}
+    - {name: incX, type: int}
+    - {name: Y, type: float*}
+    - {name: incY, type: int}
+    - {name: c, type: float}
+    - {name: s, type: float}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: cblas_sscal
+    return: void
+    args:
+    - {name: N, type: int}
+    - {name: alpha, type: float}
+    - {name: X, type: float*}
+    - {name: incX, type: int}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: cblas_sgemv
+    return: void
+    args:
+    - {name: Order, type: enum CBLAS_ORDER}
+    - {name: TransA, type: enum CBLAS_TRANSPOSE}
+    - {name: M, type: int}
+    - {name: N, type: int}
+    - {name: alpha, type: float}
+    - {name: A, type: const float*}
+    - {name: lda, type: int}
+    - {name: X, type: const float*}
+    - {name: incX, type: int}
+    - {name: beta, type: float}
+    - {name: Y, type: float*}
+    - {name: incY, type: int}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: cblas_sgemm
+    return: void
+    args:
+    - {name: Order, type: enum CBLAS_ORDER}
+    - {name: TransA, type: enum CBLAS_TRANSPOSE}
+    - {name: TransB, type: enum CBLAS_TRANSPOSE}
+    - {name: M, type: int}
+    - {name: N, type: int}
+    - {name: K, type: int}
+    - {name: alpha, type: float}
+    - {name: A, type: const float*}
+    - {name: lda, type: int}
+    - {name: B, type: const float*}
+    - {name: ldb, type: int}
+    - {name: beta, type: float}
+    - {name: C, type: float*}
+    - {name: ldc, type: int}
+    callconv: C
+    m68k: none
