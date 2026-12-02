@@ -378,6 +378,35 @@ The reference gives an older layout for these structures:
 `InstCompInfo` and `TCTextOptions`. Thus the header declares them
 without fields. The calls that use pointers to them are declared.
 
+### QuickTime 5
+
+`<QuickTime5.h>` declares the calls that QuickTime 4.1 and 5 add, from
+the QuickTime 5 API Reference (2001). This includes the streaming
+presentation, stream, sourcer and statistics calls (QTStreamLib), the
+XML parser calls, the 64-bit file and media calls, and new movie,
+media handler, data handler and codec calls. They are for PowerPC only.
+
+The reference uses some types that it does not define. The definitions
+declare them as follows:
+
+- `QTSSourcer` and `GraphicImageMovieImportComponent` are
+  `ComponentInstance`. `CodecComponentHandle` is a `Handle`.
+- The callbacks of the XML parser, `MoviePrePrerollCompleteUPP`,
+  `ICMFlushUPP` and the streaming dialog and notification callbacks are
+  `UniversalProcPtr`.
+- `QTSPresParams`, `QTSSourcerInitParams` and `QTSExportParams` are
+  structures without fields. Use a pointer to them.
+
+We compared the declarations with Apple's Universal Interfaces 3.4
+headers on a local computer. The check found no differences in the
+calls. The reference gives an older layout for
+`QTScheduledBandwidthRecord`, without the `prerollDuration` field. Thus
+the header declares it without fields. The calls that use pointers to it
+are declared.
+
+The reference does not document `DataHGetInfo`, `RTPMPGetSettings` and
+`RTPMPSetSettings`, so they are not declared.
+
 <figure markdown>
 ![QuickTime on Mac OS 9](images/quicktime-macos9-ppc.png)
 <figcaption>A QuickTime movie on Mac OS 9 (PowerPC).</figcaption>

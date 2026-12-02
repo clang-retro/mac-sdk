@@ -94,6 +94,7 @@
 #include "mv/Package.h"
 #include "mv/Power.h"
 #include "mv/QuickTime4.h"
+#include "mv/QuickTime5.h"
 #include "mv/SCSI.h"
 #include "mv/SegmentLdr.h"
 #include "mv/Serial.h"
