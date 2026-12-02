@@ -26,6 +26,10 @@ clang --target=powerpc-apple-macos9 -O2 -Iinclude -c hello.c   # PowerPC
   returns a structure gives it through a hidden pointer. Thus calls such
   as `SndSoundManagerVersion` and `DSpGetVersion` must return the
   structure.
+- Gestalt attribute constants such as `gestaltVMPresent` and
+  `gestaltHasFSSpecCalls` are bit numbers, not masks. Use them with
+  `BitTst`-style tests: `(response >> gestaltVMPresent) & 1`. The
+  toolbox trap table selector is `'tbtt'`.
 
 `examples/hello.c` uses them; built as a fat application it runs on
 every System we have, from System 0.1 on the Mac 128K to Mac OS 9.2.1
