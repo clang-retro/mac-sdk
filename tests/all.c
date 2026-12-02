@@ -22,4 +22,11 @@
 #include <gl.h>
 #include <glext.h>
 #include <glu.h>
+#include <GXMath.h>
+#include <GXTypes.h>
+#include <GXErrors.h>
+#include <GXEnvironment.h>
+#include <GXGraphics.h>
+#include <GXLayout.h>
+#include <GXFonts.h>
 int main(void) { return 0; }

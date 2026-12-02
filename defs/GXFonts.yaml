@@ -1,0 +1,578 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Copyright (C) clang-retro contributors.
+#
+# Written for clang-retro from the QuickDraw GX books of Inside
+# Macintosh (Apple, 1994): "Typography", chapter 7, "Font Objects". The
+# chapter summaries and the reference sections give the declarations;
+# where the two differ, the reference section is used. No Apple header
+# text is reproduced. The books do not give the 68k trap words of the
+# calls, so the calls are for PowerPC only (QuickDrawGXLib, m68k: none).
+
+# ####
+
+- verbatim: |
+    /* The font scaler stream record. The books do not describe it. */
+    struct scalerStream;
+
+# ####
+
+- function:
+    name: GXCountFontGlyphs
+    return: int32_t
+    args:
+    - {name: fontID, type: gxFont}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function: {name: GXGetDefaultFont, return: gxFont, callconv: C, m68k: none}
+
+# ####
+
+- function:
+    name: GXSetDefaultFont
+    return: gxFont
+    args:
+    - {name: fontID, type: gxFont}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXCountFontNames
+    return: int32_t
+    args:
+    - {name: fontID, type: gxFont}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetFontName
+    return: int32_t
+    args:
+    - {name: fontID, type: gxFont}
+    - {name: index, type: int32_t}
+    - {name: name, type: gxFontName*}
+    - {name: platform, type: gxFontPlatform*}
+    - {name: script, type: gxFontScript*}
+    - {name: language, type: gxFontLanguage*}
+    - {name: text, type: uint8_t*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXNewFontNameID
+    return: gxFontName
+    args:
+    - {name: fontID, type: gxFont}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXCountFontEncodings
+    return: int32_t
+    args:
+    - {name: fontID, type: gxFont}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetFontEncoding
+    return: gxFontPlatform
+    args:
+    - {name: fontID, type: gxFont}
+    - {name: index, type: int32_t}
+    - {name: script, type: gxFontScript*}
+    - {name: language, type: gxFontLanguage*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXApplyFontEncoding
+    return: int32_t
+    args:
+    - {name: fontID, type: gxFont}
+    - {name: index, type: int32_t}
+    - {name: length, type: int32_t*}
+    - {name: text, type: const uint8_t*}
+    - {name: count, type: int32_t}
+    - {name: glyphs, type: uint16_t*}
+    - {name: was16Bit, type: char*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXCountFontDescriptors
+    return: int32_t
+    args:
+    - {name: fontID, type: gxFont}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetFontDescriptor
+    return: gxFontDescriptorTag
+    args:
+    - {name: fontID, type: gxFont}
+    - {name: index, type: int32_t}
+    - {name: descriptorValue, type: Fixed*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXFindFontDescriptor
+    return: int32_t
+    args:
+    - {name: fontID, type: gxFont}
+    - {name: descriptorTag, type: gxFontDescriptorTag}
+    - {name: descriptorValue, type: Fixed*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXCountFontVariations
+    return: int32_t
+    args:
+    - {name: fontID, type: gxFont}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetFontVariation
+    return: gxFontVariationTag
+    args:
+    - {name: theFont, type: gxFont}
+    - {name: index, type: int32_t}
+    - {name: minValue, type: Fixed*}
+    - {name: defaultValue, type: Fixed*}
+    - {name: maxValue, type: Fixed*}
+    - {name: nameID, type: gxFontName*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXFindFontVariation
+    return: int32_t
+    args:
+    - {name: theFont, type: gxFont}
+    - {name: variationTag, type: gxFontTableTag}
+    - {name: minValue, type: Fixed*}
+    - {name: defaultValue, type: Fixed*}
+    - {name: maxValue, type: Fixed*}
+    - {name: nameID, type: gxFontName*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXCountFontInstances
+    return: int32_t
+    args:
+    - {name: theFont, type: gxFont}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXCountFontFeatures
+    return: int32_t
+    args:
+    - {name: fontID, type: gxFont}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetFontFeature
+    return: gxFontName
+    args:
+    - {name: fontID, type: gxFont}
+    - {name: index, type: int32_t}
+    - {name: flags, type: gxFontFeatureFlag*}
+    - {name: settingCount, type: int32_t*}
+    - {name: settings, type: gxFontFeatureSetting*}
+    - {name: feature, type: gxFontFeature*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXFindFontFeature
+    return: gxFontName
+    args:
+    - {name: fontID, type: gxFont}
+    - {name: feature, type: gxFontFeature}
+    - {name: flags, type: gxFontFeatureFlag*}
+    - {name: settingCount, type: int32_t*}
+    - {name: settings, type: gxFontFeatureSetting*}
+    - {name: index, type: int32_t*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXDisposeFont
+    return: void
+    args:
+    - {name: fontID, type: gxFont}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetFont
+    return: gxFontStorageTag
+    args:
+    - {name: fontID, type: gxFont}
+    - {name: reference, type: gxFontStorageReference*}
+    - {name: attributes, type: gxFontAttribute*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXFindFont
+    return: gxFont
+    args:
+    - {name: storage, type: gxFontStorageTag}
+    - {name: reference, type: gxFontStorageReference}
+    - {name: attributes, type: gxFontAttribute*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetFontFormat
+    return: gxFontFormatTag
+    args:
+    - {name: fontID, type: gxFont}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXCountFontTables
+    return: int32_t
+    args:
+    - {name: fontID, type: gxFont}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetFontTable
+    return: int32_t
+    args:
+    - {name: fontID, type: gxFont}
+    - {name: index, type: int32_t}
+    - {name: tableData, type: void*}
+    - {name: tableTag, type: gxFontTableTag*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXFindFontTable
+    return: int32_t
+    args:
+    - {name: fontID, type: gxFont}
+    - {name: tableTag, type: gxFontTableTag}
+    - {name: tableData, type: void*}
+    - {name: index, type: int32_t*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXChangedFont
+    return: void
+    args:
+    - {name: fontID, type: gxFont}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXFindFonts
+    return: int32_t
+    args:
+    - {name: family, type: gxFont}
+    - {name: meaning, type: gxFontName}
+    - {name: platform, type: gxFontPlatform}
+    - {name: script, type: gxFontScript}
+    - {name: language, type: gxFontLanguage}
+    - {name: nameLength, type: int32_t}
+    - {name: name, type: const uint8_t*}
+    - {name: index, type: int32_t}
+    - {name: count, type: int32_t}
+    - {name: fonts, type: gxFont*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXFindFontName
+    return: int32_t
+    args:
+    - {name: fontID, type: gxFont}
+    - {name: name, type: gxFontName}
+    - {name: platform, type: gxFontPlatform}
+    - {name: script, type: gxFontScript}
+    - {name: language, type: gxFontLanguage}
+    - {name: text, type: uint8_t*}
+    - {name: index, type: int32_t*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetFontName
+    return: int32_t
+    args:
+    - {name: fontID, type: gxFont}
+    - {name: name, type: gxFontName}
+    - {name: platform, type: gxFontPlatform}
+    - {name: script, type: gxFontScript}
+    - {name: language, type: gxFontLanguage}
+    - {name: nameLength, type: int32_t}
+    - {name: text, type: const uint8_t*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXDeleteFontName
+    return: int32_t
+    args:
+    - {name: fontID, type: gxFont}
+    - {name: index, type: int32_t}
+    - {name: name, type: gxFontName}
+    - {name: platform, type: gxFontPlatform}
+    - {name: script, type: gxFontScript}
+    - {name: language, type: gxFontLanguage}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXFindFontEncoding
+    return: int32_t
+    args:
+    - {name: fontID, type: gxFont}
+    - {name: platform, type: gxFontPlatform}
+    - {name: script, type: gxFontScript}
+    - {name: language, type: gxFontLanguage}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetFontDescriptor
+    return: int32_t
+    args:
+    - {name: fontID, type: gxFont}
+    - {name: index, type: int32_t}
+    - {name: descriptorTag, type: gxFontDescriptorTag}
+    - {name: descriptorValue, type: Fixed}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXDeleteFontDescriptor
+    return: int32_t
+    args:
+    - {name: fontID, type: gxFont}
+    - {name: index, type: int32_t}
+    - {name: descriptorTag, type: gxFontDescriptorTag}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetFontInstance
+    return: gxFontName
+    args:
+    - {name: theFont, type: gxFont}
+    - {name: index, type: int32_t}
+    - {name: variation, type: gxFontVariation*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetFontInstance
+    return: int32_t
+    args:
+    - {name: fontID, type: gxFont}
+    - {name: index, type: int32_t}
+    - {name: name, type: gxFontName}
+    - {name: variation, type: const gxFontVariation*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXDeleteFontInstance
+    return: int32_t
+    args:
+    - {name: fontID, type: gxFont}
+    - {name: index, type: int32_t}
+    - {name: nameID, type: gxFontName}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXNewFont
+    return: gxFont
+    args:
+    - {name: storage, type: gxFontStorageTag}
+    - {name: reference, type: gxFontStorageReference}
+    - {name: attributes, type: gxFontAttribute}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXFlattenFont
+    return: void
+    args:
+    - {name: source, type: gxFont}
+    - {name: stream, type: struct scalerStream*}
+    - {name: block, type: struct gxSpoolBlock*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetFont
+    return: void
+    args:
+    - {name: fontID, type: gxFont}
+    - {name: storage, type: gxFontStorageTag}
+    - {name: reference, type: gxFontStorageReference}
+    - {name: attributes, type: gxFontAttribute}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetFontTableParts
+    return: int32_t
+    args:
+    - {name: fontID, type: gxFont}
+    - {name: index, type: int32_t}
+    - {name: offset, type: int32_t}
+    - {name: length, type: int32_t}
+    - {name: tableData, type: void*}
+    - {name: tableTag, type: gxFontTableTag*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXFindFontTableParts
+    return: int32_t
+    args:
+    - {name: fontID, type: gxFont}
+    - {name: tableTag, type: gxFontTableTag}
+    - {name: offset, type: int32_t}
+    - {name: length, type: int32_t}
+    - {name: tableData, type: void*}
+    - {name: index, type: int32_t*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetFontTable
+    return: int32_t
+    args:
+    - {name: fontID, type: gxFont}
+    - {name: index, type: int32_t}
+    - {name: tableTag, type: gxFontTableTag}
+    - {name: length, type: int32_t}
+    - {name: tableData, type: const void*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetFontTableParts
+    return: int32_t
+    args:
+    - {name: fontID, type: gxFont}
+    - {name: index, type: int32_t}
+    - {name: tableTag, type: gxFontTableTag}
+    - {name: offset, type: int32_t}
+    - {name: oldLength, type: int32_t}
+    - {name: newLength, type: int32_t}
+    - {name: tableData, type: const void*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXDeleteFontTable
+    return: int32_t
+    args:
+    - {name: fontID, type: gxFont}
+    - {name: index, type: int32_t}
+    - {name: tableTag, type: gxFontTableTag}
+    callconv: C
+    m68k: none

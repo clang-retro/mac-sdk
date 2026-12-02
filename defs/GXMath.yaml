@@ -1,0 +1,425 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Copyright (C) clang-retro contributors.
+#
+# Written for clang-retro from the QuickDraw GX books of Inside
+# Macintosh (Apple, 1994): "Environment and Utilities", chapter 8,
+# "QuickDraw GX Mathematics". The chapter summaries and the reference
+# sections give the declarations; where the two differ, the reference
+# section is used. No Apple header text is reproduced. The books do not
+# give the 68k trap words of the calls, so the calls are for PowerPC
+# only (QuickDrawGXLib, m68k: none).
+
+# ####
+
+- verbatim: |
+    /* Constants and conversion macros. */
+    #define fixed1 ((Fixed) 0x00010000)
+    #define fract1 ((fract) 0x40000000)
+    #define gxColorValue1 ((gxColorValue) 0xFFFF)
+    #define gxPositiveInfinity ((Fixed) 0x7FFFFFFF)
+    #define gxNegativeInfinity ((Fixed) 0x80000000)
+    #define FixedToFract(a) ((fract) (a) << 14)
+    #define FractToFixed(a) ((Fixed) (a) + 8192L >> 14)
+    #define FixedToInt(a) ((short) ((Fixed) (a) + fixed1 / 2 >> 16))
+    #define IntToFixed(a) ((Fixed) (a) << 16)
+    #define ff(a) IntToFixed(a)
+    #define FixedToFloat(a) ((float) (a) / fixed1)
+    #define FloatToFixed(a) ((Fixed) ((float) (a) * fixed1))
+    #define fl(a) FloatToFixed(a)
+    #define FractToFloat(a) ((float) (a) / fract1)
+    #define FloatToFract(a) ((fract) ((float) (a) * fract1))
+    #define ColorToFract(a) (((fract) (a) << 14) + ((fract) (a) + 2 >> 2))
+    #define FractToColor(a) ((gxColorValue) ((a) - ((a) >> 16) + 8191 >> 14))
+    #define FixedRound(a) ((short) ((Fixed) (a) + fixed1 / 2 >> 16))
+    #define FixedTruncate(a) ((short) ((Fixed) (a) >> 16))
+    #define FixedSquareRoot(a) ((Fixed) FractSquareRoot(a) + 64 >> 7)
+
+# ####
+
+- typedef: {name: fract, type: int32_t}
+
+# ####
+
+- typedef: {name: gxColorValue, type: uint16_t}
+
+# ####
+
+- struct:
+    name: gxPoint
+    members:
+    - {name: x, type: Fixed}
+    - {name: y, type: Fixed}
+    size: 8
+
+# ####
+
+- struct:
+    name: gxPolar
+    members:
+    - {name: radius, type: Fixed}
+    - {name: angle, type: Fixed}
+    size: 8
+
+# ####
+
+- struct:
+    name: gxMapping
+    members:
+    - {name: map, type: 'Fixed[3][3]'}
+    size: 36
+
+# ####
+
+- function:
+    name: FixedMultiply
+    return: Fixed
+    args:
+    - {name: multiplicand, type: Fixed}
+    - {name: multiplier, type: Fixed}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: FixedDivide
+    return: Fixed
+    args:
+    - {name: dividend, type: Fixed}
+    - {name: divisor, type: Fixed}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: MultiplyDivide
+    return: int32_t
+    args:
+    - {name: multiplicand, type: int32_t}
+    - {name: multiplier, type: int32_t}
+    - {name: divisor, type: int32_t}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: Magnitude
+    return: uint32_t
+    args:
+    - {name: deltaX, type: int32_t}
+    - {name: deltaY, type: int32_t}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: FractSineCosine
+    return: fract
+    args:
+    - {name: degrees, type: Fixed}
+    - {name: cosine, type: fract*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: FractSquareRoot
+    return: fract
+    args:
+    - {name: source, type: fract}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: FractCubeRoot
+    return: fract
+    args:
+    - {name: source, type: fract}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: FractMultiply
+    return: fract
+    args:
+    - {name: multiplicand, type: fract}
+    - {name: multiplier, type: fract}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: FractDivide
+    return: fract
+    args:
+    - {name: dividend, type: fract}
+    - {name: divisor, type: fract}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: WideScale
+    return: INTEGER
+    args:
+    - {name: source, type: const wide*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: VectorMultiply
+    return: wide*
+    args:
+    - {name: count, type: int32_t}
+    - {name: vector1, type: const int32_t*}
+    - {name: step1, type: int32_t}
+    - {name: vector2, type: const int32_t*}
+    - {name: step2, type: int32_t}
+    - {name: dot, type: wide*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: VectorMultiplyDivide
+    return: int32_t
+    args:
+    - {name: count, type: int32_t}
+    - {name: vector1, type: const int32_t*}
+    - {name: step1, type: int32_t}
+    - {name: vector2, type: const int32_t*}
+    - {name: step2, type: int32_t}
+    - {name: divisor, type: int32_t}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: PolarToPoint
+    return: gxPoint*
+    args:
+    - {name: ra, type: const gxPolar*}
+    - {name: xy, type: gxPoint*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: PointToPolar
+    return: gxPolar*
+    args:
+    - {name: xy, type: const gxPoint*}
+    - {name: ra, type: gxPolar*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: RandomBits
+    return: uint32_t
+    args:
+    - {name: count, type: int32_t}
+    - {name: focus, type: int32_t}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SetRandomSeed
+    return: void
+    args:
+    - {name: seed, type: const wide*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GetRandomSeed
+    return: wide*
+    args:
+    - {name: seed, type: wide*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: LinearRoot
+    return: int32_t
+    args:
+    - {name: first, type: Fixed}
+    - {name: last, type: Fixed}
+    - {name: t, type: fract*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: QuadraticRoot
+    return: int32_t
+    args:
+    - {name: first, type: Fixed}
+    - {name: control, type: Fixed}
+    - {name: last, type: Fixed}
+    - {name: t, type: fract*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: FirstBit
+    return: INTEGER
+    args:
+    - {name: x, type: uint32_t}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: CopyToMapping
+    return: gxMapping*
+    args:
+    - {name: target, type: gxMapping*}
+    - {name: source, type: const gxMapping*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: NormalizeMapping
+    return: gxMapping*
+    args:
+    - {name: target, type: gxMapping*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: ResetMapping
+    return: gxMapping*
+    args:
+    - {name: target, type: gxMapping*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: InvertMapping
+    return: gxMapping*
+    args:
+    - {name: target, type: gxMapping*}
+    - {name: source, type: const gxMapping*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: MapMapping
+    return: gxMapping*
+    args:
+    - {name: target, type: gxMapping*}
+    - {name: source, type: const gxMapping*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: MapPoints
+    return: void
+    args:
+    - {name: source, type: const gxMapping*}
+    - {name: count, type: int32_t}
+    - {name: vector, type: gxPoint*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: MoveMapping
+    return: gxMapping*
+    args:
+    - {name: target, type: gxMapping*}
+    - {name: hOffset, type: Fixed}
+    - {name: vOffset, type: Fixed}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: MoveMappingTo
+    return: gxMapping*
+    args:
+    - {name: target, type: gxMapping*}
+    - {name: hPosition, type: Fixed}
+    - {name: vPosition, type: Fixed}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: ScaleMapping
+    return: gxMapping*
+    args:
+    - {name: target, type: gxMapping*}
+    - {name: hFactor, type: Fixed}
+    - {name: vFactor, type: Fixed}
+    - {name: xCenter, type: Fixed}
+    - {name: yCenter, type: Fixed}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: RotateMapping
+    return: gxMapping*
+    args:
+    - {name: target, type: gxMapping*}
+    - {name: angle, type: Fixed}
+    - {name: xCenter, type: Fixed}
+    - {name: yCenter, type: Fixed}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SkewMapping
+    return: gxMapping*
+    args:
+    - {name: target, type: gxMapping*}
+    - {name: skewX, type: Fixed}
+    - {name: skewY, type: Fixed}
+    - {name: xCenter, type: Fixed}
+    - {name: yCenter, type: Fixed}
+    callconv: C
+    m68k: none

@@ -1,0 +1,4472 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Copyright (C) clang-retro contributors.
+#
+# Written for clang-retro from the QuickDraw GX books of Inside
+# Macintosh (Apple, 1994): "Objects", "Graphics" and "Typography". The
+# chapter summaries and the reference sections give the declarations;
+# where the two differ, the reference section is used. No Apple header
+# text is reproduced. The books do not give the 68k trap words of the
+# calls, so the calls are for PowerPC only (QuickDrawGXLib, m68k: none).
+
+# ####
+
+- function:
+    name: GXNewShapeVector
+    return: gxShape
+    args:
+    - {name: aType, type: gxShapeType}
+    - {name: vector, type: const Fixed*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetDefaultShape
+    return: gxShape
+    args:
+    - {name: aType, type: gxShapeType}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetDefaultShape
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXNewShape
+    return: gxShape
+    args:
+    - {name: aType, type: gxShapeType}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXDisposeShape
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetShapeSize
+    return: int32_t
+    args:
+    - {name: source, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXCopyToShape
+    return: gxShape
+    args:
+    - {name: target, type: gxShape}
+    - {name: source, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXCopyDeepToShape
+    return: gxShape
+    args:
+    - {name: target, type: gxShape}
+    - {name: source, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXEqualShape
+    return: Boolean
+    args:
+    - {name: one, type: gxShape}
+    - {name: two, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXCloneShape
+    return: gxShape
+    args:
+    - {name: source, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXCacheShape
+    return: void
+    args:
+    - {name: source, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXDisposeShapeCache
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetShapeCacheSize
+    return: int32_t
+    args:
+    - {name: source, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetShapeType
+    return: gxShapeType
+    args:
+    - {name: source, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetShapeType
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: newType, type: gxShapeType}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetShapeGeometry
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: geometry, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetShapeFill
+    return: gxShapeFill
+    args:
+    - {name: source, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetShapeFill
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: newFill, type: gxShapeFill}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetShapeStyle
+    return: gxStyle
+    args:
+    - {name: source, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetShapeStyle
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: newStyle, type: gxStyle}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetShapeInk
+    return: gxInk
+    args:
+    - {name: source, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetShapeInk
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: newInk, type: gxInk}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetShapeTransform
+    return: gxTransform
+    args:
+    - {name: source, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetShapeTransform
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: newTransform, type: gxTransform}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetShapeAttributes
+    return: gxShapeAttribute
+    args:
+    - {name: source, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetShapeAttributes
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: attributes, type: gxShapeAttribute}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXResetShape
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetShapeOwners
+    return: int32_t
+    args:
+    - {name: source, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXLockShape
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXUnlockShape
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetShapeStructure
+    return: void*
+    args:
+    - {name: source, type: gxShape}
+    - {name: length, type: int32_t*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXChangedShape
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXDrawShape
+    return: void
+    args:
+    - {name: source, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXHitTestShape
+    return: gxShapePart
+    args:
+    - {name: target, type: gxShape}
+    - {name: test, type: const gxPoint*}
+    - {name: result, type: gxHitTestInfo*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXFlattenShape
+    return: void
+    args:
+    - {name: source, type: gxShape}
+    - {name: flags, type: gxFlattenFlag}
+    - {name: block, type: gxSpoolBlock*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function: {name: GXNewStyle, return: gxStyle, callconv: C, m68k: none}
+
+# ####
+
+- function:
+    name: GXDisposeStyle
+    return: void
+    args:
+    - {name: target, type: gxStyle}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXCopyToStyle
+    return: gxStyle
+    args:
+    - {name: target, type: gxStyle}
+    - {name: source, type: gxStyle}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXEqualStyle
+    return: Boolean
+    args:
+    - {name: one, type: gxStyle}
+    - {name: two, type: gxStyle}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXCloneStyle
+    return: gxStyle
+    args:
+    - {name: source, type: gxStyle}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXResetStyle
+    return: void
+    args:
+    - {name: target, type: gxStyle}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetStyleOwners
+    return: int32_t
+    args:
+    - {name: source, type: gxStyle}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetColorDistance
+    return: Fixed
+    args:
+    - {name: target, type: const gxColor*}
+    - {name: source, type: const gxColor*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXCombineColor
+    return: gxColor*
+    args:
+    - {name: target, type: gxColor*}
+    - {name: operand, type: gxInk}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetDefaultColorSet
+    return: gxColorSet
+    args:
+    - {name: pixelDepth, type: int32_t}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetDefaultColorSet
+    return: void
+    args:
+    - {name: target, type: gxColorSet}
+    - {name: pixelDepth, type: int32_t}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXDisposeColorSet
+    return: void
+    args:
+    - {name: target, type: gxColorSet}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXCopyToColorSet
+    return: gxColorSet
+    args:
+    - {name: target, type: gxColorSet}
+    - {name: source, type: gxColorSet}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXEqualColorSet
+    return: Boolean
+    args:
+    - {name: one, type: gxColorSet}
+    - {name: two, type: gxColorSet}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXCloneColorSet
+    return: gxColorSet
+    args:
+    - {name: source, type: gxColorSet}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetColorSetOwners
+    return: int32_t
+    args:
+    - {name: source, type: gxColorSet}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetColorSet
+    return: int32_t
+    args:
+    - {name: source, type: gxColorSet}
+    - {name: space, type: gxColorSpace*}
+    - {name: colors, type: gxSetColor*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function: {name: GXGetDefaultColorProfile, return: gxColorProfile, callconv: C, m68k: none}
+
+# ####
+
+- function:
+    name: GXNewColorProfile
+    return: gxColorProfile
+    args:
+    - {name: size, type: int32_t}
+    - {name: colorProfileData, type: void*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXDisposeColorProfile
+    return: void
+    args:
+    - {name: target, type: gxColorProfile}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXCopyToColorProfile
+    return: gxColorProfile
+    args:
+    - {name: target, type: gxColorProfile}
+    - {name: source, type: gxColorProfile}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXEqualColorProfile
+    return: Boolean
+    args:
+    - {name: one, type: gxColorProfile}
+    - {name: two, type: gxColorProfile}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXCloneColorProfile
+    return: gxColorProfile
+    args:
+    - {name: source, type: gxColorProfile}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetColorProfileOwners
+    return: int32_t
+    args:
+    - {name: source, type: gxColorProfile}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetColorProfile
+    return: int32_t
+    args:
+    - {name: source, type: gxColorProfile}
+    - {name: colorProfileData, type: void*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetColorProfile
+    return: void
+    args:
+    - {name: target, type: gxColorProfile}
+    - {name: size, type: int32_t}
+    - {name: colorProfileData, type: void*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXLockColorProfile
+    return: void
+    args:
+    - {name: source, type: gxColorProfile}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXUnlockColorProfile
+    return: void
+    args:
+    - {name: source, type: gxColorProfile}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetColorProfileStructure
+    return: void*
+    args:
+    - {name: source, type: gxColorProfile}
+    - {name: length, type: int32_t*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function: {name: GXNewInk, return: gxInk, callconv: C, m68k: none}
+
+# ####
+
+- function:
+    name: GXDisposeInk
+    return: void
+    args:
+    - {name: target, type: gxInk}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXCopyToInk
+    return: gxInk
+    args:
+    - {name: target, type: gxInk}
+    - {name: source, type: gxInk}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXEqualInk
+    return: Boolean
+    args:
+    - {name: one, type: gxInk}
+    - {name: two, type: gxInk}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXCloneInk
+    return: gxInk
+    args:
+    - {name: source, type: gxInk}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXResetInk
+    return: void
+    args:
+    - {name: target, type: gxInk}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetInkAttributes
+    return: gxInkAttribute
+    args:
+    - {name: source, type: gxInk}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetInkAttributes
+    return: void
+    args:
+    - {name: target, type: gxInk}
+    - {name: attributes, type: gxInkAttribute}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetShapeInkAttributes
+    return: gxInkAttribute
+    args:
+    - {name: source, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetShapeInkAttributes
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: attributes, type: gxInkAttribute}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetInkOwners
+    return: int32_t
+    args:
+    - {name: source, type: gxInk}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetInkColor
+    return: gxColor*
+    args:
+    - {name: source, type: gxInk}
+    - {name: data, type: gxColor*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetInkColor
+    return: void
+    args:
+    - {name: target, type: gxInk}
+    - {name: data, type: const gxColor*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetShapeColor
+    return: gxColor*
+    args:
+    - {name: source, type: gxShape}
+    - {name: data, type: gxColor*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetShapeColor
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: data, type: const gxColor*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetInkTransfer
+    return: gxTransferMode*
+    args:
+    - {name: source, type: gxInk}
+    - {name: data, type: gxTransferMode*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetInkTransfer
+    return: void
+    args:
+    - {name: target, type: gxInk}
+    - {name: data, type: const gxTransferMode*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetShapeTransfer
+    return: gxTransferMode*
+    args:
+    - {name: source, type: gxShape}
+    - {name: data, type: gxTransferMode*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetShapeTransfer
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: data, type: const gxTransferMode*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function: {name: GXNewTransform, return: gxTransform, callconv: C, m68k: none}
+
+# ####
+
+- function:
+    name: GXDisposeTransform
+    return: void
+    args:
+    - {name: target, type: gxTransform}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXCopyToTransform
+    return: gxTransform
+    args:
+    - {name: target, type: gxTransform}
+    - {name: source, type: gxTransform}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXEqualTransform
+    return: Boolean
+    args:
+    - {name: one, type: gxTransform}
+    - {name: two, type: gxTransform}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXCloneTransform
+    return: gxTransform
+    args:
+    - {name: source, type: gxTransform}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXResetTransform
+    return: void
+    args:
+    - {name: target, type: gxTransform}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetTransformOwners
+    return: int32_t
+    args:
+    - {name: source, type: gxTransform}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetTransformClip
+    return: gxShape
+    args:
+    - {name: source, type: gxTransform}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetTransformClip
+    return: void
+    args:
+    - {name: target, type: gxTransform}
+    - {name: clip, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetShapeClip
+    return: gxShape
+    args:
+    - {name: source, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetShapeClip
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: clip, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXUnionTransform
+    return: void
+    args:
+    - {name: target, type: gxTransform}
+    - {name: operand, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXIntersectTransform
+    return: void
+    args:
+    - {name: target, type: gxTransform}
+    - {name: operand, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXDifferenceTransform
+    return: void
+    args:
+    - {name: target, type: gxTransform}
+    - {name: operand, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXReverseDifferenceTransform
+    return: void
+    args:
+    - {name: target, type: gxTransform}
+    - {name: operand, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXExcludeTransform
+    return: void
+    args:
+    - {name: target, type: gxTransform}
+    - {name: operand, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetTransformMapping
+    return: gxMapping*
+    args:
+    - {name: source, type: gxTransform}
+    - {name: map, type: gxMapping*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetTransformMapping
+    return: void
+    args:
+    - {name: target, type: gxTransform}
+    - {name: map, type: const gxMapping*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetShapeMapping
+    return: gxMapping*
+    args:
+    - {name: source, type: gxShape}
+    - {name: map, type: gxMapping*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetShapeMapping
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: map, type: const gxMapping*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXMapTransform
+    return: void
+    args:
+    - {name: target, type: gxTransform}
+    - {name: map, type: const gxMapping*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXMapShape
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: map, type: const gxMapping*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetTransformViewPorts
+    return: int32_t
+    args:
+    - {name: source, type: gxTransform}
+    - {name: list, type: gxViewPort*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetShapeViewPorts
+    return: int32_t
+    args:
+    - {name: source, type: gxShape}
+    - {name: list, type: gxViewPort*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetTransformHitTest
+    return: gxShapePart
+    args:
+    - {name: source, type: gxTransform}
+    - {name: tolerance, type: Fixed*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetShapeHitTest
+    return: gxShapePart
+    args:
+    - {name: source, type: gxShape}
+    - {name: tolerance, type: Fixed*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXNewViewPort
+    return: gxViewPort
+    args:
+    - {name: group, type: gxViewGroup}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXDisposeViewPort
+    return: void
+    args:
+    - {name: target, type: gxViewPort}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXCopyToViewPort
+    return: gxViewPort
+    args:
+    - {name: target, type: gxViewPort}
+    - {name: source, type: gxViewPort}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXEqualViewPort
+    return: Boolean
+    args:
+    - {name: one, type: gxViewPort}
+    - {name: two, type: gxViewPort}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetViewPortClip
+    return: gxShape
+    args:
+    - {name: source, type: gxViewPort}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetViewPortClip
+    return: void
+    args:
+    - {name: target, type: gxViewPort}
+    - {name: clip, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetViewPortMapping
+    return: gxMapping*
+    args:
+    - {name: source, type: gxViewPort}
+    - {name: map, type: gxMapping*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetViewPortMapping
+    return: void
+    args:
+    - {name: target, type: gxViewPort}
+    - {name: map, type: const gxMapping*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetViewPortGlobalMapping
+    return: gxMapping*
+    args:
+    - {name: source, type: gxViewPort}
+    - {name: map, type: gxMapping*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetViewPortDither
+    return: int32_t
+    args:
+    - {name: source, type: gxViewPort}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetViewPortDither
+    return: void
+    args:
+    - {name: target, type: gxViewPort}
+    - {name: level, type: int32_t}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetViewPortHalftone
+    return: Boolean
+    args:
+    - {name: source, type: gxViewPort}
+    - {name: data, type: gxHalftone*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetViewPortHalftone
+    return: void
+    args:
+    - {name: target, type: gxViewPort}
+    - {name: data, type: const gxHalftone*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetHalftoneDeviceAngle
+    return: Fixed
+    args:
+    - {name: source, type: gxViewDevice}
+    - {name: data, type: const gxHalftone*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetViewPortParent
+    return: gxViewPort
+    args:
+    - {name: source, type: gxViewPort}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetViewPortParent
+    return: void
+    args:
+    - {name: target, type: gxViewPort}
+    - {name: parent, type: gxViewPort}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetViewPortChildren
+    return: int32_t
+    args:
+    - {name: source, type: gxViewPort}
+    - {name: list, type: gxViewPort*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetViewPortViewGroup
+    return: gxViewGroup
+    args:
+    - {name: source, type: gxViewPort}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetViewPortViewGroup
+    return: void
+    args:
+    - {name: target, type: gxViewPort}
+    - {name: group, type: gxViewGroup}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetViewPortAttributes
+    return: gxPortAttribute
+    args:
+    - {name: source, type: gxViewPort}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetViewPortAttributes
+    return: void
+    args:
+    - {name: target, type: gxViewPort}
+    - {name: attributes, type: gxPortAttribute}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetViewPortViewDevices
+    return: int32_t
+    args:
+    - {name: source, type: gxViewPort}
+    - {name: list, type: gxViewDevice*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetShapeGlobalViewPorts
+    return: int32_t
+    args:
+    - {name: source, type: gxShape}
+    - {name: list, type: gxViewPort*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetShapeLocalBounds
+    return: gxRectangle*
+    args:
+    - {name: source, type: gxShape}
+    - {name: bounds, type: gxRectangle*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXNewViewDevice
+    return: gxViewDevice
+    args:
+    - {name: group, type: gxViewGroup}
+    - {name: bitmapShape, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXDisposeViewDevice
+    return: void
+    args:
+    - {name: target, type: gxViewDevice}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXCopyToViewDevice
+    return: gxViewDevice
+    args:
+    - {name: target, type: gxViewDevice}
+    - {name: source, type: gxViewDevice}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXEqualViewDevice
+    return: Boolean
+    args:
+    - {name: one, type: gxViewDevice}
+    - {name: two, type: gxViewDevice}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetViewDeviceClip
+    return: gxShape
+    args:
+    - {name: source, type: gxViewDevice}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetViewDeviceClip
+    return: void
+    args:
+    - {name: target, type: gxViewDevice}
+    - {name: clip, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetViewDeviceMapping
+    return: gxMapping*
+    args:
+    - {name: source, type: gxViewDevice}
+    - {name: map, type: gxMapping*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetViewDeviceMapping
+    return: void
+    args:
+    - {name: target, type: gxViewDevice}
+    - {name: map, type: const gxMapping*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetViewDeviceBitmap
+    return: gxShape
+    args:
+    - {name: source, type: gxViewDevice}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetViewDeviceBitmap
+    return: void
+    args:
+    - {name: target, type: gxViewDevice}
+    - {name: bitmapShape, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetViewDeviceViewGroup
+    return: gxViewGroup
+    args:
+    - {name: source, type: gxViewDevice}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetViewDeviceViewGroup
+    return: void
+    args:
+    - {name: target, type: gxViewDevice}
+    - {name: group, type: gxViewGroup}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetViewDeviceAttributes
+    return: gxDeviceAttribute
+    args:
+    - {name: source, type: gxViewDevice}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetViewDeviceAttributes
+    return: void
+    args:
+    - {name: target, type: gxViewDevice}
+    - {name: attributes, type: gxDeviceAttribute}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function: {name: GXNewViewGroup, return: gxViewGroup, callconv: C, m68k: none}
+
+# ####
+
+- function:
+    name: GXDisposeViewGroup
+    return: void
+    args:
+    - {name: target, type: gxViewGroup}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetViewGroupViewPorts
+    return: int32_t
+    args:
+    - {name: source, type: gxViewGroup}
+    - {name: list, type: gxViewPort*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetViewGroupViewDevices
+    return: int32_t
+    args:
+    - {name: source, type: gxViewGroup}
+    - {name: list, type: gxViewDevice*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXDisposeTag
+    return: void
+    args:
+    - {name: target, type: gxTag}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXCopyToTag
+    return: gxTag
+    args:
+    - {name: target, type: gxTag}
+    - {name: source, type: gxTag}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXEqualTag
+    return: Boolean
+    args:
+    - {name: one, type: gxTag}
+    - {name: two, type: gxTag}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXCloneTag
+    return: gxTag
+    args:
+    - {name: source, type: gxTag}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetTag
+    return: int32_t
+    args:
+    - {name: source, type: gxTag}
+    - {name: tagType, type: int32_t*}
+    - {name: data, type: void*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetTagOwners
+    return: int32_t
+    args:
+    - {name: source, type: gxTag}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXLockTag
+    return: void
+    args:
+    - {name: target, type: gxTag}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXUnlockTag
+    return: void
+    args:
+    - {name: target, type: gxTag}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetTagStructure
+    return: void*
+    args:
+    - {name: source, type: gxTag}
+    - {name: length, type: int32_t*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXNewPoint
+    return: gxShape
+    args:
+    - {name: data, type: const gxPoint*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXNewLine
+    return: gxShape
+    args:
+    - {name: data, type: const gxLine*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXNewCurve
+    return: gxShape
+    args:
+    - {name: data, type: const gxCurve*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXNewRectangle
+    return: gxShape
+    args:
+    - {name: data, type: const gxRectangle*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXNewPolygons
+    return: gxShape
+    args:
+    - {name: data, type: const gxPolygons*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXNewPaths
+    return: gxShape
+    args:
+    - {name: data, type: const gxPaths*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetShapeVector
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: vector, type: const Fixed*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetPoint
+    return: gxPoint*
+    args:
+    - {name: source, type: gxShape}
+    - {name: data, type: gxPoint*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetPoint
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: data, type: const gxPoint*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetLine
+    return: gxLine*
+    args:
+    - {name: source, type: gxShape}
+    - {name: data, type: gxLine*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetLine
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: data, type: const gxLine*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetCurve
+    return: gxCurve*
+    args:
+    - {name: source, type: gxShape}
+    - {name: data, type: gxCurve*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetCurve
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: data, type: const gxCurve*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetRectangle
+    return: gxRectangle*
+    args:
+    - {name: source, type: gxShape}
+    - {name: data, type: gxRectangle*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetRectangle
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: data, type: const gxRectangle*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetPolygons
+    return: int32_t
+    args:
+    - {name: source, type: gxShape}
+    - {name: data, type: gxPolygons*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetPolygons
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: data, type: const gxPolygons*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetPaths
+    return: int32_t
+    args:
+    - {name: source, type: gxShape}
+    - {name: data, type: gxPaths*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetPaths
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: data, type: const gxPaths*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXCountShapeContours
+    return: int32_t
+    args:
+    - {name: source, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXCountShapePoints
+    return: int32_t
+    args:
+    - {name: source, type: gxShape}
+    - {name: contour, type: int32_t}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXDrawPoint
+    return: void
+    args:
+    - {name: data, type: const gxPoint*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXDrawLine
+    return: void
+    args:
+    - {name: data, type: const gxLine*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXDrawCurve
+    return: void
+    args:
+    - {name: data, type: const gxCurve*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXDrawRectangle
+    return: void
+    args:
+    - {name: data, type: const gxRectangle*}
+    - {name: fill, type: gxShapeFill}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXDrawPolygons
+    return: void
+    args:
+    - {name: data, type: const gxPolygons*}
+    - {name: fill, type: gxShapeFill}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXDrawPaths
+    return: void
+    args:
+    - {name: data, type: const gxPaths*}
+    - {name: fill, type: gxShapeFill}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetStyleAttributes
+    return: gxStyleAttribute
+    args:
+    - {name: source, type: gxStyle}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetStyleAttributes
+    return: void
+    args:
+    - {name: target, type: gxStyle}
+    - {name: attributes, type: gxStyleAttribute}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetShapeStyleAttributes
+    return: gxStyleAttribute
+    args:
+    - {name: source, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetShapeStyleAttributes
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: attributes, type: gxStyleAttribute}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetStyleCurveError
+    return: Fixed
+    args:
+    - {name: source, type: gxStyle}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetStyleCurveError
+    return: void
+    args:
+    - {name: target, type: gxStyle}
+    - {name: error, type: Fixed}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetShapeCurveError
+    return: Fixed
+    args:
+    - {name: source, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetShapeCurveError
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: error, type: Fixed}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetStylePen
+    return: Fixed
+    args:
+    - {name: source, type: gxStyle}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetStylePen
+    return: void
+    args:
+    - {name: target, type: gxStyle}
+    - {name: pen, type: Fixed}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetShapePen
+    return: Fixed
+    args:
+    - {name: source, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetShapePen
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: pen, type: Fixed}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetStyleCap
+    return: gxCapRecord*
+    args:
+    - {name: source, type: gxStyle}
+    - {name: cap, type: gxCapRecord*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetStyleCap
+    return: void
+    args:
+    - {name: target, type: gxStyle}
+    - {name: cap, type: const gxCapRecord*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetShapeCap
+    return: gxCapRecord*
+    args:
+    - {name: source, type: gxShape}
+    - {name: cap, type: gxCapRecord*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetShapeCap
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: cap, type: const gxCapRecord*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetStyleJoin
+    return: gxJoinRecord*
+    args:
+    - {name: source, type: gxStyle}
+    - {name: join, type: gxJoinRecord*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetStyleJoin
+    return: void
+    args:
+    - {name: target, type: gxStyle}
+    - {name: join, type: const gxJoinRecord*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetShapeJoin
+    return: gxJoinRecord*
+    args:
+    - {name: source, type: gxShape}
+    - {name: join, type: gxJoinRecord*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetShapeJoin
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: join, type: const gxJoinRecord*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetStyleDash
+    return: gxDashRecord*
+    args:
+    - {name: source, type: gxStyle}
+    - {name: dash, type: gxDashRecord*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetStyleDash
+    return: void
+    args:
+    - {name: target, type: gxStyle}
+    - {name: dash, type: const gxDashRecord*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetShapeDash
+    return: gxDashRecord*
+    args:
+    - {name: source, type: gxShape}
+    - {name: dash, type: gxDashRecord*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetShapeDash
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: dash, type: const gxDashRecord*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetShapeDashPositions
+    return: int32_t
+    args:
+    - {name: source, type: gxShape}
+    - {name: dashMappings, type: gxMapping*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetStylePattern
+    return: gxPatternRecord*
+    args:
+    - {name: source, type: gxStyle}
+    - {name: pattern, type: gxPatternRecord*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetStylePattern
+    return: void
+    args:
+    - {name: target, type: gxStyle}
+    - {name: pattern, type: const gxPatternRecord*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetShapePattern
+    return: gxPatternRecord*
+    args:
+    - {name: source, type: gxShape}
+    - {name: pattern, type: gxPatternRecord*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetShapePattern
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: pattern, type: const gxPatternRecord*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetShapePatternPositions
+    return: int32_t
+    args:
+    - {name: source, type: gxShape}
+    - {name: positions, type: gxPoint*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetShapeDirection
+    return: gxContourDirection
+    args:
+    - {name: source, type: gxShape}
+    - {name: contour, type: int32_t}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXReverseShape
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: contour, type: int32_t}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXBreakShape
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: index, type: int32_t}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXReduceShape
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: contour, type: int32_t}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSimplifyShape
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXPrimitiveShape
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetShapeLength
+    return: wide*
+    args:
+    - {name: source, type: gxShape}
+    - {name: index, type: int32_t}
+    - {name: length, type: wide*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetShapeCenter
+    return: gxPoint*
+    args:
+    - {name: source, type: gxShape}
+    - {name: index, type: int32_t}
+    - {name: center, type: gxPoint*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetShapeArea
+    return: wide*
+    args:
+    - {name: source, type: gxShape}
+    - {name: index, type: int32_t}
+    - {name: area, type: wide*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetShapeBounds
+    return: gxRectangle*
+    args:
+    - {name: source, type: gxShape}
+    - {name: index, type: int32_t}
+    - {name: bounds, type: gxRectangle*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetShapeBounds
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: newBounds, type: const gxRectangle*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXInsetShape
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: inset, type: Fixed}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXTouchesRectanglePoint
+    return: Boolean
+    args:
+    - {name: target, type: const gxRectangle*}
+    - {name: test, type: const gxPoint*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXTouchesBoundsShape
+    return: Boolean
+    args:
+    - {name: target, type: const gxRectangle*}
+    - {name: test, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXTouchesShape
+    return: Boolean
+    args:
+    - {name: target, type: gxShape}
+    - {name: test, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXContainsRectangle
+    return: Boolean
+    args:
+    - {name: container, type: const gxRectangle*}
+    - {name: test, type: const gxRectangle*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXContainsBoundsShape
+    return: Boolean
+    args:
+    - {name: container, type: const gxRectangle*}
+    - {name: test, type: gxShape}
+    - {name: index, type: int32_t}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXContainsShape
+    return: Boolean
+    args:
+    - {name: container, type: gxShape}
+    - {name: test, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXIntersectRectangle
+    return: Boolean
+    args:
+    - {name: target, type: gxRectangle*}
+    - {name: source, type: const gxRectangle*}
+    - {name: operand, type: const gxRectangle*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXUnionRectangle
+    return: gxRectangle*
+    args:
+    - {name: target, type: gxRectangle*}
+    - {name: source, type: const gxRectangle*}
+    - {name: operand, type: const gxRectangle*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXIntersectShape
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: operand, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXUnionShape
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: operand, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXDifferenceShape
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: operand, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXReverseDifferenceShape
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: operand, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXExcludeShape
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: operand, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXInvertShape
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXNewBitmap
+    return: gxShape
+    args:
+    - {name: data, type: const gxBitmap*}
+    - {name: position, type: const gxPoint*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetBitmap
+    return: gxBitmap*
+    args:
+    - {name: source, type: gxShape}
+    - {name: data, type: gxBitmap*}
+    - {name: position, type: gxPoint*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetBitmap
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: data, type: const gxBitmap*}
+    - {name: position, type: const gxPoint*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetBitmapParts
+    return: gxShape
+    args:
+    - {name: source, type: gxShape}
+    - {name: bounds, type: const gxLongRectangle*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetBitmapParts
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: bounds, type: const gxRectangle*}
+    - {name: bitmapShape, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXDrawBitmap
+    return: void
+    args:
+    - {name: data, type: const gxBitmap*}
+    - {name: position, type: const gxPoint*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetPicture
+    return: int32_t
+    args:
+    - {name: source, type: gxShape}
+    - {name: shapes, type: gxShape*}
+    - {name: styles, type: gxStyle*}
+    - {name: inks, type: gxInk*}
+    - {name: transforms, type: gxTransform*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXDrawPicture
+    return: void
+    args:
+    - {name: count, type: int32_t}
+    - {name: shapes, type: const gxShape*}
+    - {name: styles, type: const gxStyle*}
+    - {name: inks, type: const gxInk*}
+    - {name: transforms, type: const gxTransform*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXHitTestPicture
+    return: gxShape
+    args:
+    - {name: target, type: gxShape}
+    - {name: test, type: const gxPoint*}
+    - {name: result, type: gxHitTestInfo*}
+    - {name: level, type: int32_t}
+    - {name: depth, type: int32_t}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXNewPicture
+    return: gxShape
+    args:
+    - {name: count, type: int32_t}
+    - {name: shapes, type: const gxShape*}
+    - {name: styles, type: const gxStyle*}
+    - {name: inks, type: const gxInk*}
+    - {name: transforms, type: const gxTransform*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetGlyphMetrics
+    return: int32_t
+    args:
+    - {name: source, type: gxShape}
+    - {name: glyphOrigins, type: gxPoint*}
+    - {name: boundingBoxes, type: gxRectangle*}
+    - {name: sideBearings, type: gxPoint*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetShapeTypographicBounds
+    return: gxRectangle*
+    args:
+    - {name: source, type: gxShape}
+    - {name: rect, type: gxRectangle*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetText
+    return: int32_t
+    args:
+    - {name: source, type: gxShape}
+    - {name: charCount, type: int32_t*}
+    - {name: text, type: uint8_t*}
+    - {name: position, type: gxPoint*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetGlyphs
+    return: int32_t
+    args:
+    - {name: source, type: gxShape}
+    - {name: charCount, type: int32_t*}
+    - {name: text, type: uint8_t*}
+    - {name: positions, type: gxPoint*}
+    - {name: advance, type: int32_t*}
+    - {name: tangents, type: gxPoint*}
+    - {name: runCount, type: int32_t*}
+    - {name: styleRuns, type: INTEGER*}
+    - {name: glyphStyles, type: gxStyle*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetStyleFont
+    return: gxFont
+    args:
+    - {name: source, type: gxStyle}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetStyleFont
+    return: void
+    args:
+    - {name: target, type: gxStyle}
+    - {name: aFont, type: gxFont}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetShapeFont
+    return: gxFont
+    args:
+    - {name: source, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetShapeFont
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: aFont, type: gxFont}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetStyleFace
+    return: int32_t
+    args:
+    - {name: source, type: gxStyle}
+    - {name: face, type: gxTextFace*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetStyleFace
+    return: void
+    args:
+    - {name: target, type: gxStyle}
+    - {name: face, type: const gxTextFace*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetShapeFace
+    return: int32_t
+    args:
+    - {name: source, type: gxShape}
+    - {name: face, type: gxTextFace*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetShapeFace
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: face, type: const gxTextFace*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetStyleTextSize
+    return: Fixed
+    args:
+    - {name: source, type: gxStyle}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetStyleTextSize
+    return: void
+    args:
+    - {name: target, type: gxStyle}
+    - {name: size, type: Fixed}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetShapeTextSize
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: size, type: Fixed}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetStyleJustification
+    return: fract
+    args:
+    - {name: source, type: gxStyle}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetStyleJustification
+    return: void
+    args:
+    - {name: target, type: gxStyle}
+    - {name: justify, type: fract}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetShapeJustification
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: justify, type: fract}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetStyleFontVariations
+    return: int32_t
+    args:
+    - {name: source, type: gxStyle}
+    - {name: variations, type: gxFontVariation*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetShapeFontVariations
+    return: int32_t
+    args:
+    - {name: source, type: gxShape}
+    - {name: variations, type: gxFontVariation*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetStyleFontVariationSuite
+    return: int32_t
+    args:
+    - {name: source, type: gxStyle}
+    - {name: variations, type: gxFontVariation*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetShapeFontVariationSuite
+    return: int32_t
+    args:
+    - {name: source, type: gxShape}
+    - {name: variations, type: gxFontVariation*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetStyleFontMetrics
+    return: void
+    args:
+    - {name: sourceStyle, type: gxStyle}
+    - {name: before, type: gxPoint*}
+    - {name: after, type: gxPoint*}
+    - {name: caretAngle, type: gxPoint*}
+    - {name: caretOffset, type: gxPoint*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetShapeFontMetrics
+    return: void
+    args:
+    - {name: source, type: gxShape}
+    - {name: before, type: gxPoint*}
+    - {name: after, type: gxPoint*}
+    - {name: caretAngle, type: gxPoint*}
+    - {name: caretOffset, type: gxPoint*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetShapeLocalFontMetrics
+    return: void
+    args:
+    - {name: sourceShape, type: gxShape}
+    - {name: before, type: gxPoint*}
+    - {name: after, type: gxPoint*}
+    - {name: caretAngle, type: gxPoint*}
+    - {name: caretOffset, type: gxPoint*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetStyleEncoding
+    return: gxFontPlatform
+    args:
+    - {name: source, type: gxStyle}
+    - {name: script, type: gxFontScript*}
+    - {name: language, type: gxFontLanguage*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetShapeEncoding
+    return: gxFontPlatform
+    args:
+    - {name: source, type: gxShape}
+    - {name: script, type: gxFontScript*}
+    - {name: language, type: gxFontLanguage*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetStyleTextAttributes
+    return: gxTextAttribute
+    args:
+    - {name: source, type: gxStyle}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetStyleTextAttributes
+    return: void
+    args:
+    - {name: target, type: gxStyle}
+    - {name: attributes, type: gxTextAttribute}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetShapeTextAttributes
+    return: gxTextAttribute
+    args:
+    - {name: source, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetShapeTextAttributes
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: attributes, type: gxTextAttribute}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetShapeTextSize
+    return: Fixed
+    args:
+    - {name: source, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetShapeJustification
+    return: fract
+    args:
+    - {name: source, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetStyleRunControls
+    return: int32_t
+    args:
+    - {name: source, type: gxStyle}
+    - {name: runControls, type: gxRunControls*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetStyleRunControls
+    return: void
+    args:
+    - {name: target, type: gxStyle}
+    - {name: runControls, type: const gxRunControls*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetShapeRunControls
+    return: int32_t
+    args:
+    - {name: source, type: gxShape}
+    - {name: runControls, type: gxRunControls*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetShapeRunControls
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: runControls, type: const gxRunControls*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetStyleRunKerningAdjustments
+    return: int32_t
+    args:
+    - {name: source, type: gxStyle}
+    - {name: kerningAdjustments, type: gxKerningAdjustment*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetShapeRunKerningAdjustments
+    return: int32_t
+    args:
+    - {name: source, type: gxShape}
+    - {name: kerningAdjustments, type: gxKerningAdjustment*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetStyleRunGlyphSubstitutions
+    return: int32_t
+    args:
+    - {name: source, type: gxStyle}
+    - {name: glyphSubstitutions, type: gxGlyphSubstitution*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetShapeRunGlyphSubstitutions
+    return: int32_t
+    args:
+    - {name: source, type: gxShape}
+    - {name: glyphSubstitutions, type: gxGlyphSubstitution*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetStyleRunFeatures
+    return: int32_t
+    args:
+    - {name: source, type: gxStyle}
+    - {name: runFeatures, type: gxRunFeature*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetShapeRunFeatures
+    return: int32_t
+    args:
+    - {name: source, type: gxShape}
+    - {name: runFeatures, type: gxRunFeature*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetStyleRunPriorityJustOverride
+    return: int32_t
+    args:
+    - {name: source, type: gxStyle}
+    - {name: priorityJustificationOverride, type: gxPriorityJustificationOverride*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetStyleRunPriorityJustOverride
+    return: void
+    args:
+    - {name: target, type: gxStyle}
+    - {name: priorityJustificationOverride, type: const gxPriorityJustificationOverride*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetShapeRunPriorityJustOverride
+    return: int32_t
+    args:
+    - {name: source, type: gxShape}
+    - {name: priorityJustificationOverride, type: gxPriorityJustificationOverride*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetShapeRunPriorityJustOverride
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: priorityJustificationOverride, type: const gxPriorityJustificationOverride*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetStyleRunGlyphJustOverrides
+    return: int32_t
+    args:
+    - {name: source, type: gxStyle}
+    - {name: glyphJustificationOverrides, type: gxGlyphJustificationOverride*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetShapeRunGlyphJustOverrides
+    return: int32_t
+    args:
+    - {name: source, type: gxShape}
+    - {name: glyphJustificationOverrides, type: gxGlyphJustificationOverride*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetShapeTags
+    return: int32_t
+    args:
+    - {name: source, type: gxShape}
+    - {name: tagType, type: int32_t}
+    - {name: index, type: int32_t}
+    - {name: count, type: int32_t}
+    - {name: items, type: gxTag*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetShapeTags
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: tagType, type: int32_t}
+    - {name: index, type: int32_t}
+    - {name: oldCount, type: int32_t}
+    - {name: newCount, type: int32_t}
+    - {name: items, type: const gxTag*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXUnflattenShape
+    return: gxShape
+    args:
+    - {name: block, type: struct gxSpoolBlock*}
+    - {name: count, type: int32_t}
+    - {name: portList, type: const gxViewPort*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetStyleTags
+    return: int32_t
+    args:
+    - {name: source, type: gxStyle}
+    - {name: tagType, type: int32_t}
+    - {name: index, type: int32_t}
+    - {name: count, type: int32_t}
+    - {name: items, type: gxTag*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetStyleTags
+    return: void
+    args:
+    - {name: target, type: gxStyle}
+    - {name: tagType, type: int32_t}
+    - {name: index, type: int32_t}
+    - {name: oldCount, type: int32_t}
+    - {name: newCount, type: int32_t}
+    - {name: items, type: const gxTag*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXCheckColor
+    return: Boolean
+    args:
+    - {name: source, type: const gxColor*}
+    - {name: space, type: gxColorSpace}
+    - {name: aSet, type: gxColorSet}
+    - {name: profile, type: gxColorProfile}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXConvertColor
+    return: gxColor*
+    args:
+    - {name: target, type: gxColor*}
+    - {name: space, type: gxColorSpace}
+    - {name: aSet, type: gxColorSet}
+    - {name: profile, type: gxColorProfile}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXNewColorSet
+    return: gxColorSet
+    args:
+    - {name: space, type: gxColorSpace}
+    - {name: count, type: int32_t}
+    - {name: colors, type: const gxSetColor*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetColorSetTags
+    return: int32_t
+    args:
+    - {name: source, type: gxColorSet}
+    - {name: tagType, type: int32_t}
+    - {name: index, type: int32_t}
+    - {name: count, type: int32_t}
+    - {name: items, type: gxTag*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetColorSetTags
+    return: void
+    args:
+    - {name: target, type: gxColorSet}
+    - {name: tagType, type: int32_t}
+    - {name: index, type: int32_t}
+    - {name: oldCount, type: int32_t}
+    - {name: newCount, type: int32_t}
+    - {name: items, type: const gxTag*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetColorSet
+    return: void
+    args:
+    - {name: target, type: gxColorSet}
+    - {name: space, type: gxColorSpace}
+    - {name: count, type: int32_t}
+    - {name: colors, type: const gxSetColor*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetColorSetParts
+    return: int32_t
+    args:
+    - {name: source, type: gxColorSet}
+    - {name: index, type: int32_t}
+    - {name: count, type: int32_t}
+    - {name: space, type: gxColorSpace*}
+    - {name: data, type: gxSetColor*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetColorSetParts
+    return: void
+    args:
+    - {name: target, type: gxColorSet}
+    - {name: index, type: int32_t}
+    - {name: oldCount, type: int32_t}
+    - {name: newCount, type: int32_t}
+    - {name: data, type: const gxSetColor*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetColorProfileTags
+    return: int32_t
+    args:
+    - {name: source, type: gxColorProfile}
+    - {name: tagType, type: int32_t}
+    - {name: index, type: int32_t}
+    - {name: count, type: int32_t}
+    - {name: items, type: gxTag*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetColorProfileTags
+    return: void
+    args:
+    - {name: target, type: gxColorProfile}
+    - {name: tagType, type: int32_t}
+    - {name: index, type: int32_t}
+    - {name: oldCount, type: int32_t}
+    - {name: newCount, type: int32_t}
+    - {name: items, type: const gxTag*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetInkTags
+    return: int32_t
+    args:
+    - {name: source, type: gxInk}
+    - {name: tagType, type: int32_t}
+    - {name: index, type: int32_t}
+    - {name: count, type: int32_t}
+    - {name: items, type: gxTag*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetInkTags
+    return: void
+    args:
+    - {name: target, type: gxInk}
+    - {name: tagType, type: int32_t}
+    - {name: index, type: int32_t}
+    - {name: oldCount, type: int32_t}
+    - {name: newCount, type: int32_t}
+    - {name: items, type: const gxTag*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetTransformTags
+    return: int32_t
+    args:
+    - {name: source, type: gxTransform}
+    - {name: tagType, type: int32_t}
+    - {name: index, type: int32_t}
+    - {name: count, type: int32_t}
+    - {name: items, type: gxTag*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetTransformTags
+    return: void
+    args:
+    - {name: target, type: gxTransform}
+    - {name: tagType, type: int32_t}
+    - {name: index, type: int32_t}
+    - {name: oldCount, type: int32_t}
+    - {name: newCount, type: int32_t}
+    - {name: items, type: const gxTag*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXMoveTransform
+    return: void
+    args:
+    - {name: target, type: gxTransform}
+    - {name: deltaX, type: Fixed}
+    - {name: deltaY, type: Fixed}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXMoveTransformTo
+    return: void
+    args:
+    - {name: target, type: gxTransform}
+    - {name: x, type: Fixed}
+    - {name: y, type: Fixed}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXScaleTransform
+    return: void
+    args:
+    - {name: target, type: gxTransform}
+    - {name: hScale, type: Fixed}
+    - {name: vScale, type: Fixed}
+    - {name: xOffset, type: Fixed}
+    - {name: yOffset, type: Fixed}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXRotateTransform
+    return: void
+    args:
+    - {name: target, type: gxTransform}
+    - {name: degrees, type: Fixed}
+    - {name: xOffset, type: Fixed}
+    - {name: yOffset, type: Fixed}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSkewTransform
+    return: void
+    args:
+    - {name: target, type: gxTransform}
+    - {name: xSkew, type: Fixed}
+    - {name: ySkew, type: Fixed}
+    - {name: xOffset, type: Fixed}
+    - {name: yOffset, type: Fixed}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXMoveShape
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: deltaX, type: Fixed}
+    - {name: deltaY, type: Fixed}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXMoveShapeTo
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: x, type: Fixed}
+    - {name: y, type: Fixed}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXScaleShape
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: hScale, type: Fixed}
+    - {name: vScale, type: Fixed}
+    - {name: xOffset, type: Fixed}
+    - {name: yOffset, type: Fixed}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXRotateShape
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: degrees, type: Fixed}
+    - {name: xOffset, type: Fixed}
+    - {name: yOffset, type: Fixed}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSkewShape
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: xSkew, type: Fixed}
+    - {name: ySkew, type: Fixed}
+    - {name: xOffset, type: Fixed}
+    - {name: yOffset, type: Fixed}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetTransformViewPorts
+    return: void
+    args:
+    - {name: target, type: gxTransform}
+    - {name: count, type: int32_t}
+    - {name: list, type: const gxViewPort*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetShapeViewPorts
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: count, type: int32_t}
+    - {name: list, type: const gxViewPort*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetTransformHitTest
+    return: void
+    args:
+    - {name: target, type: gxTransform}
+    - {name: mask, type: gxShapePart}
+    - {name: tolerance, type: Fixed}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetShapeHitTest
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: mask, type: gxShapePart}
+    - {name: tolerance, type: Fixed}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetViewPortChildren
+    return: void
+    args:
+    - {name: target, type: gxViewPort}
+    - {name: count, type: int32_t}
+    - {name: list, type: const gxViewPort*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetViewPortTags
+    return: int32_t
+    args:
+    - {name: source, type: gxViewPort}
+    - {name: tagType, type: int32_t}
+    - {name: index, type: int32_t}
+    - {name: count, type: int32_t}
+    - {name: items, type: gxTag*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetViewPortTags
+    return: void
+    args:
+    - {name: target, type: gxViewPort}
+    - {name: tagType, type: int32_t}
+    - {name: index, type: int32_t}
+    - {name: oldCount, type: int32_t}
+    - {name: newCount, type: int32_t}
+    - {name: items, type: const gxTag*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetViewDeviceTags
+    return: int32_t
+    args:
+    - {name: source, type: gxViewDevice}
+    - {name: tagType, type: int32_t}
+    - {name: index, type: int32_t}
+    - {name: count, type: int32_t}
+    - {name: items, type: gxTag*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetViewDeviceTags
+    return: void
+    args:
+    - {name: target, type: gxViewDevice}
+    - {name: tagType, type: int32_t}
+    - {name: index, type: int32_t}
+    - {name: oldCount, type: int32_t}
+    - {name: newCount, type: int32_t}
+    - {name: items, type: const gxTag*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetShapeGlobalViewDevices
+    return: int32_t
+    args:
+    - {name: source, type: gxShape}
+    - {name: port, type: gxViewPort}
+    - {name: list, type: gxViewDevice*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetShapeDeviceBounds
+    return: Boolean
+    args:
+    - {name: source, type: gxShape}
+    - {name: port, type: gxViewPort}
+    - {name: device, type: gxViewDevice}
+    - {name: bounds, type: gxRectangle*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetShapeDeviceArea
+    return: int32_t
+    args:
+    - {name: source, type: gxShape}
+    - {name: port, type: gxViewPort}
+    - {name: device, type: gxViewDevice}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetShapeDeviceColors
+    return: gxColorSet
+    args:
+    - {name: source, type: gxShape}
+    - {name: port, type: gxViewPort}
+    - {name: device, type: gxViewDevice}
+    - {name: width, type: int32_t*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXHitTestDevice
+    return: gxShape
+    args:
+    - {name: target, type: gxShape}
+    - {name: port, type: gxViewPort}
+    - {name: device, type: gxViewDevice}
+    - {name: test, type: const gxPoint*}
+    - {name: tolerance, type: const gxPoint*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetShapeGlobalBounds
+    return: Boolean
+    args:
+    - {name: source, type: gxShape}
+    - {name: port, type: gxViewPort}
+    - {name: group, type: gxViewGroup}
+    - {name: bounds, type: gxRectangle*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXNewTag
+    return: gxTag
+    args:
+    - {name: tagType, type: int32_t}
+    - {name: length, type: int32_t}
+    - {name: data, type: const void*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetTag
+    return: void
+    args:
+    - {name: target, type: gxTag}
+    - {name: tagType, type: int32_t}
+    - {name: length, type: int32_t}
+    - {name: data, type: const void*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetShapeIndex
+    return: int32_t
+    args:
+    - {name: source, type: gxShape}
+    - {name: contour, type: int32_t}
+    - {name: vector, type: int32_t}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetShapePoints
+    return: int32_t
+    args:
+    - {name: source, type: gxShape}
+    - {name: index, type: int32_t}
+    - {name: count, type: int32_t}
+    - {name: data, type: gxPoint*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetShapePoints
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: index, type: int32_t}
+    - {name: count, type: int32_t}
+    - {name: data, type: const gxPoint*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetPolygonParts
+    return: int32_t
+    args:
+    - {name: source, type: gxShape}
+    - {name: index, type: int32_t}
+    - {name: count, type: int32_t}
+    - {name: data, type: gxPolygons*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetPolygonParts
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: index, type: int32_t}
+    - {name: count, type: int32_t}
+    - {name: data, type: const gxPolygons*}
+    - {name: flags, type: gxEditShapeFlag}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetPathParts
+    return: int32_t
+    args:
+    - {name: source, type: gxShape}
+    - {name: index, type: int32_t}
+    - {name: count, type: int32_t}
+    - {name: data, type: gxPaths*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetPathParts
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: index, type: int32_t}
+    - {name: count, type: int32_t}
+    - {name: data, type: const gxPaths*}
+    - {name: flags, type: gxEditShapeFlag}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetShapeParts
+    return: gxShape
+    args:
+    - {name: source, type: gxShape}
+    - {name: index, type: int32_t}
+    - {name: count, type: int32_t}
+    - {name: destination, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetShapeParts
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: index, type: int32_t}
+    - {name: count, type: int32_t}
+    - {name: insert, type: gxShape}
+    - {name: flags, type: gxEditShapeFlag}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXShapeLengthToPoint
+    return: gxPoint*
+    args:
+    - {name: target, type: gxShape}
+    - {name: index, type: int32_t}
+    - {name: length, type: Fixed}
+    - {name: location, type: gxPoint*}
+    - {name: tangent, type: gxPoint*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetShapePixel
+    return: int32_t
+    args:
+    - {name: source, type: gxShape}
+    - {name: x, type: int32_t}
+    - {name: y, type: int32_t}
+    - {name: data, type: gxColor*}
+    - {name: index, type: int32_t*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetShapePixel
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: x, type: int32_t}
+    - {name: y, type: int32_t}
+    - {name: newColor, type: const gxColor*}
+    - {name: newIndex, type: int32_t}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXCheckBitmapColor
+    return: gxShape
+    args:
+    - {name: source, type: gxShape}
+    - {name: area, type: const gxLongRectangle*}
+    - {name: space, type: gxColorSpace}
+    - {name: aSet, type: gxColorSet}
+    - {name: profile, type: gxColorProfile}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetPicture
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: count, type: int32_t}
+    - {name: shapes, type: const gxShape*}
+    - {name: styles, type: const gxStyle*}
+    - {name: inks, type: const gxInk*}
+    - {name: transforms, type: const gxTransform*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetPictureParts
+    return: int32_t
+    args:
+    - {name: source, type: gxShape}
+    - {name: index, type: int32_t}
+    - {name: count, type: int32_t}
+    - {name: shapes, type: gxShape*}
+    - {name: styles, type: gxStyle*}
+    - {name: inks, type: gxInk*}
+    - {name: transforms, type: gxTransform*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetPictureParts
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: index, type: int32_t}
+    - {name: oldCount, type: int32_t}
+    - {name: newCount, type: int32_t}
+    - {name: shapes, type: const gxShape*}
+    - {name: styles, type: const gxStyle*}
+    - {name: inks, type: const gxInk*}
+    - {name: transforms, type: const gxTransform*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXNewText
+    return: gxShape
+    args:
+    - {name: charCount, type: int32_t}
+    - {name: text, type: const uint8_t*}
+    - {name: position, type: const gxPoint*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXDrawText
+    return: void
+    args:
+    - {name: charCount, type: int32_t}
+    - {name: text, type: const uint8_t*}
+    - {name: position, type: const gxPoint*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetText
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: charCount, type: int32_t}
+    - {name: text, type: const uint8_t*}
+    - {name: position, type: const gxPoint*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetTextParts
+    return: int32_t
+    args:
+    - {name: source, type: gxShape}
+    - {name: index, type: int32_t}
+    - {name: charCount, type: int32_t}
+    - {name: text, type: uint8_t*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetTextParts
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: index, type: int32_t}
+    - {name: oldCharCount, type: int32_t}
+    - {name: newCharCount, type: int32_t}
+    - {name: text, type: const uint8_t*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXNewGlyphs
+    return: gxShape
+    args:
+    - {name: charCount, type: int32_t}
+    - {name: text, type: const uint8_t*}
+    - {name: positions, type: const gxPoint*}
+    - {name: advance, type: const int32_t*}
+    - {name: tangents, type: const gxPoint*}
+    - {name: styleRuns, type: const INTEGER*}
+    - {name: glyphStyles, type: const gxStyle*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXDrawGlyphs
+    return: void
+    args:
+    - {name: charCount, type: int32_t}
+    - {name: text, type: const uint8_t*}
+    - {name: positions, type: const gxPoint*}
+    - {name: advance, type: const int32_t*}
+    - {name: tangents, type: const gxPoint*}
+    - {name: styleRuns, type: const INTEGER*}
+    - {name: glyphStyles, type: const gxStyle*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetGlyphs
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: charCount, type: int32_t}
+    - {name: text, type: const uint8_t*}
+    - {name: positions, type: const gxPoint*}
+    - {name: advance, type: const int32_t*}
+    - {name: tangents, type: const gxPoint*}
+    - {name: styleRuns, type: const INTEGER*}
+    - {name: glyphStyles, type: const gxStyle*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetGlyphParts
+    return: int32_t
+    args:
+    - {name: source, type: gxShape}
+    - {name: index, type: int32_t}
+    - {name: charCount, type: int32_t}
+    - {name: byteLength, type: int32_t*}
+    - {name: text, type: uint8_t*}
+    - {name: positions, type: gxPoint*}
+    - {name: advanceBits, type: int32_t*}
+    - {name: tangents, type: gxPoint*}
+    - {name: runCount, type: int32_t*}
+    - {name: styleRuns, type: INTEGER*}
+    - {name: styles, type: gxStyle*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetGlyphParts
+    return: void
+    args:
+    - {name: source, type: gxShape}
+    - {name: index, type: int32_t}
+    - {name: oldCharCount, type: int32_t}
+    - {name: newCharCount, type: int32_t}
+    - {name: text, type: const uint8_t*}
+    - {name: positions, type: const gxPoint*}
+    - {name: advanceBits, type: const int32_t*}
+    - {name: tangents, type: const gxPoint*}
+    - {name: styleRuns, type: const INTEGER*}
+    - {name: styles, type: const gxStyle*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetGlyphPositions
+    return: int32_t
+    args:
+    - {name: source, type: gxShape}
+    - {name: index, type: int32_t}
+    - {name: count, type: int32_t}
+    - {name: advance, type: int32_t*}
+    - {name: positions, type: gxPoint*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetGlyphPositions
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: index, type: int32_t}
+    - {name: count, type: int32_t}
+    - {name: advance, type: const int32_t*}
+    - {name: positions, type: const gxPoint*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetGlyphTangents
+    return: int32_t
+    args:
+    - {name: source, type: gxShape}
+    - {name: index, type: int32_t}
+    - {name: count, type: int32_t}
+    - {name: tangents, type: gxPoint*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetGlyphTangents
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: index, type: int32_t}
+    - {name: count, type: int32_t}
+    - {name: tangents, type: const gxPoint*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetStyleFontVariations
+    return: void
+    args:
+    - {name: target, type: gxStyle}
+    - {name: count, type: int32_t}
+    - {name: variations, type: const gxFontVariation*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetShapeFontVariations
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: count, type: int32_t}
+    - {name: variations, type: const gxFontVariation*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetShapeDeviceFontMetrics
+    return: void
+    args:
+    - {name: sourceShape, type: gxShape}
+    - {name: port, type: gxViewPort}
+    - {name: device, type: gxViewDevice}
+    - {name: before, type: gxPoint*}
+    - {name: after, type: gxPoint*}
+    - {name: caretAngle, type: gxPoint*}
+    - {name: caretOffset, type: gxPoint*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetStyleEncoding
+    return: void
+    args:
+    - {name: target, type: gxStyle}
+    - {name: platform, type: gxFontPlatform}
+    - {name: script, type: gxFontScript}
+    - {name: language, type: gxFontLanguage}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetShapeEncoding
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: platform, type: gxFontPlatform}
+    - {name: script, type: gxFontScript}
+    - {name: language, type: gxFontLanguage}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetStyleRunKerningAdjustments
+    return: void
+    args:
+    - {name: target, type: gxStyle}
+    - {name: count, type: int32_t}
+    - {name: kerningAdjustments, type: const gxKerningAdjustment*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetShapeRunKerningAdjustments
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: count, type: int32_t}
+    - {name: kerningAdjustments, type: const gxKerningAdjustment*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetStyleRunGlyphSubstitutions
+    return: void
+    args:
+    - {name: target, type: gxStyle}
+    - {name: count, type: int32_t}
+    - {name: glyphSubstitutions, type: const gxGlyphSubstitution*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetShapeRunGlyphSubstitutions
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: count, type: int32_t}
+    - {name: glyphSubstitutions, type: const gxGlyphSubstitution*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetStyleRunFeatures
+    return: void
+    args:
+    - {name: target, type: gxStyle}
+    - {name: count, type: int32_t}
+    - {name: runFeatures, type: const gxRunFeature*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetShapeRunFeatures
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: count, type: int32_t}
+    - {name: runFeatures, type: const gxRunFeature*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetStyleBaselineDeltas
+    return: void
+    args:
+    - {name: baseStyle, type: gxStyle}
+    - {name: baseType, type: gxBaselineType}
+    - {name: returnedDeltas, type: Fixed*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetStyleRunGlyphJustOverrides
+    return: void
+    args:
+    - {name: target, type: gxStyle}
+    - {name: count, type: int32_t}
+    - {name: glyphJustificationOverrides, type: const gxGlyphJustificationOverride*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetShapeRunGlyphJustOverrides
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    - {name: count, type: int32_t}
+    - {name: glyphJustificationOverrides, type: const gxGlyphJustificationOverride*}
+    callconv: C
+    m68k: none
