@@ -90,6 +90,13 @@ the C calling convention. These calls are not declared:
 - The JManager 2.1 and later calls (`JMGetTextLength`,
   `JMNewAppletPage`, and others). The book does not document them.
 
+The Telephone Manager (`<Telephones.h>`) is declared for PowerPC only,
+from Inside Macintosh: Telephony (1996). The book does not give the 68k
+dispatch code, so the calls are not declared for 68k. A local check
+against Apple's Universal Interfaces 3.2 header found two errors in the
+book, and we corrected them: `TELHSSetDTMF` takes a `TELHandle`, and
+the last parameter of `TELSetupItem` is a pointer (`long *magicCookie`).
+
 - Mac OS 9 still runs 68k applications in its emulator, and the
   PowerPC glue in 9.2.1's InterfaceLib and its other libraries still
   calls a 68k trap for many of these. Those calls have that trap and
