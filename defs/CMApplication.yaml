@@ -192,6 +192,26 @@
 
 # ####
 
+- verbatim: |
+    #define CS_MAX_PATH 256
+
+# ####
+
+- struct:
+    name: CMPathLocation
+    members:
+    - {name: path, type: 'char[CS_MAX_PATH]'}
+
+# ####
+
+- struct:
+    name: CMBufferLocation
+    members:
+    - {name: buffer, type: void*}
+    - {name: size, type: UInt32}
+
+# ####
+
 - union:
     name: CMProfLoc
     members:
@@ -199,7 +219,11 @@
     - {name: handleLoc, type: CMHandleLocation}
     - {name: ptrLoc, type: CMPtrLocation}
     - {name: procLoc, type: CMProcedureLocation}
-    size: 70
+    - {name: pathLoc, type: CMPathLocation}
+    - {name: bufferLoc, type: CMBufferLocation}
+    comment: |
+      Technote 1160 adds pathLoc and bufferLoc in ColorSync 2.6, so the
+      union is 256 bytes and CMProfileLocation is 258 bytes.
 
 # ####
 
@@ -208,7 +232,6 @@
     members:
     - {name: locType, type: INTEGER}
     - {name: u, type: CMProfLoc}
-    size: 72
 
 # ####
 
@@ -220,7 +243,6 @@
     - {name: code, type: ScriptCode}
     - {name: name, type: Str255}
     - {name: location, type: CMProfileLocation}
-    size: 462
 
 # ####
 
@@ -606,6 +628,8 @@
     - {name: cmHandleBasedProfile, value: 2}
     - {name: cmPtrBasedProfile, value: 3}
     - {name: cmProcedureBasedProfile, value: 4}
+    - {name: cmPathBasedProfile, value: 5}
+    - {name: cmBufferBasedProfile, value: 6}
 
 # ####
 

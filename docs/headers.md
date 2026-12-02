@@ -52,6 +52,30 @@ clang --target=powerpc-apple-macos9 -O2 -Iinclude -c hello.c   # PowerPC
 every System we have, from System 0.1 on the Mac 128K to Mac OS 9.2.1
 on PowerPC, in emulators (MAME, QEMU and SheepShaver).
 
+## Record sizes
+
+A local check compares the size of each record with the size that the
+system uses. These records were changed:
+
+- `CMProfileLocation` is 258 bytes. Technote 1160 adds the
+  `CMPathLocation` and `CMBufferLocation` members to the location union
+  in ColorSync 2.6. `CMProfileIterateData` grows by the same amount.
+- `TextDescription` has `resvd2` and `dataRefIndex` as 16-bit fields,
+  as in the other QuickTime sample descriptions.
+- `CodecDecompressParams` and `CodecCompressParams` have the fields
+  that QuickTime 2.0 to 2.5 (decompress) and 2.1 to 3 (compress) add.
+  The QuickTime reference does not show all the QuickTime 3 fields of
+  `CodecDecompressParams`, so they are not declared.
+- `FTAttributes` is 16 bits, so `FTRecord` is 414 bytes.
+- `VDSetEntryRecord` is available. `VDEntryRecord` keeps the
+  Inside Macintosh V layout.
+
+Some records are smaller than the system record, but all the declared
+fields have the system offsets. The system adds fields at the end that
+the documents do not show (`CodecCapabilities`, `EffectSource`,
+`QTEventRecord`, `GetVolParmsInfoBuffer`), or the record ends with a
+variable-length array (`TERec`, `StScrpRec`, `CtlCTab`).
+
 ## Old routine names
 
 Code written before 1993 uses the original names (`GetCtlValue`,

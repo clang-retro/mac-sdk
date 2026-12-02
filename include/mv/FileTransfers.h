@@ -61,7 +61,9 @@ enum {
     ftSucc = 128,
 };
 
-typedef unsigned long FTAttributes;
+// A 16-bit value. The attributes field is the last field of FTRecord,
+// which is 414 bytes. A 32-bit type reads 2 bytes after the record.
+typedef uint16_t FTAttributes;
 
 enum {
     ftSameCircuit = 1,
