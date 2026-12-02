@@ -96,6 +96,7 @@
 #include "mv/SpeechRecognition.h"
 #include "mv/StartMgr.h"
 #include "mv/SysErr.h"
+#include "mv/Telephones.h"
 #include "mv/Terminals.h"
 #include "mv/TextEncodingConverter.h"
 #include "mv/TextServices.h"

@@ -1,0 +1,2157 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Copyright (C) clang-retro contributors.
+#
+# Written for clang-retro from Inside Macintosh: Telephony
+# (Apple, 1996). The calls are for PowerPC only (m68k: none).
+
+# ####
+
+- typedef: {name: TELTermPtr, type: struct TELTermRecord*}
+
+# ####
+
+- typedef: {name: TELCAHandle, type: struct TELCARecord**}
+
+# ####
+
+- enum:
+    values:
+    - {name: gestaltTeleMgrAttr, value: 1952803941}
+    - {name: gestaltTeleMgrPresent, value: 0}
+    - {name: gestaltTeleMgrPowerPCSupport, value: 1}
+    - {name: gestaltTeleMgrSoundStreams, value: 2}
+    - {name: gestaltTeleMgrAutoAnswer, value: 3}
+    - {name: gestaltTeleMgrIndHandset, value: 4}
+    - {name: gestaltTeleMgrSilenceDetect, value: 5}
+    - {name: gestaltTeleMgrNewTELNewSupport, value: 6}
+
+# ####
+
+- enum:
+    values:
+    - {name: classTEL, value: 1986162276}
+
+# ####
+
+- enum:
+    values:
+    - {name: curTELVersion, value: 4}
+
+# ####
+
+- enum:
+    values:
+    - {name: telNoMenus, value: 65536}
+    - {name: telQuiet, value: 131072}
+    - {name: telConfigChanged, value: 262144}
+
+# ####
+
+- enum:
+    values:
+    - {name: telHandleType, value: 0}
+    - {name: telDNHandleType, value: 1}
+    - {name: telCAHandleType, value: 2}
+
+# ####
+
+- enum:
+    values:
+    - {name: telChooseDisaster, value: -2}
+    - {name: telChooseFailed, value: -1}
+    - {name: telChooseAborted, value: 0}
+    - {name: telChooseOKMinor, value: 1}
+    - {name: telChooseOKMajor, value: 2}
+    - {name: telChooseCancel, value: 3}
+    - {name: telChooseOKTermChanged, value: 4}
+
+# ####
+
+- typedef: {name: TELErr, type: OSErr}
+
+# ####
+
+- typedef: {name: TELFlags, type: uint32_t}
+
+# ####
+
+- typedef: {name: TELFeatureFlags, type: uint32_t}
+
+# ####
+
+- struct:
+    name: TELRecord
+    members:
+    - {name: procID, type: INTEGER}
+    - {name: flags, type: TELFlags}
+    - {name: reserved, type: INTEGER}
+    - {name: refCon, type: int32_t}
+    - {name: userData, type: int32_t}
+    - {name: defproc, type: UniversalProcPtr}
+    - {name: config, type: Ptr}
+    - {name: oldConfig, type: Ptr}
+    - {name: pTELTerm, type: TELTermPtr}
+    - {name: telPrivate, type: int32_t}
+    - {name: reserved1, type: int32_t}
+    - {name: reserved2, type: int32_t}
+    - {name: pTELTermSize, type: int32_t}
+    - {name: version, type: INTEGER}
+    size: 50
+
+# ####
+
+- typedef: {name: TELPtr, type: TELRecord*}
+
+# ####
+
+- typedef: {name: TELHandle, type: TELRecord**}
+
+# ####
+
+- struct:
+    name: FeatureList
+    members:
+    - {name: featureID, type: INTEGER}
+    - {name: featureName, type: StringPtr}
+    - {name: handleType, type: INTEGER}
+    - {name: nextFeature, type: struct FeatureList*}
+    size: 12
+
+# ####
+
+- typedef: {name: FeatureListPtr, type: FeatureList*}
+
+# ####
+
+- enum:
+    values:
+    - {name: pcmAvail, value: 1}
+    - {name: hasHandset, value: 2}
+    - {name: hasSpeakerphone, value: 4}
+    - {name: canOnHookDial, value: 8}
+    - {name: hasRinger, value: 16}
+    - {name: canSetDisplay, value: 32}
+    - {name: hasKeypad, value: 64}
+    - {name: hasVideo, value: 128}
+    - {name: hasOther, value: 256}
+    - {name: crossDNConference, value: 512}
+    - {name: hasSubaddress, value: 1024}
+    - {name: hasUserUserInfo, value: 2048}
+    - {name: hasHandsetSoundStreams, value: 4096}
+    - {name: hasIndHandset, value: 8192}
+    - {name: hasBuiltinSpeakerphone, value: 16384}
+
+# ####
+
+- enum:
+    values:
+    - {name: telNormalDisplayMode, value: 1}
+    - {name: telInspectMode, value: 2}
+    - {name: telMiscMode, value: 3}
+    - {name: telRetrieveMode, value: 4}
+    - {name: telDirectoryQueryMode, value: 5}
+
+# ####
+
+- enum:
+    values:
+    - {name: telEntireDisplay, value: 0}
+
+# ####
+
+- enum:
+    values:
+    - {name: telHandset, value: 1}
+    - {name: telSpeakerphone, value: 2}
+
+# ####
+
+- enum:
+    values:
+    - {name: telDeviceOffHook, value: 1}
+    - {name: telDeviceOnHook, value: 0}
+
+# ####
+
+- enum:
+    values:
+    - {name: telHandsetSpeakerVol, value: 1}
+    - {name: telHandsetMicVol, value: 2}
+    - {name: telSpeakerphoneVol, value: 3}
+    - {name: telSpeakerphoneMicVol, value: 4}
+    - {name: telRingerVol, value: 5}
+    - {name: telBuiltinSPVol, value: 6}
+    - {name: telBuiltinSPMicVol, value: 7}
+
+# ####
+
+- enum:
+    values:
+    - {name: telVolSame, value: 0}
+    - {name: telVolMin, value: 1}
+    - {name: telVolMax, value: 100}
+
+# ####
+
+- enum:
+    values:
+    - {name: telVolStateSame, value: 0}
+    - {name: telVolStateOff, value: 1}
+    - {name: telVolStateOn, value: 2}
+
+# ####
+
+- enum:
+    values:
+    - {name: telIndHSDisconnected, value: 0}
+    - {name: telIndHSConnected, value: 1}
+
+# ####
+
+- enum:
+    values:
+    - {name: telIndHSOnHook, value: 0}
+    - {name: telIndHSOffHook, value: 1}
+
+# ####
+
+- enum:
+    values:
+    - {name: telPattern0, value: 0}
+    - {name: telPattern1, value: 1}
+    - {name: telPattern2, value: 2}
+    - {name: telPattern3, value: 3}
+    - {name: telPattern4, value: 4}
+    - {name: telPattern5, value: 5}
+    - {name: telPattern6, value: 6}
+    - {name: telPattern7, value: 7}
+    - {name: telPatternOff, value: 8}
+    - {name: telPatternUndefined, value: 15}
+
+# ####
+
+- struct:
+    name: TELTermRecord
+    members:
+    - {name: tRef, type: INTEGER}
+    - {name: featureFlags, type: TELFeatureFlags}
+    - {name: handsetSpeakerVol, type: INTEGER}
+    - {name: handsetMicVol, type: INTEGER}
+    - {name: speakerphoneVol, type: INTEGER}
+    - {name: speakerphoneMicVol, type: INTEGER}
+    - {name: ringerVol, type: INTEGER}
+    - {name: otherVol, type: INTEGER}
+    - {name: ringerTypes, type: INTEGER}
+    - {name: hasDisplay, type: INTEGER}
+    - {name: displayRows, type: INTEGER}
+    - {name: numDNs, type: INTEGER}
+    - {name: maxAllocCA, type: INTEGER}
+    - {name: curAllocCA, type: INTEGER}
+    - {name: builtinSpeakerVol, type: INTEGER}
+    - {name: builtinSpeakerMicVol, type: INTEGER}
+    - {name: reserved, type: int32_t}
+    size: 38
+
+# ####
+
+- enum:
+    values:
+    - {name: telAllDNs, value: 0}
+    - {name: telInternalDNs, value: 1}
+    - {name: telInternalDNsOnly, value: 2}
+    - {name: telExternalDNs, value: 3}
+    - {name: telDNTypeUnknown, value: 4}
+
+# ####
+
+- enum:
+    values:
+    - {name: telDNNotUsed, value: 0}
+    - {name: telDNPOTSCall, value: 1}
+    - {name: telDNFaxCall, value: 2}
+    - {name: telDNDataCall, value: 3}
+    - {name: telDNAlerting, value: 4}
+    - {name: telDNUnknownState, value: 5}
+
+# ####
+
+- enum:
+    values:
+    - {name: dndSub, value: 1}
+    - {name: dndAvail, value: 2}
+    - {name: dndActive, value: 4}
+    - {name: voiceMailAccessSub, value: 8}
+    - {name: voiceMailAccessAvail, value: 16}
+    - {name: voiceMailAccessActive, value: 32}
+    - {name: pagingSub, value: 64}
+    - {name: pagingAvail, value: 128}
+    - {name: pagingActive, value: 256}
+    - {name: intercomSub, value: 512}
+    - {name: intercomAvail, value: 1024}
+    - {name: intercomActive, value: 2048}
+    - {name: dnSelectSub, value: 4096}
+    - {name: dnSelectAvail, value: 8192}
+    - {name: dnSelectActive, value: 16384}
+    - {name: callPickupSub, value: 32768}
+    - {name: callPickupAvail, value: 65536}
+    - {name: dnInUse, value: 131072}
+    - {name: logicalDN, value: 262144}
+    - {name: dnAccessible, value: 524288}
+    - {name: canInitiate, value: 1048576}
+    - {name: voiceMessageWaiting, value: 2097152}
+    - {name: hasDNSoundStreams, value: 4194304}
+    - {name: autoAnswerAvail, value: 8388608}
+    - {name: autoAnswerActive, value: 16777216}
+    - {name: tollSaverAvail, value: 33554432}
+    - {name: tollSaverActive, value: 67108864}
+
+# ####
+
+- enum:
+    values:
+    - {name: immediateForwardSub, value: 1}
+    - {name: immediateForwardAvail, value: 2}
+    - {name: immediateForwardActive, value: 4}
+    - {name: busyForwardSub, value: 8}
+    - {name: busyForwardAvail, value: 16}
+    - {name: busyForwardActive, value: 32}
+    - {name: noAnswerForwardSub, value: 64}
+    - {name: noAnswerForwardAvail, value: 128}
+    - {name: noAnswerForwardActive, value: 256}
+    - {name: busyNAForwardSub, value: 512}
+    - {name: busyNAForwardAvail, value: 1024}
+    - {name: busyNAForwardActive, value: 2048}
+
+# ####
+
+- enum:
+    values:
+    - {name: telForwardImmediate, value: 1}
+    - {name: telForwardBusy, value: 2}
+    - {name: telForwardNoAnswer, value: 3}
+    - {name: telForwardBusyNA, value: 4}
+    - {name: telForwardTypeUnknown, value: 5}
+
+# ####
+
+- enum:
+    values:
+    - {name: telDNDIntExt, value: 0}
+    - {name: telDNDExternal, value: 1}
+    - {name: telDNDInternal, value: 2}
+    - {name: telDNDNonIntercom, value: 3}
+
+# ####
+
+- typedef: {name: TELDNFeatureFlags, type: uint32_t}
+
+# ####
+
+- typedef: {name: TELDNForwardFlags, type: uint32_t}
+
+# ####
+
+- struct:
+    name: TELDNRecord
+    members:
+    - {name: dnRef, type: INTEGER}
+    - {name: dn, type: StringPtr}
+    - {name: dnPartyName, type: StringPtr}
+    - {name: dnSubaddress, type: StringPtr}
+    - {name: hTEL, type: TELHandle}
+    - {name: maxAllocCA, type: INTEGER}
+    - {name: curAllocCA, type: INTEGER}
+    - {name: dnType, type: INTEGER}
+    - {name: featureFlags, type: TELDNFeatureFlags}
+    - {name: numPageIDs, type: INTEGER}
+    - {name: numIntercomIDs, type: INTEGER}
+    - {name: numPickupIDs, type: INTEGER}
+    - {name: forwardFlags, type: TELDNForwardFlags}
+    - {name: iForwardDN, type: StringPtr}
+    - {name: iForwardSubaddress, type: StringPtr}
+    - {name: iForwardPartyName, type: StringPtr}
+    - {name: bForwardDN, type: StringPtr}
+    - {name: bForwardSubaddress, type: StringPtr}
+    - {name: bForwardPartyName, type: StringPtr}
+    - {name: naForwardDN, type: StringPtr}
+    - {name: naForwardSubaddress, type: StringPtr}
+    - {name: naForwardPartyName, type: StringPtr}
+    - {name: naForwardRings, type: INTEGER}
+    - {name: telDNPrivate, type: int32_t}
+    - {name: refCon, type: int32_t}
+    - {name: userData, type: int32_t}
+    - {name: reserved, type: int32_t}
+    size: 92
+
+# ####
+
+- typedef: {name: TELDNPtr, type: TELDNRecord*}
+
+# ####
+
+- typedef: {name: TELDNHandle, type: TELDNRecord**}
+
+# ####
+
+- enum:
+    values:
+    - {name: telCAIdleState, value: 0}
+    - {name: telCAInUseState, value: 1}
+    - {name: telCAOfferState, value: 2}
+    - {name: telCAQueuedState, value: 3}
+    - {name: telCAAlertingState, value: 4}
+    - {name: telCADialToneState, value: 5}
+    - {name: telCADialingState, value: 6}
+    - {name: telCAWaitingState, value: 7}
+    - {name: telCARingingState, value: 8}
+    - {name: telCABusyState, value: 9}
+    - {name: telCAHeldState, value: 10}
+    - {name: telCAConferencedState, value: 11}
+    - {name: telCAActiveState, value: 12}
+    - {name: telCAReorderState, value: 13}
+    - {name: telCAConferencedHeldState, value: 14}
+    - {name: telCAUnknownState, value: 15}
+
+# ####
+
+- enum:
+    values:
+    - {name: telVoiceMailAccessOut, value: -7}
+    - {name: telPageOut, value: -6}
+    - {name: telIntercomOut, value: -5}
+    - {name: telCallbackOut, value: -4}
+    - {name: telPickup, value: -3}
+    - {name: telParkRetrieve, value: -2}
+    - {name: telNormalOut, value: -1}
+    - {name: telUnknownCallType, value: 0}
+    - {name: telNormalIn, value: 1}
+    - {name: telForwardedImmediate, value: 2}
+    - {name: telForwardedBusy, value: 3}
+    - {name: telForwardedNoAnswer, value: 4}
+    - {name: telTransfer, value: 5}
+    - {name: telDeflected, value: 6}
+    - {name: telIntercepted, value: 7}
+    - {name: telDeflectRecall, value: 8}
+    - {name: telParkRecall, value: 9}
+    - {name: telTransferredRecall, value: 10}
+    - {name: telIntercomIn, value: 11}
+    - {name: telCallbackIn, value: 12}
+
+# ####
+
+- enum:
+    values:
+    - {name: telInternalCall, value: 0}
+    - {name: telExternalCall, value: 1}
+    - {name: telUnknownCallOrigin, value: 2}
+    - {name: telAllCallOrigins, value: 2}
+
+# ####
+
+- enum:
+    values:
+    - {name: telDNDialable, value: 0}
+    - {name: telDNNorthAmerican, value: 1}
+    - {name: telDNInternational, value: 2}
+    - {name: telDNAlmostDialable, value: 3}
+    - {name: telDNUnknown, value: 15}
+
+# ####
+
+- enum:
+    values:
+    - {name: holdSub, value: 1}
+    - {name: holdAvail, value: 2}
+    - {name: holdActive, value: 4}
+    - {name: conferenceSub, value: 8}
+    - {name: conferenceAvail, value: 16}
+    - {name: conferenceActive, value: 32}
+    - {name: conferenceDropSub, value: 64}
+    - {name: conferenceDropAvail, value: 128}
+    - {name: conferenceSplitSub, value: 256}
+    - {name: conferenceSplitAvail, value: 512}
+    - {name: numToConferenceRequired, value: 1024}
+    - {name: transferSub, value: 2048}
+    - {name: transferAvail, value: 4096}
+    - {name: transferActive, value: 8192}
+    - {name: caRelated, value: 16384}
+
+# ####
+
+- enum:
+    values:
+    - {name: callbackSub, value: 1}
+    - {name: callbackAvail, value: 2}
+    - {name: callbackActive, value: 4}
+    - {name: callbackClearSub, value: 8}
+    - {name: callbackNowSub, value: 16}
+    - {name: callbackNowAvail, value: 32}
+    - {name: callbackBusy, value: 64}
+    - {name: callbackNoAnswer, value: 128}
+    - {name: callbackReturnsRef, value: 256}
+    - {name: parkSub, value: 512}
+    - {name: parkAvail, value: 1024}
+    - {name: parkActive, value: 2048}
+    - {name: parkRetrieveSub, value: 4096}
+    - {name: parkRetrieveWithID, value: 8192}
+    - {name: parkWithReturnedID, value: 16384}
+    - {name: parkWithGivenID, value: 262144}
+    - {name: rejectable, value: 32768}
+    - {name: deflectable, value: 65536}
+    - {name: acceptable, value: 131072}
+    - {name: voiceDetected, value: 524288}
+    - {name: callAnswdTSRings, value: 1048576}
+    - {name: progressHasDuration, value: 2097152}
+
+# ####
+
+- typedef: {name: TELCAFeatureFlags, type: uint32_t}
+
+# ####
+
+- typedef: {name: TELCAOtherFeatures, type: uint32_t}
+
+# ####
+
+- struct:
+    name: TELCARecord
+    members:
+    - {name: caRef, type: INTEGER}
+    - {name: hTELDN, type: TELDNHandle}
+    - {name: hTEL, type: TELHandle}
+    - {name: caState, type: INTEGER}
+    - {name: relatedCA, type: TELCAHandle}
+    - {name: connectTime, type: int32_t}
+    - {name: intExt, type: INTEGER}
+    - {name: callType, type: INTEGER}
+    - {name: dialType, type: INTEGER}
+    - {name: bearerType, type: INTEGER}
+    - {name: rate, type: INTEGER}
+    - {name: rmtDN, type: StringPtr}
+    - {name: rmtPartyName, type: StringPtr}
+    - {name: rmtSubaddress, type: StringPtr}
+    - {name: routeDN, type: StringPtr}
+    - {name: routePartyName, type: StringPtr}
+    - {name: routeSubaddress, type: StringPtr}
+    - {name: priority, type: INTEGER}
+    - {name: conferenceLimit, type: INTEGER}
+    - {name: featureFlags, type: TELCAFeatureFlags}
+    - {name: otherFeatures, type: TELCAOtherFeatures}
+    - {name: telCAPrivate, type: int32_t}
+    - {name: refCon, type: int32_t}
+    - {name: userData, type: int32_t}
+    - {name: reserved, type: int32_t}
+    size: 82
+
+# ####
+
+- typedef: {name: TELCAPtr, type: TELCARecord*}
+
+# ####
+
+- enum:
+    values:
+    - {name: telTermHookMsg, value: 1}
+    - {name: telTermKeyMsg, value: 2}
+    - {name: telTermVolMsg, value: 4}
+    - {name: telTermDisplayMsg, value: 8}
+    - {name: telTermEnableMsg, value: 16}
+    - {name: telTermOpenMsg, value: 32}
+    - {name: telTermCloseMsg, value: 64}
+    - {name: telTermResetMsg, value: 128}
+    - {name: telTermErrorMsg, value: 256}
+    - {name: telTermIndHSStateChgMsg, value: 512}
+    - {name: telTermIndHSConnectMsg, value: 1024}
+    - {name: telTermKeyImmMsg, value: 2048}
+    - {name: telTermVolStateMsg, value: 4096}
+    - {name: telTermOtherMsg, value: 2147483648}
+    - {name: telAllTermMsgs, value: 8191}
+
+# ####
+
+- enum:
+    values:
+    - {name: telDNForwardMsg, value: 1}
+    - {name: telDNDNDMsg, value: 2}
+    - {name: telDNVoiceMailMsg, value: 4}
+    - {name: telDNSelectedMsg, value: 8}
+    - {name: telDNOtherMsg, value: 2147483648}
+    - {name: telAllDNMsgs, value: 15}
+
+# ####
+
+- enum:
+    values:
+    - {name: telCAAlertingMsg, value: 1}
+    - {name: telCAOfferMsg, value: 2}
+    - {name: telCAProgressMsg, value: 4}
+    - {name: telCAOutgoingMsg, value: 8}
+    - {name: telCADisconnectMsg, value: 16}
+    - {name: telCAActiveMsg, value: 32}
+    - {name: telCAConferenceMsg, value: 64}
+    - {name: telCATransferMsg, value: 128}
+    - {name: telCAHoldMsg, value: 256}
+    - {name: telCADigitsMsg, value: 512}
+    - {name: telCACallParkMsg, value: 1024}
+    - {name: telCACallbackMsg, value: 2048}
+    - {name: telCARejectMsg, value: 4096}
+    - {name: telCADeflectMsg, value: 8192}
+    - {name: telCAForwardMsg, value: 16384}
+    - {name: telCAConferenceSplitMsg, value: 32768}
+    - {name: telCAConferenceDropMsg, value: 65536}
+    - {name: telCAQueuedMsg, value: 131072}
+    - {name: telCAInUseMsg, value: 262144}
+    - {name: telCACallPickupMsg, value: 524288}
+    - {name: telCAPagingMsg, value: 1048576}
+    - {name: telCAIntercomMsg, value: 2097152}
+    - {name: telCAModemToneMsg, value: 4194304}
+    - {name: telCAFaxToneMsg, value: 8388608}
+    - {name: telCAIdleMsg, value: 16777216}
+    - {name: telCASuccessiveAlertMsg, value: 33554432}
+    - {name: telCAUserUserInfoMsg, value: 67108864}
+    - {name: telCAHandOffMsg, value: 134217728}
+    - {name: telCAVoiceDetectedMsg, value: 268435456}
+    - {name: telCASilenceDetectedMsg, value: 536870912}
+    - {name: telCADigitsImmMsg, value: 1073741824}
+    - {name: telCAOtherMsg, value: 2147483648}
+    - {name: telAllCAMsgs, value: 2147483647}
+
+# ####
+
+- enum:
+    values:
+    - {name: telTerminalEnabled, value: 0}
+    - {name: telTerminalDisabled, value: 1}
+
+# ####
+
+- enum:
+    values:
+    - {name: telUnknown, value: 0}
+    - {name: telTerminalHWDisconnected, value: 1}
+    - {name: telDeviceDriverClosed, value: 2}
+
+# ####
+
+- enum:
+    values:
+    - {name: telKeyPadPress, value: 1}
+    - {name: telFeatureKeyPress, value: 2}
+
+# ####
+
+- enum:
+    values:
+    - {name: telHangupKey, value: 1}
+    - {name: telHoldKey, value: 2}
+    - {name: telConferenceKey, value: 3}
+    - {name: telTransferKey, value: 4}
+    - {name: telForwardKey, value: 5}
+    - {name: telCallbackKey, value: 6}
+    - {name: telDNDKey, value: 7}
+    - {name: telCallPickupKey, value: 8}
+    - {name: telCallParkKey, value: 9}
+    - {name: telCallDeflectKey, value: 10}
+    - {name: telVoiceMailAccessKey, value: 11}
+    - {name: telCallRejectKey, value: 12}
+    - {name: telOtherKey, value: 16}
+
+# ####
+
+- enum:
+    values:
+    - {name: telForwardCleared, value: 0}
+    - {name: telForwardEst, value: 1}
+    - {name: telForwardFailed, value: 2}
+
+# ####
+
+- enum:
+    values:
+    - {name: telDNDCleared, value: 0}
+    - {name: telDNDEst, value: 1}
+    - {name: telDNDFailed, value: 2}
+
+# ####
+
+- enum:
+    values:
+    - {name: telAllVoiceMessagesRead, value: 0}
+    - {name: telNewVoiceMessage, value: 1}
+
+# ####
+
+- enum:
+    values:
+    - {name: telDNDeselected, value: 0}
+    - {name: telDNSelected, value: 1}
+
+# ####
+
+- enum:
+    values:
+    - {name: telCAPDialTone, value: 1}
+    - {name: telCAPRinging, value: 2}
+    - {name: telCAPDialing, value: 3}
+    - {name: telCAPReorder, value: 4}
+    - {name: telCAPBusy, value: 5}
+    - {name: telCAPRouted, value: 6}
+    - {name: telCAPRoutedOff, value: 7}
+    - {name: telCAPTimeout, value: 8}
+    - {name: telCAPUpdate, value: 9}
+    - {name: telCAPPrompt, value: 10}
+    - {name: telCAPWaiting, value: 11}
+    - {name: telCAPCPC, value: 12}
+    - {name: telCAPNoDialTone, value: 13}
+    - {name: telCAPUnknown, value: 15}
+    - {name: telCAPDialDisabled, value: 16}
+    - {name: telCAPBlacklistedNumber, value: 17}
+    - {name: telCAPForbiddenNumber, value: 18}
+    - {name: telCAPModemGuardTime, value: 19}
+    - {name: telCAPLCDetected, value: 20}
+    - {name: telCAPLostLC, value: 21}
+
+# ####
+
+- enum:
+    values:
+    - {name: telDigitAudible, value: 0}
+    - {name: telDigitNotAudible, value: 1}
+
+# ####
+
+- enum:
+    values:
+    - {name: telCallbackCleared, value: 0}
+    - {name: telCallbackEst, value: 1}
+    - {name: telCallbackNowAvail, value: 2}
+    - {name: telCallbackFailed, value: 3}
+    - {name: telCallbackDesired, value: 4}
+    - {name: telCallbackDesiredCleared, value: 5}
+    - {name: telCalledback, value: 6}
+
+# ####
+
+- enum:
+    values:
+    - {name: telConferencePrepFailed, value: 0}
+    - {name: telConferencePending, value: 1}
+    - {name: telConferenceEstFailed, value: 2}
+    - {name: telConferenceEst, value: 3}
+
+# ####
+
+- enum:
+    values:
+    - {name: telConferenceDropFailed, value: 0}
+    - {name: telConferenceDropped, value: 1}
+
+# ####
+
+- enum:
+    values:
+    - {name: telConferenceSplitFailed, value: 0}
+    - {name: telConferenceSplitEst, value: 1}
+
+# ####
+
+- enum:
+    values:
+    - {name: telCallDeflectFailed, value: 0}
+    - {name: telCallDeflectEst, value: 1}
+    - {name: telCallDeflectRecall, value: 2}
+    - {name: telCallDeflected, value: 3}
+    - {name: telAutoDeflectImmediate, value: 4}
+    - {name: telAutoDeflectBusy, value: 5}
+    - {name: telAutoDeflectNoAnswer, value: 6}
+
+# ####
+
+- enum:
+    values:
+    - {name: telLocalDisconnect, value: 0}
+    - {name: telRemoteDisconnect, value: 1}
+
+# ####
+
+- enum:
+    values:
+    - {name: telCADNormal, value: 1}
+    - {name: telCADBusy, value: 2}
+    - {name: telCADNoResponse, value: 3}
+    - {name: telCADRejected, value: 4}
+    - {name: telCADNumberChanged, value: 5}
+    - {name: telCADInvalidDest, value: 6}
+    - {name: telCADFacilityRejected, value: 7}
+    - {name: telCADUnobtainableDest, value: 9}
+    - {name: telCADCongested, value: 10}
+    - {name: telCADIncompatibleDest, value: 11}
+    - {name: telCADTimeout, value: 12}
+    - {name: telCADUnknown, value: 15}
+
+# ####
+
+- enum:
+    values:
+    - {name: telFaxToneDetected, value: 0}
+    - {name: telFaxToneCleared, value: 1}
+
+# ####
+
+- enum:
+    values:
+    - {name: telModemToneDetected, value: 0}
+    - {name: telModemToneCleared, value: 1}
+
+# ####
+
+- enum:
+    values:
+    - {name: telHoldCleared, value: 0}
+    - {name: telHoldEst, value: 1}
+    - {name: telHoldFailed, value: 2}
+
+# ####
+
+- enum:
+    values:
+    - {name: telIntercomEst, value: 0}
+    - {name: telIntercomComplete, value: 1}
+    - {name: telIntercomFailed, value: 2}
+
+# ####
+
+- enum:
+    values:
+    - {name: telPageEst, value: 0}
+    - {name: telPageComplete, value: 1}
+    - {name: telPageFailed, value: 2}
+
+# ####
+
+- enum:
+    values:
+    - {name: telInUsePrivate, value: 0}
+    - {name: telInUseCanAccess, value: 1}
+    - {name: telInUseCanMakePrivate, value: 2}
+    - {name: telInUseCleared, value: 3}
+
+# ####
+
+- enum:
+    values:
+    - {name: telPhysical, value: 0}
+    - {name: telProgrammatic, value: 1}
+
+# ####
+
+- enum:
+    values:
+    - {name: telCallParkEst, value: 1}
+    - {name: telCallParkRetrieveEst, value: 2}
+    - {name: telCallParkFailed, value: 3}
+    - {name: telCallParkRetrieveFailed, value: 4}
+    - {name: telCallParkRecall, value: 5}
+
+# ####
+
+- enum:
+    values:
+    - {name: telCallPickupEst, value: 0}
+    - {name: telCallPickupFailed, value: 1}
+    - {name: telCallPickedUp, value: 2}
+
+# ####
+
+- enum:
+    values:
+    - {name: telCallRejectFailed, value: 0}
+    - {name: telCallRejectEst, value: 1}
+    - {name: telCallRejected, value: 2}
+
+# ####
+
+- enum:
+    values:
+    - {name: telTransferPrepFailed, value: 0}
+    - {name: telTransferPending, value: 1}
+    - {name: telTransferEst, value: 2}
+    - {name: telTransferFailed, value: 3}
+    - {name: telTransferred, value: 4}
+
+# ####
+
+- struct:
+    name: CAConfMsgRec
+    members:
+    - {name: relatedCA, type: TELCAHandle}
+    size: 4
+
+# ####
+
+- struct:
+    name: CAGenericMsgRec
+    members:
+    - {name: rmtDN, type: StringPtr}
+    - {name: rmtName, type: StringPtr}
+    - {name: rmtSubaddress, type: StringPtr}
+    - {name: dialType, type: INTEGER}
+    size: 14
+
+# ####
+
+- struct:
+    name: CATransfMsgRec
+    members:
+    - {name: rmtDN, type: StringPtr}
+    - {name: rmtName, type: StringPtr}
+    - {name: rmtSubaddress, type: StringPtr}
+    - {name: dialType, type: INTEGER}
+    - {name: prepCA, type: TELCAHandle}
+    size: 18
+
+# ####
+
+- struct:
+    name: CAUserUserInfoMsgRec
+    members:
+    - {name: userUserInfo, type: StringPtr}
+    size: 4
+
+# ####
+
+- funptr:
+    name: TelephoneTermMsgProcPtr
+    return: void
+    args:
+    - {name: arg0, type: TELHandle}
+    - {name: arg1, type: int32_t}
+    - {name: arg2, type: INTEGER}
+    - {name: arg3, type: INTEGER}
+    - {name: arg4, type: int32_t}
+
+# ####
+
+- funptr:
+    name: TelephoneDNMsgProcPtr
+    return: void
+    args:
+    - {name: arg0, type: TELDNHandle}
+    - {name: arg1, type: int32_t}
+    - {name: arg2, type: INTEGER}
+    - {name: arg3, type: INTEGER}
+    - {name: arg4, type: ConstStr255Param}
+    - {name: arg5, type: ConstStr255Param}
+    - {name: arg6, type: ConstStr255Param}
+    - {name: arg7, type: int32_t}
+
+# ####
+
+- funptr:
+    name: TelephoneCAMsgProcPtr
+    return: void
+    args:
+    - {name: arg0, type: TELCAHandle}
+    - {name: arg1, type: int32_t}
+    - {name: arg2, type: INTEGER}
+    - {name: arg3, type: INTEGER}
+    - {name: arg4, type: Ptr}
+    - {name: arg5, type: int32_t}
+
+# ####
+
+- funptr:
+    name: TelephoneChooseIdleProcPtr
+    return: void
+    args: []
+
+# ####
+
+- function: {name: InitTEL, return: TELErr, m68k: none}
+
+# ####
+
+- function:
+    name: TELAcceptCall
+    return: TELErr
+    args:
+    - {name: hTELCA, type: TELCAHandle}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELActivate
+    return: void
+    args:
+    - {name: hTEL, type: TELHandle}
+    - {name: activate, type: Boolean}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELAlert
+    return: TELErr
+    args:
+    - {name: hTEL, type: TELHandle}
+    - {name: level, type: INTEGER*}
+    - {name: alertPattern, type: INTEGER}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELAnswerCall
+    return: TELErr
+    args:
+    - {name: hTELCA, type: TELCAHandle}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELCADispose
+    return: TELErr
+    args:
+    - {name: hTELCA, type: TELCAHandle}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELCAEventsSupp
+    return: TELErr
+    args:
+    - {name: hTELDN, type: TELDNHandle}
+    - {name: eventMask, type: int32_t*}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELCALookup
+    return: TELErr
+    args:
+    - {name: hTELDN, type: TELDNHandle}
+    - {name: internalExternal, type: INTEGER}
+    - {name: index, type: INTEGER}
+    - {name: hTELCA, type: TELCAHandle*}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELCAMsgHand
+    return: TELErr
+    args:
+    - {name: hTELDN, type: TELDNHandle}
+    - {name: eventMask, type: int32_t}
+    - {name: msgProc, type: TelephoneCAMsgUPP}
+    - {name: globals, type: int32_t}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELCASilenceDetect
+    return: TELErr
+    args:
+    - {name: hTELCA, type: TELCAHandle}
+    - {name: DetectOn, type: Boolean}
+    - {name: Period, type: int32_t}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELCAVoiceDetect
+    return: TELErr
+    args:
+    - {name: hTELCA, type: TELCAHandle}
+    - {name: VoiceDetectOn, type: Boolean}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELCallPickup
+    return: TELErr
+    args:
+    - {name: hTELCA, type: TELCAHandle}
+    - {name: pickupDN, type: ConstStr255Param}
+    - {name: pickupGroupID, type: INTEGER}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELCallbackClear
+    return: TELErr
+    args:
+    - {name: hTEL, type: TELHandle}
+    - {name: callbackRef, type: INTEGER}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELCallbackNow
+    return: TELErr
+    args:
+    - {name: hTELCA, type: TELCAHandle}
+    - {name: callbackRef, type: INTEGER}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELCallbackSet
+    return: TELErr
+    args:
+    - {name: hTELCA, type: TELCAHandle}
+    - {name: callbackRef, type: INTEGER*}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELChoose
+    return: TELErr
+    args:
+    - {name: hTEL, type: TELHandle*}
+    - {name: where, type: Point}
+    - {name: idleProc, type: TelephoneChooseIdleUPP}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELCloseTerm
+    return: TELErr
+    args:
+    - {name: hTEL, type: TELHandle}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELClrCAMsgHand
+    return: TELErr
+    args:
+    - {name: hTELDN, type: TELDNHandle}
+    - {name: msgProc, type: TelephoneCAMsgUPP}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELClrDNMsgHand
+    return: TELErr
+    args:
+    - {name: hTELDN, type: TELDNHandle}
+    - {name: msgProc, type: TelephoneDNMsgUPP}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELClrTermMsgHand
+    return: TELErr
+    args:
+    - {name: hTEL, type: TELHandle}
+    - {name: msgProc, type: TelephoneTermMsgUPP}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELConferenceEstablish
+    return: TELErr
+    args:
+    - {name: hTELCA1, type: TELCAHandle}
+    - {name: hTELCA2, type: TELCAHandle}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELConferencePrep
+    return: TELErr
+    args:
+    - {name: hTELCA1, type: TELCAHandle}
+    - {name: hTELCA2, type: TELCAHandle}
+    - {name: numToConference, type: INTEGER}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELConferenceSplit
+    return: TELErr
+    args:
+    - {name: hTELCA, type: TELCAHandle}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELConnect
+    return: TELErr
+    args:
+    - {name: hTELCA, type: TELCAHandle}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELCountCAs
+    return: INTEGER
+    args:
+    - {name: hTELDN, type: TELDNHandle}
+    - {name: internalExternal, type: INTEGER}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELCountDNs
+    return: INTEGER
+    args:
+    - {name: hTEL, type: TELHandle}
+    - {name: dnType, type: INTEGER}
+    - {name: physical, type: Boolean}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELDNDClear
+    return: TELErr
+    args:
+    - {name: hTELDN, type: TELDNHandle}
+    - {name: dndType, type: INTEGER}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELDNDSet
+    return: TELErr
+    args:
+    - {name: hTELDN, type: TELDNHandle}
+    - {name: dndType, type: INTEGER}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELDNDispose
+    return: TELErr
+    args:
+    - {name: hTELDN, type: TELDNHandle}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELDNEventsSupp
+    return: TELErr
+    args:
+    - {name: hTELDN, type: TELDNHandle}
+    - {name: eventMask, type: int32_t*}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELDNGetDTMF
+    return: TELErr
+    args:
+    - {name: hTELDN, type: TELDNHandle}
+    - {name: dtmfOn, type: Boolean*}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELDNLookupByIndex
+    return: TELErr
+    args:
+    - {name: hTEL, type: TELHandle}
+    - {name: dnType, type: INTEGER}
+    - {name: physical, type: Boolean}
+    - {name: index, type: INTEGER}
+    - {name: hTELDN, type: TELDNHandle*}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELDNLookupByName
+    return: TELErr
+    args:
+    - {name: hTEL, type: TELHandle}
+    - {name: DN, type: ConstStr255Param}
+    - {name: hTELDN, type: TELDNHandle*}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELDNMsgHand
+    return: TELErr
+    args:
+    - {name: hTELDN, type: TELDNHandle}
+    - {name: allDNs, type: Boolean}
+    - {name: eventMask, type: int32_t}
+    - {name: msgProc, type: TelephoneDNMsgUPP}
+    - {name: globals, type: int32_t}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELDNSelect
+    return: TELErr
+    args:
+    - {name: hTELDN, type: TELDNHandle}
+    - {name: select, type: Boolean}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELDNSetAutoAnswer
+    return: TELErr
+    args:
+    - {name: hTELDN, type: TELDNHandle}
+    - {name: AutoAnswerOn, type: Boolean}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELDNSetDTMF
+    return: TELErr
+    args:
+    - {name: hTELDN, type: TELDNHandle}
+    - {name: dtmfOn, type: Boolean}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELDNTollSaverControl
+    return: TELErr
+    args:
+    - {name: hTELDN, type: TELDNHandle}
+    - {name: QuickAnswer, type: Boolean}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELDefault
+    return: TELErr
+    args:
+    - {name: theConfig, type: Ptr*}
+    - {name: procID, type: INTEGER}
+    - {name: allocate, type: Boolean}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELDeflectCall
+    return: TELErr
+    args:
+    - {name: hTELCA, type: TELCAHandle}
+    - {name: rmtDN, type: ConstStr255Param}
+    - {name: rmtName, type: ConstStr255Param}
+    - {name: rmtSubaddress, type: ConstStr255Param}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELDialDigits
+    return: TELErr
+    args:
+    - {name: hTELCA, type: TELCAHandle}
+    - {name: digits, type: ConstStr255Param}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELDispose
+    return: TELErr
+    args:
+    - {name: hTEL, type: TELHandle}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELDisposeDNSoundInput
+    return: TELErr
+    args:
+    - {name: hTELDN, type: TELDNHandle}
+    - {name: deviceName, type: ConstStr255Param}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELDisposeDNSoundOutput
+    return: TELErr
+    args:
+    - {name: hTELDN, type: TELDNHandle}
+    - {name: SndOut, type: Component}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELDisposeHSSoundInput
+    return: TELErr
+    args:
+    - {name: termHand, type: TELHandle}
+    - {name: deviceName, type: ConstStr255Param}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELDisposeHSSoundOutput
+    return: TELErr
+    args:
+    - {name: termHand, type: TELHandle}
+    - {name: SndOut, type: Component}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELDrop
+    return: TELErr
+    args:
+    - {name: hTELCA, type: TELCAHandle}
+    - {name: userUserInfo, type: ConstStr255Param}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELEnglishToIntl
+    return: TELErr
+    args:
+    - {name: hTEL, type: TELHandle}
+    - {name: inputPtr, type: Ptr}
+    - {name: outputPtr, type: Ptr*}
+    - {name: language, type: INTEGER}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELEvent
+    return: void
+    args:
+    - {name: hTEL, type: TELHandle}
+    - {name: theEvent, type: const EventRecord*}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELForwardClear
+    return: TELErr
+    args:
+    - {name: hTELDN, type: TELDNHandle}
+    - {name: forwardType, type: INTEGER}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELForwardSet
+    return: TELErr
+    args:
+    - {name: hTELDN, type: TELDNHandle}
+    - {name: forwardDN, type: ConstStr255Param}
+    - {name: forwardName, type: ConstStr255Param}
+    - {name: forwardSubaddress, type: ConstStr255Param}
+    - {name: forwardType, type: INTEGER}
+    - {name: numrings, type: INTEGER}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELGetCAFlags
+    return: TELErr
+    args:
+    - {name: hTELCA, type: TELCAHandle}
+    - {name: caFeatureFlags, type: int32_t*}
+    - {name: caOtherFeatures, type: int32_t*}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELGetCAInfo
+    return: TELErr
+    args:
+    - {name: hTELCA, type: TELCAHandle}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELGetCAState
+    return: TELErr
+    args:
+    - {name: hTELCA, type: TELCAHandle}
+    - {name: state, type: INTEGER*}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELGetConfig
+    return: Ptr
+    args:
+    - {name: hTEL, type: TELHandle}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELGetDNFlags
+    return: TELErr
+    args:
+    - {name: hTELDN, type: TELDNHandle}
+    - {name: dnFeatureFlags, type: int32_t*}
+    - {name: dnForwardFlags, type: int32_t*}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELGetDNInfo
+    return: TELErr
+    args:
+    - {name: hTELDN, type: TELDNHandle}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELGetDNProgressDet
+    return: TELErr
+    args:
+    - {name: hTELDN, type: TELDNHandle}
+    - {name: selector, type: int32_t}
+    - {name: prgDetOn, type: Boolean*}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELGetDNSoundInput
+    return: TELErr
+    args:
+    - {name: hTELDN, type: TELDNHandle}
+    - {name: deviceName, type: Byte*}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELGetDNSoundOutput
+    return: TELErr
+    args:
+    - {name: hTELDN, type: TELDNHandle}
+    - {name: SndOut, type: Component*}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELGetDNStatus
+    return: TELErr
+    args:
+    - {name: hTELDN, type: TELDNHandle}
+    - {name: inUse, type: int32_t*}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELGetDisplay
+    return: TELErr
+    args:
+    - {name: hTEL, type: TELHandle}
+    - {name: index, type: INTEGER}
+    - {name: displayMode, type: INTEGER*}
+    - {name: text, type: StringPtr*}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELGetHSSoundInput
+    return: TELErr
+    args:
+    - {name: termHand, type: TELHandle}
+    - {name: deviceName, type: Byte*}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELGetHSSoundOutput
+    return: TELErr
+    args:
+    - {name: termHand, type: TELHandle}
+    - {name: SndOut, type: Component*}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELGetHooksw
+    return: TELErr
+    args:
+    - {name: hTEL, type: TELHandle}
+    - {name: hookType, type: INTEGER}
+    - {name: offHook, type: Boolean*}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELGetIndHSConnect
+    return: TELErr
+    args:
+    - {name: termHand, type: TELHandle}
+    - {name: Connect, type: Boolean*}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELGetInfo
+    return: TELErr
+    args:
+    - {name: hTEL, type: TELHandle}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELGetProcID
+    return: INTEGER
+    args:
+    - {name: name, type: Byte*}
+    m68k: none
+
+# ####
+
+- function: {name: TELGetTELVersion, return: INTEGER, m68k: none}
+
+# ####
+
+- function: {name: TELGetTelNewErr, return: TELErr, m68k: none}
+
+# ####
+
+- function:
+    name: TELGetToolName
+    return: void
+    args:
+    - {name: procID, type: INTEGER}
+    - {name: name, type: Byte*}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELGetVersion
+    return: Handle
+    args:
+    - {name: hTEL, type: TELHandle}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELGetVolume
+    return: TELErr
+    args:
+    - {name: hTEL, type: TELHandle}
+    - {name: volType, type: INTEGER}
+    - {name: level, type: INTEGER*}
+    - {name: volState, type: INTEGER*}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELHSGetDTMF
+    return: TELErr
+    args:
+    - {name: termHand, type: TELHandle}
+    - {name: dtmfOn, type: Boolean*}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELHSSetDTMF
+    return: TELErr
+    args:
+    - {name: termHand, type: TELHandle}
+    - {name: dtmfOn, type: Boolean}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELHold
+    return: TELErr
+    args:
+    - {name: hTELCA, type: TELCAHandle}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELIdle
+    return: void
+    args:
+    - {name: hTEL, type: TELHandle}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELIntercom
+    return: TELErr
+    args:
+    - {name: hTELCA, type: TELCAHandle}
+    - {name: intercomID, type: INTEGER}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELIntlToEnglish
+    return: TELErr
+    args:
+    - {name: hTEL, type: TELHandle}
+    - {name: inputPtr, type: Ptr}
+    - {name: outputPtr, type: Ptr*}
+    - {name: language, type: INTEGER}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELMenu
+    return: Boolean
+    args:
+    - {name: hTEL, type: TELHandle}
+    - {name: menuID, type: INTEGER}
+    - {name: item, type: INTEGER}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELNew
+    return: TELHandle
+    args:
+    - {name: procID, type: INTEGER}
+    - {name: flags, type: TELFlags}
+    - {name: refCon, type: int32_t}
+    - {name: userData, type: int32_t}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELNewWithResult
+    return: TELHandle
+    args:
+    - {name: procID, type: INTEGER}
+    - {name: flags, type: TELFlags}
+    - {name: refCon, type: int32_t}
+    - {name: userData, type: int32_t}
+    - {name: error, type: TELErr*}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELOpenTerm
+    return: TELErr
+    args:
+    - {name: hTEL, type: TELHandle}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELOtherFeatureImplement
+    return: TELErr
+    args:
+    - {name: hTEL, type: TELHandle}
+    - {name: theHandle, type: Handle}
+    - {name: featureID, type: INTEGER}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELOtherFeatureList
+    return: TELErr
+    args:
+    - {name: hTEL, type: TELHandle}
+    - {name: fList, type: FeatureListPtr*}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELOtherFunction
+    return: TELErr
+    args:
+    - {name: hTEL, type: TELHandle}
+    - {name: paramblock, type: Ptr}
+    - {name: size, type: int32_t}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELPaging
+    return: TELErr
+    args:
+    - {name: hTELCA, type: TELCAHandle}
+    - {name: pageID, type: INTEGER}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELParkCall
+    return: TELErr
+    args:
+    - {name: hTELCA, type: TELCAHandle}
+    - {name: parkRetrieveID, type: StringPtr*}
+    - {name: parkID, type: ConstStr255Param}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELRejectCall
+    return: TELErr
+    args:
+    - {name: hTELCA, type: TELCAHandle}
+    - {name: reason, type: INTEGER}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELResetTerm
+    return: TELErr
+    args:
+    - {name: hTEL, type: TELHandle}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELResume
+    return: void
+    args:
+    - {name: hTEL, type: TELHandle}
+    - {name: resume, type: Boolean}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELRetrieve
+    return: TELErr
+    args:
+    - {name: hTELCA, type: TELCAHandle}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELRetrieveParkedCall
+    return: TELErr
+    args:
+    - {name: hTELCA, type: TELCAHandle}
+    - {name: parkRetrieveID, type: ConstStr255Param}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELSetConfig
+    return: INTEGER
+    args:
+    - {name: hTEL, type: TELHandle}
+    - {name: thePtr, type: Ptr}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELSetDNProgressDet
+    return: TELErr
+    args:
+    - {name: hTELDN, type: TELDNHandle}
+    - {name: selector, type: int32_t}
+    - {name: prgDetOn, type: Boolean}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELSetDisplay
+    return: TELErr
+    args:
+    - {name: hTEL, type: TELHandle}
+    - {name: index, type: INTEGER}
+    - {name: displayMode, type: INTEGER}
+    - {name: text, type: ConstStr255Param}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELSetHooksw
+    return: TELErr
+    args:
+    - {name: hTEL, type: TELHandle}
+    - {name: hookType, type: INTEGER}
+    - {name: offHook, type: Boolean}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELSetIndHSConnect
+    return: TELErr
+    args:
+    - {name: termHand, type: TELHandle}
+    - {name: Connect, type: Boolean}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELSetVolume
+    return: TELErr
+    args:
+    - {name: hTEL, type: TELHandle}
+    - {name: volType, type: INTEGER}
+    - {name: level, type: INTEGER*}
+    - {name: volState, type: INTEGER}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELSetupCall
+    return: TELErr
+    args:
+    - {name: hTELDN, type: TELDNHandle}
+    - {name: hTELCA, type: TELCAHandle*}
+    - {name: destDN, type: ConstStr255Param}
+    - {name: destName, type: ConstStr255Param}
+    - {name: destSubaddress, type: ConstStr255Param}
+    - {name: userUserInfo, type: ConstStr255Param}
+    - {name: bearerType, type: INTEGER}
+    - {name: rate, type: INTEGER}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELSetupCleanup
+    return: void
+    args:
+    - {name: procID, type: INTEGER}
+    - {name: theConfig, type: Ptr}
+    - {name: count, type: INTEGER}
+    - {name: theDialog, type: DialogPtr}
+    - {name: magicCookie, type: int32_t*}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELSetupFilter
+    return: Boolean
+    args:
+    - {name: procID, type: INTEGER}
+    - {name: theConfig, type: Ptr}
+    - {name: count, type: INTEGER}
+    - {name: theDialog, type: DialogPtr}
+    - {name: theEvent, type: EventRecord*}
+    - {name: theItem, type: INTEGER*}
+    - {name: magicCookie, type: int32_t*}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELSetupItem
+    return: void
+    args:
+    - {name: procID, type: INTEGER}
+    - {name: theConfig, type: Ptr}
+    - {name: count, type: INTEGER}
+    - {name: theDialog, type: DialogPtr}
+    - {name: theItem, type: INTEGER*}
+    - {name: magicCookie, type: int32_t*}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELSetupPostflight
+    return: void
+    args:
+    - {name: procID, type: INTEGER}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELSetupPreflight
+    return: Handle
+    args:
+    - {name: procID, type: INTEGER}
+    - {name: magicCookie, type: int32_t*}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELSetupSetup
+    return: void
+    args:
+    - {name: procID, type: INTEGER}
+    - {name: theConfig, type: Ptr}
+    - {name: count, type: INTEGER}
+    - {name: theDialog, type: DialogPtr}
+    - {name: magicCookie, type: int32_t*}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELSetupXCleanup
+    return: void
+    args:
+    - {name: procID, type: INTEGER}
+    - {name: theConfig, type: Ptr}
+    - {name: count, type: INTEGER}
+    - {name: theDialog, type: DialogPtr}
+    - {name: OKed, type: Boolean}
+    - {name: magicCookie, type: int32_t*}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELTermEventsSupp
+    return: TELErr
+    args:
+    - {name: hTEL, type: TELHandle}
+    - {name: eventMask, type: int32_t*}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELTermMsgHand
+    return: TELErr
+    args:
+    - {name: hTEL, type: TELHandle}
+    - {name: eventMask, type: int32_t}
+    - {name: msgProc, type: TelephoneTermMsgUPP}
+    - {name: globals, type: int32_t}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELToolFunctions
+    return: TELErr
+    args:
+    - {name: hTEL, type: TELHandle}
+    - {name: msgcode, type: INTEGER}
+    - {name: supportsIt, type: Boolean*}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELTransferBlind
+    return: TELErr
+    args:
+    - {name: hTELCA, type: TELCAHandle}
+    - {name: rmtDN, type: ConstStr255Param}
+    - {name: rmtName, type: ConstStr255Param}
+    - {name: rmtSubaddress, type: ConstStr255Param}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELTransferEstablish
+    return: TELErr
+    args:
+    - {name: hTELCA1, type: TELCAHandle}
+    - {name: hTELCA2, type: TELCAHandle}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELTransferPrep
+    return: TELErr
+    args:
+    - {name: hTELCA1, type: TELCAHandle}
+    - {name: hTELCA2, type: TELCAHandle}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELValidate
+    return: Boolean
+    args:
+    - {name: hTEL, type: TELHandle}
+    m68k: none
+
+# ####
+
+- function:
+    name: TELVoiceMailAccess
+    return: TELErr
+    args:
+    - {name: hTELCA, type: TELCAHandle}
+    m68k: none
