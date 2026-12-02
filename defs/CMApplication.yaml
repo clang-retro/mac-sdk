@@ -2099,3 +2099,26 @@
     - {name: index, type: UInt32}
     - {name: prof, type: CMProfileRef}
     m68k: none
+
+# ####
+
+# From Technote 1160, "What's New With ColorSync 2.6".
+
+- function:
+    name: CMGetColorSyncVersion
+    return: CMError
+    args:
+    - {name: version, type: UInt32*}
+    m68k: none
+    comment: |
+      ColorSync 2.6 on the Mac OS returns 0x00026000. Technote 1160 says
+      that later versions return the Gestalt form (0x00000260).
+
+# ####
+
+- function:
+    name: NCMSetSystemProfile
+    return: CMError
+    args:
+    - {name: profLoc, type: const CMProfileLocation*}
+    m68k: none
