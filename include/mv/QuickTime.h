@@ -2924,7 +2924,7 @@ MAC_SINCE_GESTALT(0x0710, "7.1", "'qtim'") pascal ComponentResult MovieExportToH
 
 MAC_SINCE_GESTALT(0x0710, "7.1", "'qtim'") pascal ComponentResult MovieExportToFile(MovieExportComponent ci, const FSSpec *theFile, Movie theMovie, Track onlyThisTrack, TimeValue startTime, TimeValue duration) MAC_IMPORT(MovieExportToFile) M68K_INLINE(0x2F3C, 0x0014, 0x0081, 0x7000, 0xA82A);
 
-MAC_SINCE_GESTALT(0x0710, "7.1", "'qtim'") pascal ComponentResult MovieExportDoUserDialog(MovieExportComponent ci, const FSSpec *theFile, Handle theData, Boolean *canceled) MAC_IMPORT(MovieExportDoUserDialog) M68K_INLINE(0x2F3C, 0x000C, 0x0082, 0x7000, 0xA82A);
+MAC_SINCE_GESTALT(0x0710, "7.1", "'qtim'") pascal ComponentResult MovieExportDoUserDialog(MovieExportComponent ci, Movie theMovie, Track onlyThisTrack, TimeValue startTime, TimeValue duration, Boolean *canceled) MAC_IMPORT(MovieExportDoUserDialog) M68K_INLINE(0x2F3C, 0x0014, 0x0082, 0x7000, 0xA82A);
 
 MAC_SINCE_GESTALT(0x0710, "7.1", "'qtim'") pascal ComponentResult MovieExportGetAuxiliaryData(MovieExportComponent ci, Handle dataH, OSType *handleType) MAC_IMPORT(MovieExportGetAuxiliaryData) M68K_INLINE(0x2F3C, 0x0008, 0x0083, 0x7000, 0xA82A);
 

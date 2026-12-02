@@ -685,7 +685,9 @@
 
 - function:
     name: GetScriptLanguageSupport
-    return: OSErr
+    return: ComponentResult
     args:
+    - name: ts
+      type: ComponentInstance
     - name: scriptHdl
       type: ScriptLanguageSupportHandle*

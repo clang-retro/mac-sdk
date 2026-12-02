@@ -68,6 +68,8 @@ enum {
     kNavReplyRecordVersion = 0,
 };
 
+// The book does not show the reserved bytes. Navigation Services uses
+// a 256-byte record, so the reserved field makes the size 256.
 typedef struct NavReplyRecord NavReplyRecord;
 struct NavReplyRecord {
     uint16_t version;
@@ -78,12 +80,16 @@ struct NavReplyRecord {
     AEDescList selection;
     ScriptCode keyScript;
     Handle fileTranslation;
+    char reserved[236];
 };
 
 enum {
     kNavDialogOptionsVersion = 0,
 };
 
+// The book does not show the reserved bytes. Navigation Services uses
+// a 2048-byte record. NavGetDefaultDialogOptions writes the full
+// record, so a smaller record overwrites the memory after it.
 typedef struct NavDialogOptions NavDialogOptions;
 struct NavDialogOptions {
     uint16_t version;
@@ -97,18 +103,23 @@ struct NavDialogOptions {
     Str255 message;
     unsigned long preferenceKey;
     Handle popupExtension;
+    char reserved[494];
 };
 
 enum {
     kNavMenuItemSpecVersion = 0,
 };
 
+// The book does not show the reserved bytes. Navigation Services uses
+// a 512-byte record, so the reserved field makes the size 512. The
+// size is important, because the menu items are an array in a handle.
 typedef struct NavMenuItemSpec NavMenuItemSpec;
 struct NavMenuItemSpec {
     uint16_t version;
     OSType menuCreator;
     OSType menuType;
     Str255 menuItemName;
+    char reserved[246];
 };
 
 typedef struct NavFileOrFolderInfo NavFileOrFolderInfo;
@@ -158,6 +169,8 @@ struct NavEventData {
     int16_t itemHit;
 };
 
+// The book does not show the reserved bytes. Navigation Services uses
+// a 254-byte record.
 typedef struct NavCBRec NavCBRec;
 struct NavCBRec {
     uint16_t version;
@@ -166,6 +179,7 @@ struct NavCBRec {
     Rect customRect;
     Rect previewRect;
     NavEventData eventData;
+    char reserved[222];
 };
 
 typedef NavCBRec *NavCBRecPtr;

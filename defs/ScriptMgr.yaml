@@ -285,13 +285,14 @@
 
 # ####
 
-- typedef:
+- struct:
     name: ScriptRunStatus
-    type: int16_t
+    members:
+    - {name: script, type: SignedByte}
+    - {name: runVariant, type: SignedByte}
     comment: |
-      Not sure this is correct, since in IM
-      				  ScriptRunStatus is a record with two
-      				  Signed Bytes
+      Inside Macintosh: Text gives a record of two signed bytes. On
+      PowerPC, FindScriptRun returns it through a hidden pointer.
 
 # ####
 

@@ -164,10 +164,13 @@ typedef int16_t JustStyleCode;
 
 typedef int8_t CharByteTable[256];
 
-// Not sure this is correct, since in IM
-// 				  ScriptRunStatus is a record with two
-// 				  Signed Bytes
-typedef int16_t ScriptRunStatus;
+// Inside Macintosh: Text gives a record of two signed bytes. On
+// PowerPC, FindScriptRun returns it through a hidden pointer.
+typedef struct ScriptRunStatus ScriptRunStatus;
+struct ScriptRunStatus {
+    SignedByte script;
+    SignedByte runVariant;
+};
 
 typedef INTEGER FormatStatus;
 

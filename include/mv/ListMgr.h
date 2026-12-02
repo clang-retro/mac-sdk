@@ -157,7 +157,7 @@ MAC_SINCE(0x0100, "1.0") pascal void LActivate(Boolean act, ListHandle list) MAC
 
 MAC_SINCE(0x0100, "1.0") pascal Boolean LClick(Point pt, INTEGER mods, ListHandle list) MAC_IMPORT(LClick) M68K_INLINE(0x3F3C, 0x0018, 0xA9E7);
 
-MAC_SINCE(0x0100, "1.0") pascal LONGINT LLastClick(ListHandle list) MAC_IMPORT(LLastClick) M68K_INLINE(0x3F3C, 0x0040, 0xA9E7);
+MAC_SINCE(0x0100, "1.0") pascal Cell LLastClick(ListHandle list) MAC_IMPORT(LLastClick) M68K_INLINE(0x3F3C, 0x0040, 0xA9E7);
 
 MAC_SINCE(0x0100, "1.0") pascal void LSetSelect(Boolean setit, Cell cell, ListHandle list) MAC_IMPORT(LSetSelect) M68K_INLINE(0x3F3C, 0x005C, 0xA9E7);
 
