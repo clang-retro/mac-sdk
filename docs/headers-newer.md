@@ -177,6 +177,24 @@ declarations come from the document only:
 The calls that MLTE 1.1 adds (`TXNGetLineCount`, `TXNPointToOffset`,
 ...) are not in the document, so they are not declared.
 
+FontSync (`<FontSync.h>`) is declared for PowerPC only, from Apple's
+FontSync API documentation (preliminary draft of 15 October 1999,
+FontSync 1.0). The local Apple headers are older than FontSync, so no
+ABI check was possible. The document uses the Interfacer `.i` syntax
+and does not mark the calls as Pascal, so they use the C calling
+convention. On PowerPC the two conventions are the same. We made these
+changes to the document:
+
+- The opaque types `FNSFontReference` and `FNSFontProfile` are pointers
+  to `struct OpaqueFNSFontReference` and `struct OpaqueFNSFontProfile`.
+- `FNSMatchOptions`, `FNSObjectVersion` and `FNSFeatureFlags` are
+  `UInt32`. The document does not declare `FNSFeatureFlags`.
+- `FNSReferenceCreateFromFamily` takes an `FMFontFamily`. The document
+  spells it `FNFontFamily`.
+- `FNSReferenceMatchFamilies` returns `FMFontFamilyInstance` values, as
+  the description of the call says. The prototype in the document uses
+  `FMFontSpecification`, which no Font Manager header declares.
+
 - Mac OS 9 still runs 68k applications in its emulator, and the
   PowerPC glue in 9.2.1's InterfaceLib and its other libraries still
   calls a 68k trap for many of these. Those calls have that trap and
