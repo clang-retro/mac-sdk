@@ -20,6 +20,12 @@ clang --target=powerpc-apple-macos9 -O2 -Iinclude -c hello.c   # PowerPC
   have the sizes Inside Macintosh gives (`tests/sizes.c` checks them).
 - 32-bit types are `long`, as in Apple's headers, so existing code that
   passes `long *` compiles unchanged.
+- `NumVersion` is a structure of four bytes (`majorRev`,
+  `minorAndBugRev`, `stage`, `nonRelRev`), as in Inside Macintosh:
+  Sound. Do not use it as a long integer. On PowerPC a function that
+  returns a structure gives it through a hidden pointer. Thus calls such
+  as `SndSoundManagerVersion` and `DSpGetVersion` must return the
+  structure.
 
 `examples/hello.c` uses them; built as a fat application it runs on
 every System we have, from System 0.1 on the Mac 128K to Mac OS 9.2.1

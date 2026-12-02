@@ -240,7 +240,16 @@ typedef _SCSTATUS *SCStatusPtr;
 
 typedef void *SMStatusPtr;
 
-typedef LONGINT NumVersion;
+// A version number, as in a 'vers' resource. It is a structure, not a
+// long integer. On PowerPC a function returns a structure through a
+// hidden pointer, so a long integer return type gives the wrong ABI.
+typedef struct NumVersion NumVersion;
+struct NumVersion {
+    UInt8 majorRev;
+    UInt8 minorAndBugRev;
+    UInt8 stage;
+    UInt8 nonRelRev;
+};
 
 typedef void *AudioSelectionPtr;
 
