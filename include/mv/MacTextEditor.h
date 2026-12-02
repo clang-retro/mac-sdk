@@ -8,7 +8,6 @@
 #include "../ConditionalMacros.h"
 #include "ATSUnicode.h"
 #include "CQuickDraw.h"
-#include "Collections.h"
 #include "DragMgr.h"
 #include "DriverServices.h"
 #include "EventMgr.h"
@@ -520,7 +519,7 @@ pascal OSStatus TXNGetFontMenuHandle(TXNFontMenuObject iTXNFontMenuObject, MenuH
 #endif
 
 #if !TARGET_CPU_68K
-pascal OSStatus TXNGetIndexedRunInfoFromRange(TXNObject iTXNObject, ItemCount iIndex, UInt32 iStartOffset, UInt32 iEndOffset, UInt32 *oRunStartOffset, UInt32 *oRunEndOffset, Collection *oCollection) MAC_IMPORT(TXNGetIndexedRunInfoFromRange);
+pascal OSStatus TXNGetIndexedRunInfoFromRange(TXNObject iTXNObject, ItemCount iIndex, TXNOffset iStartOffset, TXNOffset iEndOffset, TXNOffset *oRunStartOffset, TXNOffset *oRunEndOffset, TXNDataType *oRunDataType, ItemCount iTypeAttributeCount, TXNTypeAttributes *ioTypeAttributes) MAC_IMPORT(TXNGetIndexedRunInfoFromRange);
 #endif
 
 #if !TARGET_CPU_68K

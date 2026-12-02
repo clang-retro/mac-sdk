@@ -829,11 +829,13 @@
     args:
     - {name: iTXNObject, type: TXNObject}
     - {name: iIndex, type: ItemCount}
-    - {name: iStartOffset, type: UInt32}
-    - {name: iEndOffset, type: UInt32}
-    - {name: oRunStartOffset, type: UInt32*}
-    - {name: oRunEndOffset, type: UInt32*}
-    - {name: oCollection, type: Collection*}
+    - {name: iStartOffset, type: TXNOffset}
+    - {name: iEndOffset, type: TXNOffset}
+    - {name: oRunStartOffset, type: TXNOffset*}
+    - {name: oRunEndOffset, type: TXNOffset*}
+    - {name: oRunDataType, type: TXNDataType*}
+    - {name: iTypeAttributeCount, type: ItemCount}
+    - {name: ioTypeAttributes, type: TXNTypeAttributes*}
     m68k: none
 
 # ####
