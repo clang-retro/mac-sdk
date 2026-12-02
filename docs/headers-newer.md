@@ -422,7 +422,9 @@ types, the draw context structure, the `QASetInt`, `QADrawTriGouraud`
 and other draw context macros, and 20 calls. The calls are in the
 QuickDraw 3D Accelerator library. They are for PowerPC only and use the
 C calling convention. The structures use PowerPC alignment.
-`<RAVESystem.h>` includes the same declarations.
+`<RAVESystem.h>` includes the same declarations. `<Multiverse.h>` does
+not include them, because Quesa declares some of the same constants.
+Include `<RAVE.h>` to use RAVE.
 
 The book does not give a definition of `TQAError`. The header declares
 it as an enumeration of the result codes (`kQANoErr` to

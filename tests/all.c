@@ -5,6 +5,7 @@
 #include <OpenTptInternet.h>
 #include <NetSprocket.h>
 #include <SoundSprocket.h>
+#include <RAVE.h>
 #include <AGL/agl.h>
 #include <GL/gl.h>
 #include <GL/glext.h>
