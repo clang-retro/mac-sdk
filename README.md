@@ -3,7 +3,7 @@
 [![built with clang-retro](https://clang-retro.github.io/assets/brand/badges/built-with.svg)](https://clang-retro.github.io/)
 [![target: Mac OS](https://clang-retro.github.io/assets/brand/badges/macos.svg)](https://clang-retro.github.io/mac-sdk/)
 
-Completeness: 61% ([how we measure](docs/completeness.md))
+Completeness: 62% ([how we measure](docs/completeness.md))
 
 The classic Mac OS SDK lets you make applications for System 0.1 to
 Mac OS 9, on 68k and PowerPC, with clang from

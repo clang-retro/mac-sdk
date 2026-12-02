@@ -1,0 +1,425 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Copyright (C) clang-retro contributors.
+#
+# Written for clang-retro from the FontSync API documentation (Apple,
+# preliminary draft of 15 October 1999), for FontSync 1.0. The calls
+# are for PowerPC only (m68k: none).
+
+# ####
+
+- typedef: {name: FNSFontReference, type: struct OpaqueFNSFontReference*}
+
+# ####
+
+- typedef: {name: FNSFontProfile, type: struct OpaqueFNSFontProfile*}
+
+# ####
+
+- typedef: {name: FNSMatchOptions, type: UInt32}
+
+# ####
+
+- enum:
+    values:
+    - {name: kFNSMatchNames, value: 1}
+    - {name: kFNSMatchTechnology, value: 2}
+    - {name: kFNSMatchGlyphs, value: 4}
+    - {name: kFNSMatchEncodings, value: 8}
+    - {name: kFNSMatchQDMetrics, value: 16}
+    - {name: kFNSMatchATSUMetrics, value: 32}
+    - {name: kFNSMatchKerning, value: 64}
+    - {name: kFNSMatchWSLayout, value: 128}
+    - {name: kFNSMatchAATLayout, value: 256}
+    - {name: kFNSMatchPrintEncoding, value: 512}
+    - {name: kFNSMissingDataNoMatch, value: -2147483648}
+    - {name: kFNSMatchAll, value: -1}
+    - {name: kFNSMatchDefaults, value: 0}
+
+# ####
+
+- enum:
+    values:
+    - {name: kFNSCreatorDefault, value: 0}
+    - {name: kFNSProfileFileType, value: 1718514544}
+
+# ####
+
+- typedef: {name: FNSObjectVersion, type: UInt32}
+
+# ####
+
+- enum:
+    values:
+    - {name: kFNSVersionDontCare, value: 0}
+    - {name: kFNSCurSysInfoVersion, value: 1}
+
+# ####
+
+- typedef: {name: FNSFeatureFlags, type: UInt32}
+
+# ####
+
+- struct:
+    name: FNSSysInfo
+    members:
+    - {name: iSysInfoVersion, type: FNSObjectVersion}
+    - {name: oFeatures, type: FNSFeatureFlags}
+    - {name: oCurRefVersion, type: FNSObjectVersion}
+    - {name: oMinRefVersion, type: FNSObjectVersion}
+    - {name: oCurProfileVersion, type: FNSObjectVersion}
+    - {name: oMinProfileVersion, type: FNSObjectVersion}
+    - {name: oFontSyncVersion, type: UInt16}
+    size: 26
+
+# ####
+
+- enum:
+    values:
+    - {name: kFNSInvalidReferenceErr, value: -29580}
+    - {name: kFNSBadReferenceVersionErr, value: -29581}
+    - {name: kFNSInvalidProfileErr, value: -29582}
+    - {name: kFNSBadProfileVersionErr, value: -29583}
+    - {name: kFNSDuplicateReferenceErr, value: -29584}
+    - {name: kFNSMismatchErr, value: -29585}
+    - {name: kFNSInsufficientDataErr, value: -29586}
+    - {name: kFNSBadFlattenedSizeErr, value: -29587}
+    - {name: kFNSNameNotFoundErr, value: -29589}
+
+# ####
+
+- function: {name: FNSEnabled, return: Boolean, callconv: C, m68k: none}
+
+# ####
+
+- function: {name: FNSMatchDefaultsGet, return: FNSMatchOptions, callconv: C, m68k: none}
+
+# ####
+
+- function:
+    name: FNSProfileAddReference
+    return: OSStatus
+    args:
+    - {name: iProfile, type: FNSFontProfile}
+    - {name: iReference, type: FNSFontReference}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: FNSProfileClear
+    return: OSStatus
+    args:
+    - {name: oProfile, type: FNSFontProfile}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: FNSProfileClose
+    return: OSStatus
+    args:
+    - {name: oProfile, type: FNSFontProfile}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: FNSProfileCompact
+    return: OSStatus
+    args:
+    - {name: oProfile, type: FNSFontProfile}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: FNSProfileCountReferences
+    return: OSStatus
+    args:
+    - {name: iProfile, type: FNSFontProfile}
+    - {name: oFontCount, type: ItemCount*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: FNSProfileCreate
+    return: OSStatus
+    args:
+    - {name: iFile, type: const FSSpec*}
+    - {name: iCreator, type: FourCharCode}
+    - {name: iEstNumRefs, type: ItemCount}
+    - {name: iDesiredVersion, type: FNSObjectVersion}
+    - {name: oProfile, type: FNSFontProfile*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: FNSProfileGetIndReference
+    return: OSStatus
+    args:
+    - {name: iProfile, type: FNSFontProfile}
+    - {name: iWhichReference, type: UInt32}
+    - {name: oReference, type: FNSFontReference*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: FNSProfileGetVersion
+    return: OSStatus
+    args:
+    - {name: iProfile, type: FNSFontProfile}
+    - {name: oVersion, type: FNSObjectVersion*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: FNSProfileMatchReference
+    return: OSStatus
+    args:
+    - {name: iProfile, type: FNSFontProfile}
+    - {name: iReference, type: FNSFontReference}
+    - {name: iMatchOptions, type: FNSMatchOptions}
+    - {name: iOutputSize, type: ItemCount}
+    - {name: oIndices, type: UInt32*}
+    - {name: oNumMatches, type: ItemCount*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: FNSProfileOpen
+    return: OSStatus
+    args:
+    - {name: iFile, type: const FSSpec*}
+    - {name: iOpenForWrite, type: Boolean}
+    - {name: oProfile, type: FNSFontProfile*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: FNSProfileRemoveIndReference
+    return: OSStatus
+    args:
+    - {name: iProfile, type: FNSFontProfile}
+    - {name: iIndex, type: UInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: FNSProfileRemoveReference
+    return: OSStatus
+    args:
+    - {name: iProfile, type: FNSFontProfile}
+    - {name: iReference, type: FNSFontReference}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: FNSReferenceCountNames
+    return: OSStatus
+    args:
+    - {name: iReference, type: FNSFontReference}
+    - {name: oNameCount, type: ItemCount*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: FNSReferenceCreate
+    return: OSStatus
+    args:
+    - {name: iFont, type: FMFont}
+    - {name: iDesiredVersion, type: FNSObjectVersion}
+    - {name: oReference, type: FNSFontReference*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: FNSReferenceCreateFromFamily
+    return: OSStatus
+    args:
+    - {name: iFamily, type: FMFontFamily}
+    - {name: iStyle, type: Style}
+    - {name: iDesiredVersion, type: FNSObjectVersion}
+    - {name: oReference, type: FNSFontReference*}
+    - {name: oActualStyle, type: Style*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: FNSReferenceDispose
+    return: OSStatus
+    args:
+    - {name: iReference, type: FNSFontReference}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: FNSReferenceFindName
+    return: OSStatus
+    args:
+    - {name: iReference, type: FNSFontReference}
+    - {name: iFontNameCode, type: FontNameCode}
+    - {name: iFontNamePlatform, type: FontPlatformCode}
+    - {name: iFontNameScript, type: FontScriptCode}
+    - {name: iFontNameLanguage, type: FontLanguageCode}
+    - {name: iMaximumNameLength, type: ByteCount}
+    - {name: oName, type: Ptr}
+    - {name: oActualNameLength, type: ByteCount*}
+    - {name: oFontNameIndex, type: ItemCount*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: FNSReferenceFlatten
+    return: OSStatus
+    args:
+    - {name: iReference, type: FNSFontReference}
+    - {name: iFlatReference, type: void*}
+    - {name: oFlattenedSize, type: ByteCount*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: FNSReferenceFlattenedSize
+    return: OSStatus
+    args:
+    - {name: iReference, type: FNSFontReference}
+    - {name: oFlattenedSize, type: ByteCount*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: FNSReferenceGetFamilyInfo
+    return: OSStatus
+    args:
+    - {name: iReference, type: FNSFontReference}
+    - {name: oFamilyName, type: Byte*}
+    - {name: oFamilyNameScript, type: ScriptCode*}
+    - {name: oActualStyle, type: Style*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: FNSReferenceGetIndName
+    return: OSStatus
+    args:
+    - {name: iReference, type: FNSFontReference}
+    - {name: iFontNameIndex, type: ItemCount}
+    - {name: iMaximumNameLength, type: ByteCount}
+    - {name: oName, type: Ptr}
+    - {name: oActualNameLength, type: ByteCount*}
+    - {name: oFontNameCode, type: FontNameCode*}
+    - {name: oFontNamePlatform, type: FontPlatformCode*}
+    - {name: oFontNameScript, type: FontScriptCode*}
+    - {name: oFontNameLanguage, type: FontLanguageCode*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: FNSReferenceGetVersion
+    return: OSStatus
+    args:
+    - {name: iReference, type: FNSFontReference}
+    - {name: oVersion, type: FNSObjectVersion*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: FNSReferenceMatch
+    return: OSStatus
+    args:
+    - {name: iReference1, type: FNSFontReference}
+    - {name: iReference2, type: FNSFontReference}
+    - {name: iOptions, type: FNSMatchOptions}
+    - {name: oFailedMatchOptions, type: FNSMatchOptions*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: FNSReferenceMatchFamilies
+    return: OSStatus
+    args:
+    - {name: iReference, type: FNSFontReference}
+    - {name: iMatchOptions, type: FNSMatchOptions}
+    - {name: iOutputSize, type: ItemCount}
+    - {name: oFonts, type: FMFontFamilyInstance*}
+    - {name: oNumMatches, type: ItemCount*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: FNSReferenceMatchFonts
+    return: OSStatus
+    args:
+    - {name: iReference, type: FNSFontReference}
+    - {name: iMatchOptions, type: FNSMatchOptions}
+    - {name: iOutputSize, type: ItemCount}
+    - {name: oFonts, type: FMFont*}
+    - {name: oNumMatches, type: ItemCount*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: FNSReferenceUnflatten
+    return: OSStatus
+    args:
+    - {name: iFlatReference, type: void*}
+    - {name: iFlattenedSize, type: ByteCount}
+    - {name: oReference, type: FNSFontReference*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: FNSSysInfoGet
+    return: void
+    args:
+    - {name: ioInfo, type: FNSSysInfo*}
+    callconv: C
+    m68k: none
