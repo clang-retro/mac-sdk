@@ -2106,7 +2106,7 @@
 
 - function:
     name: SetUpControlTextColor
-    return: OSStatus
+    return: OSErr
     args:
     - name: inControl
       type: ControlRef

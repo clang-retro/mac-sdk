@@ -93,6 +93,11 @@
         type: ScriptCode
       - name: fileTranslation
         type: Handle  # FileTranslationSpec **
+      - name: reserved
+        type: char[236]
+    comment: |
+      The book does not show the reserved bytes. Navigation Services uses
+      a 256-byte record, so the reserved field makes the size 256.
 
 - enum:
     values:
@@ -124,6 +129,12 @@
         type: uint32_t
       - name: popupExtension
         type: Handle
+      - name: reserved
+        type: char[494]
+    comment: |
+      The book does not show the reserved bytes. Navigation Services uses
+      a 2048-byte record. NavGetDefaultDialogOptions writes the full
+      record, so a smaller record overwrites the memory after it.
 
 - enum:
     values:
@@ -141,6 +152,12 @@
         type: OSType
       - name: menuItemName
         type: Str255
+      - name: reserved
+        type: char[246]
+    comment: |
+      The book does not show the reserved bytes. Navigation Services uses
+      a 512-byte record, so the reserved field makes the size 512. The
+      size is important, because the menu items are an array in a handle.
 
 - struct:
     name: NavFileOrFolderInfo
@@ -234,6 +251,11 @@
         type: Rect
       - name: eventData
         type: NavEventData
+      - name: reserved
+        type: char[222]
+    comment: |
+      The book does not show the reserved bytes. Navigation Services uses
+      a 254-byte record.
 - typedef:
     name: NavCBRecPtr
     type: NavCBRec*

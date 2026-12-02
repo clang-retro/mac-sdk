@@ -483,7 +483,7 @@ MAC_SINCE(0x0700, "7.0") pascal OSErr StandardAlert(AlertType inAlertType, Strin
 
 // Dialog Manager in Mac OS 8.5 (MacDialogsLib)
 #if !TARGET_CPU_68K
-pascal OSStatus AppendDialogItemList(DialogRef dialog, SInt16 ditlID, DITLMethod method) MAC_IMPORT(AppendDialogItemList);
+pascal OSErr AppendDialogItemList(DialogRef dialog, SInt16 ditlID, DITLMethod method) MAC_IMPORT(AppendDialogItemList);
 #endif
 
 #if !TARGET_CPU_68K

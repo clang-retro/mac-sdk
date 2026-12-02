@@ -98,7 +98,7 @@ MAC_SINCE_GESTALT(0x0701, "7.0.1", "'help'") pascal OSErr HMGetBalloonWindow(Win
 
 MAC_SINCE_GESTALT(0x0701, "7.0.1", "'help'") pascal OSErr HMExtractHelpMsg(ResType type, INTEGER resid, INTEGER msg, INTEGER state, HMMessageRecord *helpmsgp) MAC_IMPORT(HMExtractHelpMsg) M68K_INLINE(0x303C, 0x0711, 0xA830);
 
-MAC_SINCE_GESTALT(0x0701, "7.0.1", "'help'") pascal OSErr HMGetIndHelpMsg(ResType type, INTEGER resid, INTEGER msg, INTEGER state, LONGINT *options, Point tip, Rect *altrectp, INTEGER *theprocp, INTEGER *variantp, HMMessageRecord *helpmsgp, INTEGER *count) MAC_IMPORT(HMGetIndHelpMsg) M68K_INLINE(0x303C, 0x1306, 0xA830);
+MAC_SINCE_GESTALT(0x0701, "7.0.1", "'help'") pascal OSErr HMGetIndHelpMsg(ResType type, INTEGER resid, INTEGER msg, INTEGER state, LONGINT *options, Point *tip, Rect *altrectp, INTEGER *theprocp, INTEGER *variantp, HMMessageRecord *helpmsgp, INTEGER *count) MAC_IMPORT(HMGetIndHelpMsg) M68K_INLINE(0x303C, 0x1306, 0xA830);
 
 #ifdef __cplusplus
 }

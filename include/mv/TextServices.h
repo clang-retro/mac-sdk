@@ -193,7 +193,7 @@ MAC_SINCE_GESTALT(0x0710, "7.1", "'tsmv'") MAC_COLOR_QD pascal ComponentResult S
 
 MAC_SINCE_GESTALT(0x0710, "7.1", "'tsmv'") MAC_COLOR_QD pascal ComponentResult HidePaletteWindows(ComponentInstance ts) MAC_IMPORT(HidePaletteWindows) M68K_INLINE(0x2F3C, 0x0000, 0x000B, 0x7000, 0xA82A);
 
-pascal OSErr GetScriptLanguageSupport(ScriptLanguageSupportHandle *scriptHdl) MAC_IMPORT(GetScriptLanguageSupport);
+pascal ComponentResult GetScriptLanguageSupport(ComponentInstance ts, ScriptLanguageSupportHandle *scriptHdl) MAC_IMPORT(GetScriptLanguageSupport);
 
 #ifdef __cplusplus
 }

@@ -456,7 +456,7 @@
 
 - function:
     name: LLastClick
-    return: LONGINT
+    return: Cell
     args:
       - name: list
         type: ListHandle

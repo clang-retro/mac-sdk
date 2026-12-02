@@ -30,6 +30,23 @@ clang --target=powerpc-apple-macos9 -O2 -Iinclude -c hello.c   # PowerPC
   `gestaltHasFSSpecCalls` are bit numbers, not masks. Use them with
   `BitTst`-style tests: `(response >> gestaltVMPresent) & 1`. The
   toolbox trap table selector is `'tbtt'`.
+- These calls have the types that Inside Macintosh gives:
+  `TEGetPoint` returns a `Point` (on PowerPC through a hidden pointer),
+  the last parameter of `ReadEdition` is `Size *`,
+  `ProcessIsContextualMenuClient` takes one parameter and returns
+  `Boolean`, and `SetUpControlTextColor` and `AppendDialogItemList`
+  return `OSErr`.
+- `ScriptRunStatus` is a record of two signed bytes, so on PowerPC
+  `FindScriptRun` returns it through a hidden pointer. `LLastClick`
+  returns a `Cell`. The `tip` parameter of `HMGetIndHelpMsg` is
+  `Point *`. `GetScriptLanguageSupport` takes the component instance
+  first. `MovieExportDoUserDialog` takes a movie, a track, a start time
+  and a duration, as the QuickTime reference gives.
+- `NavDialogOptions`, `NavReplyRecord`, `NavMenuItemSpec` and
+  `NavCBRec` end with reserved bytes. The book does not show them, but
+  Navigation Services uses records of 2048, 256, 512 and 254 bytes and
+  writes the full record. Without the reserved bytes, a call such as
+  `NavGetDefaultDialogOptions` overwrites the memory after the record.
 
 `examples/hello.c` uses them; built as a fat application it runs on
 every System we have, from System 0.1 on the Mac 128K to Mac OS 9.2.1

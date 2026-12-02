@@ -1076,7 +1076,7 @@
 
 - function:
     name: AppendDialogItemList
-    return: OSStatus
+    return: OSErr
     args:
     - name: dialog
       type: DialogRef

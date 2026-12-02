@@ -542,6 +542,26 @@ translation extension writes, so the header does not declare them.
 Standard File Package, the Edition Manager and the Scrap Manager can
 translate.
 
+## Color Picker
+
+`<ColorPicker.h>` declares `PickColor` (Color Picker 2.0) and
+`NPickColor` (Color Picker 2.1), the parameter blocks `ColorPickerInfo`
+and `NColorPickerInfo`, `PMColor`, `NPMColor`, the placement and flag
+constants and the callback types. The sources are Advanced Color
+Imaging Reference, chapter 2, and Technote 1100, "Color Picker 2.1".
+The documents do not give the 68k selectors, so the two calls are for
+PowerPC only (`ColorPickerLib`). Technote 1100 removes most other
+Color Picker 2.0 calls, so the header does not declare them.
+
+- Advanced Color Imaging Reference calls the Edit menu structure
+  `MenuItemInfo`. The header calls it `PickerMenuItemInfo`.
+- The flag constants have the `kColorPicker` prefix. The names in the
+  book (`DialogIsMoveable`, ...) are available when `OLDROUTINENAMES`
+  is 1.
+- Technote 1100 does not give the value of
+  `kColorPickerCallColorProcLive`. The header uses 512, the next free
+  bit.
+
 ## Edition Manager
 
 `FormatType` is a 32-bit value (`OSType`), as in Inside Macintosh:

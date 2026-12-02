@@ -1,0 +1,203 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Copyright (C) clang-retro contributors.
+#
+# Written for clang-retro from Advanced Color Imaging Reference (Apple,
+# 1995), chapter 2, "Color Picker Manager Reference", and Technote 1100,
+# "Color Picker 2.1". No Apple header text is reproduced. Only the types
+# and calls that applications use with Color Picker 2.0 and 2.1 are
+# declared. The documents do not give the 68k selectors of PickColor and
+# NPickColor, so they are for PowerPC only (ColorPickerLib). The color
+# conversion calls and GetColor are in CQuickDraw.yaml.
+
+# ####
+
+- enum:
+    values:
+    - {name: gestaltColorPickerVersion, value: '''cpkr'''}
+
+# ####
+
+- typedef: {name: DialogPlacementSpec, type: short}
+
+# ####
+
+- enum:
+    values:
+    - {name: kAtSpecifiedOrigin, value: 0}
+    - {name: kDeepestColorScreen, value: 1}
+    - {name: kCenterOnMainScreen, value: 2}
+
+# ####
+
+- enum:
+    comment: |
+      Flags for the flags field of ColorPickerInfo. Technote 1100 adds
+      kColorPickerCallColorProcLive. It does not give the value. The
+      value is the next free bit, 512.
+    values:
+    - {name: kColorPickerDialogIsMoveable, value: 1}
+    - {name: kColorPickerDialogIsModal, value: 2}
+    - {name: kColorPickerCanModifyPalette, value: 4}
+    - {name: kColorPickerCanAnimatePalette, value: 8}
+    - {name: kColorPickerAppIsColorSyncAware, value: 16}
+    - {name: kColorPickerInSystemDialog, value: 32}
+    - {name: kColorPickerInApplicationDialog, value: 64}
+    - {name: kColorPickerInPickerDialog, value: 128}
+    - {name: kColorPickerDetachedFromChoices, value: 256}
+    - {name: kColorPickerCallColorProcLive, value: 512}
+
+# ####
+
+- verbatim: |
+    #if OLDROUTINENAMES
+    /* The flag names in Advanced Color Imaging Reference. */
+    enum {
+        DialogIsMoveable = 1,
+        DialogIsModal = 2,
+        CanModifyPalette = 4,
+        CanAnimatePalette = 8,
+        AppIsColorSyncAware = 16,
+        InSystemDialog = 32,
+        InApplicationDialog = 64,
+        InPickerDialog = 128,
+        DetachedFromChoices = 256,
+        CallColorProcLive = 512
+    };
+    #endif
+
+# ####
+
+- enum:
+    values:
+    - {name: kOriginalColor, value: 0}
+    - {name: kNewColor, value: 1}
+
+# ####
+
+- typedef: {name: ColorType, type: short}
+
+# ####
+
+- struct:
+    name: PMColor
+    members:
+    - {name: profile, type: CMProfileHandle}
+    - {name: color, type: CMColor}
+
+# ####
+
+- typedef: {name: PMColorPtr, type: PMColor*}
+
+# ####
+
+- struct:
+    name: NPMColor
+    members:
+    - {name: profile, type: CMProfileRef}
+    - {name: color, type: CMColor}
+    comment: |
+      Color Picker 2.1 form of PMColor. It uses a ColorSync 2 profile
+      reference instead of a profile handle.
+
+# ####
+
+- typedef: {name: NPMColorPtr, type: NPMColor*}
+
+# ####
+
+- struct:
+    name: PickerMenuItemInfo
+    members:
+    - {name: editMenuID, type: short}
+    - {name: cutItem, type: short}
+    - {name: copyItem, type: short}
+    - {name: pasteItem, type: short}
+    - {name: clearItem, type: short}
+    - {name: undoItem, type: short}
+    comment: |
+      Advanced Color Imaging Reference calls this structure MenuItemInfo.
+
+# ####
+
+- funptr:
+    name: ColorChangedProcPtr
+    return: void
+    args:
+    - {name: userData, type: long}
+    - {name: newColor, type: PMColor*}
+
+# ####
+
+- funptr:
+    name: NColorChangedProcPtr
+    return: void
+    args:
+    - {name: userData, type: long}
+    - {name: newColor, type: NPMColor*}
+
+# ####
+
+- funptr:
+    name: UserEventProcPtr
+    return: Boolean
+    args:
+    - {name: event, type: EventRecord*}
+
+# ####
+
+- struct:
+    name: ColorPickerInfo
+    members:
+    - {name: theColor, type: PMColor}
+    - {name: dstProfile, type: CMProfileHandle}
+    - {name: flags, type: unsigned long}
+    - {name: placeWhere, type: DialogPlacementSpec}
+    - {name: dialogOrigin, type: Point}
+    - {name: pickerType, type: OSType}
+    - {name: eventProc, type: UserEventUPP}
+    - {name: colorProc, type: ColorChangedUPP}
+    - {name: colorProcData, type: unsigned long}
+    - {name: prompt, type: Str255}
+    - {name: mInfo, type: PickerMenuItemInfo}
+    - {name: newColorChosen, type: Boolean}
+    - {name: filler, type: SInt8}
+
+# ####
+
+- struct:
+    name: NColorPickerInfo
+    members:
+    - {name: theColor, type: NPMColor}
+    - {name: dstProfile, type: CMProfileRef}
+    - {name: flags, type: unsigned long}
+    - {name: placeWhere, type: DialogPlacementSpec}
+    - {name: dialogOrigin, type: Point}
+    - {name: pickerType, type: OSType}
+    - {name: eventProc, type: UserEventUPP}
+    - {name: colorProc, type: NColorChangedUPP}
+    - {name: colorProcData, type: unsigned long}
+    - {name: prompt, type: Str255}
+    - {name: mInfo, type: PickerMenuItemInfo}
+    - {name: newColorChosen, type: Boolean}
+    - {name: reserved, type: UInt8}
+    comment: |
+      Technote 1100 gives this block the same fields as ColorPickerInfo,
+      with profile references and NColorChangedUPP. Set reserved to 0.
+
+# ####
+
+- function:
+    name: PickColor
+    return: OSErr
+    args:
+    - {name: theColorInfo, type: ColorPickerInfo*}
+    m68k: none
+
+# ####
+
+- function:
+    name: NPickColor
+    return: OSErr
+    args:
+    - {name: theColorInfo, type: NColorPickerInfo*}
+    m68k: none

@@ -56,6 +56,7 @@
 #include "mv/CStringGlue.h"
 #include "mv/CTBUtilities.h"
 #include "mv/CodeFragments.h"
+#include "mv/ColorPicker.h"
 #include "mv/CommTool.h"
 #include "mv/Connections.h"
 #include "mv/ContextualMenus.h"
