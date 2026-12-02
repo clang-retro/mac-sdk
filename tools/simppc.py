@@ -463,7 +463,8 @@ def main():
 
     # What a program that shows its own pictures uses (FakeScreen).
     for n in ("HideWindow", "SetWTitle", "ForeColor", "BackColor",
-              "GlobalToLocal", "LocalToGlobal", "HiliteMenu"):
+              "GlobalToLocal", "LocalToGlobal", "HiliteMenu", "HideCursor",
+              "ShowCursor"):
         funcs[n] = lambda: ret(0)
     funcs.update({
         "NewWindow": lambda: ret(screen.new_window(arg(0), arg(1), sarg(7))),
