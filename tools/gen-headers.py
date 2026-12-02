@@ -64,7 +64,7 @@ APPLE_NAMES = [
     "Appearance", "Collections", "ControlDefinitions", "ContextualMenu", "Controls", "ControlStrip", "Devices", "Dialogs", "DiskInit", "Drag", "DriverServices", "Multiprocessing", "Threads", "TextCommon", "TextEncodingConverter", "UnicodeConverter", "URLAccess", "Keychain", "DateTimeUtils", "MacLocales", "UnicodeUtilities", "HTMLRendering", "SpeechRecognition",
     "OSA", "OSAComp", "OSAGeneric", "AppleScript", "DrawSprocket", "InputSprocket",
     "Movies", "ImageCompression", "QuickTimeComponents", "MediaHandler", "ImageCodec", "MoviesFormat",
-    "QuickTimeMusic", "QuickTimeVR", "QuickTimeStreaming", "JManager", "Telephones", "CMApplication", "AppleGuide", "ATSUnicode", "MacTextEditor", "FontSync", "InternetConfig", "USB", "HID",
+    "QuickTimeMusic", "QuickTimeVR", "QuickTimeStreaming", "JManager", "Telephones", "CMApplication", "AppleGuide", "ATSUnicode", "MacTextEditor", "FontSync", "InternetConfig", "USB", "HID", "QTSMovie", "QTStreamingComponents",
     "Errors", "Events", "Files", "Finder", "FixMath", "Folders", "Fonts",
     "Gestalt", "Icons", "Interrupts", "Kernel", "Lists", "LowMem",
     "MacErrors", "MacMemory", "MacTCP", "MacTypes", "MacWindows", "Memory", "Menus",

@@ -1,0 +1,3927 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Copyright (C) clang-retro contributors.
+#
+# Written for clang-retro from the QuickTime 5 API Reference (Inside
+# QuickTime, Apple, 2001), for the calls that QuickTime 4.1 and 5 add.
+# The calls are for PowerPC only (m68k: none). docs/headers-newer.md
+# tells which types the reference does not define.
+
+
+# ####
+
+- typedef: {name: QTSSourcer, type: ComponentInstance}
+
+# ####
+
+- typedef: {name: GraphicImageMovieImportComponent, type: ComponentInstance}
+
+# ####
+
+- typedef: {name: CodecComponentHandle, type: Handle}
+
+# ####
+
+- typedef: {name: QTParameterValidationOptions, type: int32_t}
+
+# ####
+
+- typedef: {name: ConstFSSpecPtr, type: const FSSpec*}
+
+# ####
+
+- typedef: {name: ICMFlushUPP, type: UniversalProcPtr}
+
+# ####
+
+- typedef: {name: MoviePrePrerollCompleteUPP, type: UniversalProcPtr}
+
+# ####
+
+- typedef: {name: QTSModalFilterUPP, type: UniversalProcPtr}
+
+# ####
+
+- typedef: {name: QTSPanelFilterUPP, type: UniversalProcPtr}
+
+# ####
+
+- typedef: {name: QTSNotificationUPP, type: UniversalProcPtr}
+
+# ####
+
+- typedef: {name: RTPPBCallbackUPP, type: UniversalProcPtr}
+
+# ####
+
+- typedef: {name: StartDocumentHandlerUPP, type: UniversalProcPtr}
+
+# ####
+
+- typedef: {name: EndDocumentHandlerUPP, type: UniversalProcPtr}
+
+# ####
+
+- typedef: {name: StartElementHandlerUPP, type: UniversalProcPtr}
+
+# ####
+
+- typedef: {name: EndElementHandlerUPP, type: UniversalProcPtr}
+
+# ####
+
+- typedef: {name: CharDataHandlerUPP, type: UniversalProcPtr}
+
+# ####
+
+- typedef: {name: PreprocessInstructionHandlerUPP, type: UniversalProcPtr}
+
+# ####
+
+- typedef: {name: CommentHandlerUPP, type: UniversalProcPtr}
+
+# ####
+
+- struct:
+    name: QTAtomSpec
+    members:
+    - {name: container, type: QTAtomContainer}
+    - {name: atom, type: QTAtom}
+    size: 8
+
+# ####
+
+- typedef: {name: QTAtomSpecPtr, type: QTAtomSpec*}
+
+# ####
+
+- struct:
+    name: SampleReference64Record
+    members:
+    - {name: dataOffset, type: wide}
+    - {name: dataSize, type: uint32_t}
+    - {name: durationPerSample, type: TimeValue}
+    - {name: numberOfSamples, type: uint32_t}
+    - {name: sampleFlags, type: INTEGER}
+    size: 22
+
+# ####
+
+- typedef: {name: SampleReference64Ptr, type: SampleReference64Record*}
+
+# ####
+
+- struct:
+    name: QTCustomActionTargetRecord
+    members:
+    - {name: movie, type: Movie}
+    - {name: doMCActionCallbackProc, type: DoMCActionUPP}
+    - {name: callBackRefcon, type: int32_t}
+    - {name: track, type: Track}
+    - {name: trackObjectRefCon, type: int32_t}
+    - {name: defaultTrack, type: Track}
+    - {name: defaultObjectRefCon, type: int32_t}
+    - {name: reserved1, type: int32_t}
+    - {name: reserved2, type: int32_t}
+    size: 36
+
+# ####
+
+- typedef: {name: QTCustomActionTargetPtr, type: QTCustomActionTargetRecord*}
+
+# ####
+
+- typedef: {name: DataHFileTypeOrderingPtr, type: OSType*}
+
+# ####
+
+- typedef: {name: DataHFileTypeOrderingHandle, type: DataHFileTypeOrderingPtr*}
+
+# ####
+
+- struct:
+    name: ICMFlushProcRecord
+    members:
+    - {name: flushProc, type: ICMFlushUPP}
+    - {name: flushRefCon, type: int32_t}
+    size: 8
+
+# ####
+
+- typedef: {name: ICMFlushProcRecordPtr, type: ICMFlushProcRecord*}
+
+# ####
+
+- typedef: {name: QTScheduledBandwidthRecord, type: struct QTScheduledBandwidthRecord}
+
+# ####
+
+- typedef: {name: QTScheduledBandwidthPtr, type: QTScheduledBandwidthRecord*}
+
+# ####
+
+- typedef: {name: QTScheduledBandwidthHandle, type: QTScheduledBandwidthPtr*}
+
+# ####
+
+- typedef: {name: QTScheduledBandwidthReference, type: struct OpaqueQTScheduledBandwidthReference*}
+
+# ####
+
+- typedef: {name: XMLContentPtr, type: struct XMLContent*}
+
+# ####
+
+- typedef: {name: XMLAttributePtr, type: struct XMLAttribute*}
+
+# ####
+
+- typedef: {name: XMLElementPtr, type: struct XMLElement*}
+
+# ####
+
+- struct:
+    name: XMLElement
+    members:
+    - {name: identifier, type: UInt32}
+    - {name: name, type: char*}
+    - {name: attributes, type: XMLAttributePtr}
+    - {name: contents, type: XMLContentPtr}
+    size: 16
+
+# ####
+
+- union:
+    name: XMLElementContent
+    members:
+    - {name: element, type: XMLElement}
+    - {name: charData, type: char*}
+    size: 16
+
+# ####
+
+- struct:
+    name: XMLContent
+    members:
+    - {name: kind, type: UInt32}
+    - {name: actualContent, type: XMLElementContent}
+    size: 20
+
+# ####
+
+- union:
+    name: XMLAttributeValue
+    members:
+    - {name: number, type: SInt32}
+    - {name: boolean, type: Boolean}
+    - {name: color, type: RGBColor}
+    - {name: enumType, type: UInt32}
+    size: 6
+
+# ####
+
+- struct:
+    name: XMLAttribute
+    members:
+    - {name: identifier, type: UInt32}
+    - {name: name, type: char*}
+    - {name: valueKind, type: int32_t}
+    - {name: value, type: XMLAttributeValue}
+    - {name: valueStr, type: char*}
+    size: 22
+
+# ####
+
+- struct:
+    name: XMLDocRecord
+    members:
+    - {name: xmlDataStorage, type: void*}
+    - {name: rootElement, type: XMLElement}
+    size: 20
+
+# ####
+
+- typedef: {name: XMLDoc, type: XMLDocRecord*}
+
+# ####
+
+- struct:
+    name: QTSPresentationRecord
+    members:
+    - {name: data, type: 'int32_t[1]'}
+    size: 4
+
+# ####
+
+- typedef: {name: QTSPresentation, type: QTSPresentationRecord*}
+
+# ####
+
+- struct:
+    name: QTSStreamRecord
+    members:
+    - {name: data, type: 'int32_t[1]'}
+    size: 4
+
+# ####
+
+- typedef: {name: QTSStream, type: QTSStreamRecord*}
+
+# ####
+
+- struct:
+    name: QTSStatHelperRecord
+    members:
+    - {name: data, type: 'int32_t[1]'}
+    size: 4
+
+# ####
+
+- typedef: {name: QTSStatHelper, type: QTSStatHelperRecord*}
+
+# ####
+
+- typedef: {name: QTSMemPtr, type: struct OpaqueQTSMemPtr*}
+
+# ####
+
+- struct:
+    name: QTSEditEntry
+    members:
+    - {name: presentationDuration, type: TimeValue64}
+    - {name: streamStartTime, type: TimeValue64}
+    - {name: streamRate, type: Fixed}
+    size: 20
+
+# ####
+
+- struct:
+    name: QTSEditList
+    members:
+    - {name: numEdits, type: SInt32}
+    - {name: edits, type: 'QTSEditEntry[1]'}
+    size: 24
+
+# ####
+
+- typedef: {name: QTSEditListPtr, type: QTSEditList*}
+
+# ####
+
+- typedef: {name: QTSEditListHandle, type: QTSEditListPtr*}
+
+# ####
+
+- struct:
+    name: QTSAudioParams
+    members:
+    - {name: leftVolume, type: SInt16}
+    - {name: rightVolume, type: SInt16}
+    - {name: bassLevel, type: SInt16}
+    - {name: trebleLevel, type: SInt16}
+    - {name: frequencyBandsCount, type: INTEGER}
+    - {name: frequencyBands, type: void*}
+    - {name: levelMeteringEnabled, type: Boolean}
+    size: 16
+
+# ####
+
+- struct:
+    name: QTSVideoParams
+    members:
+    - {name: width, type: Fixed}
+    - {name: height, type: Fixed}
+    - {name: matrix, type: MatrixRecord}
+    - {name: gWorld, type: CGrafPtr}
+    - {name: gdHandle, type: GDHandle}
+    - {name: clip, type: RgnHandle}
+    - {name: graphicsMode, type: INTEGER}
+    - {name: opColor, type: RGBColor}
+    size: 64
+
+# ####
+
+- struct:
+    name: QTSMediaParams
+    members:
+    - {name: v, type: QTSVideoParams}
+    - {name: a, type: QTSAudioParams}
+    size: 80
+
+# ####
+
+- struct:
+    name: QTSNewPresentationParams
+    members:
+    - {name: dataType, type: OSType}
+    - {name: data, type: const void*}
+    - {name: dataLength, type: UInt32}
+    - {name: editList, type: QTSEditListHandle}
+    - {name: flags, type: SInt32}
+    - {name: timeScale, type: TimeScale}
+    - {name: mediaParams, type: QTSMediaParams*}
+    - {name: notificationProc, type: QTSNotificationUPP}
+    - {name: notificationRefCon, type: void*}
+    size: 36
+
+# ####
+
+- struct:
+    name: QTSPresIdleParams
+    members:
+    - {name: stream, type: QTSStream}
+    - {name: movieTimeToDisplay, type: TimeValue64}
+    - {name: flagsIn, type: SInt32}
+    - {name: flagsOut, type: SInt32}
+    size: 20
+
+# ####
+
+- struct:
+    name: QTSStatHelperNextParams
+    members:
+    - {name: flags, type: SInt32}
+    - {name: returnedStatisticsType, type: OSType}
+    - {name: returnedStream, type: QTSStream}
+    - {name: maxStatNameLength, type: UInt32}
+    - {name: returnedStatName, type: char*}
+    - {name: maxStatStringLength, type: UInt32}
+    - {name: returnedStatString, type: char*}
+    - {name: maxStatUnitLength, type: UInt32}
+    - {name: returnedStatUnit, type: char*}
+    size: 36
+
+# ####
+
+- struct:
+    name: QTSNoProxyPref
+    members:
+    - {name: flags, type: UInt32}
+    - {name: seed, type: UInt32}
+    - {name: urlList, type: 'char[1]'}
+    size: 10
+
+# ####
+
+- struct:
+    name: QTSProxyPref
+    members:
+    - {name: flags, type: UInt32}
+    - {name: portID, type: SInt32}
+    - {name: seed, type: UInt32}
+    - {name: serverNameStr, type: Str255}
+    size: 268
+
+# ####
+
+- struct:
+    name: QTSTransportPref
+    members:
+    - {name: protocol, type: OSType}
+    - {name: portID, type: SInt32}
+    - {name: flags, type: UInt32}
+    - {name: seed, type: UInt32}
+    size: 16
+
+# ####
+
+- typedef: {name: QTSPresParams, type: struct QTSPresParams}
+
+# ####
+
+- typedef: {name: QTSSourcerInitParams, type: struct QTSSourcerInitParams}
+
+# ####
+
+- typedef: {name: QTSExportParams, type: struct QTSExportParams}
+
+# ####
+
+- struct:
+    name: MediaPacketizerRequirements
+    members:
+    - {name: mediaType, type: OSType}
+    - {name: dataFormat, type: OSType}
+    - {name: capabilityFlags, type: UInt32}
+    - {name: canPackMatrixType, type: UInt8}
+    - {name: pad, type: 'UInt8[3]'}
+    size: 16
+
+# ####
+
+- typedef: {name: MediaPacketizerRequirementsPtr, type: MediaPacketizerRequirements*}
+
+# ####
+
+- struct:
+    name: RTPPayloadCharacteristic
+    members:
+    - {name: tag, type: OSType}
+    - {name: value, type: int32_t}
+    size: 8
+
+# ####
+
+- struct:
+    name: RTPPayloadSortRequest
+    members:
+    - {name: characteristicCount, type: int32_t}
+    - {name: characteristic, type: 'RTPPayloadCharacteristic[1]'}
+    size: 12
+
+# ####
+
+- typedef: {name: RTPPayloadSortRequestPtr, type: RTPPayloadSortRequest*}
+
+# ####
+
+- struct:
+    name: RTPSendStreamBufferRangeParams
+    members:
+    - {name: streamBuffer, type: QTSStreamBuffer*}
+    - {name: presentationTime, type: TimeValue64}
+    - {name: chunkStartPosition, type: UInt32}
+    - {name: numDataBytes, type: UInt32}
+    - {name: chunkFlags, type: SInt32}
+    - {name: flags, type: SInt32}
+    - {name: serverEditParams, type: const SHServerEditParameters*}
+    size: 32
+
+# ####
+
+- function:
+    name: AbortPrePrerollMovie
+    return: void
+    args:
+    - {name: m, type: Movie}
+    - {name: err, type: OSErr}
+    m68k: none
+
+# ####
+
+- function:
+    name: AddClonedTrackToMovie
+    return: OSErr
+    args:
+    - {name: sourceTrack, type: Track}
+    - {name: destinationMovie, type: Movie}
+    - {name: flags, type: int32_t}
+    - {name: newTrack, type: Track*}
+    m68k: none
+
+# ####
+
+- function:
+    name: AddMediaSampleReferences64
+    return: OSErr
+    args:
+    - {name: theMedia, type: Media}
+    - {name: sampleDescriptionH, type: SampleDescriptionHandle}
+    - {name: numberOfSamples, type: int32_t}
+    - {name: sampleRefs, type: SampleReference64Ptr}
+    - {name: sampleTime, type: TimeValue*}
+    m68k: none
+
+# ####
+
+- function:
+    name: AddMovieExecuteWiredActionsProc
+    return: OSErr
+    args:
+    - {name: theMovie, type: Movie}
+    - {name: proc, type: MovieExecuteWiredActionsUPP}
+    - {name: refCon, type: void*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CDSequenceEquivalentImageDescriptionS
+    return: OSErr
+    args:
+    - {name: seqID, type: ImageSequence}
+    - {name: newDesc, type: ImageDescriptionHandle}
+    - {name: equivalent, type: Boolean*}
+    - {name: canSwitch, type: Boolean*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CDSequenceGetDataSource
+    return: OSErr
+    args:
+    - {name: seqID, type: ImageSequence}
+    - {name: sourceID, type: ImageSequenceDataSource*}
+    - {name: sourceType, type: OSType}
+    - {name: sourceInputNumber, type: int32_t}
+    m68k: none
+
+# ####
+
+- function:
+    name: CallComponentExecuteWiredAction
+    return: ComponentResult
+    args:
+    - {name: ci, type: ComponentInstance}
+    - {name: actionContainer, type: QTAtomContainer}
+    - {name: actionAtom, type: QTAtom}
+    - {name: target, type: QTCustomActionTargetPtr}
+    - {name: event, type: QTEventRecordPtr}
+    m68k: none
+
+# ####
+
+- function:
+    name: CanQuickTimeOpenDataRef
+    return: OSErr
+    args:
+    - {name: dataRef, type: Handle}
+    - {name: dataRefType, type: OSType}
+    - {name: outCanOpenWithGraphicsImporter, type: Boolean*}
+    - {name: outCanOpenAsMovie, type: Boolean*}
+    - {name: outPreferGraphicsImporter, type: Boolean*}
+    - {name: inFlags, type: UInt32}
+    m68k: none
+
+# ####
+
+- function:
+    name: CompAdd
+    return: void
+    args:
+    - {name: src, type: wide*}
+    - {name: dst, type: wide*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CompCompare
+    return: int32_t
+    args:
+    - {name: a, type: const wide*}
+    - {name: minusb, type: const wide*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CompDiv
+    return: int32_t
+    args:
+    - {name: numerator, type: wide*}
+    - {name: denominator, type: int32_t}
+    - {name: remainder, type: int32_t*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CompFixMul
+    return: void
+    args:
+    - {name: compSrc, type: wide*}
+    - {name: fixSrc, type: Fixed}
+    - {name: compDst, type: wide*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CompMul
+    return: void
+    args:
+    - {name: src1, type: int32_t}
+    - {name: src2, type: int32_t}
+    - {name: dst, type: wide*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CompMulDiv
+    return: void
+    args:
+    - {name: co, type: wide*}
+    - {name: mul, type: int32_t}
+    - {name: divisor, type: int32_t}
+    m68k: none
+
+# ####
+
+- function:
+    name: CompMulDivTrunc
+    return: void
+    args:
+    - {name: co, type: wide*}
+    - {name: mul, type: int32_t}
+    - {name: divisor, type: int32_t}
+    - {name: remainder, type: int32_t*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CompNeg
+    return: void
+    args:
+    - {name: dst, type: wide*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CompShift
+    return: void
+    args:
+    - {name: src, type: wide*}
+    - {name: shift, type: INTEGER}
+    m68k: none
+
+# ####
+
+- function:
+    name: CompSquareRoot
+    return: int32_t
+    args:
+    - {name: src, type: const wide*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CompSub
+    return: void
+    args:
+    - {name: src, type: wide*}
+    - {name: dst, type: wide*}
+    m68k: none
+
+# ####
+
+- function:
+    name: DataCodecGetCompressBufferSize
+    return: ComponentResult
+    args:
+    - {name: dc, type: DataCodecComponent}
+    - {name: srcSize, type: UInt32}
+    - {name: dstSize, type: UInt32*}
+    m68k: none
+
+# ####
+
+- function:
+    name: DataHAppend64
+    return: ComponentResult
+    args:
+    - {name: dh, type: DataHandler}
+    - {name: data, type: void*}
+    - {name: fileOffset, type: wide*}
+    - {name: size, type: uint32_t}
+    m68k: none
+
+# ####
+
+- function:
+    name: DataHCreateFileWithFlags
+    return: ComponentResult
+    args:
+    - {name: dh, type: DataHandler}
+    - {name: creator, type: OSType}
+    - {name: deleteExisting, type: Boolean}
+    - {name: flags, type: UInt32}
+    m68k: none
+
+# ####
+
+- function:
+    name: DataHGetAvailableFileSize
+    return: ComponentResult
+    args:
+    - {name: dh, type: DataHandler}
+    - {name: fileSize, type: int32_t*}
+    m68k: none
+
+# ####
+
+- function:
+    name: DataHGetDataRate
+    return: ComponentResult
+    args:
+    - {name: dh, type: DataHandler}
+    - {name: flags, type: int32_t}
+    - {name: bytesPerSecond, type: int32_t*}
+    m68k: none
+
+# ####
+
+- function:
+    name: DataHGetDataRefAsType
+    return: ComponentResult
+    args:
+    - {name: dh, type: DataHandler}
+    - {name: requestedType, type: OSType}
+    - {name: dataRef, type: Handle*}
+    m68k: none
+
+# ####
+
+- function:
+    name: DataHGetDataRefExtension
+    return: ComponentResult
+    args:
+    - {name: dh, type: DataHandler}
+    - {name: extension, type: Handle*}
+    - {name: idType, type: OSType}
+    m68k: none
+
+# ####
+
+- function:
+    name: DataHGetFileSize64
+    return: ComponentResult
+    args:
+    - {name: dh, type: DataHandler}
+    - {name: fileSize, type: wide*}
+    m68k: none
+
+# ####
+
+- function:
+    name: DataHGetFileSizeAsync
+    return: ComponentResult
+    args:
+    - {name: dh, type: DataHandler}
+    - {name: fileSize, type: wide*}
+    - {name: completionRtn, type: DataHCompletionUPP}
+    - {name: refCon, type: int32_t}
+    m68k: none
+
+# ####
+
+- function:
+    name: DataHGetFileTypeOrdering
+    return: ComponentResult
+    args:
+    - {name: dh, type: DataHandler}
+    - {name: orderingListHandle, type: DataHFileTypeOrderingHandle*}
+    m68k: none
+
+# ####
+
+- function:
+    name: DataHGetFreeSpace64
+    return: ComponentResult
+    args:
+    - {name: dh, type: DataHandler}
+    - {name: freeSize, type: wide*}
+    m68k: none
+
+# ####
+
+- function:
+    name: DataHGetMIMETypeAsync
+    return: ComponentResult
+    args:
+    - {name: dh, type: DataHandler}
+    - {name: mimeType, type: Byte*}
+    - {name: completionRtn, type: DataHCompletionUPP}
+    - {name: refCon, type: int32_t}
+    m68k: none
+
+# ####
+
+- function:
+    name: DataHGetMovieWithFlags
+    return: ComponentResult
+    args:
+    - {name: dh, type: DataHandler}
+    - {name: theMovie, type: Movie*}
+    - {name: id, type: INTEGER*}
+    - {name: flags, type: INTEGER}
+    m68k: none
+
+# ####
+
+- function:
+    name: DataHPlaybackHints64
+    return: ComponentResult
+    args:
+    - {name: dh, type: DataHandler}
+    - {name: flags, type: int32_t}
+    - {name: minFileOffset, type: const wide*}
+    - {name: maxFileOffset, type: const wide*}
+    - {name: bytesPerSecond, type: int32_t}
+    m68k: none
+
+# ####
+
+- function:
+    name: DataHPreextend64
+    return: ComponentResult
+    args:
+    - {name: dh, type: DataHandler}
+    - {name: maxToAdd, type: const wide*}
+    - {name: spaceAdded, type: wide*}
+    m68k: none
+
+# ####
+
+- function:
+    name: DataHScheduleData64
+    return: ComponentResult
+    args:
+    - {name: dh, type: DataHandler}
+    - {name: PlaceToPutDataPtr, type: Ptr}
+    - {name: FileOffset, type: const wide*}
+    - {name: DataSize, type: int32_t}
+    - {name: RefCon, type: int32_t}
+    - {name: scheduleRec, type: DataHSchedulePtr}
+    - {name: CompletionRtn, type: DataHCompletionUPP}
+    m68k: none
+
+# ####
+
+- function:
+    name: DataHSetDataRefExtension
+    return: ComponentResult
+    args:
+    - {name: dh, type: DataHandler}
+    - {name: extension, type: Handle}
+    - {name: idType, type: OSType}
+    m68k: none
+
+# ####
+
+- function:
+    name: DataHSetFileSize64
+    return: ComponentResult
+    args:
+    - {name: dh, type: DataHandler}
+    - {name: fileSize, type: const wide*}
+    m68k: none
+
+# ####
+
+- function:
+    name: DataHSetTimeHints
+    return: ComponentResult
+    args:
+    - {name: dh, type: DataHandler}
+    - {name: flags, type: int32_t}
+    - {name: bandwidthPriority, type: int32_t}
+    - {name: scale, type: TimeScale}
+    - {name: minTime, type: TimeValue}
+    - {name: maxTime, type: TimeValue}
+    m68k: none
+
+# ####
+
+- function:
+    name: DataHWrite64
+    return: ComponentResult
+    args:
+    - {name: dh, type: DataHandler}
+    - {name: data, type: Ptr}
+    - {name: offset, type: const wide*}
+    - {name: size, type: int32_t}
+    - {name: completion, type: DataHCompletionUPP}
+    - {name: refCon, type: int32_t}
+    m68k: none
+
+# ####
+
+- function:
+    name: FixExp2
+    return: Fixed
+    args:
+    - {name: src, type: Fixed}
+    m68k: none
+
+# ####
+
+- function:
+    name: FixLog2
+    return: Fixed
+    args:
+    - {name: src, type: Fixed}
+    m68k: none
+
+# ####
+
+- function:
+    name: FixMulDiv
+    return: Fixed
+    args:
+    - {name: src, type: Fixed}
+    - {name: mul, type: Fixed}
+    - {name: divisor, type: Fixed}
+    m68k: none
+
+# ####
+
+- function:
+    name: FixPow
+    return: Fixed
+    args:
+    - {name: base, type: Fixed}
+    - {name: exp, type: Fixed}
+    m68k: none
+
+# ####
+
+- function:
+    name: FlashMediaDoButtonActions
+    return: ComponentResult
+    args:
+    - {name: mh, type: MediaHandler}
+    - {name: path, type: char*}
+    - {name: buttonID, type: int32_t}
+    - {name: transition, type: int32_t}
+    m68k: none
+
+# ####
+
+- function:
+    name: FlashMediaGetFlashVariable
+    return: ComponentResult
+    args:
+    - {name: mh, type: MediaHandler}
+    - {name: path, type: char*}
+    - {name: name, type: char*}
+    - {name: theVariableCStringOut, type: Handle*}
+    m68k: none
+
+# ####
+
+- function:
+    name: FlashMediaGetSupportedSwfVersion
+    return: ComponentResult
+    args:
+    - {name: mh, type: MediaHandler}
+    - {name: swfVersion, type: uint8_t*}
+    m68k: none
+
+# ####
+
+- function:
+    name: FlashMediaSetFlashVariable
+    return: ComponentResult
+    args:
+    - {name: mh, type: MediaHandler}
+    - {name: path, type: char*}
+    - {name: name, type: char*}
+    - {name: value, type: char*}
+    - {name: updateFocus, type: Boolean}
+    m68k: none
+
+# ####
+
+- function:
+    name: FracSinCos
+    return: Fract
+    args:
+    - {name: degree, type: Fixed}
+    - {name: cosOut, type: Fract*}
+    m68k: none
+
+# ####
+
+- function:
+    name: GetMediaDataSize64
+    return: OSErr
+    args:
+    - {name: theMedia, type: Media}
+    - {name: startTime, type: TimeValue}
+    - {name: duration, type: TimeValue}
+    - {name: dataSize, type: wide*}
+    m68k: none
+
+# ####
+
+- function:
+    name: GetMediaSampleReferences64
+    return: OSErr
+    args:
+    - {name: theMedia, type: Media}
+    - {name: time, type: TimeValue}
+    - {name: sampleTime, type: TimeValue*}
+    - {name: sampleDescriptionH, type: SampleDescriptionHandle}
+    - {name: sampleDescriptionIndex, type: int32_t*}
+    - {name: maxNumberOfEntries, type: int32_t}
+    - {name: actualNumberofEntries, type: int32_t*}
+    - {name: sampleRefs, type: SampleReference64Ptr}
+    m68k: none
+
+# ####
+
+- function:
+    name: GetMovieAnchorDataRef
+    return: OSErr
+    args:
+    - {name: theMovie, type: Movie}
+    - {name: dataRef, type: Handle*}
+    - {name: dataRefType, type: OSType*}
+    - {name: outFlags, type: int32_t*}
+    m68k: none
+
+# ####
+
+- function:
+    name: GetMovieLoadState
+    return: int32_t
+    args:
+    - {name: theMovie, type: Movie}
+    m68k: none
+
+# ####
+
+- function:
+    name: GetMoviePropertyAtom
+    return: OSErr
+    args:
+    - {name: theMovie, type: Movie}
+    - {name: propertyAtom, type: QTAtomContainer*}
+    m68k: none
+
+# ####
+
+- function:
+    name: GetQuickTimePreference
+    return: OSErr
+    args:
+    - {name: preferenceType, type: OSType}
+    - {name: preferenceAtom, type: QTAtomContainer*}
+    m68k: none
+
+# ####
+
+- function:
+    name: GraphicsExportSetCompressionQuality
+    return: ComponentResult
+    args:
+    - {name: ci, type: GraphicsExportComponent}
+    - {name: spatialQuality, type: CodecQ}
+    m68k: none
+
+# ####
+
+- function:
+    name: GraphicsImageImportGetSequenceEnabled
+    return: ComponentResult
+    args:
+    - {name: ci, type: GraphicImageMovieImportComponent}
+    - {name: enable, type: Boolean*}
+    m68k: none
+
+# ####
+
+- function:
+    name: GraphicsImageImportSetSequenceEnabled
+    return: ComponentResult
+    args:
+    - {name: ci, type: GraphicImageMovieImportComponent}
+    - {name: enable, type: Boolean}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICMSequenceGetChainMember
+    return: OSErr
+    args:
+    - {name: seqID, type: ImageSequence}
+    - {name: retSeqID, type: ImageSequence*}
+    - {name: flags, type: int32_t}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICMSequenceGetInfo
+    return: OSErr
+    args:
+    - {name: seqID, type: ImageSequence}
+    - {name: which, type: OSType}
+    - {name: data, type: void*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICMSequenceSetInfo
+    return: OSErr
+    args:
+    - {name: seqID, type: ImageSequence}
+    - {name: which, type: OSType}
+    - {name: data, type: void*}
+    - {name: dataSize, type: Size}
+    m68k: none
+
+# ####
+
+- function:
+    name: ImageCodecBandCompress
+    return: ComponentResult
+    args:
+    - {name: ci, type: ComponentInstance}
+    - {name: params, type: CodecCompressParams*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ImageCodecBandDecompress
+    return: ComponentResult
+    args:
+    - {name: ci, type: ComponentInstance}
+    - {name: params, type: CodecDecompressParams*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ImageCodecBusy
+    return: ComponentResult
+    args:
+    - {name: ci, type: ComponentInstance}
+    - {name: seq, type: ImageSequence}
+    m68k: none
+
+# ####
+
+- function:
+    name: ImageCodecGetCodecInfo
+    return: ComponentResult
+    args:
+    - {name: ci, type: ComponentInstance}
+    - {name: info, type: CodecInfo*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ImageCodecGetCompressionTime
+    return: ComponentResult
+    args:
+    - {name: ci, type: ComponentInstance}
+    - {name: src, type: PixMapHandle}
+    - {name: srcRect, type: const Rect*}
+    - {name: depth, type: INTEGER}
+    - {name: spatialQuality, type: CodecQ*}
+    - {name: temporalQuality, type: CodecQ*}
+    - {name: time, type: uint32_t*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ImageCodecGetDecompressLatency
+    return: ComponentResult
+    args:
+    - {name: ci, type: ComponentInstance}
+    - {name: latency, type: TimeRecord*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ImageCodecGetMaxCompressionSize
+    return: ComponentResult
+    args:
+    - {name: ci, type: ComponentInstance}
+    - {name: src, type: PixMapHandle}
+    - {name: srcRect, type: const Rect*}
+    - {name: depth, type: INTEGER}
+    - {name: quality, type: CodecQ}
+    - {name: size, type: int32_t*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ImageCodecGetSimilarity
+    return: ComponentResult
+    args:
+    - {name: ci, type: ComponentInstance}
+    - {name: src, type: PixMapHandle}
+    - {name: srcRect, type: const Rect*}
+    - {name: desc, type: ImageDescriptionHandle}
+    - {name: data, type: Ptr}
+    - {name: similarity, type: Fixed*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ImageCodecGetSourceDataGammaLevel
+    return: ComponentResult
+    args:
+    - {name: ci, type: ComponentInstance}
+    - {name: sourceDataGammaLevel, type: Fixed*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ImageCodecPreCompress
+    return: ComponentResult
+    args:
+    - {name: ci, type: ComponentInstance}
+    - {name: params, type: CodecCompressParams*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ImageCodecTrimImage
+    return: ComponentResult
+    args:
+    - {name: ci, type: ComponentInstance}
+    - {name: Desc, type: ImageDescriptionHandle}
+    - {name: inData, type: Ptr}
+    - {name: inBufferSize, type: int32_t}
+    - {name: dataProc, type: ICMDataProcRecordPtr}
+    - {name: outData, type: Ptr}
+    - {name: outBufferSize, type: int32_t}
+    - {name: flushProc, type: ICMFlushProcRecordPtr}
+    - {name: trimRect, type: Rect*}
+    - {name: progressProc, type: ICMProgressProcRecordPtr}
+    m68k: none
+
+# ####
+
+- function:
+    name: ImageCodecValidateParameters
+    return: ComponentResult
+    args:
+    - {name: ci, type: ComponentInstance}
+    - {name: parameters, type: QTAtomContainer}
+    - {name: validationFlags, type: QTParameterValidationOptions}
+    - {name: errorString, type: StringPtr}
+    m68k: none
+
+# ####
+
+- function:
+    name: MCAddMovieSegment
+    return: ComponentResult
+    args:
+    - {name: mc, type: MovieController}
+    - {name: srcMovie, type: Movie}
+    - {name: scaled, type: Boolean}
+    m68k: none
+
+# ####
+
+- function:
+    name: MCSetActionFilter
+    return: ComponentResult
+    args:
+    - {name: mc, type: MovieController}
+    - {name: blob, type: MCActionFilterUPP}
+    m68k: none
+
+# ####
+
+- function:
+    name: MCTrimMovieSegment
+    return: ComponentResult
+    args:
+    - {name: mc, type: MovieController}
+    m68k: none
+
+# ####
+
+- function:
+    name: Media3DGetViewObject
+    return: ComponentResult
+    args:
+    - {name: mh, type: MediaHandler}
+    - {name: tq3viewObject, type: void*}
+    m68k: none
+
+# ####
+
+- function:
+    name: MediaEmptySampleCache
+    return: ComponentResult
+    args:
+    - {name: mh, type: MediaHandler}
+    - {name: sampleNum, type: int32_t}
+    - {name: sampleCount, type: int32_t}
+    m68k: none
+
+# ####
+
+- function:
+    name: MediaGetMediaLoadState
+    return: ComponentResult
+    args:
+    - {name: mh, type: MediaHandler}
+    - {name: mediaLoadState, type: int32_t*}
+    m68k: none
+
+# ####
+
+- function:
+    name: MediaGetPublicInfo
+    return: ComponentResult
+    args:
+    - {name: mh, type: MediaHandler}
+    - {name: infoSelector, type: OSType}
+    - {name: infoDataPtr, type: void*}
+    - {name: ioDataSize, type: Size*}
+    m68k: none
+
+# ####
+
+- function:
+    name: MediaGetURLLink
+    return: ComponentResult
+    args:
+    - {name: mh, type: MediaHandler}
+    - {name: displayWhere, type: Point}
+    - {name: urlLink, type: Handle*}
+    m68k: none
+
+# ####
+
+- function:
+    name: MediaGetUserPreferredCodecs
+    return: ComponentResult
+    args:
+    - {name: mh, type: MediaHandler}
+    - {name: userPreferredCodecs, type: CodecComponentHandle*}
+    m68k: none
+
+# ####
+
+- function:
+    name: MediaMCIsPlayerEvent
+    return: ComponentResult
+    args:
+    - {name: mh, type: MediaHandler}
+    - {name: e, type: const EventRecord*}
+    - {name: handledIt, type: Boolean*}
+    m68k: none
+
+# ####
+
+- function:
+    name: MediaSetPublicInfo
+    return: ComponentResult
+    args:
+    - {name: mh, type: MediaHandler}
+    - {name: infoSelector, type: OSType}
+    - {name: infoDataPtr, type: void*}
+    - {name: dataSize, type: Size}
+    m68k: none
+
+# ####
+
+- function:
+    name: MediaSetUserPreferredCodecs
+    return: ComponentResult
+    args:
+    - {name: mh, type: MediaHandler}
+    - {name: userPreferredCodecs, type: CodecComponentHandle}
+    m68k: none
+
+# ####
+
+- function:
+    name: MediaVideoOutputChanged
+    return: ComponentResult
+    args:
+    - {name: mh, type: MediaHandler}
+    - {name: vout, type: ComponentInstance}
+    m68k: none
+
+# ####
+
+- function:
+    name: MovieExportGetCreatorType
+    return: ComponentResult
+    args:
+    - {name: ci, type: MovieExportComponent}
+    - {name: creator, type: OSType*}
+    m68k: none
+
+# ####
+
+- function:
+    name: MovieExportGetFileNameExtension
+    return: ComponentResult
+    args:
+    - {name: ci, type: MovieExportComponent}
+    - {name: extension, type: OSType*}
+    m68k: none
+
+# ####
+
+- function:
+    name: MovieExportGetShortFileTypeString
+    return: ComponentResult
+    args:
+    - {name: ci, type: MovieExportComponent}
+    - {name: typeString, type: Byte*}
+    m68k: none
+
+# ####
+
+- function:
+    name: MovieImportDataRef
+    return: ComponentResult
+    args:
+    - {name: ci, type: MovieImportComponent}
+    - {name: dataRef, type: Handle}
+    - {name: dataRefType, type: OSType}
+    - {name: theMovie, type: Movie}
+    - {name: targetTrack, type: Track}
+    - {name: usedTrack, type: Track*}
+    - {name: atTime, type: TimeValue}
+    - {name: addedDuration, type: TimeValue*}
+    - {name: inFlags, type: int32_t}
+    - {name: outFlags, type: int32_t*}
+    m68k: none
+
+# ####
+
+- function:
+    name: MovieImportEstimateCompletionTime
+    return: ComponentResult
+    args:
+    - {name: ci, type: MovieImportComponent}
+    - {name: time, type: TimeRecord*}
+    m68k: none
+
+# ####
+
+- function:
+    name: MovieImportGetDontBlock
+    return: ComponentResult
+    args:
+    - {name: ci, type: MovieImportComponent}
+    - {name: willBlock, type: Boolean*}
+    m68k: none
+
+# ####
+
+- function:
+    name: MovieImportGetLoadState
+    return: ComponentResult
+    args:
+    - {name: ci, type: MovieImportComponent}
+    - {name: importerLoadState, type: int32_t*}
+    m68k: none
+
+# ####
+
+- function:
+    name: MovieImportGetMaxLoadedTime
+    return: ComponentResult
+    args:
+    - {name: ci, type: MovieImportComponent}
+    - {name: time, type: TimeValue*}
+    m68k: none
+
+# ####
+
+- function:
+    name: MovieImportSetDontBlock
+    return: ComponentResult
+    args:
+    - {name: ci, type: MovieImportComponent}
+    - {name: dontBlock, type: Boolean}
+    m68k: none
+
+# ####
+
+- function:
+    name: MovieImportSetOffsetAndLimit64
+    return: ComponentResult
+    args:
+    - {name: ci, type: MovieImportComponent}
+    - {name: offset, type: const wide*}
+    - {name: limit, type: const wide*}
+    m68k: none
+
+# ####
+
+- function:
+    name: MovieMediaGetChildDoMCActionCallback
+    return: ComponentResult
+    args:
+    - {name: mh, type: MediaHandler}
+    - {name: doMCActionCallbackProc, type: DoMCActionUPP*}
+    - {name: refcon, type: int32_t*}
+    m68k: none
+
+# ####
+
+- function:
+    name: MovieMediaGetChildMovieDataReference
+    return: ComponentResult
+    args:
+    - {name: mh, type: MediaHandler}
+    - {name: dataRefID, type: QTAtomID}
+    - {name: dataRefIndex, type: INTEGER}
+    - {name: dataRefType, type: OSType*}
+    - {name: dataRef, type: Handle*}
+    - {name: dataRefIDOut, type: QTAtomID*}
+    - {name: dataRefIndexOut, type: INTEGER*}
+    m68k: none
+
+# ####
+
+- function:
+    name: MovieMediaGetCurrentMovieProperty
+    return: ComponentResult
+    args:
+    - {name: mh, type: MediaHandler}
+    - {name: whichProperty, type: OSType}
+    - {name: value, type: void*}
+    m68k: none
+
+# ####
+
+- function:
+    name: MovieMediaGetCurrentTrackProperty
+    return: ComponentResult
+    args:
+    - {name: mh, type: MediaHandler}
+    - {name: trackID, type: int32_t}
+    - {name: whichProperty, type: OSType}
+    - {name: value, type: void*}
+    m68k: none
+
+# ####
+
+- function:
+    name: MovieMediaGetDoMCActionCallback
+    return: ComponentResult
+    args:
+    - {name: mh, type: MediaHandler}
+    - {name: doMCActionCallbackProc, type: DoMCActionUPP*}
+    - {name: refcon, type: int32_t*}
+    m68k: none
+
+# ####
+
+- function:
+    name: MovieMediaLoadChildMovieFromDataReference
+    return: ComponentResult
+    args:
+    - {name: mh, type: MediaHandler}
+    - {name: dataRefID, type: QTAtomID}
+    m68k: none
+
+# ####
+
+- function:
+    name: MovieMediaSetChildMovieDataReference
+    return: ComponentResult
+    args:
+    - {name: mh, type: MediaHandler}
+    - {name: dataRefID, type: QTAtomID}
+    - {name: dataRefType, type: OSType}
+    - {name: dataRef, type: Handle}
+    m68k: none
+
+# ####
+
+- function:
+    name: MusicGetDrumKnobDescriptionObsolete
+    return: ComponentResult
+    args:
+    - {name: mc, type: MusicComponent}
+    - {name: knobIndex, type: int32_t}
+    - {name: mkd, type: void*}
+    m68k: none
+
+# ####
+
+- function:
+    name: MusicGetInstrumentKnobDescriptionObsolete
+    return: ComponentResult
+    args:
+    - {name: mc, type: MusicComponent}
+    - {name: knobIndex, type: int32_t}
+    - {name: mkd, type: void*}
+    m68k: none
+
+# ####
+
+- function:
+    name: MusicGetKnobDescriptionObsolete
+    return: ComponentResult
+    args:
+    - {name: mc, type: MusicComponent}
+    - {name: knobIndex, type: int32_t}
+    - {name: mkd, type: void*}
+    m68k: none
+
+# ####
+
+- function:
+    name: NewMovieFromDataFork64
+    return: OSErr
+    args:
+    - {name: theMovie, type: Movie*}
+    - {name: fRefNum, type: int32_t}
+    - {name: fileOffset, type: const wide*}
+    - {name: newMovieFlags, type: INTEGER}
+    - {name: dataRefWasChanged, type: Boolean*}
+    m68k: none
+
+# ####
+
+- function:
+    name: OpenADataHandler
+    return: OSErr
+    args:
+    - {name: dataRef, type: Handle}
+    - {name: dataHandlerSubType, type: OSType}
+    - {name: anchorDataRef, type: Handle}
+    - {name: anchorDataRefType, type: OSType}
+    - {name: tb, type: TimeBase}
+    - {name: flags, type: int32_t}
+    - {name: dh, type: ComponentInstance*}
+    m68k: none
+
+# ####
+
+- function:
+    name: PutMovieIntoDataFork64
+    return: OSErr
+    args:
+    - {name: theMovie, type: Movie}
+    - {name: fRefNum, type: int32_t}
+    - {name: offset, type: const wide*}
+    - {name: maxSize, type: uint32_t}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTBandwidthRequestForTimeBase
+    return: OSErr
+    args:
+    - {name: tb, type: TimeBase}
+    - {name: priority, type: int32_t}
+    - {name: callback, type: QTBandwidthNotificationUPP}
+    - {name: refcon, type: const void*}
+    - {name: bwRef, type: QTBandwidthReference*}
+    - {name: flags, type: int32_t}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTDoTween
+    return: OSErr
+    args:
+    - {name: tween, type: QTTweener}
+    - {name: atTime, type: TimeValue}
+    - {name: result, type: Handle}
+    - {name: resultSize, type: int32_t*}
+    - {name: tweenDataProc, type: TweenerDataUPP}
+    - {name: tweenDataRefCon, type: void*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTGetDataRefMaxFileOffset
+    return: OSErr
+    args:
+    - {name: movieH, type: Movie}
+    - {name: dataRefType, type: OSType}
+    - {name: dataRef, type: Handle}
+    - {name: offset, type: int32_t*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTGetMIMETypeInfo
+    return: OSErr
+    args:
+    - {name: mimeStringStart, type: const char*}
+    - {name: mimeStringLength, type: INTEGER}
+    - {name: infoSelector, type: OSType}
+    - {name: infoDataPtr, type: void*}
+    - {name: infoDataSize, type: int32_t*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTGetPixMapHandleGammaLevel
+    return: Fixed
+    args:
+    - {name: pm, type: PixMapHandle}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTGetPixMapHandleRequestedGammaLevel
+    return: Fixed
+    args:
+    - {name: pm, type: PixMapHandle}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTGetPixMapPtrGammaLevel
+    return: Fixed
+    args:
+    - {name: pm, type: PixMapPtr}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTGetPixMapPtrRequestedGammaLevel
+    return: Fixed
+    args:
+    - {name: pm, type: PixMapPtr}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTParseTextHREF
+    return: OSErr
+    args:
+    - {name: href, type: char*}
+    - {name: hrefLen, type: SInt32}
+    - {name: inContainer, type: QTAtomContainer}
+    - {name: outContainer, type: QTAtomContainer*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTScheduledBandwidthRelease
+    return: OSErr
+    args:
+    - {name: sbwRef, type: QTScheduledBandwidthReference}
+    - {name: flags, type: int32_t}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTScheduledBandwidthRequest
+    return: OSErr
+    args:
+    - {name: scheduleRec, type: QTScheduledBandwidthPtr}
+    - {name: notificationCallback, type: QTBandwidthNotificationUPP}
+    - {name: refcon, type: void*}
+    - {name: sbwRef, type: QTScheduledBandwidthReference*}
+    - {name: flags, type: int32_t}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSetPixMapHandleGammaLevel
+    return: OSErr
+    args:
+    - {name: pm, type: PixMapHandle}
+    - {name: gammaLevel, type: Fixed}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSetPixMapHandleRequestedGammaLevel
+    return: OSErr
+    args:
+    - {name: pm, type: PixMapHandle}
+    - {name: requestedGammaLevel, type: Fixed}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSetPixMapPtrGammaLevel
+    return: OSErr
+    args:
+    - {name: pm, type: PixMapPtr}
+    - {name: gammaLevel, type: Fixed}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSetPixMapPtrRequestedGammaLevel
+    return: OSErr
+    args:
+    - {name: pm, type: PixMapPtr}
+    - {name: requestedGammaLevel, type: Fixed}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTVideoOutputGetIndImageDecompressor
+    return: ComponentResult
+    args:
+    - {name: vo, type: QTVideoOutputComponent}
+    - {name: index, type: int32_t}
+    - {name: codec, type: Component*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QuadToQuadMatrix
+    return: OSErr
+    args:
+    - {name: source, type: const Fixed*}
+    - {name: dest, type: const Fixed*}
+    - {name: map, type: MatrixRecord*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ReplaceDSequenceImageDescription
+    return: OSErr
+    args:
+    - {name: seqID, type: ImageSequence}
+    - {name: newDesc, type: ImageDescriptionHandle}
+    m68k: none
+
+# ####
+
+- function:
+    name: SCAsyncIdle
+    return: ComponentResult
+    args:
+    - {name: ci, type: ComponentInstance}
+    m68k: none
+
+# ####
+
+- function:
+    name: SGGetDataOutputStorageSpaceRemaining64
+    return: ComponentResult
+    args:
+    - {name: s, type: SeqGrabComponent}
+    - {name: sgOut, type: SGOutput}
+    - {name: space, type: wide*}
+    m68k: none
+
+# ####
+
+- function:
+    name: SGGetStorageSpaceRemaining64
+    return: ComponentResult
+    args:
+    - {name: s, type: SeqGrabComponent}
+    - {name: bytes, type: wide*}
+    m68k: none
+
+# ####
+
+- function:
+    name: SGPanelGetDitl
+    return: ComponentResult
+    args:
+    - {name: s, type: SeqGrabComponent}
+    - {name: ditl, type: Handle*}
+    m68k: none
+
+# ####
+
+- function:
+    name: SetDSequenceFlags
+    return: OSErr
+    args:
+    - {name: seqID, type: ImageSequence}
+    - {name: flags, type: int32_t}
+    - {name: flagsMask, type: int32_t}
+    m68k: none
+
+# ####
+
+- function:
+    name: SetMovieAnchorDataRef
+    return: OSErr
+    args:
+    - {name: theMovie, type: Movie}
+    - {name: dataRef, type: Handle}
+    - {name: dataRefType, type: OSType}
+    m68k: none
+
+# ####
+
+- function:
+    name: SetMoviePropertyAtom
+    return: OSErr
+    args:
+    - {name: theMovie, type: Movie}
+    - {name: propertyAtom, type: QTAtomContainer}
+    m68k: none
+
+# ####
+
+- function:
+    name: SetMovieVideoOutput
+    return: void
+    args:
+    - {name: theMovie, type: Movie}
+    - {name: vout, type: ComponentInstance}
+    m68k: none
+
+# ####
+
+- function:
+    name: SetQuickTimePreference
+    return: OSErr
+    args:
+    - {name: preferenceType, type: OSType}
+    - {name: preferenceAtom, type: QTAtomContainer}
+    m68k: none
+
+# ####
+
+- function:
+    name: SpriteMediaGetProperty
+    return: ComponentResult
+    args:
+    - {name: mh, type: MediaHandler}
+    - {name: spriteIndex, type: INTEGER}
+    - {name: propertyType, type: int32_t}
+    - {name: propertyValue, type: void*}
+    m68k: none
+
+# ####
+
+- function:
+    name: SpriteMediaHitTestSprites
+    return: ComponentResult
+    args:
+    - {name: mh, type: MediaHandler}
+    - {name: flags, type: int32_t}
+    - {name: loc, type: Point}
+    - {name: spriteHitIndex, type: INTEGER*}
+    m68k: none
+
+# ####
+
+- function:
+    name: SpriteMediaSetProperty
+    return: ComponentResult
+    args:
+    - {name: mh, type: MediaHandler}
+    - {name: spriteIndex, type: INTEGER}
+    - {name: propertyType, type: int32_t}
+    - {name: propertyValue, type: void*}
+    m68k: none
+
+# ####
+
+- function:
+    name: TextMediaGetTextProperty
+    return: ComponentResult
+    args:
+    - {name: mh, type: MediaHandler}
+    - {name: atMediaTime, type: TimeValue}
+    - {name: propertyType, type: int32_t}
+    - {name: data, type: void*}
+    - {name: dataSize, type: int32_t}
+    m68k: none
+
+# ####
+
+- function:
+    name: UnsignedFixMulDiv
+    return: Fixed
+    args:
+    - {name: src, type: Fixed}
+    - {name: mul, type: Fixed}
+    - {name: divisor, type: Fixed}
+    m68k: none
+
+# ####
+
+- function:
+    name: VideoMediaGetCodecParameter
+    return: ComponentResult
+    args:
+    - {name: mh, type: MediaHandler}
+    - {name: cType, type: CodecType}
+    - {name: parameterID, type: OSType}
+    - {name: outParameterData, type: Handle}
+    m68k: none
+
+# ####
+
+- function:
+    name: VideoMediaSetCodecParameter
+    return: ComponentResult
+    args:
+    - {name: mh, type: MediaHandler}
+    - {name: cType, type: CodecType}
+    - {name: parameterID, type: OSType}
+    - {name: parameterChangeSeed, type: int32_t}
+    - {name: dataPtr, type: void*}
+    - {name: dataSize, type: int32_t}
+    m68k: none
+
+# ####
+
+- function:
+    name: XMLParseAddAttribute
+    return: ComponentResult
+    args:
+    - {name: aParser, type: ComponentInstance}
+    - {name: elementID, type: UInt32}
+    - {name: nameSpaceID, type: UInt32}
+    - {name: attributeName, type: char*}
+    - {name: attributeID, type: UInt32*}
+    m68k: none
+
+# ####
+
+- function:
+    name: XMLParseAddAttributeAndValue
+    return: ComponentResult
+    args:
+    - {name: aParser, type: ComponentInstance}
+    - {name: elementID, type: UInt32}
+    - {name: nameSpaceID, type: UInt32}
+    - {name: attributeName, type: char*}
+    - {name: attributeID, type: UInt32*}
+    - {name: attributeValueKind, type: UInt32}
+    - {name: attributeValueKindInfo, type: void*}
+    m68k: none
+
+# ####
+
+- function:
+    name: XMLParseAddAttributeValueKind
+    return: ComponentResult
+    args:
+    - {name: aParser, type: ComponentInstance}
+    - {name: elementID, type: UInt32}
+    - {name: attributeID, type: UInt32}
+    - {name: attributeValueKind, type: UInt32}
+    - {name: attributeValueKindInfo, type: void*}
+    m68k: none
+
+# ####
+
+- function:
+    name: XMLParseAddElement
+    return: ComponentResult
+    args:
+    - {name: aParser, type: ComponentInstance}
+    - {name: elementName, type: char*}
+    - {name: nameSpaceID, type: UInt32}
+    - {name: elementID, type: UInt32*}
+    - {name: elementFlags, type: int32_t}
+    m68k: none
+
+# ####
+
+- function:
+    name: XMLParseAddMultipleAttributes
+    return: ComponentResult
+    args:
+    - {name: aParser, type: ComponentInstance}
+    - {name: elementID, type: UInt32}
+    - {name: nameSpaceIDs, type: UInt32*}
+    - {name: attributeNames, type: char*}
+    - {name: attributeIDs, type: UInt32*}
+    m68k: none
+
+# ####
+
+- function:
+    name: XMLParseAddMultipleAttributesAndValues
+    return: ComponentResult
+    args:
+    - {name: aParser, type: ComponentInstance}
+    - {name: elementID, type: UInt32}
+    - {name: nameSpaceIDs, type: UInt32*}
+    - {name: attributeNames, type: char*}
+    - {name: attributeIDs, type: UInt32*}
+    - {name: attributeValueKinds, type: UInt32*}
+    - {name: attributeValueKindInfos, type: void**}
+    m68k: none
+
+# ####
+
+- function:
+    name: XMLParseAddNameSpace
+    return: ComponentResult
+    args:
+    - {name: aParser, type: ComponentInstance}
+    - {name: nameSpaceURL, type: char*}
+    - {name: nameSpaceID, type: UInt32*}
+    m68k: none
+
+# ####
+
+- function:
+    name: XMLParseDataRef
+    return: ComponentResult
+    args:
+    - {name: aParser, type: ComponentInstance}
+    - {name: dataRef, type: Handle}
+    - {name: dataRefType, type: OSType}
+    - {name: parseFlags, type: int32_t}
+    - {name: document, type: XMLDoc*}
+    m68k: none
+
+# ####
+
+- function:
+    name: XMLParseDisposeXMLDoc
+    return: ComponentResult
+    args:
+    - {name: aParser, type: ComponentInstance}
+    - {name: document, type: XMLDoc}
+    m68k: none
+
+# ####
+
+- function:
+    name: XMLParseFile
+    return: ComponentResult
+    args:
+    - {name: aParser, type: ComponentInstance}
+    - {name: fileSpec, type: ConstFSSpecPtr}
+    - {name: parseFlags, type: int32_t}
+    - {name: document, type: XMLDoc*}
+    m68k: none
+
+# ####
+
+- function:
+    name: XMLParseGetDetailedParseError
+    return: ComponentResult
+    args:
+    - {name: aParser, type: ComponentInstance}
+    - {name: errorLine, type: int32_t*}
+    - {name: errDesc, type: StringPtr}
+    m68k: none
+
+# ####
+
+- function:
+    name: XMLParseSetCharDataHandler
+    return: ComponentResult
+    args:
+    - {name: aParser, type: ComponentInstance}
+    - {name: charData, type: CharDataHandlerUPP}
+    m68k: none
+
+# ####
+
+- function:
+    name: XMLParseSetCommentHandler
+    return: ComponentResult
+    args:
+    - {name: aParser, type: ComponentInstance}
+    - {name: comment, type: CommentHandlerUPP}
+    m68k: none
+
+# ####
+
+- function:
+    name: XMLParseSetEndDocumentHandler
+    return: ComponentResult
+    args:
+    - {name: aParser, type: ComponentInstance}
+    - {name: endDocument, type: EndDocumentHandlerUPP}
+    m68k: none
+
+# ####
+
+- function:
+    name: XMLParseSetEndElementHandler
+    return: ComponentResult
+    args:
+    - {name: aParser, type: ComponentInstance}
+    - {name: endElement, type: EndElementHandlerUPP}
+    m68k: none
+
+# ####
+
+- function:
+    name: XMLParseSetEventParseRefCon
+    return: ComponentResult
+    args:
+    - {name: aParser, type: ComponentInstance}
+    - {name: refcon, type: int32_t}
+    m68k: none
+
+# ####
+
+- function:
+    name: XMLParseSetOffsetAndLimit
+    return: ComponentResult
+    args:
+    - {name: aParser, type: ComponentInstance}
+    - {name: offset, type: UInt32}
+    - {name: limit, type: UInt32}
+    m68k: none
+
+# ####
+
+- function:
+    name: XMLParseSetPreprocessInstructionHandler
+    return: ComponentResult
+    args:
+    - {name: aParser, type: ComponentInstance}
+    - {name: preprocessInstruction, type: PreprocessInstructionHandlerUPP}
+    m68k: none
+
+# ####
+
+- function:
+    name: XMLParseSetStartDocumentHandler
+    return: ComponentResult
+    args:
+    - {name: aParser, type: ComponentInstance}
+    - {name: startDocument, type: StartDocumentHandlerUPP}
+    m68k: none
+
+# ####
+
+- function:
+    name: XMLParseSetStartElementHandler
+    return: ComponentResult
+    args:
+    - {name: aParser, type: ComponentInstance}
+    - {name: startElement, type: StartElementHandlerUPP}
+    m68k: none
+
+# ####
+
+- function: {name: InitializeQTS, return: OSErr, m68k: none}
+
+# ####
+
+- function:
+    name: QTSAllocBuffer
+    return: QTSStreamBuffer*
+    args:
+    - {name: size, type: SInt32}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSAllocMemPtr
+    return: QTSMemPtr
+    args:
+    - {name: inByteCount, type: UInt32}
+    - {name: inFlags, type: SInt32}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSCopyMessage
+    return: QTSStreamBuffer*
+    args:
+    - {name: inStreamBuffer, type: QTSStreamBuffer*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSDisposePresentation
+    return: OSErr
+    args:
+    - {name: inPresentation, type: QTSPresentation}
+    - {name: inFlags, type: SInt32}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSDisposeStatHelper
+    return: OSErr
+    args:
+    - {name: inStatHelper, type: QTSStatHelper}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSDisposeStream
+    return: OSErr
+    args:
+    - {name: inStream, type: QTSStream}
+    - {name: inFlags, type: SInt32}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSDupMessage
+    return: QTSStreamBuffer*
+    args:
+    - {name: inStreamBuffer, type: QTSStreamBuffer*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSDuplicateMessage
+    return: OSErr
+    args:
+    - {name: inMessage, type: QTSStreamBuffer*}
+    - {name: inFlags, type: SInt32}
+    - {name: outDuplicatedMessage, type: QTSStreamBuffer**}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSFindMediaPacketizer
+    return: OSErr
+    args:
+    - {name: inPacketizerinfo, type: MediaPacketizerRequirementsPtr}
+    - {name: inSampleDescription, type: SampleDescriptionHandle}
+    - {name: inSortInfo, type: RTPPayloadSortRequestPtr}
+    - {name: outPacketizerList, type: QTAtomContainer*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSFindMediaPacketizerForPayloadID
+    return: OSErr
+    args:
+    - {name: payloadID, type: int32_t}
+    - {name: inSortInfo, type: RTPPayloadSortRequestPtr}
+    - {name: outPacketizerList, type: QTAtomContainer*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSFindMediaPacketizerForPayloadName
+    return: OSErr
+    args:
+    - {name: payloadName, type: const char*}
+    - {name: inSortInfo, type: RTPPayloadSortRequestPtr}
+    - {name: outPacketizerList, type: QTAtomContainer*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSFindMediaPacketizerForTrack
+    return: OSErr
+    args:
+    - {name: inTrack, type: Track}
+    - {name: inSampleDescriptionIndex, type: int32_t}
+    - {name: inSortInfo, type: RTPPayloadSortRequestPtr}
+    - {name: outPacketizerList, type: QTAtomContainer*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSFindReassemblerForPayloadID
+    return: OSErr
+    args:
+    - {name: inPayloadID, type: UInt8}
+    - {name: inSortInfo, type: RTPPayloadSortRequest*}
+    - {name: outReassemblerList, type: QTAtomContainer*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSFindReassemblerForPayloadName
+    return: OSErr
+    args:
+    - {name: inPayloadName, type: const char*}
+    - {name: inSortInfo, type: RTPPayloadSortRequest*}
+    - {name: outReassemblerList, type: QTAtomContainer*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSFlattenMessage
+    return: QTSStreamBuffer*
+    args:
+    - {name: inStreamBuffer, type: QTSStreamBuffer*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSFreeMessage
+    return: void
+    args:
+    - {name: inStreamBuffer, type: QTSStreamBuffer*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSGetErrorString
+    return: Boolean
+    args:
+    - {name: inErrorCode, type: SInt32}
+    - {name: inMaxErrorStringLength, type: UInt32}
+    - {name: outErrorString, type: char*}
+    - {name: inFlags, type: SInt32}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSGetNetworkAppName
+    return: OSErr
+    args:
+    - {name: inFlags, type: SInt32}
+    - {name: outCStringPtr, type: char**}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSGetOrMakeStatAtomForStream
+    return: OSErr
+    args:
+    - {name: inContainer, type: QTAtomContainer}
+    - {name: inStream, type: QTSStream}
+    - {name: outParentAtom, type: QTAtom*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSGetStreamPresentation
+    return: QTSPresentation
+    args:
+    - {name: inStream, type: QTSStream}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSInitializeMediaParams
+    return: OSErr
+    args:
+    - {name: inMediaParams, type: QTSMediaParams*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSInsertStatistic
+    return: OSErr
+    args:
+    - {name: inContainer, type: QTAtomContainer}
+    - {name: inParentAtom, type: QTAtom}
+    - {name: inStatType, type: OSType}
+    - {name: inStatData, type: void*}
+    - {name: inStatDataLength, type: UInt32}
+    - {name: inStatDataFormat, type: OSType}
+    - {name: inFlags, type: SInt32}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSInsertStatisticName
+    return: OSErr
+    args:
+    - {name: inContainer, type: QTAtomContainer}
+    - {name: inParentAtom, type: QTAtom}
+    - {name: inStatType, type: OSType}
+    - {name: inStatName, type: const char*}
+    - {name: inStatNameLength, type: UInt32}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSInsertStatisticUnits
+    return: OSErr
+    args:
+    - {name: inContainer, type: QTAtomContainer}
+    - {name: inParentAtom, type: QTAtom}
+    - {name: inStatType, type: OSType}
+    - {name: inUnitsType, type: OSType}
+    - {name: inUnitsName, type: const char*}
+    - {name: inUnitsNameLength, type: UInt32}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSMediaGetIndStreamInfo
+    return: ComponentResult
+    args:
+    - {name: mh, type: MediaHandler}
+    - {name: inIndex, type: SInt32}
+    - {name: inSelector, type: OSType}
+    - {name: ioParams, type: void*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSMediaGetInfo
+    return: ComponentResult
+    args:
+    - {name: mh, type: MediaHandler}
+    - {name: inSelector, type: OSType}
+    - {name: ioParams, type: void*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSMediaSetIndStreamInfo
+    return: ComponentResult
+    args:
+    - {name: mh, type: MediaHandler}
+    - {name: inIndex, type: SInt32}
+    - {name: inSelector, type: OSType}
+    - {name: ioParams, type: void*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSMediaSetInfo
+    return: ComponentResult
+    args:
+    - {name: mh, type: MediaHandler}
+    - {name: inSelector, type: OSType}
+    - {name: ioParams, type: void*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSMessageLength
+    return: SInt32
+    args:
+    - {name: inStreamBuffer, type: QTSStreamBuffer*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSNewHandle
+    return: Handle
+    args:
+    - {name: inByteCount, type: UInt32}
+    - {name: inFlags, type: SInt32}
+    - {name: outFlags, type: SInt32*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSNewPresentation
+    return: OSErr
+    args:
+    - {name: inParams, type: const QTSNewPresentationParams*}
+    - {name: outPresentation, type: QTSPresentation*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSNewPresentationFromData
+    return: OSErr
+    args:
+    - {name: inDataType, type: OSType}
+    - {name: inData, type: const void*}
+    - {name: inDataLength, type: const SInt64*}
+    - {name: inPresParams, type: const QTSPresParams*}
+    - {name: outPresentation, type: QTSPresentation*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSNewPresentationFromDataRef
+    return: OSErr
+    args:
+    - {name: inDataRef, type: Handle}
+    - {name: inDataRefType, type: OSType}
+    - {name: inPresParams, type: const QTSPresParams*}
+    - {name: outPresentation, type: QTSPresentation*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSNewPresentationFromFile
+    return: OSErr
+    args:
+    - {name: inFileSpec, type: const FSSpec*}
+    - {name: inPresParams, type: const QTSPresParams*}
+    - {name: outPresentation, type: QTSPresentation*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSNewPtr
+    return: Ptr
+    args:
+    - {name: inByteCount, type: UInt32}
+    - {name: inFlags, type: SInt32}
+    - {name: outFlags, type: SInt32*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSNewSourcer
+    return: OSErr
+    args:
+    - {name: params, type: void*}
+    - {name: inInitParams, type: const QTSSourcerInitParams*}
+    - {name: inFlags, type: SInt32}
+    - {name: outSourcer, type: ComponentInstance*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSNewStatHelper
+    return: OSErr
+    args:
+    - {name: inPresentation, type: QTSPresentation}
+    - {name: inStream, type: QTSStream}
+    - {name: inStatType, type: OSType}
+    - {name: inFlags, type: SInt32}
+    - {name: outStatHelper, type: QTSStatHelper*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSNewStreamBuffer
+    return: OSErr
+    args:
+    - {name: inDataSize, type: UInt32}
+    - {name: inFlags, type: SInt32}
+    - {name: outStreamBuffer, type: QTSStreamBuffer**}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPrefsAddConnectionSetting
+    return: OSErr
+    args:
+    - {name: protocol, type: OSType}
+    - {name: portID, type: SInt32}
+    - {name: flags, type: UInt32}
+    - {name: seed, type: UInt32}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPrefsAddProxySetting
+    return: OSErr
+    args:
+    - {name: proxyType, type: OSType}
+    - {name: portID, type: SInt32}
+    - {name: flags, type: UInt32}
+    - {name: seed, type: UInt32}
+    - {name: srvrURL, type: Byte*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPrefsAddProxyUserInfo
+    return: OSErr
+    args:
+    - {name: proxyType, type: OSType}
+    - {name: flags, type: SInt32}
+    - {name: flagsMask, type: SInt32}
+    - {name: username, type: StringPtr}
+    - {name: password, type: StringPtr}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPrefsFindConnectionByType
+    return: OSErr
+    args:
+    - {name: protocol, type: OSType}
+    - {name: flags, type: UInt32}
+    - {name: flagsMask, type: UInt32}
+    - {name: connectionHndl, type: QTSTransportPref**}
+    - {name: count, type: SInt16*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPrefsFindProxyByType
+    return: OSErr
+    args:
+    - {name: proxyType, type: OSType}
+    - {name: flags, type: UInt32}
+    - {name: flagsMask, type: UInt32}
+    - {name: proxyHndl, type: QTSProxyPref**}
+    - {name: count, type: SInt16*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPrefsFindProxyUserInfoByType
+    return: OSErr
+    args:
+    - {name: proxyType, type: OSType}
+    - {name: flags, type: SInt32}
+    - {name: flagsMask, type: SInt32}
+    - {name: username, type: StringPtr}
+    - {name: password, type: StringPtr}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPrefsGetActiveConnection
+    return: OSErr
+    args:
+    - {name: protocol, type: OSType}
+    - {name: connectInfo, type: QTSTransportPref*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPrefsGetNoProxyURLs
+    return: OSErr
+    args:
+    - {name: noProxyHndl, type: QTSNoProxyPref**}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPrefsSetNoProxyURLs
+    return: OSErr
+    args:
+    - {name: urls, type: char*}
+    - {name: flags, type: UInt32}
+    - {name: seed, type: UInt32}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPresAddSourcer
+    return: OSErr
+    args:
+    - {name: inPresentation, type: QTSPresentation}
+    - {name: inStream, type: QTSStream}
+    - {name: inSourcer, type: ComponentInstance}
+    - {name: inFlags, type: SInt32}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPresExport
+    return: OSErr
+    args:
+    - {name: inPresentation, type: QTSPresentation}
+    - {name: inStream, type: QTSStream}
+    - {name: inExportParams, type: QTSExportParams*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPresGetActiveSegment
+    return: OSErr
+    args:
+    - {name: inPresentation, type: QTSPresentation}
+    - {name: inStream, type: QTSStream}
+    - {name: outStartTime, type: TimeValue64*}
+    - {name: outDuration, type: TimeValue64*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPresGetClip
+    return: OSErr
+    args:
+    - {name: inPresentation, type: QTSPresentation}
+    - {name: inStream, type: QTSStream}
+    - {name: outClip, type: RgnHandle*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPresGetDimensions
+    return: OSErr
+    args:
+    - {name: inPresentation, type: QTSPresentation}
+    - {name: inStream, type: QTSStream}
+    - {name: outWidth, type: Fixed*}
+    - {name: outHeight, type: Fixed*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPresGetEnable
+    return: OSErr
+    args:
+    - {name: inPresentation, type: QTSPresentation}
+    - {name: inStream, type: QTSStream}
+    - {name: outEnableMode, type: Boolean*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPresGetFlags
+    return: OSErr
+    args:
+    - {name: inPresentation, type: QTSPresentation}
+    - {name: outFlags, type: SInt32*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPresGetGWorld
+    return: OSErr
+    args:
+    - {name: inPresentation, type: QTSPresentation}
+    - {name: inStream, type: QTSStream}
+    - {name: outGWorld, type: CGrafPtr*}
+    - {name: outGDHandle, type: GDHandle*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPresGetGraphicsMode
+    return: OSErr
+    args:
+    - {name: inPresentation, type: QTSPresentation}
+    - {name: inStream, type: QTSStream}
+    - {name: outMode, type: INTEGER*}
+    - {name: outOpColor, type: RGBColor*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPresGetIndSourcer
+    return: OSErr
+    args:
+    - {name: inPresentation, type: QTSPresentation}
+    - {name: inStream, type: QTSStream}
+    - {name: inIndex, type: UInt32}
+    - {name: outSourcer, type: ComponentInstance*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPresGetIndStream
+    return: QTSStream
+    args:
+    - {name: inPresentation, type: QTSPresentation}
+    - {name: inIndex, type: UInt32}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPresGetInfo
+    return: OSErr
+    args:
+    - {name: inPresentation, type: QTSPresentation}
+    - {name: inStream, type: QTSStream}
+    - {name: inSelector, type: OSType}
+    - {name: ioParam, type: void*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPresGetMatrix
+    return: OSErr
+    args:
+    - {name: inPresentation, type: QTSPresentation}
+    - {name: inStream, type: QTSStream}
+    - {name: outMatrix, type: MatrixRecord*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPresGetNotificationProc
+    return: OSErr
+    args:
+    - {name: inPresentation, type: QTSPresentation}
+    - {name: outNotificationProc, type: QTSNotificationUPP*}
+    - {name: outRefCon, type: void**}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPresGetNumSourcers
+    return: UInt32
+    args:
+    - {name: inPresentation, type: QTSPresentation}
+    - {name: inStream, type: QTSStream}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPresGetNumStreams
+    return: UInt32
+    args:
+    - {name: inPresentation, type: QTSPresentation}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPresGetPicture
+    return: OSErr
+    args:
+    - {name: inPresentation, type: QTSPresentation}
+    - {name: inStream, type: QTSStream}
+    - {name: outPicture, type: PicHandle*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPresGetPlayHints
+    return: OSErr
+    args:
+    - {name: inPresentation, type: QTSPresentation}
+    - {name: inStream, type: QTSStream}
+    - {name: outFlags, type: SInt32*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPresGetPreferredRate
+    return: OSErr
+    args:
+    - {name: inPresentation, type: QTSPresentation}
+    - {name: outRate, type: Fixed*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPresGetPresenting
+    return: OSErr
+    args:
+    - {name: inPresentation, type: QTSPresentation}
+    - {name: inStream, type: QTSStream}
+    - {name: outPresentingMode, type: Boolean*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPresGetSettings
+    return: OSErr
+    args:
+    - {name: inPresentation, type: QTSPresentation}
+    - {name: inStream, type: QTSStream}
+    - {name: outSettings, type: QTAtomContainer*}
+    - {name: inFlags, type: SInt32}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPresGetSettingsAsText
+    return: OSErr
+    args:
+    - {name: inPresentation, type: QTSPresentation}
+    - {name: inStream, type: QTSStream}
+    - {name: inFlags, type: SInt32}
+    - {name: inSettingsType, type: OSType}
+    - {name: outText, type: Handle*}
+    - {name: inPanelFilterProc, type: QTSPanelFilterUPP}
+    - {name: inPanelFilterProcRefCon, type: void*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPresGetTimeBase
+    return: OSErr
+    args:
+    - {name: inPresentation, type: QTSPresentation}
+    - {name: outTimeBase, type: TimeBase*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPresGetTimeScale
+    return: OSErr
+    args:
+    - {name: inPresentation, type: QTSPresentation}
+    - {name: outTimeScale, type: TimeScale*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPresGetVolumes
+    return: OSErr
+    args:
+    - {name: inPresentation, type: QTSPresentation}
+    - {name: inStream, type: QTSStream}
+    - {name: outLeftVolume, type: INTEGER*}
+    - {name: outRightVolume, type: INTEGER*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPresHasCharacteristic
+    return: OSErr
+    args:
+    - {name: inPresentation, type: QTSPresentation}
+    - {name: inStream, type: QTSStream}
+    - {name: inCharacteristic, type: OSType}
+    - {name: outHasIt, type: Boolean*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPresIdle
+    return: void
+    args:
+    - {name: inPresentation, type: QTSPresentation}
+    - {name: ioParams, type: QTSPresIdleParams*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPresInvalidateRegion
+    return: OSErr
+    args:
+    - {name: inPresentation, type: QTSPresentation}
+    - {name: inRegion, type: RgnHandle}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPresNewStream
+    return: OSErr
+    args:
+    - {name: inPresentation, type: QTSPresentation}
+    - {name: inDataType, type: OSType}
+    - {name: inData, type: const void*}
+    - {name: inDataLength, type: UInt32}
+    - {name: inFlags, type: SInt32}
+    - {name: outStream, type: QTSStream*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPresPreroll
+    return: OSErr
+    args:
+    - {name: inPresentation, type: QTSPresentation}
+    - {name: inStream, type: QTSStream}
+    - {name: inTimeValue, type: UInt32}
+    - {name: inRate, type: Fixed}
+    - {name: inFlags, type: SInt32}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPresPreroll64
+    return: OSErr
+    args:
+    - {name: inPresentation, type: QTSPresentation}
+    - {name: inStream, type: QTSStream}
+    - {name: inPrerollTime, type: const TimeValue64*}
+    - {name: inRate, type: Fixed}
+    - {name: inFlags, type: SInt32}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPresPreview
+    return: OSErr
+    args:
+    - {name: inPresentation, type: QTSPresentation}
+    - {name: inStream, type: QTSStream}
+    - {name: inTimeValue, type: const TimeValue64*}
+    - {name: inRate, type: Fixed}
+    - {name: inFlags, type: SInt32}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPresRemoveSourcer
+    return: OSErr
+    args:
+    - {name: inPresentation, type: QTSPresentation}
+    - {name: inStream, type: QTSStream}
+    - {name: inSourcer, type: ComponentInstance}
+    - {name: inFlags, type: SInt32}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPresSetActiveSegment
+    return: OSErr
+    args:
+    - {name: inPresentation, type: QTSPresentation}
+    - {name: inStream, type: QTSStream}
+    - {name: inStartTime, type: const TimeValue64*}
+    - {name: inDuration, type: const TimeValue64*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPresSetClip
+    return: OSErr
+    args:
+    - {name: inPresentation, type: QTSPresentation}
+    - {name: inStream, type: QTSStream}
+    - {name: inClip, type: RgnHandle}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPresSetDimensions
+    return: OSErr
+    args:
+    - {name: inPresentation, type: QTSPresentation}
+    - {name: inStream, type: QTSStream}
+    - {name: inWidth, type: Fixed}
+    - {name: inHeight, type: Fixed}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPresSetEnable
+    return: OSErr
+    args:
+    - {name: inPresentation, type: QTSPresentation}
+    - {name: inStream, type: QTSStream}
+    - {name: inEnableMode, type: Boolean}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPresSetFlags
+    return: OSErr
+    args:
+    - {name: inPresentation, type: QTSPresentation}
+    - {name: inFlags, type: SInt32}
+    - {name: inFlagsMask, type: SInt32}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPresSetGWorld
+    return: OSErr
+    args:
+    - {name: inPresentation, type: QTSPresentation}
+    - {name: inStream, type: QTSStream}
+    - {name: inGWorld, type: CGrafPtr}
+    - {name: inGDHandle, type: GDHandle}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPresSetGraphicsMode
+    return: OSErr
+    args:
+    - {name: inPresentation, type: QTSPresentation}
+    - {name: inStream, type: QTSStream}
+    - {name: inMode, type: INTEGER}
+    - {name: inOpColor, type: const RGBColor*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPresSetInfo
+    return: OSErr
+    args:
+    - {name: inPresentation, type: QTSPresentation}
+    - {name: inStream, type: QTSStream}
+    - {name: inSelector, type: OSType}
+    - {name: ioParam, type: void*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPresSetMatrix
+    return: OSErr
+    args:
+    - {name: inPresentation, type: QTSPresentation}
+    - {name: inStream, type: QTSStream}
+    - {name: inMatrix, type: const MatrixRecord*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPresSetNotificationProc
+    return: OSErr
+    args:
+    - {name: inPresentation, type: QTSPresentation}
+    - {name: inNotificationProc, type: QTSNotificationUPP}
+    - {name: inRefCon, type: void*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPresSetPlayHints
+    return: OSErr
+    args:
+    - {name: inPresentation, type: QTSPresentation}
+    - {name: inStream, type: QTSStream}
+    - {name: inFlags, type: SInt32}
+    - {name: inFlagsMask, type: SInt32}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPresSetPreferredRate
+    return: OSErr
+    args:
+    - {name: inPresentation, type: QTSPresentation}
+    - {name: inRate, type: Fixed}
+    - {name: inFlags, type: SInt32}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPresSetPresenting
+    return: OSErr
+    args:
+    - {name: inPresentation, type: QTSPresentation}
+    - {name: inStream, type: QTSStream}
+    - {name: inPresentingMode, type: Boolean}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPresSetSettings
+    return: OSErr
+    args:
+    - {name: inPresentation, type: QTSPresentation}
+    - {name: inStream, type: QTSStream}
+    - {name: inSettings, type: QTAtomSpecPtr}
+    - {name: inFlags, type: SInt32}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPresSetVolumes
+    return: OSErr
+    args:
+    - {name: inPresentation, type: QTSPresentation}
+    - {name: inStream, type: QTSStream}
+    - {name: inLeftVolume, type: INTEGER}
+    - {name: inRightVolume, type: INTEGER}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPresSettingsDialog
+    return: OSErr
+    args:
+    - {name: inPresentation, type: QTSPresentation}
+    - {name: inStream, type: QTSStream}
+    - {name: inFlags, type: SInt32}
+    - {name: inFilterProc, type: QTSModalFilterUPP}
+    - {name: inFilterProcRefCon, type: void*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPresSettingsDialogWithFilters
+    return: OSErr
+    args:
+    - {name: inPresentation, type: QTSPresentation}
+    - {name: inStream, type: QTSStream}
+    - {name: inFlags, type: SInt32}
+    - {name: inFilterProc, type: QTSModalFilterUPP}
+    - {name: inFilterProcRefCon, type: void*}
+    - {name: inPanelFilterProc, type: QTSPanelFilterUPP}
+    - {name: inPanelFilterProcRefCon, type: void*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPresSkipTo
+    return: OSErr
+    args:
+    - {name: inPresentation, type: QTSPresentation}
+    - {name: inTimeValue, type: UInt32}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPresSkipTo64
+    return: OSErr
+    args:
+    - {name: inPresentation, type: QTSPresentation}
+    - {name: inTimeValue, type: const TimeValue64*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPresStart
+    return: OSErr
+    args:
+    - {name: inPresentation, type: QTSPresentation}
+    - {name: inStream, type: QTSStream}
+    - {name: inFlags, type: SInt32}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSPresStop
+    return: OSErr
+    args:
+    - {name: inPresentation, type: QTSPresentation}
+    - {name: inStream, type: QTSStream}
+    - {name: inFlags, type: SInt32}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSReleaseMemPtr
+    return: void
+    args:
+    - {name: inMemPtr, type: QTSMemPtr}
+    - {name: inFlags, type: SInt32}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSSetNetworkAppName
+    return: OSErr
+    args:
+    - {name: inAppName, type: const char*}
+    - {name: inFlags, type: SInt32}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSSourcerGetEnable
+    return: ComponentResult
+    args:
+    - {name: inSourcer, type: QTSSourcer}
+    - {name: outEnableMode, type: Boolean*}
+    - {name: inFlags, type: SInt32}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSSourcerGetInfo
+    return: ComponentResult
+    args:
+    - {name: inSourcer, type: QTSSourcer}
+    - {name: inSelector, type: OSType}
+    - {name: ioParams, type: void*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSSourcerGetTimeScale
+    return: ComponentResult
+    args:
+    - {name: inSourcer, type: QTSSourcer}
+    - {name: outTimeScale, type: TimeScale*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSSourcerIdle
+    return: ComponentResult
+    args:
+    - {name: inSourcer, type: QTSSourcer}
+    - {name: inTime, type: const TimeValue64*}
+    - {name: inFlags, type: SInt32}
+    - {name: outFlags, type: SInt32*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSSourcerInitialize
+    return: ComponentResult
+    args:
+    - {name: inSourcer, type: QTSSourcer}
+    - {name: inInitParams, type: const QTSSourcerInitParams*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSSourcerSetEnable
+    return: ComponentResult
+    args:
+    - {name: inSourcer, type: QTSSourcer}
+    - {name: inEnableMode, type: Boolean}
+    - {name: inFlags, type: SInt32}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSSourcerSetInfo
+    return: ComponentResult
+    args:
+    - {name: inSourcer, type: QTSSourcer}
+    - {name: inSelector, type: OSType}
+    - {name: ioParams, type: void*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSSourcerSetTimeScale
+    return: ComponentResult
+    args:
+    - {name: inSourcer, type: QTSSourcer}
+    - {name: inTimeScale, type: TimeScale}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSStatHelperGetNumStats
+    return: UInt32
+    args:
+    - {name: inStatHelper, type: QTSStatHelper}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSStatHelperGetStats
+    return: OSErr
+    args:
+    - {name: inStatHelper, type: QTSStatHelper}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSStreamBufferDataInfo
+    return: void
+    args:
+    - {name: inStreamBuffer, type: QTSStreamBuffer*}
+    - {name: outDataStart, type: uint8_t**}
+    - {name: outDataMaxLength, type: UInt32*}
+    m68k: none
+
+# ####
+
+- function:
+    name: RTPPBAddPacketSampleData64
+    return: ComponentResult
+    args:
+    - {name: rtpb, type: RTPPacketBuilder}
+    - {name: inFlags, type: SInt32}
+    - {name: inPacketGroup, type: RTPPacketGroupRef}
+    - {name: inPacket, type: RTPPacketRef}
+    - {name: inSampleDataParams, type: RTPMPSampleDataParams*}
+    - {name: inSampleOffset, type: const UInt64*}
+    - {name: inSampleDataLength, type: UInt32}
+    - {name: outDataRef, type: RTPPacketRepeatedDataRef*}
+    m68k: none
+
+# ####
+
+- function:
+    name: RTPPBAddRepeatPacket
+    return: ComponentResult
+    args:
+    - {name: rtpb, type: RTPPacketBuilder}
+    - {name: inFlags, type: SInt32}
+    - {name: inPacketGroup, type: RTPPacketGroupRef}
+    - {name: inPacket, type: RTPPacketRef}
+    - {name: inTransmissionOffset, type: TimeValue}
+    - {name: inSequenceNumber, type: UInt32}
+    m68k: none
+
+# ####
+
+- function:
+    name: RTPPBGetCallback
+    return: ComponentResult
+    args:
+    - {name: rtpb, type: RTPPacketBuilder}
+    - {name: outCallback, type: RTPPBCallbackUPP*}
+    - {name: outRefCon, type: void**}
+    m68k: none
+
+# ####
+
+- function:
+    name: RTPPBGetInfo
+    return: ComponentResult
+    args:
+    - {name: rtpb, type: RTPPacketBuilder}
+    - {name: inSelector, type: OSType}
+    - {name: ioParams, type: void*}
+    m68k: none
+
+# ####
+
+- function:
+    name: RTPPBGetPacketSequenceNumber
+    return: ComponentResult
+    args:
+    - {name: rtpb, type: RTPPacketBuilder}
+    - {name: inFlags, type: SInt32}
+    - {name: inPacketGroup, type: RTPPacketGroupRef}
+    - {name: inPacket, type: RTPPacketRef}
+    - {name: outSequenceNumber, type: UInt32*}
+    m68k: none
+
+# ####
+
+- function:
+    name: RTPPBGetPacketTimeStampOffset
+    return: ComponentResult
+    args:
+    - {name: rtpb, type: RTPPacketBuilder}
+    - {name: inFlags, type: SInt32}
+    - {name: inPacketGroup, type: RTPPacketGroupRef}
+    - {name: inPacket, type: RTPPacketRef}
+    - {name: outTimeStampOffset, type: SInt32*}
+    m68k: none
+
+# ####
+
+- function:
+    name: RTPPBGetSampleData
+    return: ComponentResult
+    args:
+    - {name: rtpb, type: RTPPacketBuilder}
+    - {name: inParams, type: RTPMPSampleDataParams*}
+    - {name: inStartOffset, type: const UInt64*}
+    - {name: outDataBuffer, type: UInt8*}
+    - {name: inBytesToRead, type: UInt32}
+    - {name: outBytesRead, type: UInt32*}
+    - {name: outFlags, type: SInt32*}
+    m68k: none
+
+# ####
+
+- function:
+    name: RTPPBSetCallback
+    return: ComponentResult
+    args:
+    - {name: rtpb, type: RTPPacketBuilder}
+    - {name: inCallback, type: RTPPBCallbackUPP}
+    - {name: inRefCon, type: void*}
+    m68k: none
+
+# ####
+
+- function:
+    name: RTPPBSetInfo
+    return: ComponentResult
+    args:
+    - {name: rtpb, type: RTPPacketBuilder}
+    - {name: inSelector, type: OSType}
+    - {name: ioParams, type: void*}
+    m68k: none
+
+# ####
+
+- function:
+    name: RTPPBSetPacketSequenceNumber
+    return: ComponentResult
+    args:
+    - {name: rtpb, type: RTPPacketBuilder}
+    - {name: inFlags, type: SInt32}
+    - {name: inPacketGroup, type: RTPPacketGroupRef}
+    - {name: inPacket, type: RTPPacketRef}
+    - {name: inSequenceNumber, type: UInt32}
+    m68k: none
+
+# ####
+
+- function:
+    name: RTPPBSetPacketTimeStampOffset
+    return: ComponentResult
+    args:
+    - {name: rtpb, type: RTPPacketBuilder}
+    - {name: inFlags, type: SInt32}
+    - {name: inPacketGroup, type: RTPPacketGroupRef}
+    - {name: inPacket, type: RTPPacketRef}
+    - {name: inTimeStampOffset, type: SInt32}
+    m68k: none
+
+# ####
+
+- function:
+    name: RTPRssmClearCachedPackets
+    return: ComponentResult
+    args:
+    - {name: rtpr, type: RTPReassembler}
+    - {name: inFlags, type: SInt32}
+    m68k: none
+
+# ####
+
+- function:
+    name: RTPRssmFillPacketListParams
+    return: ComponentResult
+    args:
+    - {name: rtpr, type: RTPReassembler}
+    - {name: inPacketListHead, type: RTPRssmPacket*}
+    - {name: inNumWraparounds, type: SInt32}
+    - {name: inFlags, type: SInt32}
+    m68k: none
+
+# ####
+
+- function:
+    name: RTPRssmGetStreamHandler
+    return: ComponentResult
+    args:
+    - {name: rtpr, type: RTPReassembler}
+    - {name: outStreamHandler, type: ComponentInstance*}
+    m68k: none
+
+# ####
+
+- function:
+    name: RTPRssmHandleNewPacket
+    return: ComponentResult
+    args:
+    - {name: rtpr, type: RTPReassembler}
+    - {name: inStreamBuffer, type: QTSStreamBuffer*}
+    - {name: inNumWraparounds, type: SInt32}
+    m68k: none
+
+# ####
+
+- function:
+    name: RTPRssmSendStreamBufferRange
+    return: ComponentResult
+    args:
+    - {name: rtpr, type: RTPReassembler}
+    - {name: inParams, type: RTPSendStreamBufferRangeParams*}
+    m68k: none
+
+# ####
+
+- function:
+    name: RTPRssmSetStreamHandler
+    return: ComponentResult
+    args:
+    - {name: rtpr, type: RTPReassembler}
+    - {name: inStreamHandler, type: ComponentInstance}
+    m68k: none
+
+# ####
+
+- function: {name: TerminateQTS, return: OSErr, m68k: none}
+
+# ####
+
+- function:
+    name: CanQuickTimeOpenFile
+    return: OSErr
+    args:
+    - {name: fileSpec, type: FSSpecPtr}
+    - {name: fileType, type: OSType}
+    - {name: fileNameExtension, type: OSType}
+    - {name: outCanOpenWithGraphicsImporter, type: Boolean*}
+    - {name: outCanOpenAsMovie, type: Boolean*}
+    - {name: outPreferGraphicsImporter, type: Boolean*}
+    - {name: inFlags, type: UInt32}
+    m68k: none
+
+# ####
+
+- function:
+    name: GetMovieDataSize64
+    return: OSErr
+    args:
+    - {name: theMovie, type: Movie}
+    - {name: startTime, type: TimeValue}
+    - {name: duration, type: TimeValue}
+    - {name: dataSize, type: wide*}
+    m68k: none
+
+# ####
+
+- function:
+    name: GetTrackDataSize64
+    return: OSErr
+    args:
+    - {name: theTrack, type: Track}
+    - {name: startTime, type: TimeValue}
+    - {name: duration, type: TimeValue}
+    - {name: dataSize, type: wide*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICMDecompressCompleteS
+    return: OSErr
+    args:
+    - {name: seqID, type: ImageSequence}
+    - {name: err, type: OSErr}
+    - {name: flag, type: INTEGER}
+    - {name: completionRtn, type: ICMCompletionProcRecordPtr}
+    m68k: none
+
+# ####
+
+- function:
+    name: ImageCodecPreDecompress
+    return: ComponentResult
+    args:
+    - {name: ci, type: ComponentInstance}
+    - {name: params, type: CodecDecompressParams*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ImageCodecRequestGammaLevel
+    return: ComponentResult
+    args:
+    - {name: ci, type: ComponentInstance}
+    - {name: srcGammaLevel, type: Fixed}
+    - {name: dstGammaLevel, type: Fixed}
+    - {name: codecCanMatch, type: int32_t*}
+    m68k: none
+
+# ####
+
+- function:
+    name: MusicSetPartInstrumentNumberInterruptSafe
+    return: ComponentResult
+    args:
+    - {name: mc, type: MusicComponent}
+    - {name: part, type: int32_t}
+    - {name: instrumentNumber, type: int32_t}
+    m68k: none
+
+# ####
+
+- function:
+    name: PrePrerollMovie
+    return: OSErr
+    args:
+    - {name: m, type: Movie}
+    - {name: time, type: TimeValue}
+    - {name: rate, type: Fixed}
+    - {name: proc, type: MoviePrePrerollCompleteUPP}
+    - {name: refcon, type: void*}
+    m68k: none
+
+# ####
+
+- function:
+    name: SCCompressSequenceFrameAsync
+    return: ComponentResult
+    args:
+    - {name: ci, type: ComponentInstance}
+    - {name: src, type: PixMapHandle}
+    - {name: srcRect, type: const Rect*}
+    - {name: data, type: Handle*}
+    - {name: dataSize, type: int32_t*}
+    - {name: notSyncFlag, type: INTEGER*}
+    - {name: asyncCompletionProc, type: ICMCompletionProcRecordPtr}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSStatHelperNext
+    return: Boolean
+    args:
+    - {name: inStatHelper, type: QTSStatHelper}
+    - {name: ioParams, type: QTSStatHelperNextParams*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTSStatHelperResetIter
+    return: OSErr
+    args:
+    - {name: inStatHelper, type: QTSStatHelper}
+    m68k: none
