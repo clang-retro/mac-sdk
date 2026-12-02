@@ -365,6 +365,65 @@ Boolean _MPIsFullyInitialized(void) MAC_IMPORT(_MPIsFullyInitialized);
 Duration AbsoluteToDuration(AbsoluteTime absoluteTime) MAC_IMPORT(AbsoluteToDuration);
 #endif
 
+typedef UInt32 MPTaskStateKind;
+
+enum {
+    kMPTaskStateRegisters = 0,
+    kMPTaskStateFPU = 1,
+    kMPTaskStateVectors = 2,
+    kMPTaskStateMachine = 3,
+    kMPTaskState32BitMemoryException = 4,
+    kMPTaskStateTaskInfo = 5,
+};
+
+enum {
+    kMPTaskBlocked = 0,
+    kMPTaskReady = 1,
+    kMPTaskRunning = 2,
+};
+
+enum {
+    kMPTaskInfoVersion = 2,
+};
+
+// The book shows the fields up to cpuID (64 bytes). Later versions of
+// Multiprocessing Services write 84 bytes, so the reserved field
+// keeps MPExtractTaskState from writing past the record.
+typedef struct MPTaskInfo MPTaskInfo;
+struct MPTaskInfo {
+    PBVersion version;
+    OSType name;
+    OSType queueName;
+    UInt16 runState;
+    UInt16 lastCPU;
+    UInt32 weight;
+    MPProcessID processID;
+    AbsoluteTime cpuTime;
+    AbsoluteTime schedTime;
+    AbsoluteTime creationTime;
+    ItemCount codePageFaults;
+    ItemCount dataPageFaults;
+    ItemCount preemptions;
+    MPCpuID cpuID;
+    UInt32 reserved[5];
+};
+
+#if !TARGET_CPU_68K
+OSStatus MPExtractTaskState(MPTaskID task, MPTaskStateKind kind, void *info) MAC_IMPORT(MPExtractTaskState);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus MPSetTaskState(MPTaskID task, MPTaskStateKind kind, void *info) MAC_IMPORT(MPSetTaskState);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus MPGetNextTaskID(MPProcessID owningProcessID, MPTaskID *taskID) MAC_IMPORT(MPGetNextTaskID);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus MPGetNextCpuID(MPCoherenceID owningCoherenceID, MPCpuID *cpuID) MAC_IMPORT(MPGetNextCpuID);
+#endif
+
 #ifdef __cplusplus
 }
 #endif
