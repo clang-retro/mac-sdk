@@ -1,0 +1,1863 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Copyright (C) clang-retro contributors.
+#
+# Written for clang-retro from Inside Macintosh: Apple Type Services
+# for Unicode Imaging Reference (Apple, 1999), for ATSUI 1.1. The
+# calls are for PowerPC only (m68k: none).
+
+# ####
+
+- enum:
+    values:
+    - {name: gestaltATSUVersion, value: 1969845110}
+    - {name: gestaltOriginalATSUVersion, value: 65536}
+    - {name: gestaltATSUUpdate1, value: 131072}
+
+# ####
+
+- enum:
+    values:
+    - {name: gestaltATSUFeatures, value: 1969845094}
+    - {name: gestaltATSUTrackingFeature, value: 1}
+    - {name: gestaltATSUMemoryFeature, value: 1}
+    - {name: gestaltATSUFallbacksFeature, value: 1}
+    - {name: gestaltATSUGlyphBoundsFeature, value: 1}
+    - {name: gestaltATSULineControlFeature, value: 1}
+    - {name: gestaltATSULayoutCacheClearFeature, value: 1}
+    - {name: gestaltATSULayoutCreateAndCopyFeature, value: 1}
+
+# ####
+
+- enum:
+    values:
+    - {name: kATSUInvalidTextLayoutErr, value: -8790}
+    - {name: kATSUInvalidStyleErr, value: -8791}
+    - {name: kATSUInvalidTextRangeErr, value: -8792}
+    - {name: kATSUFontsMatched, value: -8793}
+    - {name: kATSUFontsNotMatched, value: -8794}
+    - {name: kATSUNoCorrespondingFontErr, value: -8795}
+    - {name: kATSUInvalidFontErr, value: -8796}
+    - {name: kATSUInvalidAttributeValueErr, value: -8797}
+    - {name: kATSUInvalidAttributeSizeErr, value: -8798}
+    - {name: kATSUInvalidAttributeTagErr, value: -8799}
+    - {name: kATSUInvalidCacheErr, value: -8800}
+    - {name: kATSUNotSetErr, value: -8801}
+    - {name: kATSUNoStyleRunsAssignedErr, value: -8802}
+    - {name: kATSUQuickDrawTextErr, value: -8803}
+    - {name: kATSULowLevelErr, value: -8804}
+    - {name: kATSUNoFontCmapAvailableErr, value: -8805}
+    - {name: kATSUNoFontScalerAvailableErr, value: -8806}
+    - {name: kATSUCoordinateOverflowErr, value: -8807}
+    - {name: kATSULineBreakInWord, value: -8808}
+    - {name: kATSULastErr, value: -8809}
+
+# ####
+
+- typedef: {name: FontScriptCode, type: UInt32}
+
+# ####
+
+- enum:
+    values:
+    - {name: kBSLNRomanBaseline, value: 0}
+    - {name: kBSLNIdeographicCenterBaseline, value: 1}
+    - {name: kBSLNIdeographicLowBaseline, value: 2}
+    - {name: kBSLNHangingBaseline, value: 3}
+    - {name: kBSLNMathBaseline, value: 4}
+    - {name: kBSLNLastBaseline, value: 31}
+    - {name: kBSLNNumBaselineClasses, value: 32}
+    - {name: kBSLNNoBaselineOverride, value: 255}
+
+# ####
+
+- typedef: {name: BslnBaselineClass, type: UInt32}
+
+# ####
+
+- enum:
+    values:
+    - {name: kATSUClearAll, value: -1}
+
+# ####
+
+- enum:
+    values:
+    - {name: kATSUUseGrafPortPenLoc, value: -1}
+
+# ####
+
+- enum:
+    values:
+    - {name: kATSUByCharacter, value: 0}
+    - {name: kATSUByCluster, value: 1}
+    - {name: kATSUByWord, value: 2}
+
+# ####
+
+- typedef: {name: ATSUCursorMovementType, type: int32_t}
+
+# ####
+
+- enum:
+    values:
+    - {name: kATSUDefaultFontFallbacks, value: 0}
+    - {name: kATSULastResortOnlyFallback, value: 1}
+    - {name: kATSUSequentialFallbacksPreferred, value: 2}
+    - {name: kATSUSequentialFallbacksExclusive, value: 3}
+
+# ####
+
+- typedef: {name: ATSUFontFallbackMethod, type: UInt16}
+
+# ####
+
+- enum:
+    values:
+    - {name: kFontEnglishLanguage, value: 0}
+    - {name: kFontFrenchLanguage, value: 1}
+    - {name: kFontGermanLanguage, value: 2}
+    - {name: kFontItalianLanguage, value: 3}
+    - {name: kFontDutchLanguage, value: 4}
+    - {name: kFontSwedishLanguage, value: 5}
+    - {name: kFontSpanishLanguage, value: 6}
+    - {name: kFontDanishLanguage, value: 7}
+    - {name: kFontPortugueseLanguage, value: 8}
+    - {name: kFontNorwegianLanguage, value: 9}
+    - {name: kFontHebrewLanguage, value: 10}
+    - {name: kFontJapaneseLanguage, value: 11}
+    - {name: kFontArabicLanguage, value: 12}
+    - {name: kFontFinnishLanguage, value: 13}
+    - {name: kFontGreekLanguage, value: 14}
+    - {name: kFontIcelandicLanguage, value: 15}
+    - {name: kFontMalteseLanguage, value: 16}
+    - {name: kFontTurkishLanguage, value: 17}
+    - {name: kFontCroatianLanguage, value: 18}
+    - {name: kFontTradChineseLanguage, value: 19}
+    - {name: kFontUrduLanguage, value: 20}
+    - {name: kFontHindiLanguage, value: 21}
+    - {name: kFontThaiLanguage, value: 22}
+    - {name: kFontKoreanLanguage, value: 23}
+    - {name: kFontLithuanianLanguage, value: 24}
+    - {name: kFontPolishLanguage, value: 25}
+    - {name: kFontHungarianLanguage, value: 26}
+    - {name: kFontEstonianLanguage, value: 27}
+    - {name: kFontLettishLanguage, value: 28}
+    - {name: kFontLatvianLanguage, value: 28}
+    - {name: kFontSaamiskLanguage, value: 29}
+    - {name: kFontLappishLanguage, value: 29}
+    - {name: kFontFaeroeseLanguage, value: 30}
+    - {name: kFontFarsiLanguage, value: 31}
+    - {name: kFontPersianLanguage, value: 31}
+    - {name: kFontRussianLanguage, value: 32}
+    - {name: kFontSimpChineseLanguage, value: 33}
+    - {name: kFontFlemishLanguage, value: 34}
+    - {name: kFontIrishLanguage, value: 35}
+    - {name: kFontAlbanianLanguage, value: 36}
+    - {name: kFontRomanianLanguage, value: 37}
+    - {name: kFontCzechLanguage, value: 38}
+    - {name: kFontSlovakLanguage, value: 39}
+    - {name: kFontSlovenianLanguage, value: 40}
+    - {name: kFontYiddishLanguage, value: 41}
+    - {name: kFontSerbianLanguage, value: 42}
+    - {name: kFontMacedonianLanguage, value: 43}
+    - {name: kFontBulgarianLanguage, value: 44}
+    - {name: kFontUkrainianLanguage, value: 45}
+    - {name: kFontByelorussianLanguage, value: 46}
+    - {name: kFontUzbekLanguage, value: 47}
+    - {name: kFontKazakhLanguage, value: 48}
+    - {name: kFontAzerbaijaniLanguage, value: 49}
+    - {name: kFontAzerbaijanArLanguage, value: 50}
+    - {name: kFontArmenianLanguage, value: 51}
+    - {name: kFontGeorgianLanguage, value: 52}
+    - {name: kFontMoldavianLanguage, value: 53}
+    - {name: kFontKirghizLanguage, value: 54}
+    - {name: kFontTajikiLanguage, value: 55}
+    - {name: kFontTurkmenLanguage, value: 56}
+    - {name: kFontMongolianLanguage, value: 57}
+    - {name: kFontMongolianCyrLanguage, value: 58}
+    - {name: kFontPashtoLanguage, value: 59}
+    - {name: kFontKurdishLanguage, value: 60}
+    - {name: kFontKashmiriLanguage, value: 61}
+    - {name: kFontSindhiLanguage, value: 62}
+    - {name: kFontTibetanLanguage, value: 63}
+    - {name: kFontNepaliLanguage, value: 64}
+    - {name: kFontSanskritLanguage, value: 65}
+    - {name: kFontMarathiLanguage, value: 66}
+    - {name: kFontBengaliLanguage, value: 67}
+    - {name: kFontAssameseLanguage, value: 68}
+    - {name: kFontGujaratiLanguage, value: 69}
+    - {name: kFontPunjabiLanguage, value: 70}
+    - {name: kFontOriyaLanguage, value: 71}
+    - {name: kFontMalayalamLanguage, value: 72}
+    - {name: kFontKannadaLanguage, value: 73}
+    - {name: kFontTamilLanguage, value: 74}
+    - {name: kFontTeluguLanguage, value: 75}
+    - {name: kFontSinhaleseLanguage, value: 76}
+    - {name: kFontBurmeseLanguage, value: 77}
+    - {name: kFontKhmerLanguage, value: 78}
+    - {name: kFontLaoLanguage, value: 79}
+    - {name: kFontVietnameseLanguage, value: 80}
+    - {name: kFontIndonesianLanguage, value: 81}
+    - {name: kFontTagalogLanguage, value: 82}
+    - {name: kFontMalayRomanLanguage, value: 83}
+    - {name: kFontMalayArabicLanguage, value: 84}
+    - {name: kFontAmharicLanguage, value: 85}
+    - {name: kFontTigrinyaLanguage, value: 86}
+    - {name: kFontGallaLanguage, value: 87}
+    - {name: kFontOromoLanguage, value: 87}
+    - {name: kFontSomaliLanguage, value: 88}
+    - {name: kFontSwahiliLanguage, value: 89}
+    - {name: kFontRuandaLanguage, value: 90}
+    - {name: kFontRundiLanguage, value: 91}
+    - {name: kFontChewaLanguage, value: 92}
+    - {name: kFontMalagasyLanguage, value: 93}
+    - {name: kFontEsperantoLanguage, value: 94}
+    - {name: kFontWelshLanguage, value: 128}
+    - {name: kFontBasqueLanguage, value: 129}
+    - {name: kFontCatalanLanguage, value: 130}
+    - {name: kFontLatinLanguage, value: 131}
+    - {name: kFontQuechuaLanguage, value: 132}
+    - {name: kFontGuaraniLanguage, value: 133}
+    - {name: kFontAymaraLanguage, value: 134}
+    - {name: kFontTatarLanguage, value: 135}
+    - {name: kFontUighurLanguage, value: 136}
+    - {name: kFontDzongkhaLanguage, value: 137}
+    - {name: kFontJavaneseRomLanguage, value: 138}
+    - {name: kFontSundaneseRomLanguage, value: 139}
+
+# ####
+
+- typedef: {name: FontLanguageCode, type: UInt32}
+
+# ####
+
+- enum:
+    values:
+    - {name: kFontCopyrightName, value: 0}
+    - {name: kFontFamilyName, value: 1}
+    - {name: kFontStyleName, value: 2}
+    - {name: kFontUniqueName, value: 3}
+    - {name: kFontFullName, value: 4}
+    - {name: kFontVersionName, value: 5}
+    - {name: kFontPostscriptName, value: 6}
+    - {name: kFontTrademarkName, value: 7}
+    - {name: kFontManufacturerName, value: 8}
+    - {name: kFontDesignerName, value: 9}
+    - {name: kFontDescriptionName, value: 10}
+    - {name: kFontVendorURLName, value: 11}
+    - {name: kFontDesignerURLName, value: 12}
+    - {name: kFontLicenseDescriptionName, value: 13}
+    - {name: kFontLicenseInfoURLName, value: 14}
+    - {name: kFontLastReservedName, value: 255}
+
+# ####
+
+- typedef: {name: FontNameCode, type: UInt32}
+
+# ####
+
+- enum:
+    values:
+    - {name: kFontUnicodePlatform, value: 0}
+    - {name: kFontMacintoshPlatform, value: 1}
+    - {name: kFontReservedPlatform, value: 2}
+    - {name: kFontMicrosoftPlatform, value: 3}
+    - {name: kFontCustomPlatform, value: 4}
+
+# ####
+
+- typedef: {name: FontPlatformCode, type: UInt32}
+
+# ####
+
+- enum:
+    values:
+    - {name: kFontUnicodeDefaultSemantics, value: 0}
+    - {name: kFontUnicodeV1_1Semantics, value: 1}
+    - {name: kFontISO10646_1993Semantics, value: 2}
+    - {name: kFontUnicodeV2BasedSemantics, value: 3}
+
+# ####
+
+- enum:
+    values:
+    - {name: kFontRomanScript, value: 0}
+    - {name: kFontJapaneseScript, value: 1}
+    - {name: kFontTraditionalChineseScript, value: 2}
+    - {name: kFontChineseScript, value: 2}
+    - {name: kFontKoreanScript, value: 3}
+    - {name: kFontArabicScript, value: 4}
+    - {name: kFontHebrewScript, value: 5}
+    - {name: kFontGreekScript, value: 6}
+    - {name: kFontCyrillicScript, value: 7}
+    - {name: kFontRussian, value: 7}
+    - {name: kFontRSymbolScript, value: 8}
+    - {name: kFontDevanagariScript, value: 9}
+    - {name: kFontGurmukhiScript, value: 10}
+    - {name: kFontGujaratiScript, value: 11}
+    - {name: kFontOriyaScript, value: 12}
+    - {name: kFontBengaliScript, value: 13}
+    - {name: kFontTamilScript, value: 14}
+    - {name: kFontTeluguScript, value: 15}
+    - {name: kFontKannadaScript, value: 16}
+    - {name: kFontMalayalamScript, value: 17}
+    - {name: kFontSinhaleseScript, value: 18}
+    - {name: kFontBurmeseScript, value: 19}
+    - {name: kFontKhmerScript, value: 20}
+    - {name: kFontThaiScript, value: 21}
+    - {name: kFontLaotianScript, value: 22}
+    - {name: kFontGeorgianScript, value: 23}
+    - {name: kFontArmenianScript, value: 24}
+    - {name: kFontSimpleChineseScript, value: 25}
+    - {name: kFontTibetanScript, value: 26}
+    - {name: kFontMongolianScript, value: 27}
+    - {name: kFontGeezScript, value: 28}
+    - {name: kFontEthiopicScript, value: 28}
+    - {name: kFontAmharicScript, value: 28}
+    - {name: kFontSlavicScript, value: 29}
+    - {name: kFontEastEuropeanRomanScript, value: 29}
+    - {name: kFontVietnameseScript, value: 30}
+    - {name: kFontExtendedArabicScript, value: 31}
+    - {name: kFontSindhiScript, value: 31}
+    - {name: kFontUninterpretedScript, value: 32}
+
+# ####
+
+- enum:
+    values:
+    - {name: kFontMicrosoftSymbolScript, value: 0}
+    - {name: kFontMicrosoftStandardScript, value: 1}
+
+# ####
+
+- enum:
+    values:
+    - {name: kFontCustom8BitScript, value: 0}
+    - {name: kFontCustom816BitScript, value: 1}
+    - {name: kFontCustom16BitScript, value: 2}
+
+# ####
+
+- enum:
+    values:
+    - {name: kATSUseCaretOrigins, value: 0}
+    - {name: kATSUseDeviceOrigins, value: 1}
+    - {name: kATSUseFractionalOrigins, value: 2}
+
+# ####
+
+- enum:
+    values:
+    - {name: kATSULeftToRightBaseDirection, value: 0}
+    - {name: kATSURightToLeftBaseDirection, value: 1}
+
+# ####
+
+- enum:
+    values:
+    - {name: kATSUStronglyHorizontal, value: 0}
+    - {name: kATSUStronglyVertical, value: 1}
+
+# ####
+
+- typedef: {name: ATSUVerticalCharacterType, type: UInt16}
+
+# ####
+
+- enum:
+    values:
+    - {name: kATSUUseCurrentHeap, value: 0}
+    - {name: kATSUUseAppHeap, value: 1}
+    - {name: kATSUUseSpecificHeap, value: 2}
+    - {name: kATSUUseCallbacks, value: 3}
+
+# ####
+
+- typedef: {name: ATSUHeapSpec, type: UInt32}
+
+# ####
+
+- enum:
+    values:
+    - {name: kATSUInvalidFontID, value: 0}
+
+# ####
+
+- enum:
+    values:
+    - {name: kJUSTOverridePriority, value: 32768}
+    - {name: kJUSTOverrideLimits, value: 16384}
+    - {name: kJUSTOverrideUnlimited, value: 8192}
+    - {name: kJUSTUnlimited, value: 4096}
+    - {name: kJUSTPriorityMask, value: 3}
+
+# ####
+
+- typedef: {name: JustificationFlags, type: UInt16}
+
+# ####
+
+- enum:
+    values:
+    - {name: kJUSTKashidaPriority, value: 0}
+    - {name: kJUSTSpacePriority, value: 1}
+    - {name: kJUSTLetterPriority, value: 2}
+    - {name: kJUSTNullPriority, value: 3}
+    - {name: kJUSTPriorityCount, value: 4}
+
+# ####
+
+- typedef: {name: JustPCActionType, type: UInt16}
+
+# ####
+
+- enum:
+    values:
+    - {name: kATSUStartAlignment, value: 0}
+    - {name: kATSUEndAlignment, value: 1073741824}
+    - {name: kATSUCenterAlignment, value: 536870912}
+
+# ####
+
+- enum:
+    values:
+    - {name: kATSUseLineHeight, value: 2147483647}
+
+# ####
+
+- enum:
+    values:
+    - {name: kATSUNoJustification, value: 0}
+    - {name: kATSUFullJustification, value: 1073741824}
+
+# ####
+
+- enum:
+    values:
+    - {name: kATSLineNoLayoutOptions, value: 0}
+    - {name: kATSLineIsDisplayOnly, value: 1}
+    - {name: kATSLineHasNoHangers, value: 2}
+    - {name: kATSLineHasNoOpticalAlignment, value: 4}
+    - {name: kATSLineKeepSpacesOutOfMargin, value: 8}
+    - {name: kATSLineNoSpecialJustification, value: 1}
+    - {name: kATSLineLastNoJustification, value: 1}
+    - {name: kATSLineFractDisable, value: 64}
+    - {name: kATSLineImposeNoAngleForEnds, value: 128}
+    - {name: kATSLineFillOutToWidth, value: 256}
+    - {name: kATSLineAppleReserved, value: -512}
+
+# ####
+
+- typedef: {name: ATSLineLayoutOptions, type: UInt32}
+
+# ####
+
+- enum:
+    values:
+    - {name: kATSUUseLineControlWidth, value: 2147483647}
+
+# ####
+
+- enum:
+    values:
+    - {name: kATSItalicQDSkew, value: 16384}
+    - {name: kATSRadiansFactor, value: 1144}
+    - {name: kATSNoTracking, value: -2147483648}
+
+# ####
+
+- enum:
+    values:
+    - {name: kFontNoPlatform, value: -1}
+    - {name: kFontNoScript, value: -1}
+    - {name: kFontNoLanguage, value: -1}
+
+# ####
+
+- enum:
+    values:
+    - {name: kATSUStyleUnequal, value: 0}
+    - {name: kATSUStyleContains, value: 1}
+    - {name: kATSUStyleEquals, value: 2}
+    - {name: kATSUStyleContainedBy, value: 3}
+
+# ####
+
+- typedef: {name: ATSUStyleComparison, type: UInt16}
+
+# ####
+
+- enum:
+    values:
+    - {name: kATSUQDBoldfaceTag, value: 256}
+    - {name: kATSUQDItalicTag, value: 257}
+    - {name: kATSUQDUnderlineTag, value: 258}
+    - {name: kATSUQDCondensedTag, value: 259}
+    - {name: kATSUQDExtendedTag, value: 260}
+    - {name: kATSUFontTag, value: 261}
+    - {name: kATSUSizeTag, value: 262}
+    - {name: kATSUColorTag, value: 263}
+    - {name: kATSULanguageTag, value: 264}
+    - {name: kATSUVerticalCharacterTag, value: 265}
+    - {name: kATSUImposeWidthTag, value: 266}
+    - {name: kATSUBeforeWithStreamShiftTag, value: 267}
+    - {name: kATSUAfterWithStreamShiftTag, value: 268}
+    - {name: kATSUCrossStreamShiftTag, value: 269}
+    - {name: kATSUTrackingTag, value: 270}
+    - {name: kATSUHangingInhibitFactorTag, value: 271}
+    - {name: kATSUKerningInhibitFactorTag, value: 272}
+    - {name: kATSUDecompositionInhibitFactorTag, value: 273}
+    - {name: kATSUBaselineClassTag, value: 274}
+    - {name: kATSUPriorityJustOverrideTag, value: 275}
+    - {name: kATSUNoLigatureSplitTag, value: 276}
+    - {name: kATSUNoCaretAngleTag, value: 277}
+    - {name: kATSUSuppressCrossKerningTag, value: 278}
+    - {name: kATSUNoOpticalAlignmentTag, value: 279}
+    - {name: kATSUForceHangingTag, value: 280}
+    - {name: kATSUNoSpecialJustificationTag, value: 281}
+    - {name: kATSUMaxStyleTag, value: 282}
+    - {name: kATSUMaxATSUITagValue, value: 65535}
+
+# ####
+
+- typedef: {name: ATSUAttributeTag, type: UInt32}
+
+# ####
+
+- enum:
+    values:
+    - {name: kATSULineWidthTag, value: 1}
+    - {name: kATSULineRotationTag, value: 2}
+    - {name: kATSULineDirectionTag, value: 3}
+    - {name: kATSULineJustificationFactorTag, value: 4}
+    - {name: kATSULineFlushFactorTag, value: 5}
+    - {name: kATSULineBaselineValuesTag, value: 6}
+    - {name: kATSULineLayoutOptionsTag, value: 7}
+    - {name: kATSULineAscentTag, value: 8}
+    - {name: kATSULineDescentTag, value: 9}
+
+# ####
+
+- enum:
+    values:
+    - {name: kATSUToTextEnd, value: -1}
+
+# ####
+
+- enum:
+    values:
+    - {name: kATSUFromTextBeginning, value: -1}
+
+# ####
+
+- struct:
+    name: ATSJustWidthDeltaEntryOverride
+    members:
+    - {name: beforeGrowLimit, type: Fixed}
+    - {name: beforeShrinkLimit, type: Fixed}
+    - {name: afterGrowLimit, type: Fixed}
+    - {name: afterShrinkLimit, type: Fixed}
+    - {name: growFlags, type: JustificationFlags}
+    - {name: shrinkFlags, type: JustificationFlags}
+    size: 20
+
+# ####
+
+- typedef: {name: ATSJustPriorityWidthDeltaOverrides, type: 'ATSJustWidthDeltaEntryOverride[4]'}
+
+# ####
+
+- struct:
+    name: ATSTrapezoid
+    members:
+    - {name: upperLeft, type: FixedPoint}
+    - {name: upperRight, type: FixedPoint}
+    - {name: lowerRight, type: FixedPoint}
+    - {name: lowerLeft, type: FixedPoint}
+    size: 32
+
+# ####
+
+- struct:
+    name: ATSUAttributeInfo
+    members:
+    - {name: fTag, type: ATSUAttributeTag}
+    - {name: fValueSize, type: ByteCount}
+    size: 8
+
+# ####
+
+- typedef: {name: ATSUAttributeValuePtr, type: void*}
+
+# ####
+
+- struct:
+    name: ATSUCaret
+    members:
+    - {name: fX, type: Fixed}
+    - {name: fY, type: Fixed}
+    - {name: fDeltaX, type: Fixed}
+    - {name: fDeltaY, type: Fixed}
+    size: 16
+
+# ####
+
+- funptr:
+    name: ATSUCustomAllocFunc
+    return: void*
+    args:
+    - {name: arg0, type: void*}
+    - {name: arg1, type: ByteCount}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: ATSUCustomFreeFunc
+    return: void*
+    args:
+    - {name: arg0, type: void*}
+    - {name: arg1, type: void*}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: ATSUCustomGrowFunc
+    return: void*
+    args:
+    - {name: arg0, type: void*}
+    - {name: arg1, type: void*}
+    - {name: arg2, type: ByteCount}
+    - {name: arg3, type: ByteCount}
+    callconv: C
+
+# ####
+
+- typedef: {name: ATSUFontFeatureType, type: UInt16}
+
+# ####
+
+- typedef: {name: ATSUFontFeatureSelector, type: UInt16}
+
+# ####
+
+- typedef: {name: ATSUFontID, type: UInt32}
+
+# ####
+
+- typedef: {name: ATSUFontVariationAxis, type: FourCharCode}
+
+# ####
+
+- typedef: {name: ATSUFontVariationValue, type: Fixed}
+
+# ####
+
+- union:
+    name: ATSUMemoryCallbacks
+    members:
+    - name: callbacks
+      struct:
+      - {name: Alloc, type: ATSUCustomAllocFunc}
+      - {name: Free, type: ATSUCustomFreeFunc}
+      - {name: Grow, type: ATSUCustomGrowFunc}
+      - {name: memoryRefCon, type: void*}
+    - {name: heapToUse, type: THz}
+    size: 16
+
+# ####
+
+- typedef: {name: ATSUMemorySetting, type: struct OpaqueATSUMemorySetting*}
+
+# ####
+
+- typedef: {name: ATSUStyle, type: struct OpaqueATSUStyle*}
+
+# ####
+
+- typedef: {name: ATSUTextLayout, type: struct OpaqueATSUTextLayout*}
+
+# ####
+
+- typedef: {name: ATSUTextMeasurement, type: Fixed}
+
+# ####
+
+- typedef: {name: BslnBaselineRecord, type: 'Fixed[32]'}
+
+# ####
+
+- typedef: {name: UniCharArrayHandle, type: UniCharArrayPtr*}
+
+# ####
+
+- function:
+    name: ATSUBreakLine
+    return: OSStatus
+    args:
+    - {name: iTextLayout, type: ATSUTextLayout}
+    - {name: iLineStart, type: UniCharArrayOffset}
+    - {name: iLineWidth, type: ATSUTextMeasurement}
+    - {name: iUseAsSoftLineBreak, type: Boolean}
+    - {name: oLineBreak, type: UniCharArrayOffset*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUCalculateBaselineDeltas
+    return: OSStatus
+    args:
+    - {name: iStyle, type: ATSUStyle}
+    - {name: iBaselineClass, type: BslnBaselineClass}
+    - {name: oBaselineDeltas, type: Fixed*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUClearAttributes
+    return: OSStatus
+    args:
+    - {name: iStyle, type: ATSUStyle}
+    - {name: iTagCount, type: ItemCount}
+    - {name: iTag, type: ATSUAttributeTag*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUClearFontFeatures
+    return: OSStatus
+    args:
+    - {name: iStyle, type: ATSUStyle}
+    - {name: iFeatureCount, type: ItemCount}
+    - {name: iType, type: ATSUFontFeatureType*}
+    - {name: iSelector, type: ATSUFontFeatureSelector*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUClearFontVariations
+    return: OSStatus
+    args:
+    - {name: iStyle, type: ATSUStyle}
+    - {name: iAxisCount, type: ItemCount}
+    - {name: iAxes, type: ATSUFontVariationAxis*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUClearLayoutCache
+    return: OSStatus
+    args:
+    - {name: iTextLayout, type: ATSUTextLayout}
+    - {name: iLineStart, type: UniCharArrayOffset}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUClearLayoutControls
+    return: OSStatus
+    args:
+    - {name: iTextLayout, type: ATSUTextLayout}
+    - {name: iTagCount, type: ItemCount}
+    - {name: iTag, type: ATSUAttributeTag*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUClearSoftLineBreaks
+    return: OSStatus
+    args:
+    - {name: iTextLayout, type: ATSUTextLayout}
+    - {name: iRangeStart, type: UniCharArrayOffset}
+    - {name: iRangeLength, type: UniCharCount}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUClearStyle
+    return: OSStatus
+    args:
+    - {name: iStyle, type: ATSUStyle}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUCompareStyles
+    return: OSStatus
+    args:
+    - {name: iFirstStyle, type: ATSUStyle}
+    - {name: iSecondStyle, type: ATSUStyle}
+    - {name: oComparison, type: ATSUStyleComparison*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUCopyAttributes
+    return: OSStatus
+    args:
+    - {name: iSourceStyle, type: ATSUStyle}
+    - {name: iDestinationStyle, type: ATSUStyle}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUCopyLayoutControls
+    return: OSStatus
+    args:
+    - {name: iSource, type: ATSUTextLayout}
+    - {name: iDest, type: ATSUTextLayout}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUCopyLineControls
+    return: OSStatus
+    args:
+    - {name: iSourceTextLayout, type: ATSUTextLayout}
+    - {name: iSourceLineStart, type: UniCharArrayOffset}
+    - {name: iDestTextLayout, type: ATSUTextLayout}
+    - {name: iDestLineStart, type: UniCharArrayOffset}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUCopyToHandle
+    return: OSStatus
+    args:
+    - {name: iStyle, type: ATSUStyle}
+    - {name: oStyleHandle, type: Handle}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUCountFontFeatureSelectors
+    return: OSStatus
+    args:
+    - {name: iFont, type: ATSUFontID}
+    - {name: iType, type: ATSUFontFeatureType}
+    - {name: oSelectorCount, type: ItemCount*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUCountFontFeatureTypes
+    return: OSStatus
+    args:
+    - {name: iFont, type: ATSUFontID}
+    - {name: oTypeCount, type: ItemCount*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUCountFontInstances
+    return: OSStatus
+    args:
+    - {name: iFont, type: ATSUFontID}
+    - {name: oInstances, type: ItemCount*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUCountFontNames
+    return: OSStatus
+    args:
+    - {name: iFontID, type: ATSUFontID}
+    - {name: oFontNameCount, type: ItemCount*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUCountFontTracking
+    return: OSStatus
+    args:
+    - {name: iFontID, type: ATSUFontID}
+    - {name: iCharacterOrientation, type: ATSUVerticalCharacterType}
+    - {name: oTrackingCount, type: ItemCount*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUCountFontVariations
+    return: OSStatus
+    args:
+    - {name: iFont, type: ATSUFontID}
+    - {name: oVariationCount, type: ItemCount*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUCreateAndCopyStyle
+    return: OSStatus
+    args:
+    - {name: iStyle, type: ATSUStyle}
+    - {name: oStyle, type: ATSUStyle*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUCreateAndCopyTextLayout
+    return: OSStatus
+    args:
+    - {name: iTextLayout, type: ATSUTextLayout}
+    - {name: oTextLayout, type: ATSUTextLayout*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUCreateMemorySetting
+    return: OSStatus
+    args:
+    - {name: iHeapSpec, type: ATSUHeapSpec}
+    - {name: iMemoryCallbacks, type: ATSUMemoryCallbacks*}
+    - {name: oMemorySetting, type: ATSUMemorySetting*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUCreateStyle
+    return: OSStatus
+    args:
+    - {name: oStyle, type: ATSUStyle*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUCreateTextLayout
+    return: OSStatus
+    args:
+    - {name: oTextlLayout, type: ATSUTextLayout*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUCreateTextLayoutWithTextHandle
+    return: OSStatus
+    args:
+    - {name: iText, type: UniCharArrayHandle}
+    - {name: iTextOffset, type: UniCharArrayOffset}
+    - {name: iTextLength, type: UniCharCount}
+    - {name: iTextTotalLength, type: UniCharCount}
+    - {name: iNumberOfRuns, type: ItemCount}
+    - {name: iRunLengths, type: UniCharCount*}
+    - {name: iStyles, type: ATSUStyle*}
+    - {name: oTextLayout, type: ATSUTextLayout*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUCreateTextLayoutWithTextPtr
+    return: OSStatus
+    args:
+    - {name: iText, type: ConstUniCharArrayPtr}
+    - {name: iTextOffset, type: UniCharArrayOffset}
+    - {name: iTextLength, type: UniCharCount}
+    - {name: iTotalTextLength, type: UniCharCount}
+    - {name: iNumberOfRuns, type: ItemCount}
+    - {name: iRunLengths, type: UniCharCount*}
+    - {name: iStyles, type: ATSUStyle*}
+    - {name: oTextLayout, type: ATSUTextLayout*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUDisposeMemorySetting
+    return: OSStatus
+    args:
+    - {name: iMemorySetting, type: ATSUMemorySetting}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUDisposeStyle
+    return: OSStatus
+    args:
+    - {name: iStyle, type: ATSUStyle}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUDisposeTextLayout
+    return: OSStatus
+    args:
+    - {name: iTextLayout, type: ATSUTextLayout}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUDrawText
+    return: OSStatus
+    args:
+    - {name: iTextLayout, type: ATSUTextLayout}
+    - {name: iLineOffset, type: UniCharArrayOffset}
+    - {name: iLineLength, type: UniCharCount}
+    - {name: iLocationX, type: ATSUTextMeasurement}
+    - {name: iLocationY, type: ATSUTextMeasurement}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUFONDtoFontID
+    return: OSStatus
+    args:
+    - {name: iFONDNumber, type: INTEGER}
+    - {name: iFONDStyle, type: Style}
+    - {name: oFontID, type: ATSUFontID*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUFindFontFromName
+    return: OSStatus
+    args:
+    - {name: iName, type: Ptr}
+    - {name: iNameLength, type: ByteCount}
+    - {name: iFontNameCode, type: FontNameCode}
+    - {name: iFontNamePlatform, type: FontPlatformCode}
+    - {name: iFontNameScript, type: FontScriptCode}
+    - {name: iFontNameLanguage, type: FontLanguageCode}
+    - {name: oFontID, type: ATSUFontID*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUFindFontName
+    return: OSStatus
+    args:
+    - {name: iFontID, type: ATSUFontID}
+    - {name: iFontNameCode, type: FontNameCode}
+    - {name: iFontNamePlatform, type: FontPlatformCode}
+    - {name: iFontNameScript, type: FontScriptCode}
+    - {name: iFontNameLanguage, type: FontLanguageCode}
+    - {name: iMaximumNameLength, type: ByteCount}
+    - {name: oName, type: Ptr}
+    - {name: oActualNameLength, type: ByteCount*}
+    - {name: oFontNameIndex, type: ItemCount*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUFontCount
+    return: OSStatus
+    args:
+    - {name: oFontCount, type: ItemCount*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUFontIDtoFOND
+    return: OSStatus
+    args:
+    - {name: iFontID, type: ATSUFontID}
+    - {name: oFONDNumber, type: INTEGER*}
+    - {name: oFONDStyle, type: Style*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUGetAllAttributes
+    return: OSStatus
+    args:
+    - {name: iStyle, type: ATSUStyle}
+    - {name: oAttributeInfoArray, type: ATSUAttributeInfo*}
+    - {name: iTagValuePairArraySize, type: ItemCount}
+    - {name: oTagValuePairCount, type: ItemCount*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUGetAllFontFeatures
+    return: OSStatus
+    args:
+    - {name: iStyle, type: ATSUStyle}
+    - {name: iMaximumFeatureCount, type: ItemCount}
+    - {name: oFeatureType, type: ATSUFontFeatureType*}
+    - {name: oFeatureSelector, type: ATSUFontFeatureSelector*}
+    - {name: oActualFeatureCount, type: ItemCount*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUGetAllFontVariations
+    return: OSStatus
+    args:
+    - {name: iStyle, type: ATSUStyle}
+    - {name: iVariationCount, type: ItemCount}
+    - {name: oVariationAxes, type: ATSUFontVariationAxis*}
+    - {name: oATSUFontVariationValues, type: ATSUFontVariationValue*}
+    - {name: oActualVariationCount, type: ItemCount*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUGetAllLayoutControls
+    return: OSStatus
+    args:
+    - {name: iTextLayout, type: ATSUTextLayout}
+    - {name: oAttributeInfoArray, type: ATSUAttributeInfo*}
+    - {name: iTagValuePairArraySize, type: ItemCount}
+    - {name: oTagValuePairCount, type: ItemCount*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUGetAllLineControls
+    return: OSStatus
+    args:
+    - {name: iTextLayout, type: ATSUTextLayout}
+    - {name: iLineStart, type: UniCharArrayOffset}
+    - {name: oAttributeInfoArray, type: ATSUAttributeInfo*}
+    - {name: iTagValuePairArraySize, type: ItemCount}
+    - {name: oTagValuePairCount, type: ItemCount*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUGetAttribute
+    return: OSStatus
+    args:
+    - {name: iStyle, type: ATSUStyle}
+    - {name: iTag, type: ATSUAttributeTag}
+    - {name: iMaximumValueSize, type: ByteCount}
+    - {name: oValue, type: ATSUAttributeValuePtr}
+    - {name: oActualValueSize, type: ByteCount*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUGetContinuousAttributes
+    return: OSStatus
+    args:
+    - {name: iTextLayout, type: ATSUTextLayout}
+    - {name: iOffset, type: UniCharArrayOffset}
+    - {name: iLength, type: UniCharCount}
+    - {name: oStyle, type: ATSUStyle}
+    m68k: none
+
+# ####
+
+- function: {name: ATSUGetCurrentMemorySetting, return: ATSUMemorySetting, m68k: none}
+
+# ####
+
+- function:
+    name: ATSUGetFontFallbacks
+    return: OSStatus
+    args:
+    - {name: iMaxFontFallbacksCount, type: ItemCount}
+    - {name: oFontIDs, type: ATSUFontID*}
+    - {name: oFontFallbackMethod, type: ATSUFontFallbackMethod*}
+    - {name: oActualFallbacksCount, type: ItemCount*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUGetFontFeature
+    return: OSStatus
+    args:
+    - {name: iStyle, type: ATSUStyle}
+    - {name: iFeatureIndex, type: ItemCount}
+    - {name: oFeatureType, type: ATSUFontFeatureType*}
+    - {name: oFeatureSelector, type: ATSUFontFeatureSelector*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUGetFontFeatureNameCode
+    return: OSStatus
+    args:
+    - {name: iFont, type: ATSUFontID}
+    - {name: iType, type: ATSUFontFeatureType}
+    - {name: iSelector, type: ATSUFontFeatureSelector}
+    - {name: oNameCode, type: FontNameCode*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUGetFontFeatureSelectors
+    return: OSStatus
+    args:
+    - {name: iFont, type: ATSUFontID}
+    - {name: iType, type: ATSUFontFeatureType}
+    - {name: iMaximumSelectors, type: ItemCount}
+    - {name: oSelectors, type: ATSUFontFeatureSelector*}
+    - {name: oSelectorIsOnByDefault, type: Boolean*}
+    - {name: oActualSelectorCount, type: ItemCount*}
+    - {name: oIsMutuallyExclusive, type: Boolean*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUGetFontFeatureTypes
+    return: OSStatus
+    args:
+    - {name: iFont, type: ATSUFontID}
+    - {name: iMaximumTypes, type: ItemCount}
+    - {name: oTypes, type: ATSUFontFeatureType*}
+    - {name: oActualTypeCount, type: ItemCount*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUGetFontIDs
+    return: OSStatus
+    args:
+    - {name: oFontIDs, type: ATSUFontID*}
+    - {name: iArraySize, type: ItemCount}
+    - {name: oFontCount, type: ItemCount*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUGetFontInstance
+    return: OSStatus
+    args:
+    - {name: iFont, type: ATSUFontID}
+    - {name: iFontInstanceIndex, type: ItemCount}
+    - {name: iMaximumVariations, type: ItemCount}
+    - {name: oAxes, type: ATSUFontVariationAxis*}
+    - {name: oValues, type: ATSUFontVariationValue*}
+    - {name: oActualVariationCount, type: ItemCount*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUGetFontInstanceNameCode
+    return: OSStatus
+    args:
+    - {name: iFont, type: ATSUFontID}
+    - {name: iInstanceIndex, type: ItemCount}
+    - {name: oNameCode, type: FontNameCode*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUGetFontVariationNameCode
+    return: OSStatus
+    args:
+    - {name: iFont, type: ATSUFontID}
+    - {name: iAxis, type: ATSUFontVariationAxis}
+    - {name: oNameCode, type: FontNameCode*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUGetFontVariationValue
+    return: OSStatus
+    args:
+    - {name: iStyle, type: ATSUStyle}
+    - {name: iATSUFontVariationAxis, type: ATSUFontVariationAxis}
+    - {name: oATSUFontVariationValue, type: ATSUFontVariationValue*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUGetGlyphBounds
+    return: OSStatus
+    args:
+    - {name: iTextLayout, type: ATSUTextLayout}
+    - {name: iTextBasePointX, type: ATSUTextMeasurement}
+    - {name: iTextBasePointY, type: ATSUTextMeasurement}
+    - {name: iBoundsCharStart, type: UniCharArrayOffset}
+    - {name: iBoundsCharLength, type: UniCharCount}
+    - {name: iTypeOfBounds, type: UInt16}
+    - {name: iMaxNumberOfBounds, type: ItemCount}
+    - {name: oGlyphBounds, type: ATSTrapezoid*}
+    - {name: oActualNumberOfBounds, type: ItemCount*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUGetIndFontName
+    return: OSStatus
+    args:
+    - {name: iFontID, type: ATSUFontID}
+    - {name: iFontNameIndex, type: ItemCount}
+    - {name: iMaximumNameLength, type: ByteCount}
+    - {name: oName, type: Ptr}
+    - {name: oActualNameLength, type: ByteCount*}
+    - {name: oFontNameCode, type: FontNameCode*}
+    - {name: oFontNamePlatform, type: FontPlatformCode*}
+    - {name: oFontNameScript, type: FontScriptCode*}
+    - {name: oFontNameLanguage, type: FontLanguageCode*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUGetIndFontTracking
+    return: OSStatus
+    args:
+    - {name: iFontID, type: ATSUFontID}
+    - {name: iCharacterOrientation, type: ATSUVerticalCharacterType}
+    - {name: iTrackIndex, type: ItemCount}
+    - {name: oFontTrackingValue, type: Fixed*}
+    - {name: oNameCode, type: FontNameCode*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUGetIndFontVariation
+    return: OSStatus
+    args:
+    - {name: iFont, type: ATSUFontID}
+    - {name: iVariationIndex, type: ItemCount}
+    - {name: oATSUFontVariationAxis, type: ATSUFontVariationAxis*}
+    - {name: oMinimumValue, type: ATSUFontVariationValue*}
+    - {name: oMaximumValue, type: ATSUFontVariationValue*}
+    - {name: oDefaultValue, type: ATSUFontVariationValue*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUGetLayoutControl
+    return: OSStatus
+    args:
+    - {name: iTextLayout, type: ATSUTextLayout}
+    - {name: iTag, type: ATSUAttributeTag}
+    - {name: iMaximumValueSize, type: ByteCount}
+    - {name: oValue, type: ATSUAttributeValuePtr}
+    - {name: oActualValueSize, type: ByteCount*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUGetLineControl
+    return: OSStatus
+    args:
+    - {name: iTextLayout, type: ATSUTextLayout}
+    - {name: iLineStart, type: UniCharArrayOffset}
+    - {name: iTag, type: ATSUAttributeTag}
+    - {name: iExpectedValueSize, type: ByteCount}
+    - {name: oValue, type: ATSUAttributeValuePtr}
+    - {name: oActualValueSize, type: ByteCount*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUGetRunStyle
+    return: OSStatus
+    args:
+    - {name: iTextLayout, type: ATSUTextLayout}
+    - {name: iOffset, type: UniCharArrayOffset}
+    - {name: oStyle, type: ATSUStyle*}
+    - {name: oRunStart, type: UniCharArrayOffset*}
+    - {name: oRunLength, type: UniCharCount*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUGetSoftLineBreaks
+    return: OSStatus
+    args:
+    - {name: iTextLayout, type: ATSUTextLayout}
+    - {name: iRangeStart, type: UniCharArrayOffset}
+    - {name: iRangeLength, type: UniCharCount}
+    - {name: iMaximumBreaks, type: ItemCount}
+    - {name: oBreaks, type: UniCharArrayOffset*}
+    - {name: oBreakCount, type: ItemCount*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUGetStyleRefCon
+    return: OSStatus
+    args:
+    - {name: iStyle, type: ATSUStyle}
+    - {name: oRefCon, type: UInt32*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUGetTextHighlight
+    return: OSStatus
+    args:
+    - {name: iTextLayout, type: ATSUTextLayout}
+    - {name: iTextBasePointX, type: ATSUTextMeasurement}
+    - {name: iTextBasePointY, type: ATSUTextMeasurement}
+    - {name: iHighlightStart, type: UniCharArrayOffset}
+    - {name: iHighlightLength, type: UniCharCount}
+    - {name: oHighlightRegion, type: RgnHandle}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUGetTextLayoutRefCon
+    return: OSStatus
+    args:
+    - {name: iTextLayout, type: ATSUTextLayout}
+    - {name: oRefCon, type: UInt32*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUGetTextLocation
+    return: OSStatus
+    args:
+    - {name: iTextLayout, type: ATSUTextLayout}
+    - {name: oText, type: void**}
+    - {name: oTextIsStoredInHandle, type: Boolean*}
+    - {name: oOffset, type: UniCharArrayOffset*}
+    - {name: oTextLength, type: UniCharCount*}
+    - {name: oTextTotalLength, type: UniCharCount*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUGetTransientFontMatching
+    return: OSStatus
+    args:
+    - {name: iTextLayout, type: ATSUTextLayout}
+    - {name: oTransientFontMatching, type: Boolean*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUHighlightText
+    return: OSStatus
+    args:
+    - {name: iTextLayout, type: ATSUTextLayout}
+    - {name: iTextBasePointX, type: ATSUTextMeasurement}
+    - {name: iTextBasePointY, type: ATSUTextMeasurement}
+    - {name: iHighlightStart, type: UniCharArrayOffset}
+    - {name: iHighlightLength, type: UniCharCount}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUIdle
+    return: OSStatus
+    args:
+    - {name: iTextLayout, type: ATSUTextLayout}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSULeftwardCursorPosition
+    return: OSStatus
+    args:
+    - {name: iTextLayout, type: ATSUTextLayout}
+    - {name: iOldOffset, type: UniCharArrayOffset}
+    - {name: iMovementType, type: ATSUCursorMovementType}
+    - {name: oNewOffset, type: UniCharArrayOffset*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUMatchFontsToText
+    return: OSStatus
+    args:
+    - {name: iTextLayout, type: ATSUTextLayout}
+    - {name: iTextStart, type: UniCharArrayOffset}
+    - {name: iTextLength, type: UniCharCount}
+    - {name: oFont, type: ATSUFontID*}
+    - {name: oChangedOffset, type: UniCharArrayOffset*}
+    - {name: oChangedLength, type: UniCharCount*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUMeasureText
+    return: OSStatus
+    args:
+    - {name: iTextLayout, type: ATSUTextLayout}
+    - {name: iLineStart, type: UniCharArrayOffset}
+    - {name: iLineLength, type: UniCharCount}
+    - {name: oTextBefore, type: ATSUTextMeasurement*}
+    - {name: oTextAfter, type: ATSUTextMeasurement*}
+    - {name: oAscent, type: ATSUTextMeasurement*}
+    - {name: oDescent, type: ATSUTextMeasurement*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUMeasureTextImage
+    return: OSStatus
+    args:
+    - {name: iTextLayout, type: ATSUTextLayout}
+    - {name: iLineOffset, type: UniCharArrayOffset}
+    - {name: iLineLength, type: UniCharCount}
+    - {name: iLocationX, type: ATSUTextMeasurement}
+    - {name: iLocationY, type: ATSUTextMeasurement}
+    - {name: oTextImageRect, type: Rect*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUNextCursorPosition
+    return: OSStatus
+    args:
+    - {name: iTextLayout, type: ATSUTextLayout}
+    - {name: iOldOffset, type: UniCharArrayOffset}
+    - {name: iMovementType, type: ATSUCursorMovementType}
+    - {name: oNewOffset, type: UniCharArrayOffset*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUOffsetToPosition
+    return: OSStatus
+    args:
+    - {name: iTextLayout, type: ATSUTextLayout}
+    - {name: iOffset, type: UniCharArrayOffset}
+    - {name: iIsLeading, type: Boolean}
+    - {name: oMainCaret, type: ATSUCaret*}
+    - {name: oSecondCaret, type: ATSUCaret*}
+    - {name: oCaretIsSplit, type: Boolean*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUOverwriteAttributes
+    return: OSStatus
+    args:
+    - {name: iSourceStyle, type: ATSUStyle}
+    - {name: iDestinationStyle, type: ATSUStyle}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUPasteFromHandle
+    return: OSStatus
+    args:
+    - {name: iStyle, type: ATSUStyle}
+    - {name: iStyleHandle, type: Handle}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUPositionToOffset
+    return: OSStatus
+    args:
+    - {name: iTextLayout, type: ATSUTextLayout}
+    - {name: iLocationX, type: ATSUTextMeasurement}
+    - {name: iLocationY, type: ATSUTextMeasurement}
+    - {name: ioPrimaryOffset, type: UniCharArrayOffset*}
+    - {name: oIsLeading, type: Boolean*}
+    - {name: oSecondaryOffset, type: UniCharArrayOffset*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUPreviousCursorPosition
+    return: OSStatus
+    args:
+    - {name: iTextLayout, type: ATSUTextLayout}
+    - {name: iOldOffset, type: UniCharArrayOffset}
+    - {name: iMovementType, type: ATSUCursorMovementType}
+    - {name: oNewOffset, type: UniCharArrayOffset*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSURightwardCursorPosition
+    return: OSStatus
+    args:
+    - {name: iTextLayout, type: ATSUTextLayout}
+    - {name: iOldOffset, type: UniCharArrayOffset}
+    - {name: iMovementType, type: ATSUCursorMovementType}
+    - {name: oNewOffset, type: UniCharArrayOffset*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUSetAttributes
+    return: OSStatus
+    args:
+    - {name: iStyle, type: ATSUStyle}
+    - {name: iAttributeCount, type: ItemCount}
+    - {name: iTag, type: ATSUAttributeTag*}
+    - {name: iValueSize, type: ByteCount*}
+    - {name: iValue, type: ATSUAttributeValuePtr*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUSetCurrentMemorySetting
+    return: OSStatus
+    args:
+    - {name: iMemorySetting, type: ATSUMemorySetting}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUSetFontFallbacks
+    return: OSStatus
+    args:
+    - {name: iFontFallbacksCount, type: ItemCount}
+    - {name: iFontIDs, type: ATSUFontID*}
+    - {name: iFontFallbackMethod, type: ATSUFontFallbackMethod}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUSetFontFeatures
+    return: OSStatus
+    args:
+    - {name: iStyle, type: ATSUStyle}
+    - {name: iFeatureCount, type: ItemCount}
+    - {name: iType, type: ATSUFontFeatureType*}
+    - {name: iSelector, type: ATSUFontFeatureSelector*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUSetLayoutControls
+    return: OSStatus
+    args:
+    - {name: iTextLayout, type: ATSUTextLayout}
+    - {name: iAttributeCount, type: ItemCount}
+    - {name: iTag, type: ATSUAttributeTag*}
+    - {name: iValueSize, type: ByteCount*}
+    - {name: iValue, type: ATSUAttributeValuePtr*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUSetLineControls
+    return: OSStatus
+    args:
+    - {name: iTextLayout, type: ATSUTextLayout}
+    - {name: iLineStart, type: UniCharArrayOffset}
+    - {name: iAttributeCount, type: ItemCount}
+    - {name: iTag, type: ATSUAttributeTag*}
+    - {name: iValueSize, type: ByteCount*}
+    - {name: iValue, type: ATSUAttributeValuePtr*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUSetRunStyle
+    return: OSStatus
+    args:
+    - {name: iTextLayout, type: ATSUTextLayout}
+    - {name: iStyle, type: ATSUStyle}
+    - {name: iRunStart, type: UniCharArrayOffset}
+    - {name: iRunLength, type: UniCharCount}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUSetSoftLineBreak
+    return: OSStatus
+    args:
+    - {name: iTextLayout, type: ATSUTextLayout}
+    - {name: iLineBreak, type: UniCharArrayOffset}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUSetStyleRefCon
+    return: OSStatus
+    args:
+    - {name: iStyle, type: ATSUStyle}
+    - {name: iRefCon, type: UInt32}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUSetTextHandleLocation
+    return: OSStatus
+    args:
+    - {name: iTextLayout, type: ATSUTextLayout}
+    - {name: iText, type: UniCharArrayHandle}
+    - {name: iTextOffset, type: UniCharArrayOffset}
+    - {name: iTextLength, type: UniCharCount}
+    - {name: iTextTotalLength, type: UniCharCount}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUSetTextLayoutRefCon
+    return: OSStatus
+    args:
+    - {name: iTextLayout, type: ATSUTextLayout}
+    - {name: iRefCon, type: UInt32}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUSetTextPointerLocation
+    return: OSStatus
+    args:
+    - {name: iTextLayout, type: ATSUTextLayout}
+    - {name: iText, type: ConstUniCharArrayPtr}
+    - {name: iTextOffset, type: UniCharArrayOffset}
+    - {name: iTextLength, type: UniCharCount}
+    - {name: iTextTotalLength, type: UniCharCount}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUSetTransientFontMatching
+    return: OSStatus
+    args:
+    - {name: iTextLayout, type: ATSUTextLayout}
+    - {name: iTransientFontMatching, type: Boolean}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUSetVariations
+    return: OSStatus
+    args:
+    - {name: iStyle, type: ATSUStyle}
+    - {name: iVariationCount, type: ItemCount}
+    - {name: iAxes, type: ATSUFontVariationAxis*}
+    - {name: iValue, type: ATSUFontVariationValue*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUStyleIsEmpty
+    return: OSStatus
+    args:
+    - {name: iStyle, type: ATSUStyle}
+    - {name: oIsClear, type: Boolean*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUTextDeleted
+    return: OSStatus
+    args:
+    - {name: iTextLayout, type: ATSUTextLayout}
+    - {name: iDeletedRangeStart, type: UniCharArrayOffset}
+    - {name: iDeletedRangeLength, type: UniCharCount}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUTextInserted
+    return: OSStatus
+    args:
+    - {name: iTextLayout, type: ATSUTextLayout}
+    - {name: iInsertionLocation, type: UniCharArrayOffset}
+    - {name: iInsertionLength, type: UniCharCount}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUTextMoved
+    return: OSStatus
+    args:
+    - {name: iTextLayout, type: ATSUTextLayout}
+    - {name: iNewLocation, type: ConstUniCharArrayPtr}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUUnderwriteAttributes
+    return: OSStatus
+    args:
+    - {name: iSourceStyle, type: ATSUStyle}
+    - {name: iDestinationStyle, type: ATSUStyle}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUUnhighlightText
+    return: OSStatus
+    args:
+    - {name: iTextLayout, type: ATSUTextLayout}
+    - {name: iTextBasePointX, type: ATSUTextMeasurement}
+    - {name: iTextBasePointY, type: ATSUTextMeasurement}
+    - {name: iHighlightStart, type: UniCharArrayOffset}
+    - {name: iHighlightLength, type: UniCharCount}
+    m68k: none

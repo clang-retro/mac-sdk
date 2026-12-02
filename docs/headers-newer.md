@@ -135,6 +135,28 @@ them:
 
 The book does not document `AGGetSystemDB`, so it is not declared.
 
+ATSUI (`<ATSUnicode.h>`) is declared for PowerPC only, from Inside
+Macintosh: Apple Type Services for Unicode Imaging Reference (1999,
+ATSUI 1.1). A local check against Apple's Universal Interfaces 3.2
+header (ATSUI 1.0) found no differences in the 85 calls and the
+constants that the two have in common. We corrected these errors in the
+book:
+
+- The book spells some type names `Uint16` and `typdef`. Some
+  declarations do not have a semicolon.
+- The style comparison constants are `kATSUStyleUnequal` and
+  `kATSUStyleContains`.
+- `ATSTrapezoid` also has a typedef, because the calls use the name
+  without `struct`.
+- `kATSRadiansFactor` is the integer 1144.
+- `kATSUEndAlignment` and `kATSUCenterAlignment` use the values of
+  `fract1` and `fract1 / 2`, because no header declares `fract1`.
+
+The 15 calls, the constants and the memory callbacks that ATSUI 1.1
+adds are written from the book only. The glyph calls of later ATSUI
+versions (`ATSUGetGlyphInfo`, `ATSUGlyphGetCubicPaths`, ...) are not in
+the book, so they are not declared.
+
 - Mac OS 9 still runs 68k applications in its emulator, and the
   PowerPC glue in 9.2.1's InterfaceLib and its other libraries still
   calls a 68k trap for many of these. Those calls have that trap and
