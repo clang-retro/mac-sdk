@@ -1,0 +1,379 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Copyright (C) clang-retro contributors.
+#
+# Written for clang-retro from the QuickDraw GX books of Inside
+# Macintosh (Apple, 1994): "Typography", chapters 5, 8, 9 and 10. The
+# chapter summaries and the reference sections give the declarations;
+# where the two differ, the reference section is used. No Apple header
+# text is reproduced. The books do not give the 68k trap words of the
+# calls, so the calls are for PowerPC only (QuickDrawGXLib, m68k: none).
+
+# ####
+
+- function:
+    name: GXNewLayout
+    return: gxShape
+    args:
+    - {name: textRunCount, type: int32_t}
+    - {name: textRunLengths, type: const INTEGER*}
+    - {name: text, type: const void**}
+    - {name: styleRunCount, type: int32_t}
+    - {name: styleRunLengths, type: const INTEGER*}
+    - {name: styles, type: const gxStyle*}
+    - {name: levelRunCount, type: int32_t}
+    - {name: levelRunLengths, type: const INTEGER*}
+    - {name: levels, type: const INTEGER*}
+    - {name: layoutOptions, type: const gxLayoutOptions*}
+    - {name: position, type: const gxPoint*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXDrawLayout
+    return: void
+    args:
+    - {name: textRunCount, type: int32_t}
+    - {name: textRunLengths, type: const INTEGER*}
+    - {name: text, type: const void**}
+    - {name: styleRunCount, type: int32_t}
+    - {name: styleRunLengths, type: const INTEGER*}
+    - {name: styles, type: const gxStyle*}
+    - {name: levelRunCount, type: int32_t}
+    - {name: levelRunLengths, type: const INTEGER*}
+    - {name: levels, type: const INTEGER*}
+    - {name: layoutOptions, type: const gxLayoutOptions*}
+    - {name: position, type: const gxPoint*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetLayout
+    return: int32_t
+    args:
+    - {name: layout, type: gxShape}
+    - {name: text, type: void*}
+    - {name: styleRunCount, type: int32_t*}
+    - {name: styleRunLengths, type: INTEGER*}
+    - {name: styles, type: gxStyle*}
+    - {name: levelRunCount, type: int32_t*}
+    - {name: levelRunLengths, type: INTEGER*}
+    - {name: levels, type: INTEGER*}
+    - {name: layoutOptions, type: gxLayoutOptions*}
+    - {name: position, type: gxPoint*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetLayoutGlyphs
+    return: int32_t
+    args:
+    - {name: layout, type: gxShape}
+    - {name: glyphs, type: gxGlyphcode*}
+    - {name: positions, type: gxPoint*}
+    - {name: advance, type: int32_t*}
+    - {name: tangents, type: gxPoint*}
+    - {name: runCount, type: int32_t*}
+    - {name: styleRuns, type: INTEGER*}
+    - {name: glyphStyles, type: gxStyle*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetLayoutSpan
+    return: void
+    args:
+    - {name: layout, type: gxShape}
+    - {name: lineAscent, type: Fixed*}
+    - {name: lineDescent, type: Fixed*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetRightVisualOffset
+    return: gxByteOffset
+    args:
+    - {name: layout, type: gxShape}
+    - {name: currentOffset, type: gxByteOffset}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetLeftVisualOffset
+    return: gxByteOffset
+    args:
+    - {name: layout, type: gxShape}
+    - {name: currentOffset, type: gxByteOffset}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXHitTestLayout
+    return: gxByteOffset
+    args:
+    - {name: layout, type: gxShape}
+    - {name: hitDown, type: const gxPoint*}
+    - {name: highlightType, type: gxHighlightType}
+    - {name: hitInfo, type: gxLayoutHitInfo*}
+    - {name: hitTrackingArea, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetCompoundCharacterLimits
+    return: void
+    args:
+    - {name: layout, type: gxShape}
+    - {name: trial, type: gxByteOffset}
+    - {name: minOffset, type: gxByteOffset*}
+    - {name: maxOffset, type: gxByteOffset*}
+    - {name: onBoundary, type: Boolean*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetLayout
+    return: void
+    args:
+    - {name: layout, type: gxShape}
+    - {name: textRunCount, type: int32_t}
+    - {name: textRunLengths, type: const INTEGER*}
+    - {name: text, type: const void**}
+    - {name: styleRunCount, type: int32_t}
+    - {name: styleRunLengths, type: const INTEGER*}
+    - {name: styles, type: const gxStyle*}
+    - {name: levelRunCount, type: int32_t}
+    - {name: levelRunLengths, type: const INTEGER*}
+    - {name: levels, type: const INTEGER*}
+    - {name: layoutOptions, type: const gxLayoutOptions*}
+    - {name: position, type: const gxPoint*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetLayoutParts
+    return: int32_t
+    args:
+    - {name: layout, type: gxShape}
+    - {name: startOffset, type: gxByteOffset}
+    - {name: endOffset, type: gxByteOffset}
+    - {name: text, type: void*}
+    - {name: styleRunCount, type: INTEGER*}
+    - {name: styleRunLengths, type: INTEGER*}
+    - {name: styles, type: gxStyle*}
+    - {name: levelRunCount, type: INTEGER*}
+    - {name: levelRunLengths, type: INTEGER*}
+    - {name: levels, type: INTEGER*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetLayoutParts
+    return: void
+    args:
+    - {name: layout, type: gxShape}
+    - {name: oldStartOffset, type: gxByteOffset}
+    - {name: oldEndOffset, type: gxByteOffset}
+    - {name: newTextRunCount, type: int32_t}
+    - {name: newTextRunLengths, type: const INTEGER*}
+    - {name: newText, type: const void**}
+    - {name: newStyleRunCount, type: int32_t}
+    - {name: newStyleRunLengths, type: const INTEGER*}
+    - {name: newStyles, type: const gxStyle*}
+    - {name: newLevelRunCount, type: int32_t}
+    - {name: newLevelRunLengths, type: const INTEGER*}
+    - {name: newLevels, type: const INTEGER*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetLayoutShapeParts
+    return: gxShape
+    args:
+    - {name: layout, type: gxShape}
+    - {name: startOffset, type: gxByteOffset}
+    - {name: endOffset, type: gxByteOffset}
+    - {name: dest, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetLayoutShapeParts
+    return: void
+    args:
+    - {name: layout, type: gxShape}
+    - {name: startOffset, type: gxByteOffset}
+    - {name: endOffset, type: gxByteOffset}
+    - {name: insert, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetLayoutSpan
+    return: void
+    args:
+    - {name: layout, type: gxShape}
+    - {name: lineAscent, type: Fixed}
+    - {name: lineDescent, type: Fixed}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetLayoutBreakOffset
+    return: gxByteOffset
+    args:
+    - {name: layout, type: gxShape}
+    - {name: startOffset, type: gxByteOffset}
+    - {name: lineWidth, type: Fixed}
+    - {name: hyphenationCount, type: int32_t}
+    - {name: hyphenationPoints, type: const gxByteOffset*}
+    - {name: startIsStaked, type: Boolean*}
+    - {name: priorStake, type: gxByteOffset*}
+    - {name: nextStake, type: gxByteOffset*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetLayoutRangeWidth
+    return: Fixed
+    args:
+    - {name: layout, type: gxShape}
+    - {name: startOffset, type: gxByteOffset}
+    - {name: endOffset, type: gxByteOffset}
+    - {name: supplementaryText, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXNewLayoutFromRange
+    return: gxShape
+    args:
+    - {name: layout, type: gxShape}
+    - {name: startOffset, type: gxByteOffset}
+    - {name: endOffset, type: gxByteOffset}
+    - {name: layoutOptions, type: const gxLayoutOptions*}
+    - {name: supplementaryText, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetLayoutCaret
+    return: gxShape
+    args:
+    - {name: layout, type: gxShape}
+    - {name: offset, type: gxByteOffset}
+    - {name: highlightType, type: gxHighlightType}
+    - {name: caretType, type: gxCaretType}
+    - {name: caret, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetCaretAngleArea
+    return: gxShape
+    args:
+    - {name: layout, type: gxShape}
+    - {name: hitPoint, type: const gxPoint*}
+    - {name: highlightType, type: gxHighlightType}
+    - {name: caretArea, type: gxShape}
+    - {name: returnedRise, type: INTEGER*}
+    - {name: returnedRun, type: INTEGER*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetLayoutHighlight
+    return: gxShape
+    args:
+    - {name: layout, type: gxShape}
+    - {name: startOffset, type: gxByteOffset}
+    - {name: endOffset, type: gxByteOffset}
+    - {name: highlightType, type: gxHighlightType}
+    - {name: highlight, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetLayoutVisualHighlight
+    return: gxShape
+    args:
+    - {name: layout, type: gxShape}
+    - {name: startOffset, type: gxByteOffset}
+    - {name: startLeadingEdge, type: int32_t}
+    - {name: endOffset, type: gxByteOffset}
+    - {name: endLeadingEdge, type: int32_t}
+    - {name: highlightType, type: gxHighlightType}
+    - {name: highlight, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetOffsetGlyphs
+    return: void
+    args:
+    - {name: layout, type: gxShape}
+    - {name: trial, type: gxByteOffset}
+    - {name: leadingEdge, type: int32_t}
+    - {name: offsetState, type: gxLayoutOffsetState*}
+    - {name: firstGlyph, type: uint16_t*}
+    - {name: secondGlyph, type: uint16_t*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetGlyphOffset
+    return: void
+    args:
+    - {name: layout, type: gxShape}
+    - {name: trial, type: int32_t}
+    - {name: onLeftTop, type: int32_t}
+    - {name: offset, type: gxByteOffset*}
+    - {name: leadingEdge, type: Boolean*}
+    - {name: wasRealCharacter, type: Boolean*}
+    callconv: C
+    m68k: none

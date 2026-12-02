@@ -562,6 +562,38 @@ Color Picker 2.0 calls, so the header does not declare them.
   `kColorPickerCallColorProcLive`. The header uses 512, the next free
   bit.
 
+## QuickDraw GX
+
+`<GXMath.h>`, `<GXTypes.h>`, `<GXErrors.h>`, `<GXEnvironment.h>`,
+`<GXGraphics.h>`, `<GXLayout.h>` and `<GXFonts.h>` declare QuickDraw GX
+1.0. The sources are the QuickDraw GX books of Inside Macintosh (1994):
+"Objects", "Graphics", "Typography" and "Environment and Utilities".
+All the headers include `<Multiverse.h>`, so you can include any one.
+
+- The calls are for PowerPC only (`QuickDrawGXLib`). The books do not
+  give the 68k trap words.
+- Each chapter summary and each reference section give a prototype.
+  When the two are different, the headers use the reference section.
+  Examples: `GXNewColorProfile` takes a size and a pointer to the
+  profile data. `gxLineIsDisplayOnly` is 1. `gxTrailerTypeOpcode` is
+  0x3F.
+- The compression constants (`gxNoCompression` to `gxOmitCompression`)
+  are the 2-bit values 0 to 3, as the stream format chapter tells. Shift
+  them left by `gxCompressionShift` to get the opcode bits.
+- The book gives -27988 for `invalid_font_scaler_context`. This is an
+  error in the table. The header uses -27898, the value between its
+  neighbors.
+- `GXGetValidationError` returns `long`, and `GXNewShapeVector` returns
+  `gxShape`, as the sample code in the books shows.
+- `gxAnyNumber` is 1. The books use it as the length of arrays that can
+  have any length.
+- `GXFlattenFont` takes a pointer to `struct scalerStream`. The books
+  do not describe this structure.
+- The records use 68k alignment.
+- The books do not document 11 `QuickDrawGXLib` exports from later
+  versions, for example `GXGetShapeClipType` and
+  `GXSetGraphicsPollingHandler`. The headers do not declare them.
+
 ## Edition Manager
 
 `FormatType` is a 32-bit value (`OSType`), as in Inside Macintosh:

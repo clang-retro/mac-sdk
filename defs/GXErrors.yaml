@@ -1,0 +1,311 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Copyright (C) clang-retro contributors.
+#
+# Written for clang-retro from the QuickDraw GX books of Inside
+# Macintosh (Apple, 1994): "Environment and Utilities", chapters 3 and
+# 4. The chapter summaries and the reference sections give the
+# declarations; where the two differ, the reference section is used. No
+# Apple header text is reproduced. The books do not give the 68k trap
+# words of the calls, so the calls are for PowerPC only (QuickDrawGXLib,
+# m68k: none).
+
+# ####
+
+- function:
+    name: GXGetValidationError
+    return: int32_t
+    args:
+    - {name: procedureName, type: char*}
+    - {name: argument, type: void**}
+    - {name: argumentNumber, type: int32_t*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetGraphicsError
+    return: gxGraphicsError
+    args:
+    - {name: stickyError, type: gxGraphicsError*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXPostGraphicsError
+    return: void
+    args:
+    - {name: error, type: gxGraphicsError}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetUserGraphicsError
+    return: void
+    args:
+    - {name: userFunction, type: gxUserErrorFunction}
+    - {name: reference, type: int32_t}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetUserGraphicsError
+    return: gxUserErrorFunction
+    args:
+    - {name: reference, type: int32_t*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetGraphicsWarning
+    return: gxGraphicsWarning
+    args:
+    - {name: stickyWarning, type: gxGraphicsWarning*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXPostGraphicsWarning
+    return: void
+    args:
+    - {name: warning, type: gxGraphicsWarning}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetUserGraphicsWarning
+    return: void
+    args:
+    - {name: userFunction, type: gxUserWarningFunction}
+    - {name: reference, type: int32_t}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetUserGraphicsWarning
+    return: gxUserWarningFunction
+    args:
+    - {name: reference, type: int32_t*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXIgnoreGraphicsWarning
+    return: void
+    args:
+    - {name: warning, type: gxGraphicsWarning}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function: {name: GXPopGraphicsWarning, return: void, callconv: C, m68k: none}
+
+# ####
+
+- function:
+    name: GXGetGraphicsNotice
+    return: gxGraphicsNotice
+    args:
+    - {name: stickyNotice, type: gxGraphicsNotice*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXPostGraphicsNotice
+    return: void
+    args:
+    - {name: notice, type: gxGraphicsNotice}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetUserGraphicsNotice
+    return: void
+    args:
+    - {name: userFunction, type: gxUserNoticeFunction}
+    - {name: reference, type: int32_t}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetUserGraphicsNotice
+    return: gxUserNoticeFunction
+    args:
+    - {name: reference, type: int32_t*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXIgnoreGraphicsNotice
+    return: void
+    args:
+    - {name: notice, type: gxGraphicsNotice}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function: {name: GXPopGraphicsNotice, return: void, callconv: C, m68k: none}
+
+# ####
+
+- function:
+    name: GXGetShapeDrawError
+    return: gxDrawError
+    args:
+    - {name: source, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function: {name: GXGetValidation, return: gxValidationLevel, callconv: C, m68k: none}
+
+# ####
+
+- function:
+    name: GXValidateShape
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXValidateStyle
+    return: void
+    args:
+    - {name: target, type: gxStyle}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXValidateInk
+    return: void
+    args:
+    - {name: target, type: gxInk}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXValidateTransform
+    return: void
+    args:
+    - {name: target, type: gxTransform}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXValidateColorSet
+    return: void
+    args:
+    - {name: target, type: gxColorSet}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXValidateColorProfile
+    return: void
+    args:
+    - {name: target, type: gxColorProfile}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXValidateTag
+    return: void
+    args:
+    - {name: target, type: gxTag}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXValidateViewDevice
+    return: void
+    args:
+    - {name: target, type: gxViewDevice}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXValidateViewPort
+    return: void
+    args:
+    - {name: target, type: gxViewPort}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXValidateViewGroup
+    return: void
+    args:
+    - {name: target, type: gxViewGroup}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXValidateGraphicsClient
+    return: void
+    args:
+    - {name: target, type: gxGraphicsClient}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function: {name: GXValidateAll, return: void, callconv: C, m68k: none}
+
+# ####
+
+- function:
+    name: GXSetValidation
+    return: void
+    args:
+    - {name: level, type: gxValidationLevel}
+    callconv: C
+    m68k: none

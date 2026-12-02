@@ -709,18 +709,6 @@
 
 # ####
 
-- typedef: {name: gxPath, type: struct gxPath}
-
-# ####
-
-- typedef: {name: gxPaths, type: struct gxPaths}
-
-# ####
-
-- typedef: {name: gxPoint, type: struct gxPoint}
-
-# ####
-
 - struct:
     name: ToneDescription
     members:

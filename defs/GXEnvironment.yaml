@@ -1,0 +1,380 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Copyright (C) clang-retro contributors.
+#
+# Written for clang-retro from the QuickDraw GX books of Inside
+# Macintosh (Apple, 1994): "Environment and Utilities", chapters 1 and
+# 2. The chapter summaries and the reference sections give the
+# declarations; where the two differ, the reference section is used. No
+# Apple header text is reproduced. The books do not give the 68k trap
+# words of the calls, so the calls are for PowerPC only (QuickDrawGXLib,
+# m68k: none).
+
+# ####
+
+- verbatim: |
+    /* Gestalt selectors and attribute bits. */
+    #define gestaltGXVersion 'qdgx'
+    #define gestaltGraphicsVersion 'grfx'
+    #define gestaltPrintingMgrVersion 'pmgr'
+    #define gestaltCurrentGraphicsVersion 0x00010000
+    #define gestaltGraphicsAttr 'gfxa'
+    #define gestaltGraphicsisDebugging 0x00000001
+    #define gestaltGraphicsisLoaded 0x00000002
+    #define gestaltGraphicsIsPowerPC 0x00000004
+
+# ####
+
+- function:
+    name: GXNewWindowViewPort
+    return: gxViewPort
+    args:
+    - {name: qdWindow, type: WindowPtr}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetViewPortWindow
+    return: gxWindowPtr
+    args:
+    - {name: portOrder, type: gxViewPort}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetWindowViewPort
+    return: gxViewPort
+    args:
+    - {name: qdWindow, type: WindowPtr}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetViewDeviceGDevice
+    return: GDHandle
+    args:
+    - {name: theDevice, type: gxViewDevice}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetGDeviceViewDevice
+    return: gxViewDevice
+    args:
+    - {name: qdGDevice, type: GDHandle}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXConvertQDPoint
+    return: void
+    args:
+    - {name: shortPt, type: const Point*}
+    - {name: portOrder, type: gxViewPort}
+    - {name: fixedPt, type: gxPoint*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetGlobalMouse
+    return: void
+    args:
+    - {name: globalPt, type: gxPoint*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetViewPortMouse
+    return: void
+    args:
+    - {name: portOrder, type: gxViewPort}
+    - {name: localPt, type: gxPoint*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXSetViewPortFilter
+    return: void
+    args:
+    - {name: portOrder, type: gxViewPort}
+    - {name: filter, type: gxUserViewPortFilter}
+    - {name: refCon, type: int32_t}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetViewPortFilter
+    return: gxUserViewPortFilter
+    args:
+    - {name: portOrder, type: gxViewPort}
+    - {name: refCon, type: int32_t*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXRemoveQDTranslator
+    return: gxTranslationStatistic
+    args:
+    - {name: port, type: GrafPtr}
+    - {name: statistic, type: gxTranslationStatistic*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXNewGraphicsClient
+    return: gxGraphicsClient
+    args:
+    - {name: memoryStart, type: void*}
+    - {name: memoryLength, type: int32_t}
+    - {name: attribute, type: gxClientAttribute}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXDisposeGraphicsClient
+    return: void
+    args:
+    - {name: client, type: gxGraphicsClient}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function: {name: GXEnterGraphics, return: void, callconv: C, m68k: none}
+
+# ####
+
+- function: {name: GXExitGraphics, return: void, callconv: C, m68k: none}
+
+# ####
+
+- function: {name: GXGetGraphicsClient, return: gxGraphicsClient, callconv: C, m68k: none}
+
+# ####
+
+- function:
+    name: GXSetGraphicsClient
+    return: void
+    args:
+    - {name: client, type: gxGraphicsClient}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXLoadShape
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXUnloadShape
+    return: void
+    args:
+    - {name: target, type: gxShape}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXLoadStyle
+    return: void
+    args:
+    - {name: target, type: gxStyle}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXUnloadStyle
+    return: void
+    args:
+    - {name: target, type: gxStyle}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXLoadInk
+    return: void
+    args:
+    - {name: target, type: gxInk}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXUnloadInk
+    return: void
+    args:
+    - {name: target, type: gxInk}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXLoadTransform
+    return: void
+    args:
+    - {name: target, type: gxTransform}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXUnloadTransform
+    return: void
+    args:
+    - {name: target, type: gxTransform}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXLoadColorSet
+    return: void
+    args:
+    - {name: target, type: gxColorSet}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXUnloadColorSet
+    return: void
+    args:
+    - {name: target, type: gxColorSet}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXLoadColorProfile
+    return: void
+    args:
+    - {name: target, type: gxColorProfile}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXUnloadColorProfile
+    return: void
+    args:
+    - {name: target, type: gxColorProfile}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXLoadTag
+    return: void
+    args:
+    - {name: target, type: gxTag}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXUnloadTag
+    return: void
+    args:
+    - {name: target, type: gxTag}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXConvertQDFont
+    return: int32_t
+    args:
+    - {name: theStyle, type: gxStyle}
+    - {name: txFont, type: int32_t}
+    - {name: txFace, type: int32_t}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXConvertPICTToShape
+    return: gxShape
+    args:
+    - {name: pict, type: const PicHandle}
+    - {name: options, type: gxTranslationOption}
+    - {name: srcRect, type: const Rect*}
+    - {name: dstRect, type: const Rect*}
+    - {name: styleStretch, type: Point}
+    - {name: destination, type: gxShape}
+    - {name: stats, type: gxTranslationStatistic*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXInstallQDTranslator
+    return: void
+    args:
+    - {name: port, type: GrafPtr}
+    - {name: options, type: gxTranslationOption}
+    - {name: srcRect, type: const Rect*}
+    - {name: dstRect, type: const Rect*}
+    - {name: styleStretch, type: Point}
+    - {name: userFunction, type: gxShapeSpoolFunction}
+    - {name: refCon, type: int32_t}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GXGetGraphicsClients
+    return: int32_t
+    args:
+    - {name: index, type: int32_t}
+    - {name: count, type: int32_t}
+    - {name: clients, type: gxGraphicsClient*}
+    callconv: C
+    m68k: none

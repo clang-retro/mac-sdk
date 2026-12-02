@@ -1,0 +1,2697 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Copyright (C) clang-retro contributors.
+#
+# Written for clang-retro from the QuickDraw GX books of Inside
+# Macintosh (Apple, 1994): "Objects", "Graphics", "Typography" and
+# "Environment and Utilities" (chapters 1 to 4 and 7). The chapter
+# summaries and the reference sections give the declarations; where the
+# two differ, the reference section is used. No Apple header text is
+# reproduced. The books do not give the 68k trap words of the calls, so
+# the calls are for PowerPC only (QuickDrawGXLib, m68k: none).
+
+# ####
+
+- verbatim: |
+    /* Constants that the books give as macros. */
+    #define gxAnyNumber 1
+    #define gxCompressionShift 6
+    #define gxObjectTypeMask 0x3F
+    #define gxBitImageOpcodeMask 0xC0
+    #define gxBitImageCountMask 0x3F
+    #define gxBitImageOpcodeShift 6
+    #define gxAllViewDevices ((gxViewGroup) 0)
+    #define gxScreenViewDevices ((gxViewGroup) 1)
+    #define gxBitmapFileAliasImageValue 0x00000001
+    #define gxBitmapFileAliasTagType 'bfil'
+    #define gxNoLayoutOptions 0
+    #define gxLineIsDisplayOnly 0x00000001
+    #define gxMaxRunLevel 15
+    #define gxFlushLeft 0
+    #define gxFlushCenter (fract1/2)
+    #define gxFlushRight fract1
+    #define gxNoJustification 0
+    #define gxFullJustification fract1
+    #define gxLeftJustify 0
+    #define gxCenterJustify (fract1/2)
+    #define gxRightJustify fract1
+    #define gxFillJustify -1
+    #define gxMutuallyExclusiveFeature 0x8000
+    #define gxLastCustomLanguage 256
+    #define gxResourceFontStorage 0x72737263
+    #define gxHandleFontStorage 0x686e646c
+    #define gxFileFontStorage 0x62617373
+    #define gxNfntFontStorage 0x6e666e74
+    #define gxNoLigatureSplits 0x80000000
+    #define gxNoCaretAngle 0x40000000
+    #define gxImposeWidth 0x20000000
+    #define gxNoCrossKerning 0x10000000
+    #define gxNoOpticalAlignment 0x08000000
+    #define gxForceHanging 0x04000000
+    #define gxNoSpecialJustification 0x02000000
+    #define gxDirectionOverrideMask 0x00000003
+    #define gxAllRunControlFlags (gxNoLigatureSplits | gxNoCaretAngle | gxImposeWidth | gxNoCrossKerning | gxNoOpticalAlignment | gxForceHanging | gxNoSpecialJustification | gxDirectionOverrideMask)
+
+# ####
+
+- typedef: {name: gxGraphicsOpcode, type: uint8_t}
+
+# ####
+
+- typedef: {name: gxGlyphcode, type: uint16_t}
+
+# ####
+
+- typedef: {name: gxWindowPtr, type: WindowPtr}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxBreakNeitherEdit, value: 0}
+    - {name: gxBreakLeftEdit, value: 1}
+    - {name: gxBreakRightEdit, value: 2}
+    - {name: gxRemoveDuplicatePoints, value: 4}
+
+# ####
+
+- typedef: {name: gxEditShapeFlag, type: int32_t}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxFirstSystemError, value: -27999}
+    - {name: gxFirstFatalError, value: -27999}
+    - {name: gxLastFatalError, value: -27951}
+    - {name: gxFirstNonFatalError, value: -27950}
+    - {name: gxFirstFontScalerError, value: -27900}
+    - {name: gxLastFontScalerError, value: -27851}
+    - {name: gxFirstParameterError, value: -27850}
+    - {name: gxFirstImplementationLimitError, value: -27800}
+    - {name: out_of_memory, value: -27999}
+    - {name: internal_fatal_error, value: -27998}
+    - {name: no_outline_font_found, value: -27997}
+    - {name: not_enough_memory_for_graphics_client_heap, value: -27996}
+    - {name: could_not_create_backing_store, value: -27995}
+    - {name: internal_error, value: -27950}
+    - {name: internal_font_error, value: -27949}
+    - {name: internal_layout_error, value: -27948}
+    - {name: could_not_dispose_backing_store, value: -27946}
+    - {name: unflattening_interrupted_by_client, value: -27945}
+    - {name: font_cannot_be_changed, value: -27944}
+    - {name: illegal_font_parameter, value: -27943}
+    - {name: null_font_scaler_context, value: -27900}
+    - {name: null_font_scaler_input, value: -27899}
+    - {name: invalid_font_scaler_context, value: -27898}
+    - {name: invalid_font_scaler_input, value: -27897}
+    - {name: invalid_font_scaler_font_data, value: -27896}
+    - {name: font_scaler_newblock_failed, value: -27895}
+    - {name: font_scaler_getfonttable_failed, value: -27894}
+    - {name: font_scaler_bitmap_allocation_failed, value: -27893}
+    - {name: font_scaler_outline_allocation_failed, value: -27892}
+    - {name: required_font_scaler_table_missing, value: -27891}
+    - {name: unsupported_font_scaler_outline_format, value: -27890}
+    - {name: unsupported_font_scaler_stream_format, value: -27889}
+    - {name: unsupported_font_scaler_font_format, value: -27888}
+    - {name: font_scaler_hinting_error, value: -27887}
+    - {name: font_scaler_rasterizer_error, value: -27886}
+    - {name: font_scaler_internal_error, value: -27885}
+    - {name: font_scaler_invalid_matrix, value: -27884}
+    - {name: font_scaler_fixed_overflow, value: -27883}
+    - {name: font_scaler_api_version_mismatch, value: -27882}
+    - {name: font_scaler_streaming_aborted, value: -27881}
+    - {name: unknown_font_scaler_error, value: -27880}
+    - {name: parameter_is_nil, value: -27850}
+    - {name: shape_is_nil, value: -27849}
+    - {name: style_is_nil, value: -27848}
+    - {name: transform_is_nil, value: -27847}
+    - {name: ink_is_nil, value: -27846}
+    - {name: transferMode_is_nil, value: -27845}
+    - {name: color_is_nil, value: -27844}
+    - {name: colorProfile_is_nil, value: -27843}
+    - {name: colorSet_is_nil, value: -27842}
+    - {name: spoolProcedure_is_nil, value: -27841}
+    - {name: tag_is_nil, value: -27840}
+    - {name: type_is_nil, value: -27839}
+    - {name: mapping_is_nil, value: -27838}
+    - {name: invalid_viewDevice_reference, value: -27837}
+    - {name: invalid_viewGroup_reference, value: -27836}
+    - {name: invalid_viewPort_reference, value: -27835}
+    - {name: number_of_contours_exceeds_implementation_limit, value: -27800}
+    - {name: number_of_points_exceeds_implementation_limit, value: -27799}
+    - {name: size_of_polygon_exceeds_implementation_limit, value: -27798}
+    - {name: size_of_path_exceeds_implementation_limit, value: -27797}
+    - {name: size_of_text_exceeds_implementation_limit, value: -27796}
+    - {name: size_of_bitmap_exceeds_implementation_limit, value: -27795}
+    - {name: number_of_colors_exceeds_implementation_limit, value: -27794}
+    - {name: procedure_not_reentrant, value: -27793}
+    - {name: gxFirstSystemWarning, value: -26999}
+    - {name: gxFirstResultOutOfRangeWarning, value: -26950}
+    - {name: gxFirstParameterOutOfRangeWarning, value: -26900}
+    - {name: gxFirstFontScalerWarning, value: -26850}
+    - {name: warning_stack_underflow, value: -26999}
+    - {name: warning_stack_overflow, value: -26998}
+    - {name: notice_stack_underflow, value: -26997}
+    - {name: notice_stack_overflow, value: -26996}
+    - {name: about_to_grow_heap, value: -26995}
+    - {name: about_to_unload_objects, value: -26994}
+    - {name: map_shape_out_of_range, value: -26950}
+    - {name: move_shape_out_of_range, value: -26949}
+    - {name: scale_shape_out_of_range, value: -26948}
+    - {name: rotate_shape_out_of_range, value: -26947}
+    - {name: skew_shape_out_of_range, value: -26946}
+    - {name: map_transform_out_of_range, value: -26945}
+    - {name: move_transform_out_of_range, value: -26944}
+    - {name: scale_transform_out_of_range, value: -26943}
+    - {name: rotate_transform_out_of_range, value: -26942}
+    - {name: skew_transform_out_of_range, value: -26941}
+    - {name: map_points_out_of_range, value: -26940}
+    - {name: contour_out_of_range, value: -26900}
+    - {name: index_out_of_range_in_contour, value: -26899}
+    - {name: picture_index_out_of_range, value: -26898}
+    - {name: color_index_requested_not_found, value: -26897}
+    - {name: colorSet_index_out_of_range, value: -26896}
+    - {name: index_out_of_range, value: -26895}
+    - {name: count_out_of_range, value: -26894}
+    - {name: length_out_of_range, value: -26893}
+    - {name: font_table_index_out_of_range, value: -26892}
+    - {name: font_glyph_index_out_of_range, value: -26891}
+    - {name: point_out_of_range, value: -26890}
+    - {name: profile_response_out_of_range, value: -26889}
+    - {name: font_scaler_no_output, value: -26850}
+    - {name: font_scaler_fake_metrics, value: -26849}
+    - {name: font_scaler_fake_linespacing, value: -26848}
+    - {name: font_scaler_glyph_substitution, value: -26847}
+    - {name: font_scaler_no_kerning_applied, value: -26846}
+    - {name: character_substitution_took_place, value: -26845}
+    - {name: unable_to_bounds_on_multiple_devices, value: -26844}
+    - {name: font_language_not_found, value: -26843}
+    - {name: font_not_found_during_unflattening, value: -26842}
+    - {name: unrecognized_stream_version, value: -26841}
+    - {name: bad_data_in_stream, value: -26840}
+    - {name: gxFirstSystemDebuggingError, value: -27700}
+    - {name: gxLastSystemError, value: -27000}
+    - {name: functionality_unimplemented, value: -27700}
+    - {name: clip_to_frame_shape_unimplemented, value: -27699}
+    - {name: illegal_font_storage_type, value: -27698}
+    - {name: illegal_font_storage_reference, value: -27697}
+    - {name: illegal_font_attributes, value: -27696}
+    - {name: parameter_out_of_range, value: -27695}
+    - {name: inconsistent_parameters, value: -27694}
+    - {name: index_is_less_than_zero, value: -27693}
+    - {name: index_is_less_than_one, value: -27692}
+    - {name: count_is_less_than_zero, value: -27691}
+    - {name: count_is_less_than_one, value: -27690}
+    - {name: contour_is_less_than_zero, value: -27689}
+    - {name: length_is_less_than_zero, value: -27688}
+    - {name: invalid_client_reference, value: -27687}
+    - {name: invalid_graphics_heap_start_pointer, value: -27686}
+    - {name: invalid_nongraphic_globals_pointer, value: -27685}
+    - {name: colorSpace_out_of_range, value: -27684}
+    - {name: pattern_lattice_out_of_range, value: -27683}
+    - {name: frequency_parameter_out_of_range, value: -27682}
+    - {name: tinting_parameter_out_of_range, value: -27681}
+    - {name: method_parameter_out_of_range, value: -27680}
+    - {name: space_may_not_be_indexed, value: -27679}
+    - {name: glyph_index_too_small, value: -27678}
+    - {name: no_glyphs_added_to_font, value: -27677}
+    - {name: glyph_not_added_to_font, value: -27676}
+    - {name: point_does_not_intersect_bitmap, value: -27675}
+    - {name: required_font_table_not_present, value: -27674}
+    - {name: unknown_font_table_format, value: -27673}
+    - {name: shapeFill_not_allowed, value: -27672}
+    - {name: inverseFill_face_must_set_clipLayer_flag, value: -27671}
+    - {name: invalid_transferMode_colorSpace, value: -27670}
+    - {name: colorProfile_must_be_nil, value: -27669}
+    - {name: bitmap_pixel_size_must_be_1, value: -27668}
+    - {name: empty_shape_not_allowed, value: -27667}
+    - {name: ignorePlatformShape_not_allowed, value: -27666}
+    - {name: nil_style_in_glyph_not_allowed, value: -27665}
+    - {name: complex_glyph_style_not_allowed, value: -27664}
+    - {name: invalid_mapping, value: -27663}
+    - {name: cannot_set_item_shapes_to_nil, value: -27662}
+    - {name: cannot_use_original_item_shapes_when_growing_picture, value: -27661}
+    - {name: cannot_add_unspecified_new_glyphs, value: -27660}
+    - {name: cannot_dispose_locked_tag, value: -27659}
+    - {name: cannot_dispose_locked_shape, value: -27658}
+    - {name: shape_access_not_allowed, value: -27657}
+    - {name: colorSet_access_restricted, value: -27656}
+    - {name: colorProfile_access_restricted, value: -27655}
+    - {name: tag_access_restricted, value: -27654}
+    - {name: viewDevice_access_restricted, value: -27653}
+    - {name: graphic_type_does_not_have_a_structure, value: -27652}
+    - {name: style_run_array_does_not_match_number_of_characters, value: -27651}
+    - {name: rectangles_cannot_be_inserted_into, value: -27650}
+    - {name: unknown_graphics_heap, value: -27649}
+    - {name: graphics_routine_selector_is_obsolete, value: -27648}
+    - {name: cannot_set_graphics_client_memory_without_setting_size, value: -27647}
+    - {name: graphics_client_memory_too_small, value: -27646}
+    - {name: graphics_client_memory_is_already_allocated, value: -27645}
+    - {name: viewPort_is_a_window, value: -27644}
+    - {name: illegal_type_for_shape, value: -27643}
+    - {name: shape_does_not_contain_a_bitmap, value: -27642}
+    - {name: shape_does_not_contain_text, value: -27641}
+    - {name: picture_expected, value: -27640}
+    - {name: bitmap_is_not_resizable, value: -27639}
+    - {name: shape_may_not_be_a_bitmap, value: -27638}
+    - {name: shape__may_not_be_a_picture, value: -27637}
+    - {name: graphic_type_does_not_contain_points, value: -27636}
+    - {name: graphic_type_does_not_have_multiple_contours, value: -27635}
+    - {name: graphic_type_cannot_be_mapped, value: -27634}
+    - {name: graphic_type_cannot_be_moved, value: -27633}
+    - {name: graphic_type_cannot_be_scaled, value: -27632}
+    - {name: graphic_type_cannot_be_rotated, value: -27631}
+    - {name: graphic_type_cannot_be_skewed, value: -27630}
+    - {name: graphic_type_cannot_be_reset, value: -27629}
+    - {name: graphic_type_cannot_be_dashed, value: -27628}
+    - {name: graphic_type_cannot_be_reduced, value: -27627}
+    - {name: graphic_type_cannot_be_inset, value: -27626}
+    - {name: shape_cannot_be_inverted, value: -27625}
+    - {name: shape_does_not_have_area, value: -27624}
+    - {name: first_glyph_advance_must_be_absolute, value: -27622}
+    - {name: picture_cannot_contain_itself, value: -27621}
+    - {name: viewPort_cannot_contain_itself, value: -27620}
+    - {name: cannot_set_unique_items_attribute_when_picture_contains_items, value: -27619}
+    - {name: layer_style_cannot_contain_a_face, value: -27618}
+    - {name: layer_glyph_shape_cannot_contain_nil_styles, value: -27617}
+    - {name: object_wrong_type, value: -27616}
+    - {name: shape_wrong_type, value: -27615}
+    - {name: style_wrong_type, value: -27614}
+    - {name: ink_wrong_type, value: -27613}
+    - {name: transform_wrong_type, value: -27612}
+    - {name: device_wrong_type, value: -27611}
+    - {name: port_wrong_type, value: -27610}
+    - {name: shape_cache_wrong_type, value: -27609}
+    - {name: style_cache_wrong_type, value: -27608}
+    - {name: ink_cache_wrong_type, value: -27607}
+    - {name: transform_cache_wrong_type, value: -27606}
+    - {name: port_cache_wrong_type, value: -27605}
+    - {name: shape_cache_parent_mismatch, value: -27604}
+    - {name: style_cache_parent_mismatch, value: -27603}
+    - {name: ink_cache_parent_mismatch, value: -27602}
+    - {name: transform_cache_parent_mismatch, value: -27601}
+    - {name: port_cache_parent_mismatch, value: -27600}
+    - {name: invalid_shape_cache_port, value: -27599}
+    - {name: invalid_shape_cache_device, value: -27598}
+    - {name: invalid_ink_cache_port, value: -27597}
+    - {name: invalid_ink_cache_device, value: -27596}
+    - {name: invalid_style_cache_port, value: -27595}
+    - {name: invalid_style_cache_device, value: -27594}
+    - {name: invalid_transform_cache_port, value: -27593}
+    - {name: invalid_transform_cache_device, value: -27592}
+    - {name: recursive_caches, value: -27591}
+    - {name: invalid_fillShape_ownerCount, value: -27590}
+    - {name: recursive_fillShapes, value: -27589}
+    - {name: indirect_memory_block_too_small, value: -27588}
+    - {name: indirect_memory_block_too_large, value: -27587}
+    - {name: unexpected_nil_pointer, value: -27586}
+    - {name: bad_address, value: -27585}
+    - {name: no_owners, value: -27584}
+    - {name: invalid_pointer, value: -27583}
+    - {name: invalid_seed, value: -27582}
+    - {name: invalid_frame_seed, value: -27581}
+    - {name: invalid_text_seed, value: -27580}
+    - {name: invalid_draw_seed, value: -27579}
+    - {name: bad_printer_flags, value: -27578}
+    - {name: invalid_vector_count, value: -27577}
+    - {name: invalid_contour_count, value: -27576}
+    - {name: bitmap_ptr_too_small, value: -27575}
+    - {name: bitmap_ptr_not_aligned, value: -27574}
+    - {name: bitmap_rowBytes_negative, value: -27573}
+    - {name: bitmap_width_negative, value: -27572}
+    - {name: bitmap_height_negative, value: -27571}
+    - {name: invalid_pixelSize, value: -27570}
+    - {name: bitmap_rowBytes_too_small, value: -27569}
+    - {name: bitmap_rowBytes_not_aligned, value: -27568}
+    - {name: bitmap_rowBytes_must_be_specified_for_user_image_buffer, value: -27567}
+    - {name: invalid_bitImage_fileOffset, value: -27566}
+    - {name: invalid_bitImage_owners, value: -27565}
+    - {name: invalid_bitImage_rowBytes, value: -27564}
+    - {name: invalid_bitImage_internal_flag, value: -27563}
+    - {name: text_bounds_cache_wrong_size, value: -27562}
+    - {name: text_metrics_cache_wrong_size, value: -27561}
+    - {name: text_index_cache_wrong_size, value: -27560}
+    - {name: glyph_run_count_negative, value: -27559}
+    - {name: glyph_run_count_zero, value: -27558}
+    - {name: glyph_run_counts_do_not_sum_to_character_count, value: -27557}
+    - {name: glyph_first_advance_bit_set_not_allowed, value: -27556}
+    - {name: glyph_tangent_vectors_both_zero, value: -27555}
+    - {name: layout_run_length_negative, value: -27554}
+    - {name: layout_run_length_zero, value: -27553}
+    - {name: layout_run_level_negative, value: -27552}
+    - {name: layout_run_lengths_do_not_sum_to_text_length, value: -27551}
+    - {name: bad_shape_in_picture, value: -27550}
+    - {name: bad_style_in_picture, value: -27549}
+    - {name: bad_ink_in_picture, value: -27548}
+    - {name: bad_transform_in_picture, value: -27547}
+    - {name: bad_shape_cache_in_picture, value: -27546}
+    - {name: bad_seed_in_picture, value: -27545}
+    - {name: invalid_picture_count, value: -27544}
+    - {name: bad_textLayer_count, value: -27543}
+    - {name: bad_fillType_in_textFace, value: -27542}
+    - {name: bad_style_in_textFace, value: -27541}
+    - {name: bad_transform_in_textFace, value: -27540}
+    - {name: invalid_matrix_flag, value: -27539}
+    - {name: transform_clip_missing, value: -27538}
+    - {name: metrics_wrong_type, value: -27537}
+    - {name: metrics_point_size_probably_bad, value: -27536}
+    - {name: scalar_block_wrong_type, value: -27535}
+    - {name: scalar_block_parent_mismatch, value: -27534}
+    - {name: scalar_block_too_small, value: -27533}
+    - {name: scalar_block_too_large, value: -27532}
+    - {name: invalid_metrics_range, value: -27531}
+    - {name: invalid_metrics_flags, value: -27530}
+    - {name: metrics_maxWidth_probably_bad, value: -27529}
+    - {name: font_wrong_type, value: -27528}
+    - {name: font_wrong_size, value: -27527}
+    - {name: invalid_font_platform, value: -27526}
+    - {name: invalid_lookup_range, value: -27525}
+    - {name: invalid_lookup_platform, value: -27524}
+    - {name: font_not_in_font_list, value: -27523}
+    - {name: metrics_not_in_metrics_list, value: -27522}
+    - {name: bad_device_private_flags, value: -27521}
+    - {name: bad_device_attributes, value: -27520}
+    - {name: invalid_device_number, value: -27519}
+    - {name: invalid_device_viewGroup, value: -27518}
+    - {name: invalid_device_bounds, value: -27517}
+    - {name: invalid_bitmap_in_device, value: -27516}
+    - {name: colorSet_wrong_type, value: -27515}
+    - {name: invalid_colorSet_viewDevice_owners, value: -27514}
+    - {name: invalid_colorSet_colorSpace, value: -27513}
+    - {name: invalid_colorSet_count, value: -27512}
+    - {name: colorProfile_wrong_type, value: -27511}
+    - {name: invalid_colorProfile_flags, value: -27510}
+    - {name: invalid_colorProfile_response_count, value: -27509}
+    - {name: backing_free_parent_mismatch, value: -27508}
+    - {name: backing_store_parent_mismatch, value: -27507}
+    - {name: gxFirstSystemDebuggingWarning, value: -26700}
+    - {name: gxLastSystemWarning, value: -26000}
+    - {name: new_shape_contains_invalid_data, value: -26700}
+    - {name: new_tag_contains_invalid_data, value: -26699}
+    - {name: extra_data_passed_was_ignored, value: -26698}
+    - {name: font_table_not_found, value: -26697}
+    - {name: font_name_not_found, value: -26696}
+    - {name: unable_to_traverse_open_contour_that_starts_or_ends_off_the_curve, value: -26695}
+    - {name: unable_to_draw_open_contour_that_starts_or_ends_off_the_curve, value: -26694}
+    - {name: cannot_dispose_default_shape, value: -26693}
+    - {name: cannot_dispose_default_style, value: -26692}
+    - {name: cannot_dispose_default_ink, value: -26691}
+    - {name: cannot_dispose_default_transform, value: -26690}
+    - {name: cannot_dispose_default_colorProfile, value: -26689}
+    - {name: cannot_dispose_default_colorSet, value: -26688}
+    - {name: shape_direct_attribute_not_set, value: -26687}
+    - {name: point_does_not_intersect_port, value: -26686}
+    - {name: cannot_dispose_non_font, value: -26685}
+    - {name: face_override_style_font_must_match_style, value: -26684}
+    - {name: union_of_area_and_and_length_returns_area_only, value: -26683}
+    - {name: insufficient_coordinate_space_for_new_device, value: -26682}
+    - {name: shape_passed_has_no_bounds, value: -26681}
+    - {name: tags_of_type_flst_removed, value: -26680}
+    - {name: translator_not_installed_on_this_grafport, value: -26679}
+    - {name: gxFirstSystemNotice, value: -25999}
+    - {name: gxLastSystemNotice, value: -25500}
+    - {name: parameters_have_no_effect, value: -25999}
+    - {name: attributes_already_set, value: -25998}
+    - {name: caps_already_set, value: -25997}
+    - {name: clip_already_set, value: -25996}
+    - {name: color_already_set, value: -25995}
+    - {name: curve_error_already_set, value: -25994}
+    - {name: dash_already_set, value: -25993}
+    - {name: default_colorProfile_already_set, value: -25992}
+    - {name: default_ink_already_set, value: -25991}
+    - {name: default_transform_already_set, value: -25990}
+    - {name: default_shape_already_set, value: -25989}
+    - {name: default_style_already_set, value: -25988}
+    - {name: dither_already_set, value: -25987}
+    - {name: encoding_already_set, value: -25986}
+    - {name: face_already_set, value: -25985}
+    - {name: fill_already_set, value: -25984}
+    - {name: font_already_set, value: -25983}
+    - {name: font_variations_already_set, value: -25982}
+    - {name: glyph_positions_are_already_set, value: -25981}
+    - {name: glyph_tangents_are_already_set, value: -25980}
+    - {name: halftone_already_set, value: -25979}
+    - {name: hit_test_already_set, value: -25978}
+    - {name: ink_already_set, value: -25977}
+    - {name: join_already_set, value: -25976}
+    - {name: justification_already_set, value: -25975}
+    - {name: mapping_already_set, value: -25974}
+    - {name: pattern_already_set, value: -25973}
+    - {name: pen_already_set, value: -25972}
+    - {name: style_already_set, value: -25971}
+    - {name: tag_already_set, value: -25970}
+    - {name: text_attributes_already_set, value: -25969}
+    - {name: text_size_already_set, value: -25968}
+    - {name: transfer_already_set, value: -25967}
+    - {name: translator_already_installed_on_this_grafport, value: -25966}
+    - {name: transform_already_set, value: -25965}
+    - {name: type_already_set, value: -25964}
+    - {name: validation_level_already_set, value: -25963}
+    - {name: viewPorts_already_set, value: -25962}
+    - {name: viewPorts_already_in_viewGroup, value: -25961}
+    - {name: viewDevice_already_in_viewGroup, value: -25960}
+    - {name: geometry_unaffected, value: -25959}
+    - {name: mapping_unaffected, value: -25958}
+    - {name: tags_in_shape_ignored, value: -25957}
+    - {name: shape_already_in_primitive_form, value: -25956}
+    - {name: shape_already_in_simple_form, value: -25955}
+    - {name: shape_already_broken, value: -25954}
+    - {name: shape_already_joined, value: -25953}
+    - {name: cache_already_cleared, value: -25952}
+    - {name: shape_not_disposed, value: -25951}
+    - {name: style_not_disposed, value: -25950}
+    - {name: ink_not_disposed, value: -25949}
+    - {name: transform_not_disposed, value: -25948}
+    - {name: colorSet_not_disposed, value: -25947}
+    - {name: colorProfile_not_disposed, value: -25946}
+    - {name: font_not_disposed, value: -25945}
+    - {name: glyph_tangents_have_no_effect, value: -25944}
+    - {name: glyph_positions_determined_by_advance, value: -25943}
+    - {name: transform_viewPorts_already_set, value: -25942}
+    - {name: directShape_attribute_set_as_side_effect, value: -25941}
+    - {name: lockShape_called_as_side_effect, value: -25940}
+    - {name: lockTag_called_as_side_effect, value: -25939}
+    - {name: shapes_unlocked_as_side_effect, value: -25938}
+    - {name: shape_not_locked, value: -25937}
+    - {name: tag_not_locked, value: -25936}
+    - {name: disposed_dead_caches, value: -25935}
+    - {name: disposed_live_caches, value: -25934}
+    - {name: low_on_memory, value: -25933}
+    - {name: very_low_on_memory, value: -25932}
+    - {name: transform_references_disposed_viewPort, value: -25931}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxNoCompression, value: 0}
+    - {name: gxWordCompression, value: 1}
+    - {name: gxByteCompression, value: 2}
+    - {name: gxOmitCompression, value: 3}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxDefaultOptionsTranslation, value: 0}
+    - {name: gxOptimizedTranslation, value: 1}
+    - {name: gxReplaceLineWidthTranslation, value: 2}
+    - {name: gxSimpleScalingTranslation, value: 4}
+    - {name: gxSimpleGeometryTranslation, value: 8}
+    - {name: gxSimpleLinesTranslation, value: 12}
+    - {name: gxLayoutTextTranslation, value: 16}
+    - {name: gxRasterTargetTranslation, value: 32}
+    - {name: gxPostScriptTargetTranslation, value: 64}
+    - {name: gxVectorTargetTranslation, value: 128}
+
+# ####
+
+- typedef: {name: gxTranslationOption, type: int32_t}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxContainsFormsBegin, value: 1}
+    - {name: gxContainsFormsEnd, value: 2}
+    - {name: gxContainsPostScript, value: 4}
+    - {name: gxContainsEmptyPostScript, value: 8}
+
+# ####
+
+- typedef: {name: gxTranslationStatistic, type: int32_t}
+
+# ####
+
+- typedef: {name: gxGraphicsClient, type: struct gxPrivateGraphicsClientRecord*}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxStaticHeapClient, value: 1}
+
+# ####
+
+- typedef: {name: gxClientAttribute, type: int32_t}
+
+# ####
+
+- typedef: {name: gxGraphicsError, type: int32_t}
+
+# ####
+
+- typedef: {name: gxGraphicsWarning, type: int32_t}
+
+# ####
+
+- typedef: {name: gxGraphicsNotice, type: int32_t}
+
+# ####
+
+- funptr:
+    name: gxUserErrorProcPtr
+    return: void
+    args:
+    - {name: status, type: gxGraphicsError}
+    - {name: refcon, type: int32_t}
+    callconv: C
+
+# ####
+
+- typedef: {name: gxUserErrorFunction, type: gxUserErrorProcPtr}
+
+# ####
+
+- funptr:
+    name: gxUserWarningProcPtr
+    return: void
+    args:
+    - {name: status, type: gxGraphicsWarning}
+    - {name: refcon, type: int32_t}
+    callconv: C
+
+# ####
+
+- typedef: {name: gxUserWarningFunction, type: gxUserWarningProcPtr}
+
+# ####
+
+- funptr:
+    name: gxUserNoticeProcPtr
+    return: void
+    args:
+    - {name: status, type: gxGraphicsNotice}
+    - {name: refcon, type: int32_t}
+    callconv: C
+
+# ####
+
+- typedef: {name: gxUserNoticeFunction, type: gxUserNoticeProcPtr}
+
+# ####
+
+- typedef: {name: gxDrawError, type: int32_t}
+
+# ####
+
+- enum:
+    values:
+    - {name: no_draw_error, value: 0}
+    - {name: shape_emptyType, value: 1}
+    - {name: shape_inverse_fullType, value: 2}
+    - {name: rectangle_zero_width, value: 3}
+    - {name: rectangle_zero_height, value: 4}
+    - {name: polygon_empty, value: 5}
+    - {name: path_empty, value: 6}
+    - {name: bitmap_zero_width, value: 7}
+    - {name: bitmap_zero_height, value: 8}
+    - {name: text_empty, value: 9}
+    - {name: glyph_empty, value: 10}
+    - {name: layout_empty, value: 11}
+    - {name: picture_empty, value: 12}
+    - {name: shape_no_fill, value: 13}
+    - {name: shape_no_enclosed_area, value: 14}
+    - {name: shape_no_enclosed_pixels, value: 15}
+    - {name: shape_very_small, value: 16}
+    - {name: shape_very_large, value: 17}
+    - {name: shape_contours_cancel, value: 18}
+    - {name: pen_too_small, value: 19}
+    - {name: text_size_too_small, value: 20}
+    - {name: dash_empty, value: 21}
+    - {name: start_cap_empty, value: 22}
+    - {name: pattern_empty, value: 23}
+    - {name: textFace_empty, value: 24}
+    - {name: shape_primitive_empty, value: 25}
+    - {name: shape_primitive_very_small, value: 26}
+    - {name: transfer_equals_noMode, value: 27}
+    - {name: transfer_matrix_ignores_source, value: 28}
+    - {name: transfer_matrix_ignores_device, value: 29}
+    - {name: transfer_source_reject, value: 30}
+    - {name: transfer_mode_ineffective, value: 31}
+    - {name: colorSet_no_entries, value: 32}
+    - {name: bitmap_colorSet_one_entry, value: 33}
+    - {name: transform_scale_too_small, value: 34}
+    - {name: transform_map_too_large, value: 35}
+    - {name: transform_move_too_large, value: 36}
+    - {name: transform_scale_too_large, value: 37}
+    - {name: transform_rotate_too_large, value: 38}
+    - {name: transform_perspective_too_large, value: 39}
+    - {name: transform_skew_too_large, value: 40}
+    - {name: transform_clip_no_intersection, value: 41}
+    - {name: transform_clip_empty, value: 42}
+    - {name: transform_no_viewPorts, value: 43}
+    - {name: viewPort_disposed, value: 44}
+    - {name: viewPort_clip_empty, value: 45}
+    - {name: viewPort_clip_no_intersection, value: 46}
+    - {name: viewPort_scale_too_small, value: 47}
+    - {name: viewPort_map_too_large, value: 48}
+    - {name: viewPort_move_too_large, value: 49}
+    - {name: viewPort_scale_too_large, value: 50}
+    - {name: viewPort_rotate_too_large, value: 51}
+    - {name: viewPort_perspective_too_large, value: 52}
+    - {name: viewPort_skew_too_large, value: 53}
+    - {name: viewPort_viewGroup_offscreen, value: 54}
+    - {name: viewDevice_clip_no_intersection, value: 55}
+    - {name: viewDevice_scale_too_small, value: 56}
+    - {name: viewDevice_map_too_large, value: 57}
+    - {name: viewDevice_move_too_large, value: 58}
+    - {name: viewDevice_scale_too_large, value: 59}
+    - {name: viewDevice_rotate_too_large, value: 60}
+    - {name: viewDevice_perspective_too_large, value: 61}
+    - {name: viewDevice_skew_too_large, value: 62}
+
+# ####
+
+- typedef: {name: gxValidationLevel, type: int32_t}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxNoValidation, value: 0}
+    - {name: gxPublicValidation, value: 1}
+    - {name: gxInternalValidation, value: 2}
+    - {name: gxTypeValidation, value: 0}
+    - {name: gxStructureValidation, value: 16}
+    - {name: gxAllObjectValidation, value: 32}
+    - {name: gxNoMemoryManagerValidation, value: 0}
+    - {name: gxApBlockValidation, value: 256}
+    - {name: gxFontBlockValidation, value: 512}
+    - {name: gxApHeapValidation, value: 1024}
+    - {name: gxFontHeapValidation, value: 2048}
+    - {name: gxCheckApHeapValidation, value: 4096}
+    - {name: gxCheckFontHeapValidation, value: 8192}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxNewObjectOpcode, value: 0}
+    - {name: gxSetDataOpcode, value: 64}
+    - {name: gxSetDefaultOpcode, value: 128}
+    - {name: gxReservedOpcode, value: 192}
+    - {name: gxNextOpcode, value: 255}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxHeaderTypeOpcode, value: 0}
+    - {name: gxStyleTypeOpcode, value: 40}
+    - {name: gxInkTypeOpcode, value: 41}
+    - {name: gxTransformTypeOpcode, value: 42}
+    - {name: gxColorProfileTypeOpcode, value: 43}
+    - {name: gxColorSetTypeOpcode, value: 44}
+    - {name: gxTagTypeOpcode, value: 45}
+    - {name: gxBitImageOpcode, value: 46}
+    - {name: gxFontNameTypeOpcode, value: 47}
+    - {name: gxTrailerTypeOpcode, value: 63}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxTypeOpcode, value: 0}
+    - {name: gxSizeOpcode, value: 1}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxShapeAttributesOpcode, value: 0}
+    - {name: gxShapeTagOpcode, value: 1}
+    - {name: gxShapeFillOpcode, value: 2}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxStyleAttributesOpcode, value: 0}
+    - {name: gxStyleTagOpcode, value: 1}
+    - {name: gxStyleCurveErrorOpcode, value: 2}
+    - {name: gxStylePenOpcode, value: 3}
+    - {name: gxStyleJoinOpcode, value: 4}
+    - {name: gxStyleDashOpcode, value: 5}
+    - {name: gxStyleCapsOpcode, value: 6}
+    - {name: gxStylePatternOpcode, value: 7}
+    - {name: gxStyleTextAttributesOpcode, value: 8}
+    - {name: gxStyleTextSizeOpcode, value: 9}
+    - {name: gxStyleFontOpcode, value: 10}
+    - {name: gxStyleTextFaceOpcode, value: 11}
+    - {name: gxStylePlatformOpcode, value: 12}
+    - {name: gxStyleFontVariationsOpcode, value: 13}
+    - {name: gxStyleRunControlsOpcode, value: 14}
+    - {name: gxStyleRunPriorityJustOverrideOpcode, value: 15}
+    - {name: gxStyleRunGlyphJustOverridesOpcode, value: 16}
+    - {name: gxStyleRunGlyphSubstitutionsOpcode, value: 17}
+    - {name: gxStyleRunFeaturesOpcode, value: 18}
+    - {name: gxStyleRunKerningAdjustmentsOpcode, value: 19}
+    - {name: gxStyleJustificationOpcode, value: 20}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxInkAttributesOpcode, value: 0}
+    - {name: gxInkTagOpcode, value: 1}
+    - {name: gxInkColorOpcode, value: 2}
+    - {name: gxInkTransferModeOpcode, value: 3}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxColorSetReservedOpcode, value: 0}
+    - {name: gxColorSetTagOpcode, value: 1}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxColorProfileAttributesOpcode, value: 0}
+    - {name: gxColorProfileTagOpcode, value: 1}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxTransformReservedOpcode, value: 0}
+    - {name: gxTransformTagOpcode, value: 1}
+    - {name: gxTransformClipOpcode, value: 2}
+    - {name: gxTransformMappingOpcode, value: 3}
+    - {name: gxTransformPartMaskOpcode, value: 4}
+    - {name: gxTransformToleranceOpcode, value: 5}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxCopyBitImageBytesOpcode, value: 0}
+    - {name: gxRepeatBitImageBytesOpcode, value: 64}
+    - {name: gxLookupBitImageBytesOpcode, value: 128}
+    - {name: gxRepeatBitImageScanOpcode, value: 192}
+
+# ####
+
+- struct:
+    name: gxFlattenHeader
+    members:
+    - {name: version, type: Fixed}
+    - {name: flatFlags, type: uint8_t}
+    size: 6
+
+# ####
+
+- enum:
+    values:
+    - {name: gxOmitDashAttributesMask, value: 192}
+    - {name: gxOmitDashShapeMask, value: 48}
+    - {name: gxOmitDashAdvanceMask, value: 12}
+    - {name: gxOmitDashPhaseMask, value: 3}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxOmitDashAttributesShift, value: 6}
+    - {name: gxOmitDashShapeShift, value: 4}
+    - {name: gxOmitDashAdvanceShift, value: 2}
+    - {name: gxOmitDashPhaseShift, value: 0}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxOmitDashScaleMask, value: 192}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxOmitDashScaleShift, value: 6}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxOmitPatternAttributesMask, value: 192}
+    - {name: gxOmitPatternShapeMask, value: 48}
+    - {name: gxOmitPatternUXMask, value: 12}
+    - {name: gxOmitPatternUYMask, value: 3}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxOmitPatternAttributesShift, value: 6}
+    - {name: gxOmitPatternShapeShift, value: 4}
+    - {name: gxOmitPatternUXShift, value: 2}
+    - {name: gxOmitPatternUYShift, value: 0}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxOmitPatternVXMask, value: 192}
+    - {name: gxOmitPatternVYMask, value: 48}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxOmitPatternVXShift, value: 6}
+    - {name: gxOmitPatternVYShift, value: 4}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxOmitJoinAttributesMask, value: 192}
+    - {name: gxOmitJoinShapeMask, value: 48}
+    - {name: gxOmitJoinMiterMask, value: 12}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxOmitJoinAttributesShift, value: 6}
+    - {name: gxOmitJoinShapeShift, value: 4}
+    - {name: gxOmitJoinMiterShift, value: 2}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxOmitCapAttributesMask, value: 192}
+    - {name: gxOmitCapStartShapeMask, value: 48}
+    - {name: gxOmitCapEndShapeMask, value: 12}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxOmitCapAttributesShift, value: 6}
+    - {name: gxOmitCapStartShapeShift, value: 4}
+    - {name: gxOmitCapEndShapeShift, value: 2}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxOmitFaceLayersMask, value: 192}
+    - {name: gxOmitFaceMappingMask, value: 48}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxOmitFaceLayersShift, value: 6}
+    - {name: gxOmitFaceMappingShift, value: 4}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxOmitFaceLayerFillMask, value: 192}
+    - {name: gxOmitFaceLayerFlagsMask, value: 48}
+    - {name: gxOmitFaceLayerStyleMask, value: 12}
+    - {name: gxOmitFaceLayerTransformMask, value: 3}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxOmitFaceLayerFillShift, value: 6}
+    - {name: gxOmitFaceLayerFlagsShift, value: 4}
+    - {name: gxOmitFaceLayerStyleShift, value: 2}
+    - {name: gxOmitFaceLayerTransformShift, value: 0}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxOmitFaceLayerBoldXMask, value: 192}
+    - {name: gxOmitFaceLayerBoldYMask, value: 48}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxOmitFaceLayerBoldXShift, value: 6}
+    - {name: gxOmitFaceLayerBoldYShift, value: 4}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxOmitColorsSpaceMask, value: 192}
+    - {name: gxOmitColorsProfileMask, value: 48}
+    - {name: gxOmitColorsComponentsMask, value: 15}
+    - {name: gxOmitColorsIndexMask, value: 12}
+    - {name: gxOmitColorsIndexSetMask, value: 3}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxOmitColorsSpaceShift, value: 6}
+    - {name: gxOmitColorsProfileShift, value: 4}
+    - {name: gxOmitColorsComponentsShift, value: 0}
+    - {name: gxOmitColorsIndexShift, value: 2}
+    - {name: gxOmitColorsIndexSetShift, value: 0}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxOmitTransferSpaceMask, value: 192}
+    - {name: gxOmitTransferSetMask, value: 48}
+    - {name: gxOmitTransferProfileMask, value: 12}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxOmitTransferSpaceShift, value: 6}
+    - {name: gxOmitTransferSetShift, value: 4}
+    - {name: gxOmitTransferProfileShift, value: 2}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxOmitTransferSourceMatrixMask, value: 192}
+    - {name: gxOmitTransferDeviceMatrixMask, value: 48}
+    - {name: gxOmitTransferResultMatrixMask, value: 12}
+    - {name: gxOmitTransferFlagsMask, value: 3}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxOmitTransferSourceMatrixShift, value: 6}
+    - {name: gxOmitTransferDeviceMatrixShift, value: 4}
+    - {name: gxOmitTransferResultMatrixShift, value: 2}
+    - {name: gxOmitTransferFlagsShift, value: 0}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxOmitTransferComponentModeMask, value: 128}
+    - {name: gxOmitTransferComponentFlagsMask, value: 64}
+    - {name: gxOmitTransferComponentSourceMinimumMask, value: 48}
+    - {name: gxOmitTransferComponentSourceMaximumMask, value: 12}
+    - {name: gxOmitTransferComponentDeviceMinimumMask, value: 3}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxOmitTransferComponentModeShift, value: 7}
+    - {name: gxOmitTransferComponentFlagsShift, value: 6}
+    - {name: gxOmitTransferComponentSourceMinimumShift, value: 4}
+    - {name: gxOmitTransferComponentSourceMaximumShift, value: 2}
+    - {name: gxOmitTransferComponentDeviceMinimumShift, value: 0}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxOmitTransferComponentDeviceMaximumMask, value: 192}
+    - {name: gxOmitTransferComponentClampMinimumMask, value: 48}
+    - {name: gxOmitTransferComponentClampMaximumMask, value: 12}
+    - {name: gxOmitTransferComponentOperandMask, value: 3}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxOmitTransferComponentDeviceMaximumShift, value: 6}
+    - {name: gxOmitTransferComponentClampMinimumShift, value: 4}
+    - {name: gxOmitTransferComponentClampMaximumShift, value: 2}
+    - {name: gxOmitTransferComponentOperandShift, value: 0}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxOmitPathPositionXMask, value: 192}
+    - {name: gxOmitPathPositionYMask, value: 48}
+    - {name: gxOmitPathDeltaXMask, value: 12}
+    - {name: gxOmitPathDeltaYMask, value: 3}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxOmitPathPositionXShift, value: 6}
+    - {name: gxOmitPathPositionYShift, value: 4}
+    - {name: gxOmitPathDeltaXShift, value: 2}
+    - {name: gxOmitPathDeltaYShift, value: 0}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxOmitBitmapImageMask, value: 192}
+    - {name: gxOmitBitmapWidthMask, value: 48}
+    - {name: gxOmitBitmapHeightMask, value: 12}
+    - {name: gxOmitBitmapRowBytesMask, value: 3}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxOmitBitmapImageShift, value: 6}
+    - {name: gxOmitBitmapWidthShift, value: 4}
+    - {name: gxOmitBitmapHeightShift, value: 2}
+    - {name: gxOmitBitmapRowBytesShift, value: 0}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxOmitBitmapPixelSizeMask, value: 192}
+    - {name: gxOmitBitmapSpaceMask, value: 48}
+    - {name: gxOmitBitmapSetMask, value: 12}
+    - {name: gxOmitBitmapProfileMask, value: 3}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxOmitBitmapPixelSizeShift, value: 6}
+    - {name: gxOmitBitmapSpaceShift, value: 4}
+    - {name: gxOmitBitmapSetShift, value: 2}
+    - {name: gxOmitBitmapProfileShift, value: 0}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxOmitBitmapPositionXMask, value: 192}
+    - {name: gxOmitBitmapPositionYMask, value: 48}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxOmitBitmapPositionXShift, value: 6}
+    - {name: gxOmitBitmapPositionYShift, value: 4}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxOmitBitImageRowBytesMask, value: 192}
+    - {name: gxOmitBitImageHeightMask, value: 48}
+    - {name: gxOmitBitImageDataMask, value: 8}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxOmitBitImageRowBytesShift, value: 6}
+    - {name: gxOmitBitImageHeightShift, value: 4}
+    - {name: gxOmitBitImageDataShift, value: 3}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxOmitTextCharactersMask, value: 192}
+    - {name: gxOmitTextPositionXMask, value: 48}
+    - {name: gxOmitTextPositionYMask, value: 12}
+    - {name: gxOmitTextDataMask, value: 2}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxOmitTextCharactersShift, value: 6}
+    - {name: gxOmitTextPositionXShift, value: 4}
+    - {name: gxOmitTextPositionYShift, value: 2}
+    - {name: gxOmitTextDataShift, value: 1}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxOmitGlyphCharactersMask, value: 192}
+    - {name: gxOmitGlyphLengthMask, value: 48}
+    - {name: gxOmitGlyphRunNumberMask, value: 12}
+    - {name: gxOmitGlyphOnePositionMask, value: 2}
+    - {name: gxOmitGlyphDataMask, value: 1}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxOmitGlyphCharactersShift, value: 6}
+    - {name: gxOmitGlyphLengthShift, value: 4}
+    - {name: gxOmitGlyphRunNumberShift, value: 2}
+    - {name: gxOmitGlyphOnePositionShift, value: 1}
+    - {name: gxOmitGlyphDataShift, value: 0}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxOmitGlyphPositionsMask, value: 192}
+    - {name: gxOmitGlyphAdvancesMask, value: 32}
+    - {name: gxOmitGlyphTangentsMask, value: 24}
+    - {name: gxOmitGlyphRunsMask, value: 4}
+    - {name: gxOmitGlyphStylesMask, value: 3}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxOmitGlyphPositionsShift, value: 6}
+    - {name: gxOmitGlyphAdvancesShift, value: 5}
+    - {name: gxOmitGlyphTangentsShift, value: 3}
+    - {name: gxOmitGlyphRunsShift, value: 2}
+    - {name: gxOmitGlyphStylesShift, value: 0}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxOmitLayoutLengthMask, value: 192}
+    - {name: gxOmitLayoutPositionXMask, value: 48}
+    - {name: gxOmitLayoutPositionYMask, value: 12}
+    - {name: gxOmitLayoutDataMask, value: 2}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxOmitLayoutLengthShift, value: 6}
+    - {name: gxOmitLayoutPositionXShift, value: 4}
+    - {name: gxOmitLayoutPositionYShift, value: 2}
+    - {name: gxOmitLayoutDataShift, value: 1}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxOmitLayoutWidthMask, value: 192}
+    - {name: gxOmitLayoutFlushMask, value: 48}
+    - {name: gxOmitLayoutJustMask, value: 12}
+    - {name: gxOmitLayoutOptionsMask, value: 3}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxOmitLayoutWidthShift, value: 6}
+    - {name: gxOmitLayoutFlushShift, value: 4}
+    - {name: gxOmitLayoutJustShift, value: 2}
+    - {name: gxOmitLayoutOptionsShift, value: 0}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxOmitLayoutStyleRunNumberMask, value: 192}
+    - {name: gxOmitLayoutLevelRunNumberMask, value: 48}
+    - {name: gxOmitLayoutHasBaselineMask, value: 8}
+    - {name: gxOmitLayoutStyleRunsMask, value: 4}
+    - {name: gxOmitLayoutStylesMask, value: 3}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxOmitLayoutStyleRunNumberShift, value: 6}
+    - {name: gxOmitLayoutLevelRunNumberShift, value: 4}
+    - {name: gxOmitLayoutHasBaselineShift, value: 3}
+    - {name: gxOmitLayoutStyleRunsShift, value: 2}
+    - {name: gxOmitLayoutStylesShift, value: 0}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxOmitLayoutLevelRunsMask, value: 128}
+    - {name: gxOmitLayoutLevelsMask, value: 64}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxOmitLayoutLevelRunsShift, value: 7}
+    - {name: gxOmitLayoutLevelsShift, value: 6}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxOmitPictureShapeMask, value: 192}
+    - {name: gxOmitOverrideStyleMask, value: 48}
+    - {name: gxOmitOverrideInkMask, value: 12}
+    - {name: gxOmitOverrideTransformMask, value: 3}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxOmitPictureShapeShift, value: 6}
+    - {name: gxOmitOverrideStyleShift, value: 4}
+    - {name: gxOmitOverrideInkShift, value: 2}
+    - {name: gxOmitOverrideTransformShift, value: 0}
+
+# ####
+
+- typedef: {name: gxShape, type: struct gxPrivateShapeRecord*}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxEmptyType, value: 1}
+    - {name: gxPointType, value: 2}
+    - {name: gxLineType, value: 3}
+    - {name: gxCurveType, value: 4}
+    - {name: gxRectangleType, value: 5}
+    - {name: gxPolygonType, value: 6}
+    - {name: gxPathType, value: 7}
+    - {name: gxBitmapType, value: 8}
+    - {name: gxTextType, value: 9}
+    - {name: gxGlyphType, value: 10}
+    - {name: gxLayoutType, value: 11}
+    - {name: gxFullType, value: 12}
+    - {name: gxPictureType, value: 13}
+
+# ####
+
+- typedef: {name: gxShapeType, type: int32_t}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxNoFill, value: 0}
+    - {name: gxOpenFrameFill, value: 1}
+    - {name: gxFrameFill, value: 1}
+    - {name: gxClosedFrameFill, value: 2}
+    - {name: gxHollowFill, value: 2}
+    - {name: gxEvenOddFill, value: 3}
+    - {name: gxSolidFill, value: 3}
+    - {name: gxWindingFill, value: 4}
+    - {name: gxInverseEvenOddFill, value: 5}
+    - {name: gxInverseSolidFill, value: 5}
+    - {name: gxInverseFill, value: 5}
+    - {name: gxInverseWindingFill, value: 6}
+
+# ####
+
+- typedef: {name: gxShapeFill, type: int32_t}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxNoAttributes, value: 0}
+    - {name: gxDirectShape, value: 1}
+    - {name: gxRemoteShape, value: 2}
+    - {name: gxCachedShape, value: 4}
+    - {name: gxLockedShape, value: 8}
+    - {name: gxGroupShape, value: 16}
+    - {name: gxMapTransformShape, value: 32}
+    - {name: gxUniqueItemsShape, value: 64}
+    - {name: gxIgnorePlatformShape, value: 128}
+    - {name: gxNoMetricsGridShape, value: 256}
+    - {name: gxDiskShape, value: 512}
+    - {name: gxMemoryShape, value: 1024}
+
+# ####
+
+- typedef: {name: gxShapeAttribute, type: int32_t}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxFontListFlatten, value: 1}
+    - {name: gxFontGlyphsFlatten, value: 2}
+    - {name: gxFontVariationsFlatten, value: 4}
+    - {name: gxBitmapAliasFlatten, value: 8}
+
+# ####
+
+- typedef: {name: gxFlattenFlag, type: int32_t}
+
+# ####
+
+- typedef: {name: gxSpoolCommand, type: int32_t}
+
+# ####
+
+- verbatim: |
+    struct gxSpoolBlock;
+
+# ####
+
+- funptr:
+    name: gxSpoolProcPtr
+    return: int32_t
+    args:
+    - {name: command, type: gxSpoolCommand}
+    - {name: block, type: struct gxSpoolBlock*}
+    callconv: C
+
+# ####
+
+- struct:
+    name: gxSpoolBlock
+    members:
+    - {name: spoolProcedure, type: gxSpoolProcPtr}
+    - {name: buffer, type: void*}
+    - {name: bufferSize, type: int32_t}
+    - {name: count, type: int32_t}
+    - {name: operationSize, type: int32_t}
+    - {name: operationOffset, type: int32_t}
+    - {name: lastTypeOpcode, type: gxGraphicsOpcode}
+    - {name: currentOperation, type: gxGraphicsOpcode}
+    - {name: currentOperand, type: gxGraphicsOpcode}
+    - {name: compressed, type: uint8_t}
+    size: 28
+
+# ####
+
+- typedef: {name: gxShapePart, type: int32_t}
+
+# ####
+
+- struct:
+    name: gxHitTestInfo
+    members:
+    - {name: what, type: gxShapePart}
+    - {name: index, type: int32_t}
+    - {name: distance, type: Fixed}
+    - {name: which, type: gxShape}
+    - {name: containerPicture, type: gxShape}
+    - {name: containerIndex, type: int32_t}
+    - {name: totalIndex, type: int32_t}
+    size: 28
+
+# ####
+
+- enum:
+    values:
+    - {name: gxOpenReadSpool, value: 1}
+    - {name: gxOpenWriteSpool, value: 2}
+    - {name: gxReadSpool, value: 3}
+    - {name: gxWriteSpool, value: 4}
+    - {name: gxCloseSpool, value: 5}
+
+# ####
+
+- typedef: {name: gxStyle, type: struct gxPrivateStyleRecord*}
+
+# ####
+
+- struct:
+    name: gxCMYKColor
+    members:
+    - {name: cyan, type: gxColorValue}
+    - {name: magenta, type: gxColorValue}
+    - {name: yellow, type: gxColorValue}
+    - {name: black, type: gxColorValue}
+    size: 8
+
+# ####
+
+- struct:
+    name: gxRGBColor
+    members:
+    - {name: red, type: gxColorValue}
+    - {name: green, type: gxColorValue}
+    - {name: blue, type: gxColorValue}
+    size: 6
+
+# ####
+
+- struct:
+    name: gxRGBAColor
+    members:
+    - {name: red, type: gxColorValue}
+    - {name: green, type: gxColorValue}
+    - {name: blue, type: gxColorValue}
+    - {name: alpha, type: gxColorValue}
+    size: 8
+
+# ####
+
+- struct:
+    name: gxHSVColor
+    members:
+    - {name: hue, type: gxColorValue}
+    - {name: saturation, type: gxColorValue}
+    - {name: value, type: gxColorValue}
+    size: 6
+
+# ####
+
+- struct:
+    name: gxHLSColor
+    members:
+    - {name: hue, type: gxColorValue}
+    - {name: lightness, type: gxColorValue}
+    - {name: saturation, type: gxColorValue}
+    size: 6
+
+# ####
+
+- struct:
+    name: gxXYZColor
+    members:
+    - {name: x, type: gxColorValue}
+    - {name: y, type: gxColorValue}
+    - {name: z, type: gxColorValue}
+    size: 6
+
+# ####
+
+- struct:
+    name: gxYXYColor
+    members:
+    - {name: capY, type: gxColorValue}
+    - {name: x, type: gxColorValue}
+    - {name: y, type: gxColorValue}
+    size: 6
+
+# ####
+
+- struct:
+    name: gxLUVColor
+    members:
+    - {name: l, type: gxColorValue}
+    - {name: u, type: gxColorValue}
+    - {name: v, type: gxColorValue}
+    size: 6
+
+# ####
+
+- struct:
+    name: gxLABColor
+    members:
+    - {name: l, type: gxColorValue}
+    - {name: a, type: gxColorValue}
+    - {name: b, type: gxColorValue}
+    size: 6
+
+# ####
+
+- struct:
+    name: gxYIQColor
+    members:
+    - {name: y, type: gxColorValue}
+    - {name: i, type: gxColorValue}
+    - {name: q, type: gxColorValue}
+    size: 6
+
+# ####
+
+- struct:
+    name: gxGrayAColor
+    members:
+    - {name: gray, type: gxColorValue}
+    - {name: alpha, type: gxColorValue}
+    size: 4
+
+# ####
+
+- typedef: {name: gxColorIndex, type: int32_t}
+
+# ####
+
+- typedef: {name: gxColorSet, type: struct gxPrivateColorSetRecord*}
+
+# ####
+
+- struct:
+    name: gxIndexedColor
+    members:
+    - {name: index, type: gxColorIndex}
+    - {name: set, type: gxColorSet}
+    size: 8
+
+# ####
+
+- typedef: {name: gxColorProfile, type: struct gxPrivateProfileRecord*}
+
+# ####
+
+- typedef: {name: gxColorSpace, type: int32_t}
+
+# ####
+
+- verbatim: |
+    /* A color: the color space, the color profile and the color value. */
+    struct gxColor {
+        gxColorSpace space;
+        gxColorProfile profile;
+        union {
+            gxCMYKColor cmyk;
+            gxRGBColor rgb;
+            gxRGBAColor rgba;
+            gxHSVColor hsv;
+            gxHLSColor hls;
+            gxXYZColor xyz;
+            gxYXYColor yxy;
+            gxLUVColor luv;
+            gxLABColor lab;
+            gxYIQColor yiq;
+            gxColorValue gray;
+            gxGrayAColor graya;
+            uint16_t pixel16;
+            uint32_t pixel32;
+            gxIndexedColor indexed;
+            gxColorValue component[4];
+        } element;
+    };
+    typedef struct gxColor gxColor;
+# ####
+
+- enum:
+    values:
+    - {name: gxNoColorPacking, value: 0}
+    - {name: gxAlphaSpace, value: 128}
+    - {name: gxWord5ColorPacking, value: 1280}
+    - {name: gxLong8ColorPacking, value: 2048}
+    - {name: gxLong10ColorPacking, value: 2560}
+    - {name: gxAlphaFirstPacking, value: 4096}
+
+# ####
+
+- typedef: {name: gxColorPackingTypes, type: uint32_t}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxNoSpace, value: 0}
+    - {name: gxRGBSpace, value: 1}
+    - {name: gxCMYKSpace, value: 2}
+    - {name: gxHSVSpace, value: 3}
+    - {name: gxHLSSpace, value: 4}
+    - {name: gxYXYSpace, value: 5}
+    - {name: gxXYZSpace, value: 6}
+    - {name: gxLUVSpace, value: 7}
+    - {name: gxLABSpace, value: 8}
+    - {name: gxYIQSpace, value: 9}
+    - {name: gxNTSCSpace, value: 9}
+    - {name: gxPALSpace, value: 9}
+    - {name: gxGraySpace, value: 10}
+    - {name: gxIndexedSpace, value: 11}
+    - {name: gxRGBASpace, value: 129}
+    - {name: gxGrayASpace, value: 138}
+    - {name: gxRGB16Space, value: 1281}
+    - {name: gxRGB32Space, value: 2049}
+    - {name: gxARGB32Space, value: 6273}
+    - {name: gxCMYK32Space, value: 2050}
+    - {name: gxHSV32Space, value: 2563}
+    - {name: gxHLS32Space, value: 2564}
+    - {name: gxYXY32Space, value: 2565}
+    - {name: gxXYZ32Space, value: 2566}
+    - {name: gxLUV32Space, value: 2567}
+    - {name: gxLAB32Space, value: 2568}
+    - {name: gxYIQ32Space, value: 2569}
+    - {name: gxNTSC32Space, value: 2569}
+    - {name: gxPAL32Space, value: 2569}
+
+# ####
+
+- union:
+    name: gxSetColor
+    members:
+    - {name: cmyk, type: gxCMYKColor}
+    - {name: rgb, type: gxRGBColor}
+    - {name: rgba, type: gxRGBAColor}
+    - {name: hsv, type: gxHSVColor}
+    - {name: hls, type: gxHLSColor}
+    - {name: xyz, type: gxXYZColor}
+    - {name: yxy, type: gxYXYColor}
+    - {name: luv, type: gxLUVColor}
+    - {name: lab, type: gxLABColor}
+    - {name: yiq, type: gxYIQColor}
+    - {name: gray, type: gxColorValue}
+    - {name: graya, type: gxGrayAColor}
+    - {name: pixel16, type: uint16_t}
+    - {name: pixel32, type: uint32_t}
+    - {name: component, type: 'gxColorValue[4]'}
+    size: 8
+
+# ####
+
+- typedef: {name: gxInk, type: struct gxPrivateInkRecord*}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxPortAlignDitherInk, value: 1}
+    - {name: gxForceDitherInk, value: 2}
+    - {name: gxSuppressDitherInk, value: 4}
+    - {name: gxSuppressHalftoneInk, value: 8}
+
+# ####
+
+- typedef: {name: gxInkAttribute, type: int32_t}
+
+# ####
+
+- typedef: {name: gxComponentMode, type: uint8_t}
+
+# ####
+
+- typedef: {name: gxComponentFlag, type: uint8_t}
+
+# ####
+
+- struct:
+    name: gxTransferComponent
+    members:
+    - {name: mode, type: gxComponentMode}
+    - {name: flags, type: gxComponentFlag}
+    - {name: sourceMinimum, type: gxColorValue}
+    - {name: sourceMaximum, type: gxColorValue}
+    - {name: deviceMinimum, type: gxColorValue}
+    - {name: deviceMaximum, type: gxColorValue}
+    - {name: clampMinimum, type: gxColorValue}
+    - {name: clampMaximum, type: gxColorValue}
+    - {name: operand, type: gxColorValue}
+    size: 16
+
+# ####
+
+- typedef: {name: gxTransferFlag, type: int32_t}
+
+# ####
+
+- struct:
+    name: gxTransferMode
+    members:
+    - {name: space, type: gxColorSpace}
+    - {name: set, type: gxColorSet}
+    - {name: profile, type: gxColorProfile}
+    - {name: sourceMatrix, type: 'Fixed[5][4]'}
+    - {name: deviceMatrix, type: 'Fixed[5][4]'}
+    - {name: resultMatrix, type: 'Fixed[5][4]'}
+    - {name: flags, type: gxTransferFlag}
+    - {name: component, type: 'struct gxTransferComponent[4]'}
+    size: 320
+
+# ####
+
+- enum:
+    values:
+    - {name: gxRejectSourceTransfer, value: 1}
+    - {name: gxRejectDeviceTransfer, value: 2}
+    - {name: gxSingleComponentTransfer, value: 4}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxNoMode, value: 0}
+    - {name: gxCopyMode, value: 1}
+    - {name: gxAddMode, value: 2}
+    - {name: gxBlendMode, value: 3}
+    - {name: gxMigrateMode, value: 4}
+    - {name: gxMinimumMode, value: 5}
+    - {name: gxMaximumMode, value: 6}
+    - {name: gxHighlightMode, value: 7}
+    - {name: gxAndMode, value: 8}
+    - {name: gxOrMode, value: 9}
+    - {name: gxXorMode, value: 10}
+    - {name: gxRampAndMode, value: 11}
+    - {name: gxRampOrMode, value: 12}
+    - {name: gxRampXorMode, value: 13}
+    - {name: gxOverMode, value: 14}
+    - {name: gxAtopMode, value: 15}
+    - {name: gxExcludeMode, value: 16}
+    - {name: gxFadeMode, value: 17}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxOverResultComponent, value: 1}
+    - {name: gxReverseComponent, value: 2}
+
+# ####
+
+- typedef: {name: gxTransform, type: struct gxPrivateTransformRecord*}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxNoPart, value: 0}
+    - {name: gxBoundsPart, value: 1}
+    - {name: gxGeometryPart, value: 2}
+    - {name: gxPenPart, value: 4}
+    - {name: gxCornerPointPart, value: 8}
+    - {name: gxControlPointPart, value: 16}
+    - {name: gxEdgePart, value: 32}
+    - {name: gxJoinPart, value: 64}
+    - {name: gxStartCapPart, value: 128}
+    - {name: gxEndCapPart, value: 256}
+    - {name: gxDashPart, value: 512}
+    - {name: gxPatternPart, value: 1024}
+    - {name: gxGlyphBoundsPart, value: 64}
+    - {name: gxGlyphFirstPart, value: 128}
+    - {name: gxGlyphLastPart, value: 256}
+    - {name: gxSideBearingPart, value: 512}
+    - {name: gxAnyPart, value: 2047}
+
+# ####
+
+- typedef: {name: gxViewPort, type: struct gxPrivateViewPortRecord*}
+
+# ####
+
+- typedef: {name: gxDotType, type: int32_t}
+
+# ####
+
+- typedef: {name: gxTintType, type: int32_t}
+
+# ####
+
+- struct:
+    name: gxHalftone
+    members:
+    - {name: angle, type: Fixed}
+    - {name: frequency, type: Fixed}
+    - {name: method, type: gxDotType}
+    - {name: tinting, type: gxTintType}
+    - {name: dotColor, type: gxColor}
+    - {name: backgroundColor, type: gxColor}
+    - {name: tintSpace, type: gxColorSpace}
+    size: 52
+
+# ####
+
+- enum:
+    values:
+    - {name: gxRoundDot, value: 1}
+    - {name: gxSpiralDot, value: 2}
+    - {name: gxSquareDot, value: 3}
+    - {name: gxLineDot, value: 4}
+    - {name: gxEllipticDot, value: 5}
+    - {name: gxTriangleDot, value: 6}
+    - {name: gxDispersedDot, value: 7}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxNoTint, value: 0}
+    - {name: gxLuminanceTint, value: 1}
+    - {name: gxAverageTint, value: 2}
+    - {name: gxMixtureTint, value: 3}
+    - {name: gxComponent1Tint, value: 4}
+    - {name: gxComponent2Tint, value: 5}
+    - {name: gxComponent3Tint, value: 6}
+    - {name: gxComponent4Tint, value: 7}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxGrayPort, value: 1}
+    - {name: gxAlwaysGridPort, value: 2}
+    - {name: gxEnableMatchPort, value: 4}
+
+# ####
+
+- typedef: {name: gxPortAttribute, type: int32_t}
+
+# ####
+
+- typedef: {name: gxViewDevice, type: struct gxPrivateViewDeviceRecord*}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxDirectDevice, value: 1}
+    - {name: gxRemoteDevice, value: 2}
+    - {name: gxInactiveDevice, value: 4}
+
+# ####
+
+- typedef: {name: gxDeviceAttribute, type: int32_t}
+
+# ####
+
+- typedef: {name: gxViewGroup, type: struct gxPrivateViewGroupRecord*}
+
+# ####
+
+- struct:
+    name: gxLine
+    members:
+    - {name: first, type: struct gxPoint}
+    - {name: last, type: struct gxPoint}
+    size: 16
+
+# ####
+
+- struct:
+    name: gxCurve
+    members:
+    - {name: first, type: struct gxPoint}
+    - {name: control, type: struct gxPoint}
+    - {name: last, type: struct gxPoint}
+    size: 24
+
+# ####
+
+- struct:
+    name: gxRectangle
+    members:
+    - {name: left, type: Fixed}
+    - {name: top, type: Fixed}
+    - {name: right, type: Fixed}
+    - {name: bottom, type: Fixed}
+    size: 16
+
+# ####
+
+- struct:
+    name: gxPolygon
+    members:
+    - {name: vectors, type: int32_t}
+    - {name: vector, type: 'struct gxPoint[1]'}
+    size: 12
+
+# ####
+
+- struct:
+    name: gxPolygons
+    members:
+    - {name: contours, type: int32_t}
+    - {name: contour, type: 'struct gxPolygon[1]'}
+    size: 16
+
+# ####
+
+- struct:
+    name: gxPath
+    members:
+    - {name: vectors, type: int32_t}
+    - {name: controlBits, type: 'int32_t[1]'}
+    - {name: vector, type: 'struct gxPoint[1]'}
+    size: 16
+
+# ####
+
+- struct:
+    name: gxPaths
+    members:
+    - {name: contours, type: int32_t}
+    - {name: contour, type: 'struct gxPath[1]'}
+    size: 20
+
+# ####
+
+- enum:
+    values:
+    - {name: gxCenterFrameStyle, value: 0}
+    - {name: gxSourceGridStyle, value: 1}
+    - {name: gxDeviceGridStyle, value: 2}
+    - {name: gxInsideFrameStyle, value: 4}
+    - {name: gxOutsideFrameStyle, value: 8}
+    - {name: gxAutoInsetStyle, value: 16}
+
+# ####
+
+- typedef: {name: gxStyleAttribute, type: int32_t}
+
+# ####
+
+- typedef: {name: gxCapAttribute, type: int32_t}
+
+# ####
+
+- struct:
+    name: gxCapRecord
+    members:
+    - {name: attributes, type: gxCapAttribute}
+    - {name: startCap, type: gxShape}
+    - {name: endCap, type: gxShape}
+    size: 12
+
+# ####
+
+- enum:
+    values:
+    - {name: gxLevelStartCap, value: 1}
+    - {name: gxLevelEndCap, value: 2}
+
+# ####
+
+- typedef: {name: gxJoinAttribute, type: int32_t}
+
+# ####
+
+- struct:
+    name: gxJoinRecord
+    members:
+    - {name: attributes, type: gxJoinAttribute}
+    - {name: join, type: gxShape}
+    - {name: miter, type: Fixed}
+    size: 12
+
+# ####
+
+- enum:
+    values:
+    - {name: gxSharpJoin, value: 0}
+    - {name: gxCurveJoin, value: 1}
+    - {name: gxLevelJoin, value: 2}
+
+# ####
+
+- typedef: {name: gxDashAttribute, type: int32_t}
+
+# ####
+
+- struct:
+    name: gxDashRecord
+    members:
+    - {name: attributes, type: gxDashAttribute}
+    - {name: dash, type: gxShape}
+    - {name: advance, type: Fixed}
+    - {name: phase, type: fract}
+    - {name: scale, type: Fixed}
+    size: 20
+
+# ####
+
+- enum:
+    values:
+    - {name: gxBendDash, value: 1}
+    - {name: gxBreakDash, value: 2}
+    - {name: gxClipDash, value: 4}
+    - {name: gxLevelDash, value: 8}
+    - {name: gxAutoAdvanceDash, value: 16}
+
+# ####
+
+- typedef: {name: gxPatternAttribute, type: int32_t}
+
+# ####
+
+- struct:
+    name: gxPatternRecord
+    members:
+    - {name: attributes, type: gxPatternAttribute}
+    - {name: pattern, type: gxShape}
+    - {name: u, type: gxPoint}
+    - {name: v, type: gxPoint}
+    size: 24
+
+# ####
+
+- enum:
+    values:
+    - {name: gxPortAlignPattern, value: 1}
+    - {name: gxPortMapPattern, value: 2}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxCounterclockwiseDirection, value: 0}
+    - {name: gxClockwiseDirection, value: 1}
+
+# ####
+
+- typedef: {name: gxContourDirection, type: int32_t}
+
+# ####
+
+- struct:
+    name: gxBitmap
+    members:
+    - {name: image, type: char*}
+    - {name: width, type: int32_t}
+    - {name: height, type: int32_t}
+    - {name: rowBytes, type: int32_t}
+    - {name: pixelSize, type: int32_t}
+    - {name: space, type: gxColorSpace}
+    - {name: set, type: gxColorSet}
+    - {name: profile, type: gxColorProfile}
+    size: 32
+
+# ####
+
+- struct:
+    name: gxLongRectangle
+    members:
+    - {name: left, type: int32_t}
+    - {name: top, type: int32_t}
+    - {name: right, type: int32_t}
+    - {name: bottom, type: int32_t}
+    size: 16
+
+# ####
+
+- struct:
+    name: gxBitmapDataSourceAlias
+    members:
+    - {name: fileOffset, type: uint32_t}
+    - {name: aliasRecordSize, type: uint32_t}
+    - {name: aliasRecord, type: 'uint8_t[1]'}
+    size: 10
+
+# ####
+
+- typedef: {name: gxByteOffset, type: int32_t}
+
+# ####
+
+- typedef: {name: gxLayoutOptionsFlags, type: uint32_t}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxRomanBaseline, value: 0}
+    - {name: gxIdeographicCenterBaseline, value: 1}
+    - {name: gxIdeographicLowBaseline, value: 2}
+    - {name: gxHangingBaseline, value: 3}
+    - {name: gxMathBaseline, value: 4}
+    - {name: gxLastBaseline, value: 31}
+    - {name: gxNumberOfBaselineTypes, value: 32}
+    - {name: gxNoOverrideBaseline, value: 255}
+
+# ####
+
+- typedef: {name: gxBaselineDeltas, type: 'Fixed[32]'}
+
+# ####
+
+- struct:
+    name: gxLineBaselineRecord
+    members:
+    - {name: deltas, type: gxBaselineDeltas}
+    size: 128
+
+# ####
+
+- struct:
+    name: gxLayoutOptions
+    members:
+    - {name: width, type: Fixed}
+    - {name: flush, type: fract}
+    - {name: just, type: fract}
+    - {name: flags, type: gxLayoutOptionsFlags}
+    - {name: baselineRec, type: gxLineBaselineRecord*}
+    size: 20
+
+# ####
+
+- enum:
+    values:
+    - {name: gxAutoAdvanceText, value: 1}
+    - {name: gxNoContourGridText, value: 2}
+    - {name: gxNoMetricsGridText, value: 4}
+    - {name: gxAnchorPointsText, value: 8}
+    - {name: gxVerticalText, value: 16}
+    - {name: gxNoOpticalScaleText, value: 32}
+
+# ####
+
+- typedef: {name: gxTextAttribute, type: int32_t}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxUnderlineAdvanceLayer, value: 1}
+    - {name: gxSkipWhiteSpaceLayer, value: 2}
+    - {name: gxUnderlineIntervalLayer, value: 4}
+    - {name: gxUnderlineContinuationLayer, value: 8}
+    - {name: gxWhiteLayer, value: 16}
+    - {name: gxClipLayer, value: 32}
+    - {name: gxStringLayer, value: 64}
+
+# ####
+
+- typedef: {name: gxLayerFlag, type: int32_t}
+
+# ####
+
+- struct:
+    name: gxFaceLayer
+    members:
+    - {name: outlineFill, type: gxShapeFill}
+    - {name: flags, type: gxLayerFlag}
+    - {name: outlineStyle, type: gxStyle}
+    - {name: outlineTransform, type: gxTransform}
+    - {name: boldOutset, type: gxPoint}
+    size: 24
+
+# ####
+
+- struct:
+    name: gxTextFace
+    members:
+    - {name: faceLayers, type: int32_t}
+    - {name: advanceMapping, type: gxMapping}
+    - {name: gxFaceLayer, type: 'gxFaceLayer[1]'}
+    size: 64
+
+# ####
+
+- typedef: {name: gxFont, type: struct gxPrivateFontRecord*}
+
+# ####
+
+- typedef: {name: gxFontVariationTag, type: int32_t}
+
+# ####
+
+- typedef: {name: gxFontDescriptorTag, type: int32_t}
+
+# ####
+
+- struct:
+    name: gxFontVariation
+    members:
+    - {name: name, type: gxFontVariationTag}
+    - {name: value, type: Fixed}
+    size: 8
+
+# ####
+
+- typedef: {name: gxFontDescriptor, type: struct gxFontVariation}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxNoFontName, value: 0}
+    - {name: gxCopyrightFontName, value: 1}
+    - {name: gxFamilyFontName, value: 2}
+    - {name: gxStyleFontName, value: 3}
+    - {name: gxUniqueFontName, value: 4}
+    - {name: gxFullFontName, value: 5}
+    - {name: gxVersionFontName, value: 6}
+    - {name: gxPostscriptFontName, value: 7}
+    - {name: gxTrademarkFontName, value: 8}
+    - {name: gxManufacturerFontName, value: 9}
+    - {name: gxLastReservedFontName, value: 256}
+
+# ####
+
+- typedef: {name: gxFontName, type: int32_t}
+
+# ####
+
+- typedef: {name: gxFontFeature, type: int32_t}
+
+# ####
+
+- struct:
+    name: gxFontFeatureSetting
+    members:
+    - {name: setting, type: uint16_t}
+    - {name: nameID, type: uint16_t}
+    size: 4
+
+# ####
+
+- typedef: {name: gxFontFeatureFlag, type: int32_t}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxGlyphPlatform, value: -1}
+    - {name: gxNoPlatform, value: 0}
+    - {name: gxUnicodePlatform, value: 1}
+    - {name: gxMacintoshPlatform, value: 2}
+    - {name: gxReservedPlatform, value: 3}
+    - {name: gxMicrosoftPlatform, value: 4}
+    - {name: gxCustomPlatform, value: 5}
+
+# ####
+
+- typedef: {name: gxFontPlatform, type: int32_t}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxUnicodeDefaultSemantics, value: 1}
+    - {name: gxUnicodeV1_1Semantics, value: 2}
+    - {name: gxISO10646_1993Semantics, value: 3}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxNoScript, value: 0}
+    - {name: gxRomanScript, value: 1}
+    - {name: gxJapaneseScript, value: 2}
+    - {name: gxTraditionalChineseScript, value: 3}
+    - {name: gxChineseScript, value: 3}
+    - {name: gxKoreanScript, value: 4}
+    - {name: gxArabicScript, value: 5}
+    - {name: gxHebrewScript, value: 6}
+    - {name: gxGreekScript, value: 7}
+    - {name: gxCyrillicScript, value: 8}
+    - {name: gxRussianScript, value: 8}
+    - {name: gxRSymbolScript, value: 9}
+    - {name: gxDevanagariScript, value: 10}
+    - {name: gxGurmukhiScript, value: 11}
+    - {name: gxGujaratiScript, value: 12}
+    - {name: gxOriyaScript, value: 13}
+    - {name: gxBengaliScript, value: 14}
+    - {name: gxTamilScript, value: 15}
+    - {name: gxTeluguScript, value: 16}
+    - {name: gxKannadaScript, value: 17}
+    - {name: gxMalayalamScript, value: 18}
+    - {name: gxSinhaleseScript, value: 19}
+    - {name: gxBurmeseScript, value: 20}
+    - {name: gxKhmerScript, value: 21}
+    - {name: gxThaiScript, value: 22}
+    - {name: gxLaotianScript, value: 23}
+    - {name: gxGeorgianScript, value: 24}
+    - {name: gxArmenianScript, value: 25}
+    - {name: gxSimpleChineseScript, value: 26}
+    - {name: gxTibetanScript, value: 27}
+    - {name: gxMongolianScript, value: 28}
+    - {name: gxGeezScript, value: 29}
+    - {name: gxEthiopicScript, value: 29}
+    - {name: gxAmharicScript, value: 29}
+    - {name: gxSlavicScript, value: 30}
+    - {name: gxEastEuropeanRomanScript, value: 30}
+    - {name: gxVietnameseScript, value: 31}
+    - {name: gxExtendedArabicScript, value: 32}
+    - {name: gxSindhiScript, value: 32}
+    - {name: gxUninterpretedScript, value: 33}
+
+# ####
+
+- typedef: {name: gxFontScript, type: int32_t}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxCustom8bitScript, value: 1}
+    - {name: gxCustom816bitScript, value: 2}
+    - {name: gxCustom16bitScript, value: 3}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxMicrosoftSymbolScript, value: 1}
+    - {name: gxMicrosoftStandardScript, value: 2}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxNoLanguage, value: 0}
+    - {name: gxEnglishLanguage, value: 1}
+    - {name: gxFrenchLanguage, value: 2}
+    - {name: gxGermanLanguage, value: 3}
+    - {name: gxItalianLanguage, value: 4}
+    - {name: gxDutchLanguage, value: 5}
+    - {name: gxSwedishLanguage, value: 6}
+    - {name: gxSpanishLanguage, value: 7}
+    - {name: gxDanishLanguage, value: 8}
+    - {name: gxPortugueseLanguage, value: 9}
+    - {name: gxNorwegianLanguage, value: 10}
+    - {name: gxHebrewLanguage, value: 11}
+    - {name: gxJapaneseLanguage, value: 12}
+    - {name: gxArabicLanguage, value: 13}
+    - {name: gxFinnishLanguage, value: 14}
+    - {name: gxGreekLanguage, value: 15}
+    - {name: gxIcelandicLanguage, value: 16}
+    - {name: gxMalteseLanguage, value: 17}
+    - {name: gxTurkishLanguage, value: 18}
+    - {name: gxCroatianLanguage, value: 19}
+    - {name: gxTradChineseLanguage, value: 20}
+    - {name: gxUrduLanguage, value: 21}
+    - {name: gxHindiLanguage, value: 22}
+    - {name: gxThaiLanguage, value: 23}
+    - {name: gxKoreanLanguage, value: 24}
+    - {name: gxLithuanianLanguage, value: 25}
+    - {name: gxPolishLanguage, value: 26}
+    - {name: gxHungarianLanguage, value: 27}
+    - {name: gxEstonianLanguage, value: 28}
+    - {name: gxLettishLanguage, value: 29}
+    - {name: gxLatvianLanguage, value: 29}
+    - {name: gxSaamiskLanguage, value: 30}
+    - {name: gxLappishLanguage, value: 30}
+    - {name: gxFaeroeseLanguage, value: 31}
+    - {name: gxFarsiLanguage, value: 32}
+    - {name: gxPersianLanguage, value: 32}
+    - {name: gxRussianLanguage, value: 33}
+    - {name: gxSimpChineseLanguage, value: 34}
+    - {name: gxFlemishLanguage, value: 35}
+    - {name: gxIrishLanguage, value: 36}
+    - {name: gxAlbanianLanguage, value: 37}
+    - {name: gxRomanianLanguage, value: 38}
+    - {name: gxCzechLanguage, value: 39}
+    - {name: gxSlovakLanguage, value: 40}
+    - {name: gxSlovenianLanguage, value: 41}
+    - {name: gxYiddishLanguage, value: 42}
+    - {name: gxSerbianLanguage, value: 43}
+    - {name: gxMacedonianLanguage, value: 44}
+    - {name: gxBulgarianLanguage, value: 45}
+    - {name: gxUkrainianLanguage, value: 46}
+    - {name: gxByelorussianLanguage, value: 47}
+    - {name: gxUzbekLanguage, value: 48}
+    - {name: gxKazakhLanguage, value: 49}
+    - {name: gxAzerbaijaniLanguage, value: 50}
+    - {name: gxAzerbaijanArLanguage, value: 51}
+    - {name: gxArmenianLanguage, value: 52}
+    - {name: gxGeorgianLanguage, value: 53}
+    - {name: gxMoldavianLanguage, value: 54}
+    - {name: gxKirghizLanguage, value: 55}
+    - {name: gxTajikiLanguage, value: 56}
+    - {name: gxTurkmenLanguage, value: 57}
+    - {name: gxMongolianLanguage, value: 58}
+    - {name: gxMongolianCyrLanguage, value: 59}
+    - {name: gxPashtoLanguage, value: 60}
+    - {name: gxKurdishLanguage, value: 61}
+    - {name: gxKashmiriLanguage, value: 62}
+    - {name: gxSindhiLanguage, value: 63}
+    - {name: gxTibetanLanguage, value: 64}
+    - {name: gxNepaliLanguage, value: 65}
+    - {name: gxSanskritLanguage, value: 66}
+    - {name: gxMarathiLanguage, value: 67}
+    - {name: gxBengaliLanguage, value: 68}
+    - {name: gxAssameseLanguage, value: 69}
+    - {name: gxGujaratiLanguage, value: 70}
+    - {name: gxPunjabiLanguage, value: 71}
+    - {name: gxOriyaLanguage, value: 72}
+    - {name: gxMalayalamLanguage, value: 73}
+    - {name: gxKannadaLanguage, value: 74}
+    - {name: gxTamilLanguage, value: 75}
+    - {name: gxTeluguLanguage, value: 76}
+    - {name: gxSinhaleseLanguage, value: 77}
+    - {name: gxBurmeseLanguage, value: 78}
+    - {name: gxKhmerLanguage, value: 79}
+    - {name: gxLaoLanguage, value: 80}
+    - {name: gxVietnameseLanguage, value: 81}
+    - {name: gxIndonesianLanguage, value: 82}
+    - {name: gxTagalogLanguage, value: 83}
+    - {name: gxMalayRomanLanguage, value: 84}
+    - {name: gxMalayArabicLanguage, value: 85}
+    - {name: gxAmharicLanguage, value: 86}
+    - {name: gxTigrinyaLanguage, value: 87}
+    - {name: gxGallaLanguage, value: 88}
+    - {name: gxOromoLanguage, value: 88}
+    - {name: gxSomaliLanguage, value: 89}
+    - {name: gxSwahiliLanguage, value: 90}
+    - {name: gxRuandaLanguage, value: 91}
+    - {name: gxRundiLanguage, value: 92}
+    - {name: gxChewaLanguage, value: 93}
+    - {name: gxMalagasyLanguage, value: 94}
+    - {name: gxEsperantoLanguage, value: 95}
+    - {name: gxWelshLanguage, value: 129}
+    - {name: gxBasqueLanguage, value: 130}
+    - {name: gxCatalanLanguage, value: 131}
+    - {name: gxLatinLanguage, value: 132}
+    - {name: gxQuechuaLanguage, value: 133}
+    - {name: gxGuaraniLanguage, value: 134}
+    - {name: gxAymaraLanguage, value: 135}
+    - {name: gxTatarLanguage, value: 136}
+    - {name: gxUighurLanguage, value: 137}
+    - {name: gxDzongkhaLanguage, value: 138}
+    - {name: gxJavaneseRomLanguage, value: 139}
+    - {name: gxSundaneseRomLanguage, value: 140}
+
+# ####
+
+- typedef: {name: gxFontLanguage, type: int32_t}
+
+# ####
+
+- typedef: {name: gxFontFormatTag, type: int32_t}
+
+# ####
+
+- typedef: {name: gxFontStorageTag, type: int32_t}
+
+# ####
+
+- typedef: {name: gxFontStorageReference, type: void*}
+
+# ####
+
+- typedef: {name: gxFontTableTag, type: int32_t}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxSystemFontAttribute, value: 1}
+    - {name: gxReadOnlyFontAtttribute, value: 2}
+
+# ####
+
+- typedef: {name: gxFontAttribute, type: int32_t}
+
+# ####
+
+- typedef: {name: gxBaselineType, type: uint32_t}
+
+# ####
+
+- typedef: {name: gxRunControlFlags, type: uint32_t}
+
+# ####
+
+- struct:
+    name: gxRunControls
+    members:
+    - {name: flags, type: gxRunControlFlags}
+    - {name: beforeWithStreamShift, type: Fixed}
+    - {name: afterWithStreamShift, type: Fixed}
+    - {name: crossStreamShift, type: Fixed}
+    - {name: imposedWidth, type: Fixed}
+    - {name: track, type: Fixed}
+    - {name: hangingInhibitFactor, type: fract}
+    - {name: kerningInhibitFactor, type: fract}
+    - {name: decompositionAdjustmentFactor, type: Fixed}
+    - {name: baselineType, type: gxBaselineType}
+    size: 40
+
+# ####
+
+- enum:
+    values:
+    - {name: gxNoDirectionOverride, value: 0}
+    - {name: gxImposeLeftToRight, value: 1}
+    - {name: gxImposeRightToLeft, value: 2}
+    - {name: gxImposeArabic, value: 3}
+
+# ####
+
+- typedef: {name: gxDirectionOverride, type: uint16_t}
+
+# ####
+
+- struct:
+    name: gxKerningAdjustmentFactors
+    members:
+    - {name: scaleFactor, type: fract}
+    - {name: adjustmentPointSizeFactor, type: Fixed}
+    size: 8
+
+# ####
+
+- struct:
+    name: gxKerningAdjustment
+    members:
+    - {name: firstGlyph, type: gxGlyphcode}
+    - {name: secondGlyph, type: gxGlyphcode}
+    - {name: withStreamFactors, type: struct gxKerningAdjustmentFactors}
+    - {name: crossStreamFactors, type: struct gxKerningAdjustmentFactors}
+    size: 20
+
+# ####
+
+- struct:
+    name: gxGlyphSubstitution
+    members:
+    - {name: originalGlyph, type: gxGlyphcode}
+    - {name: substituteGlyph, type: gxGlyphcode}
+    size: 4
+
+# ####
+
+- typedef: {name: gxRunFeatureSelector, type: uint16_t}
+
+# ####
+
+- typedef: {name: gxRunFeatureType, type: uint16_t}
+
+# ####
+
+- struct:
+    name: gxRunFeature
+    members:
+    - {name: featureType, type: gxRunFeatureType}
+    - {name: featureSelector, type: gxRunFeatureSelector}
+    size: 4
+
+# ####
+
+- enum:
+    values:
+    - {name: gxKashidaPriority, value: 0}
+    - {name: gxWhiteSpacePriority, value: 1}
+    - {name: gxInterCharPriority, value: 2}
+    - {name: gxNullJustificationPriority, value: 3}
+    - {name: gxNumberOfJustificationPriorities, value: 4}
+
+# ####
+
+- typedef: {name: gxJustificationPriority, type: uint8_t}
+
+# ####
+
+- typedef: {name: gxJustificationFlags, type: uint16_t}
+
+# ####
+
+- struct:
+    name: gxWidthDeltaRecord
+    members:
+    - {name: beforeGrowLimit, type: Fixed}
+    - {name: beforeShrinkLimit, type: Fixed}
+    - {name: afterGrowLimit, type: Fixed}
+    - {name: afterShrinkLimit, type: Fixed}
+    - {name: growFlags, type: gxJustificationFlags}
+    - {name: shrinkFlags, type: gxJustificationFlags}
+    size: 20
+
+# ####
+
+- enum:
+    values:
+    - {name: gxOverridePriority, value: 32768}
+    - {name: gxOverrideLimits, value: 16384}
+    - {name: gxOverrideUnlimited, value: 8192}
+    - {name: gxUnlimitedGapAbsorption, value: 4096}
+    - {name: gxJustificationPriorityMask, value: 15}
+    - {name: gxAllJustificationFlags, value: 61455}
+
+# ####
+
+- struct:
+    name: gxPriorityJustificationOverride
+    members:
+    - {name: deltas, type: 'gxWidthDeltaRecord[4]'}
+    size: 80
+
+# ####
+
+- struct:
+    name: gxGlyphJustificationOverride
+    members:
+    - {name: glyph, type: gxGlyphcode}
+    - {name: override, type: gxWidthDeltaRecord}
+    size: 22
+
+# ####
+
+- enum:
+    values:
+    - {name: gxHighlightStraight, value: 0}
+    - {name: gxHighlightAverageAngle, value: 1}
+
+# ####
+
+- typedef: {name: gxHighlightType, type: uint32_t}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxSplitCaretType, value: 0}
+    - {name: gxLeftRightKeyboardCaret, value: 1}
+    - {name: gxRightLeftKeyboardCaret, value: 2}
+
+# ####
+
+- typedef: {name: gxCaretType, type: uint32_t}
+
+# ####
+
+- enum:
+    values:
+    - {name: gxOffset8_8, value: 0}
+    - {name: gxOffset8_16, value: 1}
+    - {name: gxOffset16_8, value: 2}
+    - {name: gxOffset16_16, value: 3}
+    - {name: gxOffsetInvalid, value: 4}
+    - {name: gxOffsetInsideLigature, value: 32768}
+
+# ####
+
+- typedef: {name: gxLayoutOffsetState, type: uint16_t}
+
+# ####
+
+- struct:
+    name: gxLayoutHitInfo
+    members:
+    - {name: firstPartialDist, type: Fixed}
+    - {name: lastPartialDist, type: Fixed}
+    - {name: hitSideOffset, type: gxByteOffset}
+    - {name: nonHitSideOffset, type: gxByteOffset}
+    - {name: leadingEdge, type: Boolean}
+    - {name: inLoose, type: Boolean}
+    size: 18
+
+# ####
+
+- typedef: {name: gxTag, type: struct gxPrivateTagRecord*}
+
+# ####
+
+- funptr:
+    name: gxUserViewPortFilterProcPtr
+    return: void
+    args:
+    - {name: toFilter, type: gxShape}
+    - {name: portOrder, type: gxViewPort}
+    - {name: refCon, type: int32_t}
+    callconv: C
+
+# ####
+
+- typedef: {name: gxUserViewPortFilter, type: gxUserViewPortFilterProcPtr}
+
+# ####
+
+- funptr:
+    name: gxShapeSpoolProcPtr
+    return: OSErr
+    args:
+    - {name: toSpool, type: gxShape}
+    - {name: refCon, type: void*}
+    callconv: C
+
+# ####
+
+- typedef: {name: gxShapeSpoolFunction, type: gxShapeSpoolProcPtr}

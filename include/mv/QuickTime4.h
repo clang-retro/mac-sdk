@@ -12,6 +12,8 @@
 #include "DialogMgr.h"
 #include "EventMgr.h"
 #include "FileMgr.h"
+#include "GXMath.h"
+#include "GXTypes.h"
 #include "MacTypes.h"
 #include "QuickDraw.h"
 #include "QuickTime.h"
@@ -514,12 +516,6 @@ struct DataHVolumeListRecord {
 typedef DataHVolumeListRecord *DataHVolumeListPtr;
 
 typedef DataHVolumeListPtr *DataHVolumeList;
-
-typedef struct gxPath gxPath;
-
-typedef struct gxPaths gxPaths;
-
-typedef struct gxPoint gxPoint;
 
 typedef struct ToneDescription ToneDescription;
 struct ToneDescription {
