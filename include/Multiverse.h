@@ -85,6 +85,7 @@
 #include "mv/PrintMgr.h"
 #include "mv/VDriver.h"
 #include "mv/QuickTime.h"
+#include "mv/QuickTime4.h"
 #include "mv/SCSI.h"
 #include "mv/SegmentLdr.h"
 #include "mv/Serial.h"

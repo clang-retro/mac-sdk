@@ -126,6 +126,49 @@ standard movie controller. Its 68k build runs on System 7.1 with
 QuickTime 1.5 (QEMU's `q800`), and built fat it runs as PowerPC code on
 Mac OS 9.2.1 with QuickTime 5.
 
+### QuickTime 3 and 4
+
+The calls that QuickTime 3 and 4 added are declared for PowerPC only
+(931 calls). They come from the QuickTime 4 API Reference (Apple,
+1999), on the December 1999 Developer CD. They include the Movie Toolbox
+additions, graphics importers and exporters, data handlers, sprites and
+wired actions, video effects, the QuickTime Music Architecture,
+QuickTime VR (`<QuickTimeVR.h>`) and QuickTime Streaming
+(`<QuickTimeStreaming.h>`). On PowerPC they import from QuickTimeLib,
+QuickTimeVRLib and QTStreamLib. The reference does not give the 68k
+selectors, so these calls are not declared for 68k.
+
+The reference uses some types that it does not define. The definitions
+declare them as follows:
+
+- Component types (`MusicComponent`, `NoteAllocator`, `TunePlayer`,
+  `RTPReassembler`, and others) are `ComponentInstance`.
+- References (`QTVRInstance`, `Sprite`, `SpriteWorld`, `SGOutput`,
+  `QTTweener`, the RTP packet references, and others) are pointers to
+  structures without fields.
+- Callbacks with no documented parameters (`DataHCompletionUPP`,
+  `ICMMemoryDisposedUPP`, `DoMCActionUPP`, and others) are
+  `UniversalProcPtr`. When the reference gives the parameters, the
+  header also declares the `ProcPtr` type.
+
+We compared the declarations with Apple's QuickTime 3 headers on a
+local computer. Nothing from those headers is in this SDK. The check
+found these errors in the reference, and we corrected them:
+
+- `QTVRGetBackBufferSettings`, `QTVRGetBackBufferMemInfo` and
+  `QTVRSetBackBufferPrefs` use a 32-bit `geometry`, not 16-bit.
+- `TuneSetPartMix` takes its volume, balance and mix flags as values,
+  not as pointers.
+- `NASetInstrumentNumber` takes a `long` instrument number.
+- `ImageCodecSetTimeCode`, `VideoMediaGetStatistics` and
+  `VideoMediaResetStatistics` return `ComponentResult`.
+
+The reference gives an older layout for these structures:
+`CDSequenceDataSource`, `EffectsFrameParams`, `ICMFrameTimeRecord`,
+`ImageSubCodecDecompressCapabilities`, `ImageSubCodecDecompressRecord`,
+`InstCompInfo` and `TCTextOptions`. Thus the header declares them
+without fields. The calls that use pointers to them are declared.
+
 <figure markdown>
 ![QuickTime on Mac OS 9](images/quicktime-macos9-ppc.png)
 <figcaption>A QuickTime movie on Mac OS 9 (PowerPC).</figcaption>
