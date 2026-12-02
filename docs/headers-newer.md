@@ -95,11 +95,21 @@ JManager 2.0 (`<JManager.h>`) is declared for PowerPC only, from Inside
 Macintosh: Programming With JManager. The calls and the callbacks use
 the C calling convention. These calls are not declared:
 
-- The calls that use JNI or JRI types (`JMExecJNIMethodInContext`,
-  `JMGetSessionObject`, and others). These types come from the Java
-  headers (`<jni.h>`, `<jri.h>`), which are not part of this SDK.
-- The JManager 2.1 and later calls (`JMGetTextLength`,
-  `JMNewAppletPage`, and others). The book does not document them.
+- The calls that the books do not document (`JMDrawFrameInPort`,
+  `JMFrameFocus`, `JMGetTextLengthInBytes`).
+
+The JManager 2.1 calls are declared too, from "JManager 2.1" (1998):
+applet pages (`JMNewAppletPage`, `JMNewAWTContextInPage`, ...), the
+text calls (`JMGetTextLength`, `JMGetTextBytes`, `JMCopyTextRef`, ...),
+`JMGetSessionProperty`, `JMRegisterLibrary`, `JMGetMRJRuntimeVersion`
+and the frame and menu calls. Some calls use JNI or JRI types. These
+types come from the Java headers (`<jni.h>`, `<jri.h>`), which are not
+part of this SDK. Thus the header declares these calls only when the
+program includes `<jni.h>` or `<jri.h>` before `<JManager.h>`.
+
+`JMFrameCallbacks` has the eight fields of JManager 2.1 (32 bytes).
+Universal Interfaces 3.4 adds more fields, which the books do not
+document. Set `fVersion` to `kJMVersion`.
 
 The Telephone Manager (`<Telephones.h>`) is declared for PowerPC only,
 from Inside Macintosh: Telephony (1996). The book does not give the 68k

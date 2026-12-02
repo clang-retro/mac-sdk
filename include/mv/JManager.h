@@ -6,7 +6,10 @@
 #define __MV_JMANAGER__
 
 #include "../ConditionalMacros.h"
+#include "CodeFragments.h"
+#include "DragMgr.h"
 #include "DriverServices.h"
+#include "EventMgr.h"
 #include "FileMgr.h"
 #include "MacTypes.h"
 #include "MenuMgr.h"
@@ -474,6 +477,100 @@ OSStatus JMURLToFSS(JMSessionRef session, const JMTextRef urlString, FSSpec *spe
 
 #if !TARGET_CPU_68K
 OSStatus JMNewTextRef(JMSessionRef session, JMTextRef *textRef, JMTextEncoding encoding, const void *charBuffer, UInt32 bufferLengthInBytes) MAC_IMPORT(JMNewTextRef);
+#endif
+
+/* JManager 2.1 calls, from "JManager 2.1" (Apple, 1998). */
+
+typedef struct JMAppletPage *JMAppletPageRef;
+
+#if !TARGET_CPU_68K
+OSStatus JMNewAppletPage(JMAppletPageRef *page, JMSessionRef session) MAC_IMPORT(JMNewAppletPage);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus JMDisposeAppletPage(JMAppletPageRef page) MAC_IMPORT(JMDisposeAppletPage);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus JMNewAWTContextInPage(JMAWTContextRef *context, JMSessionRef session, JMAppletPageRef page, const JMAWTContextCallbacks *callbacks, JMClientData data) MAC_IMPORT(JMNewAWTContextInPage);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus JMCopyTextRef(const JMTextRef textRefSrc, JMTextRef *textRefDst) MAC_IMPORT(JMCopyTextRef);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus JMGetTextLength(const JMTextRef textRef, UInt32 *textLengthInCharacters) MAC_IMPORT(JMGetTextLength);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus JMGetTextBytes(const JMTextRef textRef, JMTextEncoding dstEncoding, void *textBuffer, UInt32 textBufferLength, UInt32 *numCharsCopied) MAC_IMPORT(JMGetTextBytes);
+#endif
+
+#if !TARGET_CPU_68K
+Handle JMTextToMacOSCStringHandle(const JMTextRef textRef) MAC_IMPORT(JMTextToMacOSCStringHandle);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus JMGetSessionProperty(JMSessionRef session, const JMTextRef propertyName, JMTextRef *propertyValue) MAC_IMPORT(JMGetSessionProperty);
+#endif
+
+#if !TARGET_CPU_68K
+UInt32 JMGetMRJRuntimeVersion(void) MAC_IMPORT(JMGetMRJRuntimeVersion);
+#endif
+
+#if !TARGET_CPU_68K
+Boolean JMRegisterLibrary(JMSessionRef session, ConstStr63Param libraryName, CFragConnectionID connID, Boolean javaShouldClose) MAC_IMPORT(JMRegisterLibrary);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus JMFrameClickWithEventRecord(JMFrameRef frame, Point localPos, const EventRecord *event) MAC_IMPORT(JMFrameClickWithEventRecord);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus JMFrameDragTracking(JMFrameRef frame, DragTrackingMessage message, DragReference theDragRef) MAC_IMPORT(JMFrameDragTracking);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus JMFrameDragReceive(JMFrameRef frame, DragReference theDragRef) MAC_IMPORT(JMFrameDragReceive);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus JMMenuSelectedWithModifiers(JMAWTContextRef context, MenuHandle hMenu, INTEGER menuItem, INTEGER modifiers) MAC_IMPORT(JMMenuSelectedWithModifiers);
+#endif
+
+/* The JManager 2.1 calls that take JNI types. They are declared
+   only when <jni.h> was included before this header (PowerPC only). */
+#if defined(JNI_VERSION_1_1) && !TARGET_CPU_68K
+OSStatus JMExecJNIMethodInContext(JMAWTContextRef context, JNIEnv *env, jobject objref, jmethodID methodID, UInt32 argCount, jvalue args[]) MAC_IMPORT(JMExecJNIMethodInContext);
+OSStatus JMExecJNIStaticMethodInContext(JMAWTContextRef context, JNIEnv *env, jclass classID, jmethodID methodID, UInt32 argCount, jvalue args[]) MAC_IMPORT(JMExecJNIStaticMethodInContext);
+JNIEnv *JMGetCurrentEnv(JMSessionRef session) MAC_IMPORT(JMGetCurrentEnv);
+jobject JMGetSessionJNIObject(JMSessionRef session, JNIEnv *env) MAC_IMPORT(JMGetSessionJNIObject);
+jobject JMGetAwtContextJNIObject(JMAWTContextRef context, JNIEnv *env) MAC_IMPORT(JMGetAwtContextJNIObject);
+jobject JMGetAppletViewerJNIObject(JMAppletViewerRef viewer, JNIEnv *env) MAC_IMPORT(JMGetAppletViewerJNIObject);
+jobject JMGetAppletJNIObject(JMAppletViewerRef viewer, JNIEnv *env) MAC_IMPORT(JMGetAppletJNIObject);
+jobject JMGetJMFrameJNIObject(JMFrameRef frame, JNIEnv *env) MAC_IMPORT(JMGetJMFrameJNIObject);
+jobject JMGetAWTFrameJNIObject(JMFrameRef frame, JNIEnv *env) MAC_IMPORT(JMGetAWTFrameJNIObject);
+JMAWTContextRef JMJNIToAWTContext(JMSessionRef session, JNIEnv *env) MAC_IMPORT(JMJNIToAWTContext);
+jstring JMTextToJNIJavaString(JMTextRef textRef, JMSessionRef session, JNIEnv *env) MAC_IMPORT(JMTextToJNIJavaString);
+#endif
+
+/* The JManager 2.1 calls that take JRI types. They are declared
+   only when <jri.h> was included before this header (PowerPC only). */
+#if defined(JRI_H) && !TARGET_CPU_68K
+OSStatus JMExecMethodInContext(JMAWTContextRef context, jref objref, JRIMethodID methodID, UInt32 argCount, JRIValue args[]) MAC_IMPORT(JMExecMethodInContext);
+OSStatus JMExecStaticMethodInContext(JMAWTContextRef context, JRIClassID classID, JRIMethodID methodID, UInt32 argCount, JRIValue args[]) MAC_IMPORT(JMExecStaticMethodInContext);
+jref JMGetSessionObject(JMSessionRef session) MAC_IMPORT(JMGetSessionObject);
+jref JMGetAwtContextObject(JMAWTContextRef context) MAC_IMPORT(JMGetAwtContextObject);
+jref JMGetAppletViewerObject(JMAppletViewerRef viewer) MAC_IMPORT(JMGetAppletViewerObject);
+jref JMGetAppletObject(JMAppletViewerRef viewer) MAC_IMPORT(JMGetAppletObject);
+jref JMGetJMFrameObject(JMFrameRef frame) MAC_IMPORT(JMGetJMFrameObject);
+jref JMGetAWTFrameObject(JMFrameRef frame) MAC_IMPORT(JMGetAWTFrameObject);
+jref JMTextToJavaString(const JMTextRef textRef) MAC_IMPORT(JMTextToJavaString);
+#ifdef JNI_VERSION_1_1
+jref JMJNIObjectToJRIRef(JMSessionRef session, JNIEnv *env, jobject jniObject) MAC_IMPORT(JMJNIObjectToJRIRef);
+jobject JMJRIRefToJNIObject(JMSessionRef session, JNIEnv *env, jref jriRef) MAC_IMPORT(JMJRIRefToJNIObject);
+#endif
 #endif
 
 #ifdef __cplusplus
