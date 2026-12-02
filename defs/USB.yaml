@@ -1,0 +1,1360 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Copyright (C) clang-retro contributors.
+#
+# Written for clang-retro from the Mac OS USB DDK API Reference
+# (preliminary working draft, revision 26, 23 December 1999), for the
+# Mac OS USB software 1.4. The USB Services Library (USBServicesLib) and
+# the USB Manager (USBManagerLib) are for PowerPC only (m68k: none) and
+# use the C calling convention.
+
+
+# ####
+
+- typedef: {name: USBReference, type: SInt32}
+
+# ####
+
+- typedef: {name: USBDeviceRef, type: USBReference}
+
+# ####
+
+- typedef: {name: USBInterfaceRef, type: USBReference}
+
+# ####
+
+- typedef: {name: USBPipeRef, type: USBReference}
+
+# ####
+
+- typedef: {name: USBBusRef, type: USBReference}
+
+# ####
+
+- typedef: {name: USBPipeState, type: UInt32}
+
+# ####
+
+- typedef: {name: USBCount, type: UInt32}
+
+# ####
+
+- typedef: {name: USBFlags, type: UInt32}
+
+# ####
+
+- typedef: {name: USBRequest, type: UInt8}
+
+# ####
+
+- typedef: {name: USBDirection, type: UInt8}
+
+# ####
+
+- typedef: {name: USBRecipient, type: UInt8}
+
+# ####
+
+- typedef: {name: USBRqType, type: UInt8}
+
+# ####
+
+- typedef: {name: USBRqIndex, type: UInt16}
+
+# ####
+
+- typedef: {name: USBRqValue, type: UInt16}
+
+# ####
+
+- enum:
+    values:
+    - {name: kUSBNoErr, value: 0}
+
+# ####
+
+- enum:
+    values:
+    - {name: kUSBNotSent2Err, value: -6901}
+    - {name: kUSBNotSent1Err, value: -6902}
+    - {name: kUSBBufUnderRunErr, value: -6903}
+    - {name: kUSBBufOvrRunErr, value: -6904}
+    - {name: kUSBUnderRunErr, value: -6907}
+    - {name: kUSBOverRunErr, value: -6908}
+    - {name: kUSBWrongPIDErr, value: -6909}
+    - {name: kUSBPIDCheckErr, value: -6910}
+    - {name: kUSBNotRespondingErr, value: -6911}
+    - {name: kUSBEndpointStallErr, value: -6912}
+    - {name: kUSBDataToggleErr, value: -6913}
+    - {name: kUSBBitstufErr, value: -6914}
+    - {name: kUSBCRCErr, value: -6915}
+    - {name: kUSBLinkErr, value: -6916}
+
+# ####
+
+- enum:
+    values:
+    - {name: kUSBQueueFull, value: -6948}
+    - {name: kUSBUnknownNotification, value: -6949}
+    - {name: kUSBBadDispatchTable, value: -6950}
+    - {name: kUSBTimedOut, value: -6971}
+    - {name: kUSBDeviceDisconnected, value: -6972}
+    - {name: kUSBDeviceNotSuspended, value: -6973}
+    - {name: kUSBDeviceSuspended, value: -6974}
+    - {name: kUSBInvalidBuffer, value: -6975}
+    - {name: kUSBDevicePowerProblem, value: -6976}
+    - {name: kUSBDeviceBusy, value: -6977}
+    - {name: kUSBUnknownInterfaceErr, value: -6978}
+    - {name: kUSBPipeStalledError, value: -6979}
+    - {name: kUSBPipeIdleError, value: -6980}
+    - {name: kUSBNoBandwidthError, value: -6981}
+    - {name: kUSBAbortedError, value: -6982}
+    - {name: kUSBFlagsError, value: -6983}
+    - {name: kUSBCompletionError, value: -6984}
+    - {name: kUSBPBLengthError, value: -6985}
+    - {name: kUSBPBVersionError, value: -6986}
+    - {name: kUSBNotFound, value: -6987}
+    - {name: kUSBOutOfMemoryErr, value: -6988}
+    - {name: kUSBDeviceErr, value: -6989}
+    - {name: kUSBNoDeviceErr, value: -6990}
+    - {name: kUSBAlreadyOpenErr, value: -6991}
+    - {name: kUSBTooManyTransactionsErr, value: -6992}
+    - {name: kUSBUnknownRequestErr, value: -6993}
+    - {name: kUSBRqErr, value: -6994}
+    - {name: kUSBIncorrectTypeErr, value: -6995}
+    - {name: kUSBTooManyPipesErr, value: -6996}
+    - {name: kUSBUnknownPipeErr, value: -6997}
+    - {name: kUSBUnknownDeviceErr, value: -6998}
+    - {name: kUSBInternalErr, value: -6999}
+
+# ####
+
+- enum:
+    values:
+    - {name: kUSBStandard, value: 0}
+    - {name: kUSBClass, value: 1}
+    - {name: kUSBVendor, value: 2}
+
+# ####
+
+- enum:
+    values:
+    - {name: kUSBDevice, value: 0}
+    - {name: kUSBInterface, value: 1}
+    - {name: kUSBEndpoint, value: 2}
+    - {name: kUSBOther, value: 3}
+
+# ####
+
+- enum:
+    values:
+    - {name: kUSBOut, value: 0}
+    - {name: kUSBIn, value: 1}
+    - {name: kUSBNone, value: 2}
+    - {name: kUSBAnyDirn, value: 3}
+
+# ####
+
+- enum:
+    values:
+    - {name: kUSBControl, value: 0}
+    - {name: kUSBIsoc, value: 1}
+    - {name: kUSBBulk, value: 2}
+    - {name: kUSBInterrupt, value: 3}
+    - {name: kUSBAnyType, value: 255}
+
+# ####
+
+- enum:
+    values:
+    - {name: kUSBActive, value: 0}
+    - {name: kUSBIdle, value: 1}
+    - {name: kUSBStalled, value: 2}
+    - {name: kUSBSuspended, value: 4}
+    - {name: kUSBNoBandwidth, value: 8}
+
+# ####
+
+- enum:
+    values:
+    - {name: kUSBRqGetStatus, value: 0}
+    - {name: kUSBRqClearFeature, value: 1}
+    - {name: kUSBRqReserved1, value: 2}
+    - {name: kUSBRqSetFeature, value: 3}
+    - {name: kUSBRqReserved2, value: 4}
+    - {name: kUSBRqSetAddress, value: 5}
+    - {name: kUSBRqGetDescriptor, value: 6}
+    - {name: kUSBRqSetDescriptor, value: 7}
+    - {name: kUSBRqGetConfig, value: 8}
+    - {name: kUSBRqSetConfig, value: 9}
+    - {name: kUSBRqGetInterface, value: 10}
+    - {name: kUSBRqSetInterface, value: 11}
+    - {name: kUSBRqSyncFrame, value: 12}
+
+# ####
+
+- enum:
+    values:
+    - {name: kUSBDeviceDesc, value: 1}
+    - {name: kUSBConfDesc, value: 2}
+    - {name: kUSBStringDesc, value: 3}
+    - {name: kUSBInterfaceDesc, value: 4}
+    - {name: kUSBEndpointDesc, value: 5}
+    - {name: kUSBHIDDesc, value: 33}
+    - {name: kUSBReportDesc, value: 34}
+    - {name: kUSBPhysicalDesc, value: 35}
+    - {name: kUSBHUBDesc, value: 41}
+
+# ####
+
+- enum:
+    values:
+    - {name: kUSBFeatureEndpointStall, value: 0}
+    - {name: kUSBFeatureDeviceRemoteWakeup, value: 1}
+
+# ####
+
+- enum:
+    values:
+    - {name: kUSBPowerReset, value: 4}
+    - {name: kUSBHubPower, value: 2}
+    - {name: kUSBHubReaddress, value: 8}
+
+# ####
+
+- enum:
+    values:
+    - {name: kUSBCompositeClass, value: 0}
+    - {name: kUSBAudioClass, value: 1}
+    - {name: kUSBCommClass, value: 2}
+    - {name: kUSBHIDClass, value: 3}
+    - {name: kUSBDisplayClass, value: 4}
+    - {name: kUSBPrintingClass, value: 7}
+    - {name: kUSBMassStorageClass, value: 8}
+    - {name: kUSBHubClass, value: 9}
+    - {name: kUSBDataClass, value: 10}
+    - {name: kUSBVendorSpecificClass, value: 255}
+
+# ####
+
+- enum:
+    values:
+    - {name: kUSBHIDInterfaceClass, value: 3}
+
+# ####
+
+- enum:
+    values:
+    - {name: kUSBNoInterfaceSubClass, value: 0}
+    - {name: kUSBBootInterfaceSubClass, value: 1}
+
+# ####
+
+- enum:
+    values:
+    - {name: kUSBNoInterfaceProtocol, value: 0}
+    - {name: kUSBKeyboardInterfaceProtocol, value: 1}
+    - {name: kUSBMouseInterfaceProtocol, value: 2}
+
+# ####
+
+- enum:
+    values:
+    - {name: kUSBAtrBusPowered, value: 128}
+    - {name: kUSBAtrSelfPowered, value: 64}
+    - {name: kUSBAtrRemoteWakeup, value: 32}
+
+# ####
+
+- enum:
+    values:
+    - {name: kUSB100mAAvailable, value: 50}
+    - {name: kUSB500mAAvailable, value: 250}
+    - {name: kUSB100mA, value: 50}
+
+# ####
+
+- enum:
+    values:
+    - {name: kUSBAnyClass, value: 65535}
+    - {name: kUSBAnySubClass, value: 65535}
+    - {name: kUSBAnyProtocol, value: 65535}
+    - {name: kUSBAnyVendor, value: 65535}
+    - {name: kUSBAnyProduct, value: 65535}
+
+# ####
+
+- enum:
+    values:
+    - {name: kUSBTaskTimeFlag, value: 1}
+    - {name: kUSBReturnOnException, value: 32}
+    - {name: kUSBNo5SecTimeout, value: 64}
+    - {name: kUSBTimeout, value: 128}
+    - {name: kUSBNoDataTimeout, value: 256}
+    - {name: kUSBDebugAwareFlag, value: 512}
+
+# ####
+
+- enum:
+    values:
+    - {name: kUSBCurrentPBVersion, value: 256}
+    - {name: kUSBIsocPBVersion, value: 265}
+
+# ####
+
+- enum:
+    values:
+    - {name: kUSBStatusLevelFatal, value: 1}
+    - {name: kUSBStatusLevelError, value: 2}
+    - {name: kUSBStatusLevelClient, value: 3}
+    - {name: kUSBStatusLevelGeneral, value: 4}
+    - {name: kUSBStatusLevelVerbose, value: 5}
+
+# ####
+
+- struct: {name: USBPB}
+
+# ####
+
+- funptr:
+    name: USBCompletion
+    return: void
+    args:
+    - {name: pb, type: USBPB*}
+    callconv: C
+
+# ####
+
+- struct:
+    name: USBIsocFrame
+    members:
+    - {name: frStatus, type: OSStatus}
+    - {name: frReqCount, type: UInt16}
+    - {name: frActCount, type: UInt16}
+    size: 8
+
+# ####
+
+- struct:
+    name: usbControlBits
+    members:
+    - {name: BMRequestType, type: UInt8}
+    - {name: BRequest, type: UInt8}
+    - {name: WValue, type: USBRqValue}
+    - {name: WIndex, type: USBRqIndex}
+    - {name: reserved4, type: UInt16}
+    size: 8
+
+# ####
+
+- struct:
+    name: usbIsocBits
+    members:
+    - {name: FrameList, type: USBIsocFrame*}
+    - {name: NumFrames, type: UInt32}
+    size: 8
+
+# ####
+
+- struct:
+    name: usbHubBits
+    members:
+    - {name: Request, type: UInt32}
+    - {name: Spare, type: UInt32}
+    size: 8
+
+# ####
+
+- struct:
+    name: USBPB
+    members:
+    - {name: qlink, type: void*}
+    - {name: qType, type: UInt16}
+    - {name: pbLength, type: UInt16}
+    - {name: pbVersion, type: UInt16}
+    - {name: reserved1, type: UInt16}
+    - {name: reserved2, type: UInt32}
+    - {name: usbStatus, type: OSStatus}
+    - {name: usbCompletion, type: USBCompletion}
+    - {name: usbRefcon, type: UInt32}
+    - {name: usbReference, type: USBReference}
+    - {name: usbBuffer, type: void*}
+    - {name: usbReqCount, type: USBCount}
+    - {name: usbActCount, type: USBCount}
+    - {name: usbFlags, type: USBFlags}
+    - {name: usbFrame, type: UInt32}
+    - name: usb
+      union:
+      - {name: cntl, type: usbControlBits}
+      - {name: isoc, type: usbIsocBits}
+      - {name: hub, type: usbHubBits}
+    - {name: usbClassType, type: UInt8}
+    - {name: usbSubclass, type: UInt8}
+    - {name: usbProtocol, type: UInt8}
+    - {name: usbOther, type: UInt8}
+    - {name: reserved6, type: UInt32}
+    - {name: reserved7, type: UInt16}
+    - {name: reserved8, type: UInt16}
+    size: 72
+
+# ####
+
+- struct:
+    name: USBDeviceDescriptor
+    members:
+    - {name: length, type: UInt8}
+    - {name: descType, type: UInt8}
+    - {name: usbRel, type: UInt16}
+    - {name: deviceClass, type: UInt8}
+    - {name: deviceSubClass, type: UInt8}
+    - {name: protocol, type: UInt8}
+    - {name: maxPacketSize, type: UInt8}
+    - {name: vendor, type: UInt16}
+    - {name: product, type: UInt16}
+    - {name: devRel, type: UInt16}
+    - {name: manuIdx, type: UInt8}
+    - {name: prodIdx, type: UInt8}
+    - {name: serialIdx, type: UInt8}
+    - {name: numConf, type: UInt8}
+    size: 18
+
+# ####
+
+- typedef: {name: USBDeviceDescriptorPtr, type: USBDeviceDescriptor*}
+
+# ####
+
+- struct:
+    name: USBConfigurationDescriptor
+    members:
+    - {name: length, type: UInt8}
+    - {name: descriptorType, type: UInt8}
+    - {name: totalLength, type: UInt16}
+    - {name: numInterfaces, type: UInt8}
+    - {name: configValue, type: UInt8}
+    - {name: configStrIndex, type: UInt8}
+    - {name: attributes, type: UInt8}
+    - {name: maxPower, type: UInt8}
+    size: 10
+
+# ####
+
+- typedef: {name: USBConfigurationDescriptorPtr, type: USBConfigurationDescriptor*}
+
+# ####
+
+- struct:
+    name: USBInterfaceDescriptor
+    members:
+    - {name: length, type: UInt8}
+    - {name: descriptorType, type: UInt8}
+    - {name: interfaceNumber, type: UInt8}
+    - {name: alternateSetting, type: UInt8}
+    - {name: numEndpoints, type: UInt8}
+    - {name: interfaceClass, type: UInt8}
+    - {name: interfaceSubClass, type: UInt8}
+    - {name: interfaceProtocol, type: UInt8}
+    - {name: interfaceStrIndex, type: UInt8}
+    size: 10
+
+# ####
+
+- typedef: {name: USBInterfaceDescriptorPtr, type: USBInterfaceDescriptor*}
+
+# ####
+
+- struct:
+    name: USBEndPointDescriptor
+    members:
+    - {name: length, type: UInt8}
+    - {name: descriptorType, type: UInt8}
+    - {name: endpointAddress, type: UInt8}
+    - {name: attributes, type: UInt8}
+    - {name: maxPacketSize, type: UInt16}
+    - {name: interval, type: UInt8}
+    size: 8
+
+# ####
+
+- typedef: {name: USBEndPointDescriptorPtr, type: USBEndPointDescriptor*}
+
+# ####
+
+- struct:
+    name: USBHIDDescriptor
+    members:
+    - {name: descLen, type: UInt8}
+    - {name: descType, type: UInt8}
+    - {name: descVersNum, type: UInt16}
+    - {name: hidCountryCode, type: UInt8}
+    - {name: hidNumDescriptors, type: UInt8}
+    - {name: hidDescriptorType, type: UInt8}
+    - {name: hidDescriptorLengthLo, type: UInt8}
+    - {name: hidDescriptorLengthHi, type: UInt8}
+    size: 10
+
+# ####
+
+- typedef: {name: USBHIDDescriptorPtr, type: USBHIDDescriptor*}
+
+# ####
+
+- struct:
+    name: USBHIDReportDesc
+    members:
+    - {name: hidDescriptorType, type: UInt8}
+    - {name: hidDescriptorLengthLo, type: UInt8}
+    - {name: hidDescriptorLengthHi, type: UInt8}
+    size: 4
+
+# ####
+
+- typedef: {name: USBHIDReportDescPtr, type: USBHIDReportDesc*}
+
+# ####
+
+# The document does not give the base type. UInt32 is our choice.
+- typedef: {name: USBDriverDescVersion, type: UInt32}
+
+# ####
+
+# The document does not give the base type. UInt32 is our choice.
+- typedef: {name: USBDriverLoadingOptions, type: UInt32}
+
+# ####
+
+- enum:
+    values:
+    - {name: kUSBDoNotMatchGenericDevice, value: 1}
+    - {name: kUSBDoNotMatchInterface, value: 2}
+    - {name: kUSBProtocolMustMatch, value: 4}
+    - {name: kUSBInterfaceMatchOnly, value: 8}
+
+# ####
+
+- struct:
+    name: USBDeviceInfo
+    members:
+    - {name: usbVendorID, type: UInt16}
+    - {name: usbProductID, type: UInt16}
+    - {name: usbDeviceReleaseNumber, type: UInt16}
+    - {name: usbDeviceProtocol, type: UInt16}
+    size: 8
+
+# ####
+
+- struct:
+    name: USBInterfaceInfo
+    members:
+    - {name: usbConfigValue, type: UInt8}
+    - {name: usbInterfaceNum, type: UInt8}
+    - {name: usbInterfaceClass, type: UInt8}
+    - {name: usbInterfaceSubClass, type: UInt8}
+    - {name: usbInterfaceProtocol, type: UInt8}
+    size: 6
+
+# ####
+
+- struct:
+    name: USBDriverType
+    members:
+    - {name: nameInfoStr, type: Str31}
+    - {name: usbDriverClass, type: UInt8}
+    - {name: usbDriverSubClass, type: UInt8}
+    - {name: usbDriverVersion, type: NumVersion}
+    size: 38
+
+# ####
+
+- struct:
+    name: USBDriverDescription
+    members:
+    - {name: usbDriverDescSignature, type: OSType}
+    - {name: usbDriverDescVersion, type: USBDriverDescVersion}
+    - {name: usbDeviceInfo, type: USBDeviceInfo}
+    - {name: usbInterfaceInfo, type: USBInterfaceInfo}
+    - {name: usbDriverType, type: USBDriverType}
+    - {name: usbDriverLoadingOptions, type: USBDriverLoadingOptions}
+    size: 64
+
+# ####
+
+# The document does not give the base type. UInt32 is our choice.
+- typedef: {name: USBDriverNotification, type: UInt32}
+
+# ####
+
+# The document does not give the base type. A local ABI check shows
+# that it is 8 bits.
+- typedef: {name: USBDriverMessage, type: UInt8}
+
+# ####
+
+- enum:
+    values:
+    - {name: kNotifySystemSleepRequest, value: 1}
+    - {name: kNotifySystemSleepDemand, value: 2}
+    - {name: kNotifySystemSleepWakeUp, value: 3}
+    - {name: kNotifySystemSleepRevoke, value: 4}
+    - {name: kNotifyHubEnumQuery, value: 6}
+    - {name: kNotifyChildMessage, value: 7}
+    - {name: kNotifyExpertTerminating, value: 8}
+    - {name: kNotifyDriverBeingRemoved, value: 11}
+
+# ####
+
+- funptr:
+    name: USBDValidateHWProcPtr
+    return: OSStatus
+    args:
+    - {name: device, type: USBDeviceRef}
+    - {name: pDesc, type: USBDeviceDescriptorPtr}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: USBDInitializeDeviceProcPtr
+    return: OSStatus
+    args:
+    - {name: device, type: USBDeviceRef}
+    - {name: pDesc, type: USBDeviceDescriptorPtr}
+    - {name: busPowerAvailable, type: UInt32}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: USBDInitializeInterfaceProcPtr
+    return: OSStatus
+    args:
+    - {name: interfaceNum, type: UInt32}
+    - {name: pInterface, type: USBInterfaceDescriptorPtr}
+    - {name: pDevice, type: USBDeviceDescriptorPtr}
+    - {name: interfaceRef, type: USBInterfaceRef}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: USBDFinalizeProcPtr
+    return: OSStatus
+    args:
+    - {name: device, type: USBDeviceRef}
+    - {name: pDesc, type: USBDeviceDescriptorPtr}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: USBDDriverNotifyProcPtr
+    return: OSStatus
+    args:
+    - {name: notification, type: USBDriverNotification}
+    - {name: pointer, type: void*}
+    - {name: refcon, type: UInt32}
+    callconv: C
+
+# ####
+
+- struct:
+    name: USBClassDriverPluginDispatchTable
+    members:
+    - {name: pluginVersion, type: UInt32}
+    - {name: validateHWProc, type: USBDValidateHWProcPtr}
+    - {name: initializeDeviceProc, type: USBDInitializeDeviceProcPtr}
+    - {name: initializeInterfaceProc, type: USBDInitializeInterfaceProcPtr}
+    - {name: finalizeProc, type: USBDFinalizeProcPtr}
+    - {name: notificationProc, type: USBDDriverNotifyProcPtr}
+    size: 24
+
+# ####
+
+- typedef: {name: USBNotificationType, type: UInt8}
+
+# ####
+
+- enum:
+    values:
+    - {name: kNotifyAnyEvent, value: 255}
+
+# ####
+
+- typedef: {name: USBDeviceNotificationParameterBlockPtr, type: struct USBDeviceNotificationParameterBlock*}
+
+# ####
+
+- funptr:
+    name: USBDeviceNotificationCallbackProcPtr
+    return: void
+    args:
+    - {name: pb, type: USBDeviceNotificationParameterBlockPtr}
+    callconv: C
+
+# ####
+
+- struct:
+    name: USBDeviceNotificationParameterBlock
+    members:
+    - {name: pbLength, type: UInt16}
+    - {name: pbVersion, type: UInt16}
+    - {name: usbDeviceNotification, type: USBNotificationType}
+    - {name: reserved1, type: UInt8}
+    - {name: usbDeviceRef, type: USBDeviceRef}
+    - {name: usbClass, type: UInt16}
+    - {name: usbSubClass, type: UInt16}
+    - {name: usbProtocol, type: UInt16}
+    - {name: usbVendor, type: UInt16}
+    - {name: usbProduct, type: UInt16}
+    - {name: result, type: OSStatus}
+    - {name: token, type: UInt32}
+    - {name: callback, type: USBDeviceNotificationCallbackProcPtr}
+    - {name: refcon, type: UInt32}
+    size: 36
+
+# ####
+
+# The document does not give the parameters of this callback.
+- typedef: {name: USBDriverNotificationCallbackPtr, type: ProcPtr}
+
+# ####
+
+- function:
+    name: USBDeviceRequest
+    return: OSStatus
+    args:
+    - {name: pb, type: USBPB*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: USBBulkWrite
+    return: OSStatus
+    args:
+    - {name: pb, type: USBPB*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: USBBulkRead
+    return: OSStatus
+    args:
+    - {name: pb, type: USBPB*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: USBIntRead
+    return: OSStatus
+    args:
+    - {name: pb, type: USBPB*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: USBIntWrite
+    return: OSStatus
+    args:
+    - {name: pb, type: USBPB*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: USBIsocRead
+    return: OSStatus
+    args:
+    - {name: pb, type: USBPB*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: USBIsocWrite
+    return: OSStatus
+    args:
+    - {name: pb, type: USBPB*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: USBOpenDevice
+    return: OSStatus
+    args:
+    - {name: pb, type: USBPB*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: USBNewInterfaceRef
+    return: OSStatus
+    args:
+    - {name: pb, type: USBPB*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: USBDisposeInterfaceRef
+    return: OSStatus
+    args:
+    - {name: pb, type: USBPB*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: USBConfigureInterface
+    return: OSStatus
+    args:
+    - {name: pb, type: USBPB*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: USBFindNextPipe
+    return: OSStatus
+    args:
+    - {name: pb, type: USBPB*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: USBSetPipePolicy
+    return: OSStatus
+    args:
+    - {name: pb, type: USBPB*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: USBSetConfiguration
+    return: OSStatus
+    args:
+    - {name: pb, type: USBPB*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: USBFindNextInterface
+    return: OSStatus
+    args:
+    - {name: pb, type: USBPB*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: USBFindNextAssociatedDescriptor
+    return: OSStatus
+    args:
+    - {name: pb, type: USBPB*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: USBFindNextInterfaceDescriptorImmediate
+    return: OSStatus
+    args:
+    - {name: pb, type: USBPB*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: USBFindNextEndpointDescriptorImmediate
+    return: OSStatus
+    args:
+    - {name: pb, type: USBPB*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: USBGetConfigurationDescriptor
+    return: OSStatus
+    args:
+    - {name: pb, type: USBPB*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: USBGetFullConfigurationDescriptor
+    return: OSStatus
+    args:
+    - {name: pb, type: USBPB*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: USBGetStringDescriptor
+    return: OSStatus
+    args:
+    - {name: pb, type: USBPB*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: USBControlRequest
+    return: OSStatus
+    args:
+    - {name: pb, type: USBPB*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: USBDelay
+    return: OSStatus
+    args:
+    - {name: pb, type: USBPB*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: USBAllocMem
+    return: OSStatus
+    args:
+    - {name: pb, type: USBPB*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: USBDeallocMem
+    return: OSStatus
+    args:
+    - {name: pb, type: USBPB*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: USBGetFrameNumberImmediate
+    return: OSStatus
+    args:
+    - {name: pb, type: USBPB*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: USBPortStatus
+    return: OSStatus
+    args:
+    - {name: pb, type: USBPB*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: USBResetDevice
+    return: OSStatus
+    args:
+    - {name: pb, type: USBPB*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: USBSuspendDevice
+    return: OSStatus
+    args:
+    - {name: pb, type: USBPB*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: USBResumeDeviceByReference
+    return: OSStatus
+    args:
+    - {name: ref, type: USBReference}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: USBAbortPipeByReference
+    return: OSStatus
+    args:
+    - {name: ref, type: USBReference}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: USBResetPipeByReference
+    return: OSStatus
+    args:
+    - {name: ref, type: USBReference}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: USBClearPipeStallByReference
+    return: OSStatus
+    args:
+    - {name: ref, type: USBPipeRef}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: USBSetPipeIdleByReference
+    return: OSStatus
+    args:
+    - {name: ref, type: USBPipeRef}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: USBSetPipeActiveByReference
+    return: OSStatus
+    args:
+    - {name: ref, type: USBPipeRef}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: USBGetPipeStatusByReference
+    return: OSStatus
+    args:
+    - {name: ref, type: USBReference}
+    - {name: state, type: USBPipeState*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: USBGetBandwidthAvailableByReference
+    return: OSStatus
+    args:
+    - {name: ref, type: USBReference}
+    - {name: avail, type: UInt32*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function: {name: USBGetVersion, return: UInt32, callconv: C, m68k: none}
+
+# ####
+
+- function:
+    name: USBMakeBMRequestType
+    return: UInt8
+    args:
+    - {name: direction, type: UInt8}
+    - {name: type, type: UInt8}
+    - {name: recipient, type: UInt8}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: HostToUSBWord
+    return: UInt16
+    args:
+    - {name: value, type: UInt16}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: USBToHostWord
+    return: UInt16
+    args:
+    - {name: value, type: UInt16}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: HostToUSBLong
+    return: UInt32
+    args:
+    - {name: value, type: UInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: USBToHostLong
+    return: UInt32
+    args:
+    - {name: value, type: UInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: USBExpertInstallDeviceDriver
+    return: OSStatus
+    args:
+    - {name: ref, type: USBDeviceRef}
+    - {name: desc, type: USBDeviceDescriptorPtr}
+    - {name: hubRef, type: USBReference}
+    - {name: port, type: UInt32}
+    - {name: busPowerAvailable, type: UInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: USBExpertInstallInterfaceDriver
+    return: OSStatus
+    args:
+    - {name: ref, type: USBDeviceRef}
+    - {name: desc, type: USBDeviceDescriptorPtr}
+    - {name: interfacePtr, type: USBInterfaceDescriptorPtr}
+    - {name: hubRef, type: USBReference}
+    - {name: busPowerAvailable, type: UInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: USBExpertRemoveDeviceDriver
+    return: OSStatus
+    args:
+    - {name: ref, type: USBDeviceRef}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: USBExpertRemoveInterfaceDriver
+    return: OSStatus
+    args:
+    - {name: ref, type: USBInterfaceRef}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: USBExpertStatus
+    return: OSStatus
+    args:
+    - {name: ref, type: USBDeviceRef}
+    - {name: pointer, type: void*}
+    - {name: value, type: UInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: USBExpertFatalError
+    return: OSStatus
+    args:
+    - {name: ref, type: USBDeviceRef}
+    - {name: status, type: OSStatus}
+    - {name: pointer, type: void*}
+    - {name: value, type: UInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: USBExpertStatusLevel
+    return: OSStatus
+    args:
+    - {name: level, type: UInt32}
+    - {name: ref, type: USBDeviceRef}
+    - {name: status, type: char*}
+    - {name: value, type: UInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function: {name: USBExpertGetStatusLevel, return: UInt32, callconv: C, m68k: none}
+
+# ####
+
+- function:
+    name: USBExpertSetStatusLevel
+    return: void
+    args:
+    - {name: level, type: UInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: USBGetNextDeviceByClass
+    return: OSStatus
+    args:
+    - {name: deviceRef, type: USBDeviceRef*}
+    - {name: connID, type: CFragConnectionID*}
+    - {name: theClass, type: UInt16}
+    - {name: theSubClass, type: UInt16}
+    - {name: theProtocol, type: UInt16}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: USBGetDeviceDescriptor
+    return: OSStatus
+    args:
+    - {name: deviceRef, type: USBDeviceRef*}
+    - {name: deviceDescriptor, type: USBDeviceDescriptor*}
+    - {name: size, type: UInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: USBGetInterfaceDescriptor
+    return: OSStatus
+    args:
+    - {name: interfaceRef, type: USBInterfaceRef*}
+    - {name: interfaceDescriptor, type: USBInterfaceDescriptor*}
+    - {name: size, type: UInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: USBGetDriverConnectionID
+    return: OSStatus
+    args:
+    - {name: deviceRef, type: USBDeviceRef*}
+    - {name: connID, type: CFragConnectionID*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: USBDeviceRefToBusRef
+    return: OSStatus
+    args:
+    - {name: deviceRef, type: USBDeviceRef*}
+    - {name: busRef, type: USBBusRef*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: USBDriverNotify
+    return: OSStatus
+    args:
+    - {name: reference, type: USBReference}
+    - {name: mesg, type: USBDriverMessage}
+    - {name: refcon, type: UInt32}
+    - {name: callback, type: USBDriverNotificationCallbackPtr}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: USBExpertNotifyParent
+    return: OSStatus
+    args:
+    - {name: reference, type: USBReference}
+    - {name: pointer, type: void*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: USBAddDriverForFSSpec
+    return: OSStatus
+    args:
+    - {name: reference, type: USBReference}
+    - {name: fileSpec, type: FSSpec*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: USBInstallDeviceNotification
+    return: void
+    args:
+    - {name: pb, type: USBDeviceNotificationParameterBlock*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: USBRemoveDeviceNotification
+    return: OSStatus
+    args:
+    - {name: token, type: UInt32}
+    callconv: C
+    m68k: none

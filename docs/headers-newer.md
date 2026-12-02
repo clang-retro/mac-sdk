@@ -193,8 +193,15 @@ declarations come from the document only:
   spelled correctly, a comma is added after `kTXNPasteAction`, and
   `kTXNMovieFile` is `'MooV'`, the QuickTime movie file type.
 
-The calls that MLTE 1.1 adds (`TXNGetLineCount`, `TXNPointToOffset`,
-...) are not in the document, so they are not declared.
+The MLTE 1.1 document (preliminary draft of 12 May 2000) gives three
+more calls: `TXNGetLineCount`, `TXNGetLineMetrics` and
+`TXNDrawUnicodeTextBox`. It also gives the text box options
+(`TXNTextBoxOptionsData`) and the `kTXNFlattenMoviesTag` and
+`kTXNDoFontSubstitution` control tags. These are declared from that
+document. A local check against Universal Interfaces 3.4 found no
+differences. The calls of later MLTE versions (`TXNPointToOffset`,
+`TXNOffsetToPoint`, `TXNSetViewRect`, ...) are not in the document, so
+they are not declared.
 
 FontSync (`<FontSync.h>`) is declared for PowerPC only, from Apple's
 FontSync API documentation (preliminary draft of 15 October 1999,
@@ -237,6 +244,37 @@ Internet Config 2.5. Some differences from the kit:
 - The calls of Internet Config 2.5 and later (`ICGetVersion`,
   `ICGetDefaultPref`, the GURL event calls) are not in the kit, so they
   are not declared.
+
+The USB Services Library and the USB Manager (`<USB.h>`) are declared
+for PowerPC only, from the Mac OS USB DDK API Reference (preliminary
+working draft, revision 26, December 1999, USB software 1.4). The calls
+use the C calling convention. `USBPB` is the version 1.1 parameter
+block, which has the `usb` union for control, isochronous and hub
+transactions. We compared the declarations with Apple's Universal
+Interfaces 3.4 header on a local computer, and we corrected these
+errors in the document:
+
+- `USBDeviceDescriptor` is 18 bytes, as the USB specification tells.
+  The document adds a `descEnd` field.
+- `kNotifySystemSleepRevoke` is 4, and `kNotifySystemSleepWakeUp` is 3.
+  The document gives 3 for the revoke message, but it also tells that
+  these messages are the sleep selectors of the Power Manager
+  (Inside Macintosh: Devices).
+- The class constants are `kUSBCommClass` and `kUSBVendorSpecificClass`.
+  The document spells them `kUSBCOMMClass` and `kUSBVenderSpecificClass`.
+- `HostToUSBLong` and `USBToHostLong` return `UInt32`. `USBIsocRead`
+  takes a `USBPB *`, and `USBExpertInstallDeviceDriver` takes a
+  descriptor pointer and a hub reference as two parameters.
+- `USBDriverMessage` is 8 bits.
+
+The document does not give the base types of `USBDriverDescVersion`,
+`USBDriverLoadingOptions` and `USBDriverNotification`. We use `UInt32`.
+It does not give the parameters of `USBDriverNotificationCallbackPtr`,
+so that type is a `ProcPtr`. The document does not describe the hub
+driver calls (`USBHubAddDevice`, ...), `USBExpertSetDevicePowerStatus`,
+the shim calls, `USBReferenceToRegEntry` and the old
+`USBClosePipeByReference`, so they are not declared. The HID Library
+in the same document is not declared yet.
 
 - Mac OS 9 still runs 68k applications in its emulator, and the
   PowerPC glue in 9.2.1's InterfaceLib and its other libraries still

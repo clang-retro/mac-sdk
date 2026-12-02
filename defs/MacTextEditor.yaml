@@ -24,6 +24,10 @@
 
 # ####
 
+- typedef: {name: TXNIterator, type: struct OpaqueTXNIterator*}
+
+# ####
+
 - typedef: {name: TXNFontMenuObject, type: struct OpaqueTXNFontMenuObject*}
 
 # ####
@@ -202,6 +206,8 @@
     - {name: kTXNTabSettingsTag, value: 1952539251}
     - {name: kTXNRefConTag, value: 1919312750}
     - {name: kTXNMarginsTag, value: 1835102823}
+    - {name: kTXNFlattenMoviesTag, value: 1718378868}
+    - {name: kTXNDoFontSubstitution, value: 1716745570}
     - {name: kTXNNoUserIOTag, value: 1853188463}
 
 # ####
@@ -1213,4 +1219,82 @@
     args:
     - {name: iTXNObject, type: TXNObject}
     - {name: iPart, type: INTEGER}
+    m68k: none
+
+# ####
+#
+# MLTE 1.1 additions, from the MLTE 1.1 document (preliminary draft of
+# 12 May 2000).
+
+- typedef: {name: TXNTextBoxOptions, type: OptionBits}
+
+# ####
+
+- enum:
+    values:
+    - {name: kTXNSetFlushnessBit, value: 0}
+    - {name: kTXNSetJustificationBit, value: 1}
+    - {name: kTXNUseFontFallBackBit, value: 2}
+    - {name: kTXNRotateTextBit, value: 3}
+    - {name: kTXNUseVerticalTextBit, value: 4}
+    - {name: kTXNDontUpdateBoxRectBit, value: 5}
+    - {name: kTXNDontDrawTextBit, value: 6}
+
+# ####
+
+- enum:
+    values:
+    - {name: kTXNSetFlushnessMask, value: 1}
+    - {name: kTXNSetJustificationMask, value: 2}
+    - {name: kTXNUseFontFallBackMask, value: 4}
+    - {name: kTXNRotateTextMask, value: 8}
+    - {name: kTXNUseVerticalTextMask, value: 16}
+    - {name: kTXNDontUpdateBoxRectMask, value: 32}
+    - {name: kTXNDontDrawTextMask, value: 64}
+
+# ####
+
+- struct:
+    name: TXNTextBoxOptionsData
+    members:
+    - {name: optionTags, type: TXNTextBoxOptions}
+    - {name: flushness, type: Fract}
+    - {name: justification, type: Fract}
+    - {name: rotation, type: Fixed}
+    - {name: options, type: void*}
+    size: 20
+
+# ####
+
+- function:
+    name: TXNGetLineCount
+    return: OSStatus
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    - {name: oLineTotal, type: UInt32*}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNGetLineMetrics
+    return: OSStatus
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    - {name: iLineNumber, type: UInt32}
+    - {name: oLineWidth, type: Fixed*}
+    - {name: oLineHeight, type: Fixed*}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNDrawUnicodeTextBox
+    return: OSStatus
+    args:
+    - {name: iText, type: ConstUniCharArrayPtr}
+    - {name: iLen, type: UInt32}
+    - {name: ioBox, type: Rect*}
+    - {name: iStyle, type: ATSUStyle}
+    - {name: iOptions, type: TXNTextBoxOptionsData*}
     m68k: none
