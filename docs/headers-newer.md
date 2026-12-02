@@ -273,8 +273,21 @@ It does not give the parameters of `USBDriverNotificationCallbackPtr`,
 so that type is a `ProcPtr`. The document does not describe the hub
 driver calls (`USBHubAddDevice`, ...), `USBExpertSetDevicePowerStatus`,
 the shim calls, `USBReferenceToRegEntry` and the old
-`USBClosePipeByReference`, so they are not declared. The HID Library
-in the same document is not declared yet.
+`USBClosePipeByReference`, so they are not declared.
+
+The HID Library (`<HID.h>`) is declared for PowerPC only, from
+chapters 4 and 7 of the same USB document. It has the 19 calls of HID
+Library 1.x, the capability structures and the version 2 HID device
+dispatch table (`HIDDeviceDispatchTable`). The document does not give
+the base types of `HIDUsage` and `HIDReportType`, so we use `UInt32`.
+`HIDPreparsedDataRef` and `HIDDeviceConnectionRef` are opaque pointers.
+`HIDOpenDeviceProcPtr` returns the connection through a pointer. A
+local check against Universal Interfaces 3.4 found no differences in
+the calls and the structures. Universal Interfaces 3.4 has the version 3
+dispatch table, which adds two entries, and does not have
+`kHIDGetInfo_GetIndexedString`. The header keeps the version 2 form of
+the document. The calls of HID Library 2 (`HIDGetCapabilities`,
+`HIDInitReport`, ...) are not in the document, so they are not declared.
 
 - Mac OS 9 still runs 68k applications in its emulator, and the
   PowerPC glue in 9.2.1's InterfaceLib and its other libraries still

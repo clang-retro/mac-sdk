@@ -73,6 +73,7 @@
 #include "mv/Finder.h"
 #include "mv/FontSync.h"
 #include "mv/Gestalt.h"
+#include "mv/HID.h"
 #include "mv/HTMLRendering.h"
 #include "mv/HelpMgr.h"
 #include "mv/InputSprocket.h"
