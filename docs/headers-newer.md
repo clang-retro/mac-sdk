@@ -443,3 +443,41 @@ values are the same, with these differences from RAVE 1.6:
 - The RAVE 1.6 calls (`QAInit`, `QAExit`, `QAAccessTexture`,
   `QABigMemoryNew`, `QARegisterEngineWithRefCon`, ...) are not in the
   book, so they are not declared.
+
+## Native drivers
+
+`<DriverServices.h>`, `<NameRegistry.h>` and `<Devices.h>` declare the
+Driver Services Library, the Name Registry and the Driver Loader
+Library. The source is "Designing PCI Cards and Drivers for Power
+Macintosh Computers" (Apple, 1995-1999), chapters 8 to 11. A native
+('ndrv') driver and its expert use these calls. They use the C calling
+convention and are for PowerPC only.
+
+`defs/DriverLoader.yaml` has the Driver Loader calls, the DoDriverIO
+parameter types (`IOCommandContents`, `IOCommandCode`, `IOCommandKind`
+and the driver information structures) and four Driver Services calls
+that use types from other headers.
+
+The book does not give the base types of `UnitNumber`, `DriverFlags`,
+`DriverOpenCount`, `DriverRefNum`, `PBVersion`, `TaskID`, `AreaID`,
+`SoftwareInterruptID` and `InterruptSetOptions`, and it does not define
+`DriverEntryPointPtr` and `SoftwareInterruptHandler`. The definitions
+use the types that a local check against Apple's Universal Interfaces
+3.4 headers found. The IDs are `KernelID`.
+
+The local check also found these errors in the book. The header follows
+Universal Interfaces 3.4:
+
+- `ChangeInterruptSetOptions` takes `InterruptSetOptions`, not a pointer.
+- `IOCommandIsComplete` returns `OSErr`, not `OSStatus`.
+- `RegistryEntryDelete` takes a pointer to the `RegEntryID`.
+- `RegistryEntryIDCopy` and `RegistryPropertyIterateDispose` return
+  `OSStatus`, not `void`.
+- `DriverInitInfo`, `DriverFinalInfo` and `FileBasedDriverRecord` use
+  68k alignment (18, 18 and 110 bytes).
+
+The book does not document the power management calls
+(`GetDevicePowerLevel`, `SetDevicePowerLevel`, ...), `RegisterDoDriverIO`,
+`SetPersistentTimer`, `InPrivilegedMode`, `RegistryEntryCopy`,
+`RegistryPropertyRename` and some newer Driver Loader calls, so they are
+not declared.

@@ -1,0 +1,486 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Copyright (C) clang-retro contributors.
+#
+# Written for clang-retro from Designing PCI Cards and Drivers for Power
+# Macintosh Computers (Apple, 1995-1999), chapter 8, "Driver Loader
+# Library". The Driver Loader Library finds, loads, installs and removes
+# native ('ndrv') drivers. This file also has the DoDriverIO parameter
+# types (IOCommandContents and others) and the two Driver Services calls
+# that use them, GetIOCommandInfo and IOCommandIsComplete. They are here
+# and not in DriverServices.yaml because they need the File Manager
+# parameter block. For the same reason (ExceptionHandler is in OSUtil),
+# CallSecondaryInterruptHandler2 and QueueSecondaryInterruptHandler are
+# here. Apple declares all of these in Devices.h. The calls
+# use the C calling convention and are for PowerPC only (m68k: none). No
+# Apple header text is reproduced.
+
+
+# ####
+
+- struct:
+    name: DriverInitInfo
+    members:
+    - {name: refNum, type: DriverRefNum}
+    - {name: deviceEntry, type: RegEntryID}
+
+# ####
+
+- typedef: {name: DriverInitInfoPtr, type: struct DriverInitInfo*}
+
+# ####
+
+- struct:
+    name: DriverFinalInfo
+    members:
+    - {name: refNum, type: DriverRefNum}
+    - {name: deviceEntry, type: RegEntryID}
+
+# ####
+
+- typedef: {name: DriverFinalInfoPtr, type: struct DriverFinalInfo*}
+
+# ####
+
+- typedef: {name: DriverReplaceInfo, type: DriverInitInfo}
+
+# ####
+
+- typedef: {name: DriverReplaceInfoPtr, type: DriverInitInfo*}
+
+# ####
+
+- typedef: {name: DriverSupersededInfo, type: DriverFinalInfo}
+
+# ####
+
+- typedef: {name: DriverSupersededInfoPtr, type: DriverFinalInfo*}
+
+# ####
+
+- union:
+    name: IOCommandContents
+    members:
+    - {name: pb, type: ParmBlkPtr}
+    - {name: initialInfo, type: DriverInitInfoPtr}
+    - {name: finalInfo, type: DriverFinalInfoPtr}
+    - {name: replaceInfo, type: DriverReplaceInfoPtr}
+    - {name: supersededInfo, type: DriverSupersededInfoPtr}
+    align: power
+
+# ####
+
+- typedef: {name: IOCommandCode, type: UInt32}
+
+# ####
+
+- enum:
+    values:
+    - {name: kOpenCommand, value: 0}
+    - {name: kCloseCommand, value: 1}
+    - {name: kReadCommand, value: 2}
+    - {name: kWriteCommand, value: 3}
+    - {name: kControlCommand, value: 4}
+    - {name: kStatusCommand, value: 5}
+    - {name: kKillIOCommand, value: 6}
+    - {name: kInitializeCommand, value: 7}
+    - {name: kFinalizeCommand, value: 8}
+    - {name: kReplaceCommand, value: 9}
+    - {name: kSupersededCommand, value: 10}
+
+# ####
+
+- typedef: {name: IOCommandKind, type: UInt32}
+
+# ####
+
+- enum:
+    values:
+    - {name: kSynchronousIOCommandKind, value: 1}
+    - {name: kAsynchronousIOCommandKind, value: 2}
+    - {name: kImmediateIOCommandKind, value: 4}
+
+# ####
+
+- typedef: {name: UnitNumber, type: UInt16}
+
+# ####
+
+- typedef: {name: DriverOpenCount, type: UInt32}
+
+# ####
+
+- typedef: {name: DriverFlags, type: SInt16}
+
+# ####
+
+- typedef: {name: CFragHFSLocator, type: CFragSystem7Locator}
+
+# ####
+
+- funptr:
+    name: DriverEntryPointPtr
+    return: OSErr
+    args:
+    - {name: spaceID, type: AddressSpaceID}
+    - {name: commandID, type: IOCommandID}
+    - {name: contents, type: IOCommandContents}
+    - {name: code, type: IOCommandCode}
+    - {name: kind, type: IOCommandKind}
+    callconv: C
+
+# ####
+
+- struct:
+    name: FileBasedDriverRecord
+    members:
+    - {name: theSpec, type: FSSpec}
+    - {name: theType, type: DriverType}
+    - {name: compatibleProp, type: Boolean}
+    - {name: pad, type: 'UInt8[3]'}
+
+# ####
+
+- typedef: {name: FileBasedDriverRecordPtr, type: struct FileBasedDriverRecord*}
+
+# ####
+
+- function:
+    name: DriverGestaltIsOn
+    return: Boolean
+    args:
+    - {name: flags, type: DriverFlags}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: DriverGestaltOff
+    return: OSErr
+    args:
+    - {name: refNum, type: DriverRefNum}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: DriverGestaltOn
+    return: OSErr
+    args:
+    - {name: refNum, type: DriverRefNum}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: FindDriverCandidates
+    return: OSErr
+    args:
+    - {name: deviceID, type: RegEntryIDPtr}
+    - {name: propBasedDriver, type: Ptr*}
+    - {name: propBasedDriverSize, type: RegPropertyValueSize*}
+    - {name: deviceName, type: StringPtr}
+    - {name: propBasedDriverType, type: DriverType*}
+    - {name: gotPropBasedDriver, type: Boolean*}
+    - {name: fileBasedDrivers, type: FileBasedDriverRecordPtr}
+    - {name: nFileBasedDrivers, type: ItemCount*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: FindDriversForDevice
+    return: OSErr
+    args:
+    - {name: device, type: RegEntryIDPtr}
+    - {name: fragmentSpec, type: FSSpec*}
+    - {name: fileDriverDesc, type: DriverDescription*}
+    - {name: memAddr, type: Ptr*}
+    - {name: length, type: int32_t*}
+    - {name: fragName, type: StringPtr}
+    - {name: memDriverDesc, type: DriverDescription*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GetDriverDiskFragment
+    return: OSErr
+    args:
+    - {name: fragmentSpec, type: FSSpecPtr}
+    - {name: fragmentConnID, type: CFragConnectionID*}
+    - {name: fragmentMain, type: DriverEntryPointPtr*}
+    - {name: driverDesc, type: DriverDescriptionPtr}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GetDriverForDevice
+    return: OSErr
+    args:
+    - {name: device, type: RegEntryIDPtr}
+    - {name: fragmentConnID, type: CFragConnectionID*}
+    - {name: fragmentMain, type: DriverEntryPointPtr*}
+    - {name: driverDesc, type: DriverDescriptionPtr*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GetDriverInformation
+    return: OSErr
+    args:
+    - {name: refNum, type: DriverRefNum}
+    - {name: unitNum, type: UnitNumber*}
+    - {name: flags, type: DriverFlags*}
+    - {name: count, type: DriverOpenCount*}
+    - {name: name, type: StringPtr}
+    - {name: device, type: RegEntryID*}
+    - {name: driverLoadLocation, type: CFragHFSLocator*}
+    - {name: fragmentConnID, type: CFragConnectionID*}
+    - {name: fragmentMain, type: DriverEntryPointPtr*}
+    - {name: driverDesc, type: DriverDescription*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GetDriverMemoryFragment
+    return: OSErr
+    args:
+    - {name: memAddr, type: Ptr}
+    - {name: length, type: int32_t}
+    - {name: fragName, type: ConstStr63Param}
+    - {name: fragmentConnID, type: CFragConnectionID*}
+    - {name: fragmentMain, type: DriverEntryPointPtr*}
+    - {name: DriverDesc, type: DriverDescriptionPtr*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: HigherDriverVersion
+    return: INTEGER
+    args:
+    - {name: driverVersion1, type: NumVersion*}
+    - {name: driverVersion2, type: NumVersion*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function: {name: HighestUnitNumber, return: UnitNumber, callconv: C, m68k: none}
+
+# ####
+
+- function:
+    name: InstallDriverForDevice
+    return: OSErr
+    args:
+    - {name: device, type: RegEntryIDPtr}
+    - {name: beginningUnit, type: UnitNumber}
+    - {name: endingUnit, type: UnitNumber}
+    - {name: refNum, type: DriverRefNum*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: InstallDriverFromDisk
+    return: OSErr
+    args:
+    - {name: theDriverName, type: Ptr}
+    - {name: theDevice, type: RegEntryIDPtr}
+    - {name: theBeginningUnit, type: UnitNumber}
+    - {name: theEndingUnit, type: UnitNumber}
+    - {name: theRefNum, type: DriverRefNum*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: InstallDriverFromFile
+    return: OSErr
+    args:
+    - {name: fragmentSpec, type: FSSpecPtr}
+    - {name: device, type: RegEntryIDPtr}
+    - {name: beginningUnit, type: UnitNumber}
+    - {name: endingUnit, type: UnitNumber}
+    - {name: refNum, type: DriverRefNum*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: InstallDriverFromFragment
+    return: OSErr
+    args:
+    - {name: fragmentConnID, type: CFragConnectionID}
+    - {name: device, type: RegEntryIDPtr}
+    - {name: beginningUnit, type: UnitNumber}
+    - {name: endingUnit, type: UnitNumber}
+    - {name: refNum, type: DriverRefNum*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: InstallDriverFromMemory
+    return: OSErr
+    args:
+    - {name: memory, type: Ptr}
+    - {name: length, type: int32_t}
+    - {name: fragName, type: ConstStr63Param}
+    - {name: device, type: RegEntryIDPtr}
+    - {name: beginningUnit, type: UnitNumber}
+    - {name: endingUnit, type: UnitNumber}
+    - {name: refNum, type: DriverRefNum*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: LookupDrivers
+    return: OSErr
+    args:
+    - {name: beginningUnit, type: UnitNumber}
+    - {name: endingUnit, type: UnitNumber}
+    - {name: emptyUnits, type: Boolean}
+    - {name: returnedRefNums, type: ItemCount*}
+    - {name: refNums, type: DriverRefNum*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OpenInstalledDriver
+    return: OSErr
+    args:
+    - {name: refNum, type: DriverRefNum}
+    - {name: ioPermission, type: SInt8}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: RemoveDriver
+    return: OSErr
+    args:
+    - {name: refNum, type: DriverRefNum}
+    - {name: Immediate, type: Boolean}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: RenameDriver
+    return: OSErr
+    args:
+    - {name: refNum, type: DriverRefNum}
+    - {name: newDriverName, type: StringPtr}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: ScanDriverCandidates
+    return: OSErr
+    args:
+    - {name: deviceID, type: RegEntryIDPtr}
+    - {name: fileBasedDrivers, type: FileBasedDriverRecordPtr}
+    - {name: nFileBasedDrivers, type: ItemCount}
+    - {name: matchingDrivers, type: FileBasedDriverRecordPtr}
+    - {name: nMatchingDrivers, type: ItemCount*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SetDriverClosureMemory
+    return: OSErr
+    args:
+    - {name: fragmentConnID, type: CFragConnectionID}
+    - {name: holdDriverMemory, type: Boolean}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: VerifyFragmentAsDriver
+    return: OSErr
+    args:
+    - {name: fragmentConnID, type: CFragConnectionID}
+    - {name: fragmentMain, type: DriverEntryPointPtr}
+    - {name: driverDesc, type: DriverDescriptionPtr}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GetIOCommandInfo
+    return: OSErr
+    args:
+    - {name: ID, type: IOCommandID}
+    - {name: contents, type: IOCommandContents*}
+    - {name: command, type: IOCommandCode*}
+    - {name: kind, type: IOCommandKind*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: IOCommandIsComplete
+    return: OSErr
+    args:
+    - {name: ID, type: IOCommandID}
+    - {name: result, type: OSErr}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: CallSecondaryInterruptHandler2
+    return: OSStatus
+    args:
+    - {name: handler, type: SecondaryInterruptHandlerProc2}
+    - {name: exceptionHandler, type: ExceptionHandler}
+    - {name: p1, type: const void*}
+    - {name: p2, type: const void*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: QueueSecondaryInterruptHandler
+    return: OSStatus
+    args:
+    - {name: handler, type: SecondaryInterruptHandler2}
+    - {name: exceptionHandler, type: ExceptionHandler}
+    - {name: p1, type: const void*}
+    - {name: p2, type: const void*}
+    callconv: C
+    m68k: none

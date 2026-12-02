@@ -146,6 +146,14 @@ class Header:
         self.declared, self.required = set(), set()
         for item in self.items:
             key, v = main_elem(item)
+            if key == "verbatim":
+                # Typedef names in verbatim C, so that other headers can
+                # be ordered after the header that declares them.
+                text = str(v)
+                self.declared.update(re.findall(r"\(\s*\*\s*(\w+)\s*\)\s*\(", text))
+                self.declared.update(re.findall(r"^\s*}\s*(\w+)\s*;", text, re.M))
+                self.declared.update(re.findall(r"^\s*typedef\s[^;(]*?\b(\w+)\s*;", text, re.M))
+                continue
             if not isinstance(v, dict):
                 continue
             if v.get("name"):
