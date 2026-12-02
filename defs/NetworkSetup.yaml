@@ -1,0 +1,714 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Copyright (C) clang-retro contributors.
+#
+# Written for clang-retro from "Network Setup" (Apple, 2000), chapter
+# 3, "Network Setup Reference". No Apple header text is reproduced.
+# The book does not give the value of kInvalidCfgAreaID, so the header
+# does not define it. The calls are for PowerPC only (CfgOpenTpt).
+
+# ####
+
+- typedef: {name: CfgDatabaseRef, type: struct OpaqueCfgDatabaseRef*}
+
+# ####
+
+- typedef: {name: CfgAreaID, type: UInt32}
+
+# ####
+
+- typedef: {name: CfgEntityClass, type: OSType}
+
+# ####
+
+- typedef: {name: CfgEntityType, type: OSType}
+
+# ####
+
+- struct:
+    name: CfgEntityRef
+    members:
+    - {name: fLoc, type: CfgAreaID}
+    - {name: fReserved, type: UInt32}
+    - {name: fID, type: Str255}
+    size: 264
+
+# ####
+
+- struct:
+    name: CfgResourceLocator
+    members:
+    - {name: fFile, type: FSSpec}
+    - {name: fResID, type: SInt16}
+    size: 72
+
+# ####
+
+- struct:
+    name: CfgEntityInfo
+    members:
+    - {name: fClass, type: CfgEntityClass}
+    - {name: fType, type: CfgEntityType}
+    - {name: fName, type: Str255}
+    - {name: fIcon, type: CfgResourceLocator}
+    size: 336
+
+# ####
+
+- typedef: {name: CfgEntityAccessID, type: void*}
+
+# ####
+
+- struct:
+    name: CfgPrefsHeader
+    members:
+    - {name: fSize, type: UInt16}
+    - {name: fVersion, type: UInt16}
+    - {name: fType, type: OSType}
+    size: 8
+
+# ####
+
+- enum:
+    values:
+    - {name: kOTCfgSetsFlagActiveBit, value: 0}
+
+# ####
+
+- enum:
+    values:
+    - {name: kOTCfgSetsFlagActiveMask, value: 1}
+
+# ####
+
+- enum:
+    values:
+    - {name: kOTCfgIndexSetsActive, value: 0}
+    - {name: kOTCfgIndexSetsEdit, value: 1}
+    - {name: kOTCfgIndexSetsLimit, value: 2}
+
+# ####
+
+- struct:
+    name: CfgSetsStruct
+    members:
+    - {name: fFlags, type: UInt32}
+    - {name: fTimes, type: 'UInt32[2]'}
+    size: 12
+
+# ####
+
+- struct:
+    name: CfgSetsElement
+    members:
+    - {name: fEntityRef, type: CfgEntityRef}
+    - {name: fEntityInfo, type: CfgEntityInfo}
+    size: 600
+
+# ####
+
+- struct:
+    name: CfgSetsVector
+    members:
+    - {name: fCount, type: UInt32}
+    - {name: fElements, type: 'CfgSetsElement[1]'}
+    size: 604
+
+# ####
+
+- enum:
+    values:
+    - {name: kOTCfgClassNetworkConnection, value: 1869901411}
+    - {name: kOTCfgClassGlobalSettings, value: 1869899628}
+    - {name: kOTCfgClassServer, value: 1869902710}
+    - {name: kOTCfgTypeGeneric, value: 1869898094}
+    - {name: kOTCfgTypeAppleTalk, value: 1635019883}
+    - {name: kOTCfgTypeTCPv4, value: 1952673844}
+    - {name: kOTCfgTypeTCPv6, value: 1952673846}
+    - {name: kOTCfgTypeDNS, value: 1684960032}
+    - {name: kOTCfgTypeRemote, value: 1634885920}
+    - {name: kOTCfgTypeDial, value: 1684627820}
+    - {name: kOTCfgTypeModem, value: 1836016749}
+    - {name: kOTCfgTypeInfrared, value: 1768842866}
+    - {name: kOTCfgClassSetOfSettings, value: 1869902691}
+    - {name: kOTCfgTypeSetOfSettings, value: 1869902708}
+
+# ####
+
+- enum:
+    values:
+    - {name: kCfgClassAnyEntity, value: 707406378}
+    - {name: kCfgClassUnknownEntity, value: 1061109567}
+    - {name: kCfgTypeAnyEntity, value: 707406378}
+    - {name: kCfgTypeUnknownEntity, value: 1061109567}
+
+# ####
+
+- enum:
+    values:
+    - {name: kOTCfgUserVisibleNamePref, value: 1886282093}
+    - {name: kOTCfgVersionPref, value: 1668706931}
+    - {name: kOTCfgPortUserVisibleNamePref, value: 1886351988}
+    - {name: kOTCfgProtocolUserVisibleNamePref, value: 1886547828}
+    - {name: kOTCfgAdminPasswordPref, value: 1886876260}
+    - {name: kOTCfgProtocolOptionsPref, value: 1869640819}
+    - {name: kCfgFreePref, value: 1718773093}
+
+# ####
+
+- enum:
+    values:
+    - {name: kOTCfgUserModePref, value: 1970042476}
+    - {name: kOTCfgPrefWindowPositionPref, value: 2003857267}
+
+# ####
+
+- enum:
+    values:
+    - {name: kOTCfgSetsStructPref, value: 1937011317}
+    - {name: kOTCfgSetsVectorPref, value: 1986356084}
+
+# ####
+
+- enum:
+    values:
+    - {name: kOTCfgCompatNamePref, value: 1668178285}
+    - {name: kOTCfgCompatResourceNamePref, value: 1919251310}
+
+# ####
+
+- enum:
+    values:
+    - {name: kOTCfgCompatSelectedPref, value: 1667458663}
+    - {name: kOTCfgCompatResourceIDPref, value: 1919251305}
+
+# ####
+
+- enum:
+    values:
+    - {name: kOTCfgBasicUserMode, value: 1}
+    - {name: kOTCfgAdvancedUserMode, value: 2}
+    - {name: kOTCfgAdminUserMode, value: 3}
+
+# ####
+
+- typedef: {name: OTCfgUserMode, type: UInt16}
+
+# ####
+
+- typedef: {name: OTCfgUserMode32, type: UInt32}
+
+# ####
+
+- enum:
+    values:
+    - {name: kCfgErrDatabaseChanged, value: -3290}
+    - {name: kCfgErrAreaNotFound, value: -3291}
+    - {name: kCfgErrAreaAlreadyExists, value: -3292}
+    - {name: kCfgErrAreaNotOpen, value: -3293}
+    - {name: kCfgErrConfigLocked, value: -3294}
+    - {name: kCfgErrEntityNotFound, value: -3295}
+    - {name: kCfgErrEntityAlreadyExists, value: -3296}
+    - {name: kCfgErrPrefsTypeNotFound, value: -3297}
+    - {name: kCfgErrDataTruncated, value: -3298}
+    - {name: kCfgErrFileCorrupted, value: -3299}
+
+# ####
+
+- function:
+    name: OTCfgOpenDatabase
+    return: OSStatus
+    args:
+    - {name: dbRef, type: CfgDatabaseRef*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCfgCloseDatabase
+    return: OSStatus
+    args:
+    - {name: dbRef, type: CfgDatabaseRef*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCfgGetCurrentArea
+    return: OSStatus
+    args:
+    - {name: dbRef, type: CfgDatabaseRef}
+    - {name: areaID, type: CfgAreaID*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCfgSetCurrentArea
+    return: OSStatus
+    args:
+    - {name: dbRef, type: CfgDatabaseRef}
+    - {name: areaID, type: CfgAreaID}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCfgOpenArea
+    return: OSStatus
+    args:
+    - {name: dbRef, type: CfgDatabaseRef}
+    - {name: areaID, type: CfgAreaID}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCfgCloseArea
+    return: OSStatus
+    args:
+    - {name: dbRef, type: CfgDatabaseRef}
+    - {name: areaID, type: CfgAreaID}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCfgBeginAreaModifications
+    return: OSStatus
+    args:
+    - {name: dbRef, type: CfgDatabaseRef}
+    - {name: readAreaID, type: CfgAreaID}
+    - {name: writeAreaID, type: CfgAreaID*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCfgCommitAreaModifications
+    return: OSStatus
+    args:
+    - {name: dbRef, type: CfgDatabaseRef}
+    - {name: readAreaID, type: CfgAreaID}
+    - {name: writeAreaID, type: CfgAreaID}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCfgAbortAreaModifications
+    return: OSStatus
+    args:
+    - {name: dbRef, type: CfgDatabaseRef}
+    - {name: readAreaID, type: CfgAreaID}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCfgIsSameAreaID
+    return: Boolean
+    args:
+    - {name: areaID1, type: CfgAreaID}
+    - {name: areaID2, type: CfgAreaID}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCfgGetAreaName
+    return: OSStatus
+    args:
+    - {name: dbRef, type: CfgDatabaseRef}
+    - {name: areaID, type: CfgAreaID}
+    - {name: areaName, type: Byte*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCfgSetAreaName
+    return: OSStatus
+    args:
+    - {name: dbRef, type: CfgDatabaseRef}
+    - {name: areaID, type: CfgAreaID}
+    - {name: areaName, type: ConstStr255Param}
+    - {name: newAreaID, type: CfgAreaID*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCfgGetAreasCount
+    return: OSStatus
+    args:
+    - {name: dbRef, type: CfgDatabaseRef}
+    - {name: itemCount, type: ItemCount*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCfgGetAreasList
+    return: OSStatus
+    args:
+    - {name: dbRef, type: CfgDatabaseRef}
+    - {name: itemCount, type: ItemCount*}
+    - {name: areaID, type: CfgAreaID*}
+    - {name: areaName, type: Str255*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCfgCreateArea
+    return: OSStatus
+    args:
+    - {name: dbRef, type: CfgDatabaseRef}
+    - {name: areaName, type: ConstStr255Param}
+    - {name: areaID, type: CfgAreaID*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCfgDuplicateArea
+    return: OSStatus
+    args:
+    - {name: dbRef, type: CfgDatabaseRef}
+    - {name: sourceAreaID, type: CfgAreaID}
+    - {name: destAreaID, type: CfgAreaID}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCfgDeleteArea
+    return: OSStatus
+    args:
+    - {name: dbRef, type: CfgDatabaseRef}
+    - {name: areaID, type: CfgAreaID}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCfgGetEntitiesCount
+    return: OSStatus
+    args:
+    - {name: dbRef, type: CfgDatabaseRef}
+    - {name: areaID, type: CfgAreaID}
+    - {name: entityClass, type: CfgEntityClass}
+    - {name: entityType, type: CfgEntityType}
+    - {name: itemCount, type: ItemCount*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCfgGetEntitiesList
+    return: OSStatus
+    args:
+    - {name: dbRef, type: CfgDatabaseRef}
+    - {name: areaID, type: CfgAreaID}
+    - {name: entityClass, type: CfgEntityClass}
+    - {name: entityType, type: CfgEntityType}
+    - {name: itemCount, type: ItemCount*}
+    - {name: entityRef, type: CfgEntityRef*}
+    - {name: entityInfo, type: CfgEntityInfo*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCfgIsSameEntityRef
+    return: Boolean
+    args:
+    - {name: entityRef1, type: const CfgEntityRef*}
+    - {name: entityRef2, type: const CfgEntityRef*}
+    - {name: ignoreArea, type: Boolean}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCfgCreateEntity
+    return: OSStatus
+    args:
+    - {name: dbRef, type: CfgDatabaseRef}
+    - {name: areaID, type: CfgAreaID}
+    - {name: entityInfo, type: const CfgEntityInfo*}
+    - {name: entityRef, type: CfgEntityRef*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCfgDeleteEntity
+    return: OSStatus
+    args:
+    - {name: dbRef, type: CfgDatabaseRef}
+    - {name: entityRef, type: const CfgEntityRef*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCfgDuplicateEntity
+    return: OSStatus
+    args:
+    - {name: dbRef, type: CfgDatabaseRef}
+    - {name: entityRef, type: const CfgEntityRef*}
+    - {name: newEntityRef, type: const CfgEntityRef*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCfgGetEntityLogicalName
+    return: OSStatus
+    args:
+    - {name: dbRef, type: CfgDatabaseRef}
+    - {name: entityRef, type: const CfgEntityRef*}
+    - {name: entityName, type: Byte*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCfgGetEntityName
+    return: void
+    args:
+    - {name: entityRef, type: const CfgEntityRef*}
+    - {name: entityName, type: Byte*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCfgSetEntityName
+    return: OSStatus
+    args:
+    - {name: dbRef, type: CfgDatabaseRef}
+    - {name: entityRef, type: const CfgEntityRef*}
+    - {name: entityName, type: ConstStr255Param}
+    - {name: newEntityRef, type: CfgEntityRef*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCfgGetEntityArea
+    return: void
+    args:
+    - {name: entityRef, type: const CfgEntityRef*}
+    - {name: areaID, type: CfgAreaID*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCfgChangeEntityArea
+    return: void
+    args:
+    - {name: entityRef, type: CfgEntityRef*}
+    - {name: newAreaID, type: CfgAreaID}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCfgOpenPrefs
+    return: OSStatus
+    args:
+    - {name: dbRef, type: CfgDatabaseRef}
+    - {name: entityRef, type: const CfgEntityRef*}
+    - {name: writer, type: Boolean}
+    - {name: accessID, type: CfgEntityAccessID*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCfgClosePrefs
+    return: OSStatus
+    args:
+    - {name: accessID, type: CfgEntityAccessID}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCfgGetPrefsSize
+    return: OSStatus
+    args:
+    - {name: accessID, type: CfgEntityAccessID}
+    - {name: prefsType, type: OSType}
+    - {name: length, type: ByteCount*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCfgGetPrefs
+    return: OSStatus
+    args:
+    - {name: accessID, type: CfgEntityAccessID}
+    - {name: prefsType, type: OSType}
+    - {name: data, type: void*}
+    - {name: length, type: ByteCount}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCfgSetPrefs
+    return: OSStatus
+    args:
+    - {name: accessID, type: CfgEntityAccessID}
+    - {name: prefsType, type: OSType}
+    - {name: data, type: const void*}
+    - {name: length, type: ByteCount}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCfgGetPrefsTOCCount
+    return: OSStatus
+    args:
+    - {name: accessID, type: CfgEntityAccessID}
+    - {name: itemCount, type: ItemCount*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCfgGetPrefsTOC
+    return: OSStatus
+    args:
+    - {name: accessID, type: CfgEntityAccessID}
+    - {name: itemCount, type: ItemCount*}
+    - {name: prefsTOC, type: CfgPrefsHeader*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCfgDeletePrefs
+    return: OSStatus
+    args:
+    - {name: accessID, type: CfgEntityAccessID}
+    - {name: prefsType, type: OSType}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCfgGetDefault
+    return: Handle
+    args:
+    - {name: entityType, type: OSType}
+    - {name: entityClass, type: OSType}
+    - {name: prefsType, type: OSType}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCfgGetTemplate
+    return: OSStatus
+    args:
+    - {name: entityClass, type: CfgEntityClass}
+    - {name: entityType, type: CfgEntityType}
+    - {name: prefsType, type: OSType}
+    - {name: data, type: void*}
+    - {name: dataSize, type: ByteCount*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCfgEncrypt
+    return: SInt16
+    args:
+    - {name: key, type: const UInt8*}
+    - {name: data, type: UInt8*}
+    - {name: dataLen, type: SInt16}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCfgDecrypt
+    return: SInt16
+    args:
+    - {name: key, type: const UInt8*}
+    - {name: data, type: UInt8*}
+    - {name: dataLen, type: SInt16}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCfgInstallNotifier
+    return: OSStatus
+    args:
+    - {name: dbRef, type: CfgDatabaseRef}
+    - {name: theClass, type: CfgEntityClass}
+    - {name: theType, type: CfgEntityType}
+    - {name: notifier, type: OTNotifyProcPtr}
+    - {name: contextPtr, type: void*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCfgRemoveNotifier
+    return: OSStatus
+    args:
+    - {name: dbRef, type: CfgDatabaseRef}
+    - {name: theClass, type: CfgEntityClass}
+    - {name: theType, type: CfgEntityType}
+    callconv: C
+    m68k: none

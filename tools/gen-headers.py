@@ -51,6 +51,8 @@ STANDALONE = {
     "OpenTransport": ["OpenTransport"],
     "OpenTransportProviders": ["OpenTransportProviders", "OpenTptInternet", "OpenTptAppleTalk"],
     "LibraryManager": ["LibraryManager"],
+    # Network Setup uses the Open Transport notifier type.
+    "NetworkSetup": ["NetworkSetup"],
     # They need Open Transport and QuickDraw 3D, as Apple's headers do.
     "NetSprocket": ["NetSprocket"],
     "SoundSprocket": ["SoundSprocket"],

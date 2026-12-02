@@ -2,6 +2,7 @@
 #include <AddressXlation.h>
 #include <OpenTransport.h>
 #include <OpenTransportProviders.h>
+#include <NetworkSetup.h>
 #include <OpenTptInternet.h>
 #include <OpenTptAppleTalk.h>
 #include <Translation.h>
