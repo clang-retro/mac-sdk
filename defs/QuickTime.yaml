@@ -1840,7 +1840,8 @@
     - {name: size, type: int32_t}
     - {name: type, type: int32_t}
     - {name: resvd1, type: int32_t}
-    - {name: resvd2, type: int32_t}
+    - {name: resvd2, type: INTEGER}
+    - {name: dataRefIndex, type: INTEGER}
     - {name: displayFlags, type: int32_t}
     - {name: textJustification, type: int32_t}
     - {name: bgColor, type: RGBColor}
@@ -9301,6 +9302,15 @@
     - {name: similarity, type: Fixed}
     - {name: dataRateParams, type: DataRateParamsPtr}
     - {name: reserved, type: int32_t}
+    - {name: majorSourceChangeSeed, type: UInt16}
+    - {name: minorSourceChangeSeed, type: UInt16}
+    - {name: sourceData, type: struct CDSequenceDataSource*}
+    - {name: preferredPacketSizeInBytes, type: int32_t}
+    - {name: requestedBufferWidth, type: int32_t}
+    - {name: requestedBufferHeight, type: int32_t}
+    comment: |
+      The fields after reserved are from the QuickTime reference
+      (QuickTime 2.1 to 3).
 
 # ####
 
@@ -9328,7 +9338,24 @@
     - {name: matrix, type: MatrixRecord*}
     - {name: accuracy, type: CodecQ}
     - {name: transferMode, type: INTEGER}
-    - {name: reserved, type: 'int32_t[2]'}
+    - {name: frameTime, type: struct ICMFrameTimeRecord*}
+    - {name: reserved, type: 'int32_t[1]'}
+    - {name: matrixFlags, type: SInt8}
+    - {name: matrixType, type: SInt8}
+    - {name: dstRect, type: Rect}
+    - {name: majorSourceChangeSeed, type: UInt16}
+    - {name: minorSourceChangeSeed, type: UInt16}
+    - {name: sourceData, type: struct CDSequenceDataSource*}
+    - {name: maskRegion, type: RgnHandle}
+    - {name: wantedDestinationPixelTypes, type: OSType**}
+    - {name: screenFloodMethod, type: int32_t}
+    - {name: screenFloodValue, type: int32_t}
+    - {name: preferredOffscreenPixelSize, type: INTEGER}
+    comment: |
+      The fields after transferMode are from the QuickTime reference
+      (QuickTime 2.0 to 2.5). The reference does not show all the fields
+      that QuickTime 3 adds before enableBlackLining, so the QuickTime 3
+      fields are not declared.
 
 # ####
 

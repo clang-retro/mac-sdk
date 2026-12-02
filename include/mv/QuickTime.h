@@ -602,7 +602,8 @@ struct TextDescription {
     long size;
     long type;
     long resvd1;
-    long resvd2;
+    INTEGER resvd2;
+    INTEGER dataRefIndex;
     long displayFlags;
     long textJustification;
     RGBColor bgColor;
@@ -3080,6 +3081,8 @@ struct CodecCapabilities {
     unsigned long time;
 };
 
+// The fields after reserved are from the QuickTime reference
+// (QuickTime 2.1 to 3).
 typedef struct CodecCompressParams CodecCompressParams;
 struct CodecCompressParams {
     ImageSequence sequenceID;
@@ -3102,8 +3105,18 @@ struct CodecCompressParams {
     Fixed similarity;
     DataRateParamsPtr dataRateParams;
     long reserved;
+    UInt16 majorSourceChangeSeed;
+    UInt16 minorSourceChangeSeed;
+    struct CDSequenceDataSource *sourceData;
+    long preferredPacketSizeInBytes;
+    long requestedBufferWidth;
+    long requestedBufferHeight;
 };
 
+// The fields after transferMode are from the QuickTime reference
+// (QuickTime 2.0 to 2.5). The reference does not show all the fields
+// that QuickTime 3 adds before enableBlackLining, so the QuickTime 3
+// fields are not declared.
 typedef struct CodecDecompressParams CodecDecompressParams;
 struct CodecDecompressParams {
     ImageSequence sequenceID;
@@ -3127,7 +3140,19 @@ struct CodecDecompressParams {
     MatrixRecord *matrix;
     CodecQ accuracy;
     INTEGER transferMode;
-    long reserved[2];
+    struct ICMFrameTimeRecord *frameTime;
+    long reserved[1];
+    SInt8 matrixFlags;
+    SInt8 matrixType;
+    Rect dstRect;
+    UInt16 majorSourceChangeSeed;
+    UInt16 minorSourceChangeSeed;
+    struct CDSequenceDataSource *sourceData;
+    RgnHandle maskRegion;
+    OSType **wantedDestinationPixelTypes;
+    long screenFloodMethod;
+    long screenFloodValue;
+    INTEGER preferredOffscreenPixelSize;
 };
 
 enum {

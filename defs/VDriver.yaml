@@ -36,6 +36,29 @@
 # ####
 
 - struct:
+    name: VDSetEntryRecord
+    members:
+      - name: csTable
+        type: ColorSpec*
+      - name: csStart
+        type: INTEGER
+      - name: csCount
+        type: INTEGER
+    comment: |
+      The parameter block of SetEntries, GetEntries and DirectSetEntries
+      in Designing PCI Cards and Drivers. In that book, VDEntryRecord has
+      only csTable. This header keeps the Inside Macintosh V form of
+      VDEntryRecord, which has the same fields as VDSetEntryRecord.
+
+# ####
+
+- typedef:
+    name: VDSetEntryPtr
+    type: VDSetEntryRecord*
+
+# ####
+
+- struct:
     name: VDGammaRecord
     members:
       - name: csGTable

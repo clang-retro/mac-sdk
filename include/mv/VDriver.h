@@ -5,6 +5,7 @@
 #include "../ConditionalMacros.h"
 #include "FileMgr.h"
 #include "MacTypes.h"
+#include "QuickDraw.h"
 
 #pragma options align=mac68k
 /* The headers' own inline code may call newer calls behind a
@@ -42,6 +43,19 @@ struct VDEntryRecord {
 };
 
 typedef VDEntryRecord *VDEntRecPtr;
+
+// The parameter block of SetEntries, GetEntries and DirectSetEntries
+// in Designing PCI Cards and Drivers. In that book, VDEntryRecord has
+// only csTable. This header keeps the Inside Macintosh V form of
+// VDEntryRecord, which has the same fields as VDSetEntryRecord.
+typedef struct VDSetEntryRecord VDSetEntryRecord;
+struct VDSetEntryRecord {
+    ColorSpec *csTable;
+    INTEGER csStart;
+    INTEGER csCount;
+};
+
+typedef VDSetEntryRecord *VDSetEntryPtr;
 
 typedef struct VDGammaRecord VDGammaRecord;
 struct VDGammaRecord {

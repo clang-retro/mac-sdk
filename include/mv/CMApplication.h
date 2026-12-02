@@ -155,12 +155,29 @@ struct CMProcedureLocation {
     void *refCon;
 };
 
+#define CS_MAX_PATH 256
+
+typedef struct CMPathLocation CMPathLocation;
+struct CMPathLocation {
+    char path[CS_MAX_PATH];
+};
+
+typedef struct CMBufferLocation CMBufferLocation;
+struct CMBufferLocation {
+    void *buffer;
+    UInt32 size;
+};
+
+// Technote 1160 adds pathLoc and bufferLoc in ColorSync 2.6, so the
+// union is 256 bytes and CMProfileLocation is 258 bytes.
 typedef union CMProfLoc CMProfLoc;
 union CMProfLoc {
     CMFileLocation fileLoc;
     CMHandleLocation handleLoc;
     CMPtrLocation ptrLoc;
     CMProcedureLocation procLoc;
+    CMPathLocation pathLoc;
+    CMBufferLocation bufferLoc;
 };
 
 typedef struct CMProfileLocation CMProfileLocation;
@@ -488,6 +505,8 @@ enum {
     cmHandleBasedProfile = 2,
     cmPtrBasedProfile = 3,
     cmProcedureBasedProfile = 4,
+    cmPathBasedProfile = 5,
+    cmBufferBasedProfile = 6,
 };
 
 enum {
