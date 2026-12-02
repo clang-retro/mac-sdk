@@ -1,0 +1,1797 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Copyright (C) clang-retro contributors.
+#
+# Written for clang-retro from Managing Color With ColorSync
+# (Apple, 1998) for ColorSync 2.5 and 2.6. The calls are for
+# PowerPC only (m68k: none).
+
+
+# ####
+
+- typedef: {name: CMError, type: int32_t}
+
+# ####
+
+- typedef: {name: CMMatchFlag, type: int32_t}
+
+# ####
+
+- typedef: {name: CMMatchOption, type: int32_t}
+
+# ####
+
+- typedef: {name: CMBitmapColorSpace, type: uint32_t}
+
+# ####
+
+- typedef: {name: CMXYZComponent, type: uint16_t}
+
+# ####
+
+- struct:
+    name: CMXYZColor
+    members:
+    - {name: X, type: CMXYZComponent}
+    - {name: Y, type: CMXYZComponent}
+    - {name: Z, type: CMXYZComponent}
+    size: 6
+
+# ####
+
+- struct:
+    name: CMFixedXYZColor
+    members:
+    - {name: X, type: Fixed}
+    - {name: Y, type: Fixed}
+    - {name: Z, type: Fixed}
+    size: 12
+
+# ####
+
+- struct:
+    name: CMDateTime
+    members:
+    - {name: year, type: uint16_t}
+    - {name: month, type: uint16_t}
+    - {name: dayOfTheMonth, type: uint16_t}
+    - {name: hours, type: uint16_t}
+    - {name: minutes, type: uint16_t}
+    - {name: seconds, type: uint16_t}
+    size: 12
+
+# ####
+
+- struct:
+    name: CMHeader
+    members:
+    - {name: size, type: uint32_t}
+    - {name: CMMType, type: OSType}
+    - {name: applProfileVersion, type: uint32_t}
+    - {name: dataType, type: OSType}
+    - {name: deviceType, type: OSType}
+    - {name: deviceManufacturer, type: OSType}
+    - {name: deviceModel, type: uint32_t}
+    - {name: deviceAttributes, type: 'uint32_t[2]'}
+    - {name: profileNameOffset, type: uint32_t}
+    - {name: customDataOffset, type: uint32_t}
+    - {name: flags, type: CMMatchFlag}
+    - {name: options, type: CMMatchOption}
+    - {name: white, type: CMXYZColor}
+    - {name: black, type: CMXYZColor}
+    size: 64
+
+# ####
+
+- struct:
+    name: CM2Header
+    members:
+    - {name: size, type: uint32_t}
+    - {name: CMMType, type: OSType}
+    - {name: profileVersion, type: uint32_t}
+    - {name: profileClass, type: OSType}
+    - {name: dataColorSpace, type: OSType}
+    - {name: profileConnectionSpace, type: OSType}
+    - {name: dateTime, type: CMDateTime}
+    - {name: CS2profileSignature, type: OSType}
+    - {name: platform, type: OSType}
+    - {name: flags, type: uint32_t}
+    - {name: deviceManufacturer, type: OSType}
+    - {name: deviceModel, type: uint32_t}
+    - {name: deviceAttributes, type: 'uint32_t[2]'}
+    - {name: renderingIntent, type: uint32_t}
+    - {name: white, type: CMFixedXYZColor}
+    - {name: creator, type: OSType}
+    - {name: reserved, type: 'char[44]'}
+    size: 128
+
+# ####
+
+- union:
+    name: CMAppleProfileHeader
+    members:
+    - {name: cm1, type: CMHeader}
+    - {name: cm2, type: CM2Header}
+    size: 128
+
+# ####
+
+- typedef: {name: CMProfile, type: struct CMProfile}
+
+# ####
+
+- typedef: {name: CMProfilePtr, type: CMProfile*}
+
+# ####
+
+- typedef: {name: CMProfileHandle, type: CMProfilePtr*}
+
+# ####
+
+- typedef: {name: CMProfileRef, type: struct OpaqueCMProfileRef*}
+
+# ####
+
+- struct:
+    name: CMProfileIdentifier
+    members:
+    - {name: profileHeader, type: CM2Header}
+    - {name: calibrationDate, type: CMDateTime}
+    - {name: ASCIIProfileDescriptionLen, type: uint32_t}
+    - {name: ASCIIProfileDescription, type: 'char[1]'}
+    size: 146
+
+# ####
+
+- typedef: {name: CMProfileIdentifierPtr, type: CMProfileIdentifier*}
+
+# ####
+
+- struct:
+    name: CMFileLocation
+    members:
+    - {name: spec, type: FSSpec}
+    size: 70
+
+# ####
+
+- struct:
+    name: CMHandleLocation
+    members:
+    - {name: h, type: Handle}
+    size: 4
+
+# ####
+
+- struct:
+    name: CMPtrLocation
+    members:
+    - {name: p, type: Ptr}
+    size: 4
+
+# ####
+
+- funptr:
+    name: CMProfileAccessProcPtr
+    return: OSErr
+    args:
+    - {name: arg0, type: int32_t}
+    - {name: arg1, type: int32_t}
+    - {name: arg2, type: int32_t*}
+    - {name: arg3, type: void*}
+    - {name: arg4, type: void*}
+
+# ####
+
+- struct:
+    name: CMProcedureLocation
+    members:
+    - {name: proc, type: CMProfileAccessUPP}
+    - {name: refCon, type: void*}
+    size: 8
+
+# ####
+
+- union:
+    name: CMProfLoc
+    members:
+    - {name: fileLoc, type: CMFileLocation}
+    - {name: handleLoc, type: CMHandleLocation}
+    - {name: ptrLoc, type: CMPtrLocation}
+    - {name: procLoc, type: CMProcedureLocation}
+    size: 70
+
+# ####
+
+- struct:
+    name: CMProfileLocation
+    members:
+    - {name: locType, type: INTEGER}
+    - {name: u, type: CMProfLoc}
+    size: 72
+
+# ####
+
+- struct:
+    name: CMProfileIterateData
+    members:
+    - {name: dataVersion, type: uint32_t}
+    - {name: header, type: CM2Header}
+    - {name: code, type: ScriptCode}
+    - {name: name, type: Str255}
+    - {name: location, type: CMProfileLocation}
+    size: 462
+
+# ####
+
+- funptr:
+    name: CMProfileIterateProcPtr
+    return: OSErr
+    args:
+    - {name: arg0, type: CMProfileIterateData*}
+    - {name: arg1, type: void*}
+
+# ####
+
+- funptr:
+    name: CMFlattenProcPtr
+    return: OSErr
+    args:
+    - {name: arg0, type: int32_t}
+    - {name: arg1, type: int32_t*}
+    - {name: arg2, type: void*}
+    - {name: arg3, type: void*}
+
+# ####
+
+- funptr:
+    name: CMBitmapCallBackProcPtr
+    return: Boolean
+    args:
+    - {name: arg0, type: int32_t}
+    - {name: arg1, type: void*}
+
+# ####
+
+- funptr:
+    name: CMProfileFilterProcPtr
+    return: Boolean
+    args:
+    - {name: arg0, type: CMProfileRef}
+    - {name: arg1, type: void*}
+
+# ####
+
+- struct:
+    name: CMSearchRecord
+    members:
+    - {name: CMMType, type: OSType}
+    - {name: profileClass, type: OSType}
+    - {name: dataColorSpace, type: OSType}
+    - {name: profileConnectionSpace, type: OSType}
+    - {name: deviceManufacturer, type: uint32_t}
+    - {name: deviceModel, type: uint32_t}
+    - {name: deviceAttributes, type: 'uint32_t[2]'}
+    - {name: profileFlags, type: uint32_t}
+    - {name: searchMask, type: uint32_t}
+    - {name: filter, type: CMProfileFilterUPP}
+    size: 44
+
+# ####
+
+- typedef: {name: CMProfileSearchRef, type: struct OpaqueCMProfileSearchRef*}
+
+# ####
+
+- struct:
+    name: CMLabColor
+    members:
+    - {name: L, type: uint16_t}
+    - {name: a, type: uint16_t}
+    - {name: b, type: uint16_t}
+    size: 6
+
+# ####
+
+- struct:
+    name: CMLuvColor
+    members:
+    - {name: L, type: uint16_t}
+    - {name: u, type: uint16_t}
+    - {name: v, type: uint16_t}
+    size: 6
+
+# ####
+
+- struct:
+    name: CMYxyColor
+    members:
+    - {name: capY, type: uint16_t}
+    - {name: x, type: uint16_t}
+    - {name: y, type: uint16_t}
+    size: 6
+
+# ####
+
+- struct:
+    name: CMRGBColor
+    members:
+    - {name: red, type: uint16_t}
+    - {name: green, type: uint16_t}
+    - {name: blue, type: uint16_t}
+    size: 6
+
+# ####
+
+- struct:
+    name: CMHLSColor
+    members:
+    - {name: hue, type: uint16_t}
+    - {name: lightness, type: uint16_t}
+    - {name: saturation, type: uint16_t}
+    size: 6
+
+# ####
+
+- struct:
+    name: CMHSVColor
+    members:
+    - {name: hue, type: uint16_t}
+    - {name: saturation, type: uint16_t}
+    - {name: value, type: uint16_t}
+    size: 6
+
+# ####
+
+- struct:
+    name: CMCMYKColor
+    members:
+    - {name: cyan, type: uint16_t}
+    - {name: magenta, type: uint16_t}
+    - {name: yellow, type: uint16_t}
+    - {name: black, type: uint16_t}
+    size: 8
+
+# ####
+
+- struct:
+    name: CMCMYColor
+    members:
+    - {name: cyan, type: uint16_t}
+    - {name: magenta, type: uint16_t}
+    - {name: yellow, type: uint16_t}
+    size: 6
+
+# ####
+
+- struct:
+    name: CMMultichannel5Color
+    members:
+    - {name: components, type: 'uint8_t[5]'}
+    size: 6
+
+# ####
+
+- struct:
+    name: CMMultichannel6Color
+    members:
+    - {name: components, type: 'uint8_t[6]'}
+    size: 6
+
+# ####
+
+- struct:
+    name: CMMultichannel7Color
+    members:
+    - {name: components, type: 'uint8_t[7]'}
+    size: 8
+
+# ####
+
+- struct:
+    name: CMMultichannel8Color
+    members:
+    - {name: components, type: 'uint8_t[8]'}
+    size: 8
+
+# ####
+
+- struct:
+    name: CMGrayColor
+    members:
+    - {name: gray, type: uint16_t}
+    size: 2
+
+# ####
+
+- struct:
+    name: CMNamedColor
+    members:
+    - {name: namedColorIndex, type: uint32_t}
+    size: 4
+
+# ####
+
+- union:
+    name: CMColor
+    members:
+    - {name: rgb, type: CMRGBColor}
+    - {name: hsv, type: CMHSVColor}
+    - {name: hls, type: CMHLSColor}
+    - {name: XYZ, type: CMXYZColor}
+    - {name: Lab, type: CMLabColor}
+    - {name: Luv, type: CMLuvColor}
+    - {name: Yxy, type: CMYxyColor}
+    - {name: cmyk, type: CMCMYKColor}
+    - {name: cmy, type: CMCMYColor}
+    - {name: gray, type: CMGrayColor}
+    - {name: mc5, type: CMMultichannel5Color}
+    - {name: mc6, type: CMMultichannel6Color}
+    - {name: mc7, type: CMMultichannel7Color}
+    - {name: mc8, type: CMMultichannel8Color}
+    - {name: namedColor, type: CMNamedColor}
+    size: 8
+
+# ####
+
+- struct:
+    name: CMBitmap
+    members:
+    - {name: image, type: char*}
+    - {name: width, type: int32_t}
+    - {name: height, type: int32_t}
+    - {name: rowBytes, type: int32_t}
+    - {name: pixelSize, type: int32_t}
+    - {name: space, type: CMBitmapColorSpace}
+    - {name: user1, type: int32_t}
+    - {name: user2, type: int32_t}
+    size: 32
+
+# ####
+
+- typedef: {name: CMMatchRef, type: struct OpaqueCMMatchRef*}
+
+# ####
+
+- struct:
+    name: CMMInfoRecord
+    members:
+    - {name: CMMType, type: OSType}
+    - {name: CMMVersion, type: int32_t}
+    size: 8
+
+# ####
+
+- struct:
+    name: CMCWInfoRecord
+    members:
+    - {name: cmmCount, type: uint32_t}
+    - {name: cmmInfo, type: 'CMMInfoRecord[2]'}
+    size: 20
+
+# ####
+
+- typedef: {name: CMWorldRef, type: struct OpaqueCMWorldRef*}
+
+# ####
+
+- struct:
+    name: CMConcatProfileSet
+    members:
+    - {name: keyIndex, type: uint16_t}
+    - {name: count, type: uint16_t}
+    - {name: profileSet, type: 'CMProfileRef[1]'}
+    size: 8
+
+# ####
+
+- struct:
+    name: CMVideoCardGammaTable
+    members:
+    - {name: channels, type: uint16_t}
+    - {name: entryCount, type: uint16_t}
+    - {name: entrySize, type: uint16_t}
+    - {name: data, type: 'char[1]'}
+    size: 8
+
+# ####
+
+- struct:
+    name: CMVideoCardGammaFormula
+    members:
+    - {name: redGamma, type: Fixed}
+    - {name: redMin, type: Fixed}
+    - {name: redMax, type: Fixed}
+    - {name: greenGamma, type: Fixed}
+    - {name: greenMin, type: Fixed}
+    - {name: greenMax, type: Fixed}
+    - {name: blueGamma, type: Fixed}
+    - {name: blueMin, type: Fixed}
+    - {name: blueMax, type: Fixed}
+    size: 36
+
+# ####
+
+- struct:
+    name: CMVideoCardGamma
+    members:
+    - {name: tagType, type: uint32_t}
+    - name: u
+      union:
+      - {name: table, type: CMVideoCardGammaTable}
+      - {name: formula, type: CMVideoCardGammaFormula}
+    size: 40
+
+# ####
+
+- struct:
+    name: CMVideoCardGammaType
+    members:
+    - {name: typeDescriptor, type: OSType}
+    - {name: reserved, type: uint32_t}
+    - {name: gamma, type: CMVideoCardGamma}
+    size: 48
+
+# ####
+
+- struct:
+    name: TEnableColorMatchingBlk
+    members:
+    - {name: iOpCode, type: INTEGER}
+    - {name: iError, type: INTEGER}
+    - {name: lReserved, type: int32_t}
+    - {name: hPrint, type: THPrint}
+    - {name: fEnableIt, type: Boolean}
+    - {name: filler, type: SInt8}
+    size: 14
+
+# ####
+
+- struct:
+    name: CMIntentCRDVMSize
+    members:
+    - {name: renderingIntent, type: int32_t}
+    - {name: VMSize, type: uint32_t}
+    size: 8
+
+# ####
+
+- struct:
+    name: CMPS2CRDVMSizeType
+    members:
+    - {name: typeDescriptor, type: OSType}
+    - {name: reserved, type: uint32_t}
+    - {name: count, type: uint32_t}
+    - {name: intentCRD, type: 'CMIntentCRDVMSize[1]'}
+    size: 20
+
+# ####
+
+- enum:
+    values:
+    - {name: cmProfileError, value: -170}
+    - {name: cmMethodError, value: -171}
+    - {name: cmMethodNotFound, value: -175}
+    - {name: cmProfileNotFound, value: -176}
+    - {name: cmProfilesIdentical, value: -177}
+    - {name: cmCantConcatenateError, value: -178}
+    - {name: cmCantXYZ, value: -179}
+    - {name: cmCantDeleteProfile, value: -180}
+    - {name: cmUnsupportedDataType, value: -181}
+    - {name: cmNoCurrentProfile, value: -182}
+    - {name: cmElementTagNotFound, value: -4200}
+    - {name: cmIndexRangeErr, value: -4201}
+    - {name: cmCantDeleteElement, value: -4202}
+    - {name: cmFatalProfileErr, value: -4203}
+    - {name: cmInvalidProfile, value: -4204}
+    - {name: cmInvalidProfileLocation, value: -4205}
+    - {name: cmInvalidSearch, value: -4206}
+    - {name: cmSearchError, value: -4207}
+    - {name: cmErrIncompatibleProfile, value: -4208}
+    - {name: cmInvalidColorSpace, value: -4209}
+    - {name: cmInvalidSrcMap, value: -4210}
+    - {name: cmInvalidDstMap, value: -4211}
+    - {name: cmNoGDevicesError, value: -4212}
+    - {name: cmInvalidProfileComment, value: -4213}
+    - {name: cmRangeOverFlow, value: -4214}
+    - {name: cmCantCopyModifiedV1Profile, value: -4215}
+    - {name: cmNamedColorNotFound, value: -4216}
+
+# ####
+
+- enum:
+    values:
+    - {name: cmNoProfileBase, value: 0}
+    - {name: cmFileBasedProfile, value: 1}
+    - {name: cmHandleBasedProfile, value: 2}
+    - {name: cmPtrBasedProfile, value: 3}
+    - {name: cmProcedureBasedProfile, value: 4}
+
+# ####
+
+- enum:
+    values:
+    - {name: cmOpenReadAccess, value: 1}
+    - {name: cmOpenWriteAccess, value: 2}
+    - {name: cmReadAccess, value: 3}
+    - {name: cmWriteAccess, value: 4}
+    - {name: cmCloseAccess, value: 5}
+    - {name: cmCreateNewAccess, value: 6}
+    - {name: cmAbortWriteAccess, value: 7}
+    - {name: cmBeginAccess, value: 8}
+    - {name: cmEndAccess, value: 9}
+
+# ####
+
+- enum:
+    values:
+    - {name: cmInputClass, value: 1935896178}
+    - {name: cmDisplayClass, value: 1835955314}
+    - {name: cmOutputClass, value: 1886549106}
+    - {name: cmLinkClass, value: 1818848875}
+    - {name: cmAbstractClass, value: 1633842036}
+    - {name: cmColorSpaceClass, value: 1936744803}
+    - {name: cmNamedColorClass, value: 1852662636}
+
+# ####
+
+- enum:
+    values:
+    - {name: kDefaultCMMSignature, value: 1634758764}
+
+# ####
+
+- enum:
+    values:
+    - {name: openReadSpool, value: 1}
+    - {name: openWriteSpool, value: 2}
+    - {name: readSpool, value: 3}
+    - {name: writeSpool, value: 4}
+    - {name: closeSpool, value: 5}
+
+# ####
+
+- enum:
+    values:
+    - {name: cmPS7bit, value: 1}
+    - {name: cmPS8bit, value: 2}
+
+# ####
+
+- enum:
+    values:
+    - {name: cmBeginProfile, value: 220}
+    - {name: cmEndProfile, value: 221}
+    - {name: cmEnableMatching, value: 222}
+    - {name: cmDisableMatching, value: 223}
+    - {name: cmComment, value: 224}
+
+# ####
+
+- enum:
+    values:
+    - {name: cmBeginProfileSel, value: 0}
+    - {name: cmContinueProfileSel, value: 1}
+    - {name: cmEndProfileSel, value: 2}
+    - {name: cmProfileIdentifierSel, value: 3}
+
+# ####
+
+- enum:
+    values:
+    - {name: cmXYZData, value: 1482250784}
+    - {name: cmLabData, value: 1281450528}
+    - {name: cmLuvData, value: 1282766368}
+    - {name: cmYxyData, value: 1501067552}
+    - {name: cmRGBData, value: 1380401696}
+    - {name: cmGrayData, value: 1196573017}
+    - {name: cmHSVData, value: 1213421088}
+    - {name: cmHLSData, value: 1212961568}
+    - {name: cmCMYKData, value: 1129142603}
+    - {name: cmCMYData, value: 1129142560}
+    - {name: cmMCH5Data, value: 1296255029}
+    - {name: cmMCH6Data, value: 1296255030}
+    - {name: cmMCH7Data, value: 1296255031}
+    - {name: cmMCH8Data, value: 1296255032}
+    - {name: cmNamedData, value: 1312902469}
+
+# ####
+
+- enum:
+    values:
+    - {name: cmNoColorPacking, value: 0}
+    - {name: cmAlphaSpace, value: 128}
+    - {name: cmWord5ColorPacking, value: 1280}
+    - {name: cmLong8ColorPacking, value: 2048}
+    - {name: cmLong10ColorPacking, value: 2560}
+    - {name: cmAlphaFirstPacking, value: 4096}
+    - {name: cmOneBitDirectPacking, value: 2816}
+    - {name: cmAlphaLastPacking, value: 0}
+    - {name: cm24_8ColorPacking, value: 8448}
+    - {name: cm32_8ColorPacking, value: 2048}
+    - {name: cm40_8ColorPacking, value: 8704}
+    - {name: cm48_8ColorPacking, value: 8960}
+    - {name: cm56_8ColorPacking, value: 9216}
+    - {name: cm64_8ColorPacking, value: 9472}
+    - {name: cm32_16ColorPacking, value: 9728}
+    - {name: cm32_32ColorPacking, value: 9984}
+    - {name: cm48_16ColorPacking, value: 10496}
+    - {name: cm64_16ColorPacking, value: 10752}
+
+# ####
+
+- enum:
+    values:
+    - {name: cmNoSpace, value: 0}
+    - {name: cmRGBSpace, value: 1}
+    - {name: cmCMYKSpace, value: 2}
+    - {name: cmHSVSpace, value: 3}
+    - {name: cmHLSSpace, value: 4}
+    - {name: cmYXYSpace, value: 5}
+    - {name: cmXYZSpace, value: 6}
+    - {name: cmLUVSpace, value: 7}
+    - {name: cmLABSpace, value: 8}
+    - {name: cmReservedSpace1, value: 9}
+    - {name: cmGraySpace, value: 10}
+    - {name: cmReservedSpace2, value: 11}
+    - {name: cmGamutResultSpace, value: 12}
+    - {name: cmNamedIndexedSpace, value: 16}
+    - {name: cmMCFiveSpace, value: 17}
+    - {name: cmMCSixSpace, value: 18}
+    - {name: cmMCSevenSpace, value: 19}
+    - {name: cmMCEightSpace, value: 20}
+    - {name: cmRGBASpace, value: 129}
+    - {name: cmGrayASpace, value: 138}
+
+# ####
+
+- enum:
+    values:
+    - {name: cmGray16Space, value: 10}
+    - {name: cmGrayA32Space, value: 138}
+    - {name: cmRGB16Space, value: 1281}
+    - {name: cmRGB24Space, value: 8449}
+    - {name: cmRGB32Space, value: 2049}
+    - {name: cmRGB48Space, value: 10497}
+    - {name: cmARGB32Space, value: 6273}
+    - {name: cmRGBA32Space, value: 2177}
+    - {name: cmCMYK32Space, value: 2050}
+    - {name: cmCMYK64Space, value: 10754}
+    - {name: cmHSV32Space, value: 2563}
+    - {name: cmHLS32Space, value: 2564}
+    - {name: cmYXY32Space, value: 2565}
+    - {name: cmXYZ32Space, value: 2566}
+    - {name: cmLUV32Space, value: 2567}
+    - {name: cmLAB24Space, value: 8456}
+    - {name: cmLAB32Space, value: 2568}
+    - {name: cmLAB48Space, value: 10504}
+    - {name: cmGamutResult1Space, value: 2828}
+    - {name: cmNamedIndexed32Space, value: 10000}
+    - {name: cmMCFive8Space, value: 8721}
+    - {name: cmMCSix8Space, value: 8978}
+    - {name: cmMCSeven8Space, value: 9235}
+    - {name: cmMCEight8Space, value: 9492}
+
+# ####
+
+- enum:
+    values:
+    - {name: cmICCReservedFlagsMask, value: 65535}
+    - {name: cmEmbeddedMask, value: 1}
+    - {name: cmEmbeddedUseMask, value: 2}
+    - {name: cmCMSReservedFlagsMask, value: 4294901760}
+    - {name: cmQualityMask, value: 196608}
+    - {name: cmInterpolationMask, value: 262144}
+    - {name: cmGamutCheckingMask, value: 524288}
+
+# ####
+
+- enum:
+    values:
+    - {name: cmNormalMode, value: 0}
+    - {name: cmDraftMode, value: 1}
+    - {name: cmBestMode, value: 2}
+
+# ####
+
+- enum:
+    values:
+    - {name: cmReflectiveTransparentMask, value: 1}
+    - {name: cmGlossyMatteMask, value: 2}
+
+# ####
+
+- enum:
+    values:
+    - {name: cmPerceptual, value: 0}
+    - {name: cmRelativeColorimetric, value: 1}
+    - {name: cmSaturation, value: 2}
+    - {name: cmAbsoluteColorimetric, value: 3}
+
+# ####
+
+- enum:
+    values:
+    - {name: cmMatchAnyProfile, value: 0}
+    - {name: cmMatchProfileCMMType, value: 1}
+    - {name: cmMatchProfileClass, value: 2}
+    - {name: cmMatchDataColorSpace, value: 4}
+    - {name: cmMatchProfileConnectionSpace, value: 8}
+    - {name: cmMatchManufacturer, value: 16}
+    - {name: cmMatchModel, value: 32}
+    - {name: cmMatchAttributes, value: 64}
+    - {name: cmMatchProfileFlags, value: 128}
+
+# ####
+
+- enum:
+    values:
+    - {name: cmVideoCardGammaTag, value: 1986226036}
+
+# ####
+
+- enum:
+    values:
+    - {name: cmSigVideoCardGammaType, value: 1986226036}
+
+# ####
+
+- enum:
+    values:
+    - {name: cmVideoCardGammaTableType, value: 0}
+    - {name: cmVideoCardGammaFormulaType, value: 1}
+
+# ####
+
+- enum:
+    values:
+    - {name: enableColorMatchingOp, value: 12}
+    - {name: registerProfileOp, value: 13}
+
+# ####
+
+- enum:
+    values:
+    - {name: cmCS1ChromTag, value: 1667789421}
+    - {name: cmCS1TRCTag, value: 1953653536}
+    - {name: cmCS1NameTag, value: 1851878757}
+    - {name: cmCS1CustTag, value: 1668641652}
+
+# ####
+
+- function:
+    name: CMBeginMatching
+    return: CMError
+    args:
+    - {name: src, type: CMProfileHandle}
+    - {name: dst, type: CMProfileHandle}
+    - {name: myRef, type: CMMatchRef*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMCloneProfileRef
+    return: CMError
+    args:
+    - {name: prof, type: CMProfileRef}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMCloseProfile
+    return: CMError
+    args:
+    - {name: prof, type: CMProfileRef}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMConvertFixedXYZToXYZ
+    return: CMError
+    args:
+    - {name: src, type: const CMFixedXYZColor*}
+    - {name: dst, type: CMXYZColor*}
+    - {name: count, type: uint32_t}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMConvertHLSToRGB
+    return: CMError
+    args:
+    - {name: src, type: const CMColor*}
+    - {name: dst, type: CMColor*}
+    - {name: count, type: uint32_t}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMConvertHSVToRGB
+    return: CMError
+    args:
+    - {name: src, type: const CMColor*}
+    - {name: dst, type: CMColor*}
+    - {name: count, type: uint32_t}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMConvertLabToXYZ
+    return: CMError
+    args:
+    - {name: src, type: const CMColor*}
+    - {name: white, type: const CMXYZColor*}
+    - {name: dst, type: CMColor*}
+    - {name: count, type: uint32_t}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMConvertLuvToXYZ
+    return: CMError
+    args:
+    - {name: src, type: const CMColor*}
+    - {name: white, type: const CMXYZColor*}
+    - {name: dst, type: CMColor*}
+    - {name: count, type: uint32_t}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMConvertProfile2to1
+    return: CMError
+    args:
+    - {name: profv2, type: CMProfileRef}
+    - {name: profv1, type: CMProfileHandle*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMConvertRGBToGray
+    return: CMError
+    args:
+    - {name: src, type: const CMColor*}
+    - {name: dst, type: CMColor*}
+    - {name: count, type: uint32_t}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMConvertRGBToHLS
+    return: CMError
+    args:
+    - {name: src, type: const CMColor*}
+    - {name: dst, type: CMColor*}
+    - {name: count, type: uint32_t}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMConvertRGBToHSV
+    return: CMError
+    args:
+    - {name: src, type: const CMColor*}
+    - {name: dst, type: CMColor*}
+    - {name: count, type: uint32_t}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMConvertXYZToFixedXYZ
+    return: CMError
+    args:
+    - {name: src, type: const CMXYZColor*}
+    - {name: dst, type: CMFixedXYZColor*}
+    - {name: count, type: uint32_t}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMConvertXYZToLab
+    return: CMError
+    args:
+    - {name: src, type: const CMColor*}
+    - {name: white, type: const CMXYZColor*}
+    - {name: dst, type: CMColor*}
+    - {name: count, type: uint32_t}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMConvertXYZToLuv
+    return: CMError
+    args:
+    - {name: src, type: const CMColor*}
+    - {name: white, type: const CMXYZColor*}
+    - {name: dst, type: CMColor*}
+    - {name: count, type: uint32_t}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMConvertXYZToYxy
+    return: CMError
+    args:
+    - {name: src, type: const CMColor*}
+    - {name: dst, type: CMColor*}
+    - {name: count, type: uint32_t}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMConvertYxyToXYZ
+    return: CMError
+    args:
+    - {name: src, type: const CMColor*}
+    - {name: dst, type: CMColor*}
+    - {name: count, type: uint32_t}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMCopyProfile
+    return: CMError
+    args:
+    - {name: targetProf, type: CMProfileRef*}
+    - {name: targetLocation, type: const CMProfileLocation*}
+    - {name: prof, type: CMProfileRef}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMCountProfileElements
+    return: CMError
+    args:
+    - {name: prof, type: CMProfileRef}
+    - {name: elementCount, type: uint32_t*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMDisposeProfileSearch
+    return: void
+    args:
+    - {name: search, type: CMProfileSearchRef}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMDrawMatchedPicture
+    return: void
+    args:
+    - {name: myPicture, type: PicHandle}
+    - {name: dst, type: CMProfileHandle}
+    - {name: myRect, type: Rect*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMEnableMatchingComment
+    return: void
+    args:
+    - {name: enableIt, type: Boolean}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMEndMatching
+    return: void
+    args:
+    - {name: myRef, type: CMMatchRef}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMFlattenProfile
+    return: CMError
+    args:
+    - {name: prof, type: CMProfileRef}
+    - {name: flags, type: uint32_t}
+    - {name: proc, type: CMFlattenUPP}
+    - {name: refCon, type: void*}
+    - {name: preferredCMMnotfound, type: Boolean*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMGetCWInfo
+    return: CMError
+    args:
+    - {name: cw, type: CMWorldRef}
+    - {name: info, type: CMCWInfoRecord*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMGetColorSyncFolderSpec
+    return: CMError
+    args:
+    - {name: vRefNum, type: INTEGER}
+    - {name: createFolder, type: Boolean}
+    - {name: foundVRefNum, type: INTEGER*}
+    - {name: foundDirID, type: int32_t*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMGetDefaultProfileBySpace
+    return: CMError
+    args:
+    - {name: dataColorSpace, type: OSType}
+    - {name: prof, type: CMProfileRef*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMGetIndNamedColorValue
+    return: CMError
+    args:
+    - {name: prof, type: CMProfileRef}
+    - {name: index, type: uint32_t}
+    - {name: deviceColor, type: CMColor*}
+    - {name: PCSColor, type: CMColor*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMGetIndProfileElement
+    return: CMError
+    args:
+    - {name: prof, type: CMProfileRef}
+    - {name: index, type: uint32_t}
+    - {name: elementSize, type: uint32_t*}
+    - {name: elementData, type: void*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMGetIndProfileElementInfo
+    return: CMError
+    args:
+    - {name: prof, type: CMProfileRef}
+    - {name: index, type: uint32_t}
+    - {name: tag, type: OSType*}
+    - {name: elementSize, type: uint32_t*}
+    - {name: refs, type: Boolean*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMGetNamedColorIndex
+    return: CMError
+    args:
+    - {name: prof, type: CMProfileRef}
+    - {name: name, type: StringPtr}
+    - {name: index, type: uint32_t*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMGetNamedColorInfo
+    return: CMError
+    args:
+    - {name: prof, type: CMProfileRef}
+    - {name: deviceChannels, type: uint32_t*}
+    - {name: deviceColorSpace, type: OSType*}
+    - {name: PCSColorSpace, type: OSType*}
+    - {name: count, type: uint32_t*}
+    - {name: prefix, type: StringPtr}
+    - {name: suffix, type: StringPtr}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMGetNamedColorName
+    return: CMError
+    args:
+    - {name: prof, type: CMProfileRef}
+    - {name: index, type: uint32_t}
+    - {name: name, type: StringPtr}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMGetNamedColorValue
+    return: CMError
+    args:
+    - {name: prof, type: CMProfileRef}
+    - {name: name, type: StringPtr}
+    - {name: deviceColor, type: CMColor*}
+    - {name: PCSColor, type: CMColor*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMGetPS2ColorRendering
+    return: CMError
+    args:
+    - {name: srcProf, type: CMProfileRef}
+    - {name: dstProf, type: CMProfileRef}
+    - {name: flags, type: uint32_t}
+    - {name: proc, type: CMFlattenUPP}
+    - {name: refCon, type: void*}
+    - {name: preferredCMMnotfound, type: Boolean*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMGetPS2ColorRenderingIntent
+    return: CMError
+    args:
+    - {name: srcProf, type: CMProfileRef}
+    - {name: flags, type: uint32_t}
+    - {name: proc, type: CMFlattenUPP}
+    - {name: refCon, type: void*}
+    - {name: preferredCMMnotfound, type: Boolean*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMGetPS2ColorRenderingVMSize
+    return: CMError
+    args:
+    - {name: srcProf, type: CMProfileRef}
+    - {name: dstProf, type: CMProfileRef}
+    - {name: vmSize, type: uint32_t*}
+    - {name: preferredCMMnotfound, type: Boolean*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMGetPS2ColorSpace
+    return: CMError
+    args:
+    - {name: srcProf, type: CMProfileRef}
+    - {name: flags, type: uint32_t}
+    - {name: proc, type: CMFlattenUPP}
+    - {name: refCon, type: void*}
+    - {name: preferredCMMnotfound, type: Boolean*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMGetPartialProfileElement
+    return: CMError
+    args:
+    - {name: prof, type: CMProfileRef}
+    - {name: tag, type: OSType}
+    - {name: offset, type: uint32_t}
+    - {name: byteCount, type: uint32_t*}
+    - {name: elementData, type: void*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMGetPreferredCMM
+    return: CMError
+    args:
+    - {name: cmmType, type: OSType*}
+    - {name: preferredCMMnotfound, type: Boolean*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMGetProfileByAVID
+    return: CMError
+    args:
+    - {name: theAVID, type: AVIDType}
+    - {name: prof, type: CMProfileRef*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMGetProfileElement
+    return: CMError
+    args:
+    - {name: prof, type: CMProfileRef}
+    - {name: tag, type: OSType}
+    - {name: elementSize, type: uint32_t*}
+    - {name: elementData, type: void*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMGetProfileHeader
+    return: CMError
+    args:
+    - {name: prof, type: CMProfileRef}
+    - {name: header, type: CMAppleProfileHeader*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMGetProfileLocation
+    return: CMError
+    args:
+    - {name: prof, type: CMProfileRef}
+    - {name: theProfile, type: CMProfileLocation*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMGetProfileRefCount
+    return: CMError
+    args:
+    - {name: prof, type: CMProfileRef}
+    - {name: count, type: int32_t*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMGetScriptProfileDescription
+    return: CMError
+    args:
+    - {name: prof, type: CMProfileRef}
+    - {name: name, type: Byte*}
+    - {name: code, type: ScriptCode*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMGetSystemProfile
+    return: CMError
+    args:
+    - {name: prof, type: CMProfileRef*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMIterateColorSyncFolder
+    return: CMError
+    args:
+    - {name: proc, type: CMProfileIterateUPP}
+    - {name: seed, type: uint32_t*}
+    - {name: count, type: uint32_t*}
+    - {name: refCon, type: void*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMNewProfile
+    return: CMError
+    args:
+    - {name: prof, type: CMProfileRef*}
+    - {name: theProfile, type: const CMProfileLocation*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMNewProfileSearch
+    return: CMError
+    args:
+    - {name: searchSpec, type: CMSearchRecord*}
+    - {name: refCon, type: void*}
+    - {name: count, type: uint32_t*}
+    - {name: searchResult, type: CMProfileSearchRef*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMOpenProfile
+    return: CMError
+    args:
+    - {name: prof, type: CMProfileRef*}
+    - {name: theProfile, type: const CMProfileLocation*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMProfileElementExists
+    return: CMError
+    args:
+    - {name: prof, type: CMProfileRef}
+    - {name: tag, type: OSType}
+    - {name: found, type: Boolean*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMProfileIdentifierFolderSearch
+    return: CMError
+    args:
+    - {name: ident, type: CMProfileIdentifierPtr}
+    - {name: matchedCount, type: uint32_t*}
+    - {name: searchResult, type: CMProfileSearchRef*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMProfileIdentifierListSearch
+    return: CMError
+    args:
+    - {name: ident, type: CMProfileIdentifierPtr}
+    - {name: profileList, type: CMProfileRef*}
+    - {name: listSize, type: uint32_t}
+    - {name: matchedCount, type: uint32_t*}
+    - {name: matchedList, type: CMProfileRef*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMProfileModified
+    return: CMError
+    args:
+    - {name: prof, type: CMProfileRef}
+    - {name: modified, type: Boolean*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMRemoveProfileElement
+    return: CMError
+    args:
+    - {name: prof, type: CMProfileRef}
+    - {name: tag, type: OSType}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMSearchGetIndProfile
+    return: CMError
+    args:
+    - {name: search, type: CMProfileSearchRef}
+    - {name: index, type: uint32_t}
+    - {name: prof, type: CMProfileRef*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMSearchGetIndProfileFileSpec
+    return: CMError
+    args:
+    - {name: search, type: CMProfileSearchRef}
+    - {name: index, type: uint32_t}
+    - {name: profileFile, type: FSSpec*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMSetDefaultProfileBySpace
+    return: CMError
+    args:
+    - {name: dataColorSpace, type: OSType}
+    - {name: prof, type: CMProfileRef}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMSetPartialProfileElement
+    return: CMError
+    args:
+    - {name: prof, type: CMProfileRef}
+    - {name: tag, type: OSType}
+    - {name: offset, type: uint32_t}
+    - {name: byteCount, type: uint32_t}
+    - {name: elementData, type: void*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMSetProfileByAVID
+    return: CMError
+    args:
+    - {name: theAVID, type: AVIDType}
+    - {name: prof, type: CMProfileRef}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMSetProfileElement
+    return: CMError
+    args:
+    - {name: prof, type: CMProfileRef}
+    - {name: tag, type: OSType}
+    - {name: elementSize, type: uint32_t}
+    - {name: elementData, type: void*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMSetProfileElementReference
+    return: CMError
+    args:
+    - {name: prof, type: CMProfileRef}
+    - {name: elementTag, type: OSType}
+    - {name: referenceTag, type: OSType}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMSetProfileElementSize
+    return: CMError
+    args:
+    - {name: prof, type: CMProfileRef}
+    - {name: tag, type: OSType}
+    - {name: elementSize, type: uint32_t}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMSetProfileHeader
+    return: CMError
+    args:
+    - {name: prof, type: CMProfileRef}
+    - {name: header, type: const CMAppleProfileHeader*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMSetSystemProfile
+    return: CMError
+    args:
+    - {name: profileFileSpec, type: const FSSpec*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMUnflattenProfile
+    return: CMError
+    args:
+    - {name: resultFileSpec, type: FSSpec*}
+    - {name: proc, type: CMFlattenUPP}
+    - {name: refCon, type: void*}
+    - {name: preferredCMMnotfound, type: Boolean*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMUpdateProfile
+    return: CMError
+    args:
+    - {name: prof, type: CMProfileRef}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMUpdateProfileSearch
+    return: CMError
+    args:
+    - {name: search, type: CMProfileSearchRef}
+    - {name: refCon, type: void*}
+    - {name: count, type: uint32_t*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMUseProfileComment
+    return: CMError
+    args:
+    - {name: profile, type: CMProfileHandle}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMValidateProfile
+    return: CMError
+    args:
+    - {name: prof, type: CMProfileRef}
+    - {name: valid, type: Boolean*}
+    - {name: preferredCMMnotfound, type: Boolean*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CWCheckBitmap
+    return: CMError
+    args:
+    - {name: cw, type: CMWorldRef}
+    - {name: bitMap, type: const CMBitmap*}
+    - {name: progressProc, type: CMBitmapCallBackUPP}
+    - {name: refCon, type: void*}
+    - {name: resultBitMap, type: CMBitmap*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CWCheckColors
+    return: CMError
+    args:
+    - {name: cw, type: CMWorldRef}
+    - {name: myColors, type: CMColor*}
+    - {name: count, type: uint32_t}
+    - {name: result, type: int32_t*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CWCheckPixMap
+    return: CMError
+    args:
+    - {name: cw, type: CMWorldRef}
+    - {name: myPixMap, type: PixMap*}
+    - {name: progressProc, type: CMBitmapCallBackUPP}
+    - {name: refCon, type: void*}
+    - {name: resultBitMap, type: BitMap*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CWConcatColorWorld
+    return: CMError
+    args:
+    - {name: cw, type: CMWorldRef*}
+    - {name: profileSet, type: CMConcatProfileSet*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CWDisposeColorWorld
+    return: void
+    args:
+    - {name: cw, type: CMWorldRef}
+    m68k: none
+
+# ####
+
+- function:
+    name: CWMatchBitmap
+    return: CMError
+    args:
+    - {name: cw, type: CMWorldRef}
+    - {name: bitMap, type: CMBitmap*}
+    - {name: progressProc, type: CMBitmapCallBackUPP}
+    - {name: refCon, type: void*}
+    - {name: matchedBitMap, type: CMBitmap*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CWMatchColors
+    return: CMError
+    args:
+    - {name: cw, type: CMWorldRef}
+    - {name: myColors, type: CMColor*}
+    - {name: count, type: uint32_t}
+    m68k: none
+
+# ####
+
+- function:
+    name: CWMatchPixMap
+    return: CMError
+    args:
+    - {name: cw, type: CMWorldRef}
+    - {name: myPixMap, type: PixMap*}
+    - {name: progressProc, type: CMBitmapCallBackUPP}
+    - {name: refCon, type: void*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CWNewLinkProfile
+    return: CMError
+    args:
+    - {name: prof, type: CMProfileRef*}
+    - {name: targetLocation, type: const CMProfileLocation*}
+    - {name: profileSet, type: CMConcatProfileSet*}
+    m68k: none
+
+# ####
+
+- function:
+    name: NCMBeginMatching
+    return: CMError
+    args:
+    - {name: src, type: CMProfileRef}
+    - {name: dst, type: CMProfileRef}
+    - {name: myRef, type: CMMatchRef*}
+    m68k: none
+
+# ####
+
+- function:
+    name: NCMDrawMatchedPicture
+    return: void
+    args:
+    - {name: myPicture, type: PicHandle}
+    - {name: dst, type: CMProfileRef}
+    - {name: myRect, type: Rect*}
+    m68k: none
+
+# ####
+
+- function:
+    name: NCMGetProfileLocation
+    return: CMError
+    args:
+    - {name: prof, type: CMProfileRef}
+    - {name: profLoc, type: CMProfileLocation*}
+    - {name: locationSize, type: uint32_t*}
+    m68k: none
+
+# ####
+
+- function:
+    name: NCMUseProfileComment
+    return: CMError
+    args:
+    - {name: prof, type: CMProfileRef}
+    - {name: flags, type: uint32_t}
+    m68k: none
+
+# ####
+
+- function:
+    name: NCWNewColorWorld
+    return: CMError
+    args:
+    - {name: cw, type: CMWorldRef*}
+    - {name: src, type: CMProfileRef}
+    - {name: dst, type: CMProfileRef}
+    m68k: none
