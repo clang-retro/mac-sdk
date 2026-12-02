@@ -26,7 +26,7 @@ typedef int16_t UpdateMode;
 
 typedef SignedByte SectionType;
 
-typedef char FormatType[4];
+typedef OSType FormatType;
 
 typedef ProcPtr ExpDialogHookUPP;
 

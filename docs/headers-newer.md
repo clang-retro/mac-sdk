@@ -521,6 +521,35 @@ not document the font and hot key calls of Control Strip 1.4
 (`SBGetControlStripFontID`, `SBSetShowHideHotKey`, ...), so they are
 not declared.
 
+## Translation Manager
+
+`<Translation.h>` and `<TranslationExtensions.h>` declare the
+Translation Manager types, constants, result codes and the six calls in
+Inside Macintosh: More Macintosh Toolbox, chapter 7:
+
+- `GetFileTypesThatAppCanNativelyOpen`, `ExtendFileTypeList`,
+  `CanDocBeOpened` and `TranslateFile` for applications.
+- `SetTranslationAdvertisement` and `UpdateTranslationProgress` for
+  translation extensions.
+
+The book gives the selectors of `_TranslationDispatch` but not its trap
+number. Thus the calls are for PowerPC only (the `Translation` shared
+library). The `Do...` routines in the book are routines that a
+translation extension writes, so the header does not declare them.
+
+`<Gestalt.h>` has the `gestaltTranslationAttr` ('xlat') and
+`gestaltScrapMgrAttr` ('scra') selectors and the bits that tell if the
+Standard File Package, the Edition Manager and the Scrap Manager can
+translate.
+
+## Edition Manager
+
+`FormatType` is a 32-bit value (`OSType`), as in Inside Macintosh:
+Interapplication Communication. Before, it was an array of four
+characters. C passes an array as a pointer, so calls such as
+`ReadEdition(edition, 'TEXT', ...)` did not compile and did not agree
+with the system ABI. `<Editions.h>` is now available.
+
 ## Native drivers
 
 `<DriverServices.h>`, `<NameRegistry.h>` and `<Devices.h>` declare the

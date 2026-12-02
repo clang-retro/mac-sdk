@@ -176,6 +176,20 @@ enum {
 
 enum {
     gestaltStandardFile58 = 0,
+    gestaltStandardFileTranslationAware = 1,
+    gestaltStandardFileHasColorIcons = 2,
+};
+
+enum {
+    gestaltEditionMgrPresent = 0,
+    gestaltEditionMgrTranslationAware = 1,
+};
+
+enum {
+    gestaltTranslationAttr = 'xlat',
+    gestaltTranslationMgrExists = 0,
+    gestaltScrapMgrAttr = 'scra',
+    gestaltScrapMgrTranslationAware = 0,
 };
 
 enum {

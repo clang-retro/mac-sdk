@@ -1,0 +1,209 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Copyright (C) clang-retro contributors.
+#
+# Written for clang-retro from Inside Macintosh: More Macintosh Toolbox
+# (Apple, 1993), chapter 7, "Translation Manager". No Apple header text
+# is reproduced. The book gives the routine selectors of
+# _TranslationDispatch but not its trap number, so the calls are for
+# PowerPC only (m68k: none).
+
+# ####
+
+- typedef: {name: FileType, type: OSType}
+
+# ####
+
+- typedef: {name: ScrapType, type: ResType}
+
+# ####
+
+- typedef: {name: FileTypePtr, type: FileType*}
+
+# ####
+
+- typedef: {name: TranslationAttributes, type: unsigned long}
+
+# ####
+
+- typedef: {name: TranslationRefNum, type: long}
+
+# ####
+
+- typedef: {name: DocOpenMethod, type: short}
+
+# ####
+
+- enum:
+    values:
+    - {name: domCannot, value: 0}
+    - {name: domNative, value: 1}
+    - {name: domTranslateFirst, value: 2}
+    - {name: domWildcard, value: 3}
+
+# ####
+
+- verbatim: |
+    /* A translation path. The contents are private to the Translation
+       Manager. */
+    typedef long FileTranslationSpec[12];
+    /* The native file types of an application, ended by a zero type. */
+    typedef FileType TypesBlock[64];
+    typedef FileType *TypesBlockPtr;
+
+# ####
+
+- enum:
+    values:
+    - {name: kSupportsFileTranslation, value: 1}
+    - {name: kSupportsScrapTranslation, value: 2}
+    - {name: taDstDocNeedsResourceFork, value: 1}
+    - {name: taDstIsAppTranslation, value: 2}
+
+# ####
+
+- enum:
+    values:
+    - {name: kTranslateGetFileTranslationList, value: 0}
+    - {name: kTranslateIdentifyFile, value: 1}
+    - {name: kTranslateTranslateFile, value: 2}
+    - {name: kTranslateGetScrapTranslationList, value: 10}
+    - {name: kTranslateIdentifyScrap, value: 11}
+    - {name: kTranslateTranslateScrap, value: 12}
+
+# ####
+
+- enum:
+    values:
+    - {name: invalidTranslationPathErr, value: -3025}
+    - {name: couldNotParseSourceFileErr, value: -3026}
+    - {name: noTranslationPathErr, value: -3030}
+    - {name: badTranslationSpecErr, value: -3031}
+    - {name: noPrefAppErr, value: -3032}
+
+# ####
+
+- struct:
+    name: FileTypeSpec
+    members:
+    - {name: format, type: FileType}
+    - {name: hint, type: long}
+    - {name: flags, type: TranslationAttributes}
+    - {name: catInfoType, type: OSType}
+    - {name: catInfoCreator, type: OSType}
+
+# ####
+
+- struct:
+    name: FileTranslationList
+    members:
+    - {name: modDate, type: unsigned long}
+    - {name: groupCount, type: unsigned long}
+    comment: |
+      groupCount groups follow. Each group is a source count, a source
+      entry size, the source FileTypeSpec records, a destination count,
+      a destination entry size and the destination FileTypeSpec records.
+
+# ####
+
+- typedef: {name: FileTranslationListPtr, type: struct FileTranslationList*}
+
+# ####
+
+- typedef: {name: FileTranslationListHandle, type: FileTranslationListPtr*}
+
+# ####
+
+- struct:
+    name: ScrapTypeSpec
+    members:
+    - {name: format, type: ScrapType}
+    - {name: hint, type: long}
+
+# ####
+
+- struct:
+    name: ScrapTranslationList
+    members:
+    - {name: modDate, type: unsigned long}
+    - {name: groupCount, type: unsigned long}
+    comment: |
+      The groups have the same layout as in FileTranslationList, with
+      ScrapTypeSpec records.
+
+# ####
+
+- typedef: {name: ScrapTranslationListPtr, type: struct ScrapTranslationList*}
+
+# ####
+
+- typedef: {name: ScrapTranslationListHandle, type: ScrapTranslationListPtr*}
+
+# ####
+
+- function:
+    name: GetFileTypesThatAppCanNativelyOpen
+    return: OSErr
+    args:
+    - {name: appVRefNumHint, type: short}
+    - {name: appSignature, type: OSType}
+    - {name: nativeTypes, type: FileType*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ExtendFileTypeList
+    return: OSErr
+    args:
+    - {name: originalTypeList, type: const FileType*}
+    - {name: numberOriginalTypes, type: short}
+    - {name: extendedTypeList, type: FileType*}
+    - {name: numberExtendedTypes, type: short*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CanDocBeOpened
+    return: OSErr
+    args:
+    - {name: targetDocument, type: const FSSpec*}
+    - {name: appVRefNumHint, type: short}
+    - {name: appSignature, type: OSType}
+    - {name: nativeTypes, type: const FileType*}
+    - {name: onlyNative, type: Boolean}
+    - {name: howToOpen, type: DocOpenMethod*}
+    - {name: howToTranslate, type: FileTranslationSpec*}
+    m68k: none
+
+# ####
+
+- function:
+    name: TranslateFile
+    return: OSErr
+    args:
+    - {name: sourceDocument, type: const FSSpec*}
+    - {name: destinationDocument, type: const FSSpec*}
+    - {name: howToTranslate, type: const FileTranslationSpec*}
+    m68k: none
+
+# ####
+
+- function:
+    name: SetTranslationAdvertisement
+    return: OSErr
+    args:
+    - {name: refNum, type: TranslationRefNum}
+    - {name: advertisement, type: PicHandle}
+    m68k: none
+
+# ####
+
+- function:
+    name: UpdateTranslationProgress
+    return: OSErr
+    args:
+    - {name: refNum, type: TranslationRefNum}
+    - {name: percentDone, type: short}
+    - {name: canceled, type: Boolean*}
+    m68k: none

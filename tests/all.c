@@ -4,6 +4,9 @@
 #include <OpenTransportProviders.h>
 #include <OpenTptInternet.h>
 #include <OpenTptAppleTalk.h>
+#include <Translation.h>
+#include <TranslationExtensions.h>
+#include <Editions.h>
 #include <NetSprocket.h>
 #include <SoundSprocket.h>
 #include <RAVE.h>
