@@ -666,6 +666,24 @@ calling convention and are for PowerPC only. A local check against
 Universal Interfaces 3.4 found no differences.
 
 
+## Network Setup
+
+`<NetworkSetup.h>` declares the Network Setup Library (Mac OS 8.5 and
+later), which reads and writes the network preferences database. The
+source is "Network Setup" (Apple, 2000), chapter 3. The header
+includes `<OpenTransport.h>`, as the notifier uses `OTNotifyProcPtr`.
+Multiverse.h does not include it.
+
+- The calls are for PowerPC only (`CfgOpenTpt`).
+- The book spells some calls `OTCCfg...` and uses "." for "," in some
+  prototypes. The header uses the names from the text,
+  `OTCfgOpenPrefs` and the other `OTCfg...` names.
+- The book does not give the value of `kInvalidCfgAreaID`. The header
+  does not define it.
+- The protocol records of chapter 4 (TCP/IP, Remote Access, modem,
+  AppleTalk and infrared preferences) are not declared.
+- The records use 68k alignment.
+
 ## Network Services Location Manager
 
 `<NSL.h>` and `<NSLCore.h>` declare the Network Services Location (NSL)
