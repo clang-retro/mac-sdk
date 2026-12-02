@@ -117,6 +117,7 @@ TRAPS = {
     0xA972: ("GetMouse", 4, 0), 0xA860: ("WaitNextEvent", 14, 2),
     0xA93D: ("MenuSelect", 4, 4), 0xA938: ("HiliteMenu", 2, 0),
     0xA8EC: ("CopyBits", 22, 0), 0xA971: ("EventAvail", 6, 2),
+    0xA852: ("HideCursor", 0, 0), 0xA853: ("ShowCursor", 0, 0),
     # The Apple and File menus that a program puts in the menu bar.
     0xA931: ("NewMenu", 6, 4), 0xA933: ("AppendMenu", 8, 0),
     0xA935: ("InsertMenu", 6, 0), 0xA937: ("DrawMenuBar", 0, 0),
@@ -127,7 +128,7 @@ QUIET = {"SystemTask", "EraseRect", "MoveTo", "TickCount",   # not printed
          "GetPort", "GlobalToLocal", "LocalToGlobal", "GetMouse",
          "WaitNextEvent", "MenuSelect", "HiliteMenu", "CopyBits",
          "EventAvail", "AppendMenu", "InsertMenu", "DrawMenuBar",
-         "AppendResMenu"}
+         "AppendResMenu", "HideCursor", "ShowCursor"}
 
 
 def key_events(text):
