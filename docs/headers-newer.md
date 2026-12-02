@@ -193,8 +193,15 @@ declarations come from the document only:
   spelled correctly, a comma is added after `kTXNPasteAction`, and
   `kTXNMovieFile` is `'MooV'`, the QuickTime movie file type.
 
-The calls that MLTE 1.1 adds (`TXNGetLineCount`, `TXNPointToOffset`,
-...) are not in the document, so they are not declared.
+The MLTE 1.1 document (preliminary draft of 12 May 2000) gives three
+more calls: `TXNGetLineCount`, `TXNGetLineMetrics` and
+`TXNDrawUnicodeTextBox`. It also gives the text box options
+(`TXNTextBoxOptionsData`) and the `kTXNFlattenMoviesTag` and
+`kTXNDoFontSubstitution` control tags. These are declared from that
+document. A local check against Universal Interfaces 3.4 found no
+differences. The calls of later MLTE versions (`TXNPointToOffset`,
+`TXNOffsetToPoint`, `TXNSetViewRect`, ...) are not in the document, so
+they are not declared.
 
 FontSync (`<FontSync.h>`) is declared for PowerPC only, from Apple's
 FontSync API documentation (preliminary draft of 15 October 1999,

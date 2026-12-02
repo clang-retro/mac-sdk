@@ -15,6 +15,7 @@
 #include "MacTypes.h"
 #include "MenuMgr.h"
 #include "QuickDraw.h"
+#include "TextCommon.h"
 #include "WindowMgr.h"
 
 #pragma options align=mac68k
@@ -35,6 +36,8 @@ typedef UInt32 TXNFrameType;
 typedef struct TXNMatchTextRecord TXNMatchTextRecord;
 
 typedef struct OpaqueTXNObject *TXNObject;
+
+typedef struct OpaqueTXNIterator *TXNIterator;
 
 typedef struct OpaqueTXNFontMenuObject *TXNFontMenuObject;
 
@@ -167,6 +170,8 @@ enum {
     kTXNTabSettingsTag = 1952539251,
     kTXNRefConTag = 1919312750,
     kTXNMarginsTag = 1835102823,
+    kTXNFlattenMoviesTag = 1718378868,
+    kTXNDoFontSubstitution = 1716745570,
     kTXNNoUserIOTag = 1853188463,
 };
 
@@ -664,6 +669,49 @@ pascal void TXNUpdate(TXNObject iTXNObject) MAC_IMPORT(TXNUpdate);
 
 #if !TARGET_CPU_68K
 pascal void TXNZoomWindow(TXNObject iTXNObject, INTEGER iPart) MAC_IMPORT(TXNZoomWindow);
+#endif
+
+typedef OptionBits TXNTextBoxOptions;
+
+enum {
+    kTXNSetFlushnessBit = 0,
+    kTXNSetJustificationBit = 1,
+    kTXNUseFontFallBackBit = 2,
+    kTXNRotateTextBit = 3,
+    kTXNUseVerticalTextBit = 4,
+    kTXNDontUpdateBoxRectBit = 5,
+    kTXNDontDrawTextBit = 6,
+};
+
+enum {
+    kTXNSetFlushnessMask = 1,
+    kTXNSetJustificationMask = 2,
+    kTXNUseFontFallBackMask = 4,
+    kTXNRotateTextMask = 8,
+    kTXNUseVerticalTextMask = 16,
+    kTXNDontUpdateBoxRectMask = 32,
+    kTXNDontDrawTextMask = 64,
+};
+
+typedef struct TXNTextBoxOptionsData TXNTextBoxOptionsData;
+struct TXNTextBoxOptionsData {
+    TXNTextBoxOptions optionTags;
+    Fract flushness;
+    Fract justification;
+    Fixed rotation;
+    void *options;
+};
+
+#if !TARGET_CPU_68K
+pascal OSStatus TXNGetLineCount(TXNObject iTXNObject, UInt32 *oLineTotal) MAC_IMPORT(TXNGetLineCount);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus TXNGetLineMetrics(TXNObject iTXNObject, UInt32 iLineNumber, Fixed *oLineWidth, Fixed *oLineHeight) MAC_IMPORT(TXNGetLineMetrics);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus TXNDrawUnicodeTextBox(ConstUniCharArrayPtr iText, UInt32 iLen, Rect *ioBox, ATSUStyle iStyle, TXNTextBoxOptionsData *iOptions) MAC_IMPORT(TXNDrawUnicodeTextBox);
 #endif
 
 #ifdef __cplusplus
