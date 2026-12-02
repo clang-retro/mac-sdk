@@ -10,6 +10,20 @@
 
 # ####
 
+- struct:
+    name: AliasRecord
+    comment: |
+      The public header of an alias record (Inside Macintosh: Files,
+      Alias Manager). The Alias Manager keeps private data after it.
+    members:
+      - name: userType
+        type: OSType
+      - name: aliasSize
+        type: uint16_t
+    size: 6
+
+# ####
+
 - typedef:
     name: AliasTypeInfo
     type: int16_t

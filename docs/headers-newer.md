@@ -195,6 +195,23 @@ changes to the document:
   the description of the call says. The prototype in the document uses
   `FMFontSpecification`, which no Font Manager header declares.
 
+Internet Config (`<InternetConfig.h>`) is declared for PowerPC only,
+from the Internet Config 2.0.2 Programmer's Kit (1998). Its authors,
+Peter N. Lewis and Quinn, placed the kit in the public domain, so we can
+use its C header as a source. A local check against Apple's Universal
+Interfaces 3.2 header found no differences in the 100 calls and the
+constants. Some differences from the kit:
+
+- The preference key names (`kICRealName`, `kICEmail`, ...) are Pascal
+  strings. The kit writes them as `"\p..."`, which needs the
+  `-fpascal-strings` option. We write the length byte as an octal
+  escape (`"\010RealName"`), so no compiler option is necessary.
+- `ICFileSpec` contains an `AliasRecord`. We added the public part of
+  `AliasRecord` (`userType` and `aliasSize`) to `<Aliases.h>`.
+- The calls of Internet Config 2.5 and later (`ICGetVersion`,
+  `ICGetDefaultPref`, the GURL event calls) are not in the kit, so they
+  are not declared.
+
 - Mac OS 9 still runs 68k applications in its emulator, and the
   PowerPC glue in 9.2.1's InterfaceLib and its other libraries still
   calls a 68k trap for many of these. Those calls have that trap and

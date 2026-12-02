@@ -1,0 +1,1955 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Copyright (C) clang-retro contributors.
+#
+# Written for clang-retro from the Internet Config 2.0.2 Programmer's
+# Kit (Peter N. Lewis and Quinn, 1998). Its authors placed the kit,
+# its C header and its documentation in the public domain. The calls
+# are for PowerPC only (m68k: none).
+
+- define:
+    name: ICfiletype
+    value: '''ICAp'''
+
+# ####
+
+- define:
+    name: ICcreator
+    value: '''ICAp'''
+
+# ####
+
+- define:
+    name: ICdefault_file_name
+    value: '"\024Internet Preferences"'
+    comment: default file name, for internal use, overridden by a component resource
+
+# ####
+
+- define:
+    name: kICRealName
+    value: '"\010RealName"'
+    comment: PString -- real name of user
+
+# ####
+
+- define:
+    name: kICEmail
+    value: '"\005Email"'
+    comment: PString -- user@host.domain, email address of user, ie return address
+
+# ####
+
+- define:
+    name: kICMailAccount
+    value: '"\013MailAccount"'
+    comment: PString -- user@host.domain, account from which to fetch mail
+
+# ####
+
+- define:
+    name: kICMailPassword
+    value: '"\014MailPassword"'
+    comment: PString -- scrambled, password for MailAccount
+
+# ####
+
+- define:
+    name: kICNewsAuthUsername
+    value: '"\020NewsAuthUsername"'
+    comment: PString -- user name for authorised news servers
+
+# ####
+
+- define:
+    name: kICNewsAuthPassword
+    value: '"\020NewsAuthPassword"'
+    comment: PString -- scrambled, password for NewsAuthUsername
+
+# ####
+
+- define:
+    name: kICArchiePreferred
+    value: '"\017ArchiePreferred"'
+    comment: PString -- formatted, preferred Archie server
+
+# ####
+
+- define:
+    name: kICArchieAll
+    value: '"\011ArchieAll"'
+    comment: STR# -- formatted, list of Archie servers
+
+# ####
+
+- define:
+    name: kICUMichPreferred
+    value: '"\016UMichPreferred"'
+    comment: PString -- formatted, preferred UMich server
+
+# ####
+
+- define:
+    name: kICUMichAll
+    value: '"\010UMichAll"'
+    comment: STR# -- formatted, list of UMich servers
+
+# ####
+
+- define:
+    name: kICInfoMacPreferred
+    value: '"\020InfoMacPreferred"'
+    comment: PString -- formatted, preferred Info-Mac server
+
+# ####
+
+- define:
+    name: kICInfoMacAll
+    value: '"\012InfoMacAll"'
+    comment: STR# -- formatted, list of Info-Mac servers
+
+# ####
+
+- define:
+    name: kICPhHost
+    value: '"\006PhHost"'
+    comment: PString -- host.domain, default Ph server
+
+# ####
+
+- define:
+    name: kICWhoisHost
+    value: '"\011WhoisHost"'
+    comment: PString -- host.domain, default whois server
+
+# ####
+
+- define:
+    name: kICFingerHost
+    value: '"\012FingerHost"'
+    comment: PString -- host.domain, default finger server
+
+# ####
+
+- define:
+    name: kICFTPHost
+    value: '"\007FTPHost"'
+    comment: PString -- host.domain, default FTP server
+
+# ####
+
+- define:
+    name: kICTelnetHost
+    value: '"\012TelnetHost"'
+    comment: PString -- host.domain, default Telnet address
+
+# ####
+
+- define:
+    name: kICSMTPHost
+    value: '"\010SMTPHost"'
+    comment: PString -- host.domain, SMTP server
+
+# ####
+
+- define:
+    name: kICNNTPHost
+    value: '"\010NNTPHost"'
+    comment: PString -- host.domain, NNTP server
+
+# ####
+
+- define:
+    name: kICGopherHost
+    value: '"\012GopherHost"'
+    comment: PString -- host.domain, default Gopher server
+
+# ####
+
+- define:
+    name: kICLDAPServer
+    value: '"\012LDAPServer"'
+    comment: PString -- host.domain
+
+# ####
+
+- define:
+    name: kICLDAPSearchbase
+    value: '"\016LDAPSearchbase"'
+    comment: PString -- string LDAP thing
+
+# ####
+
+- define:
+    name: kICWWWHomePage
+    value: '"\013WWWHomePage"'
+    comment: PString -- URL, users default WWW page
+
+# ####
+
+- define:
+    name: kICWAISGateway
+    value: '"\013WAISGateway"'
+    comment: PString -- no idea
+
+# ####
+
+- define:
+    name: kICListFont
+    value: '"\010ListFont"'
+    comment: ICFontRecord -- font used for lists of items (eg news article lists)
+
+# ####
+
+- define:
+    name: kICScreenFont
+    value: '"\012ScreenFont"'
+    comment: ICFontRecord -- font used for monospaced text (eg news articles)
+
+# ####
+
+- define:
+    name: kICDocumentFont
+    value: '"\014DocumentFont"'
+    comment: ICFontRecord -- font used for proportional text
+
+# ####
+
+- define:
+    name: kICPrinterFont
+    value: '"\013PrinterFont"'
+    comment: ICFontRecord -- font used to print ScreenFont
+
+# ####
+
+- define:
+    name: kICDownloadFolder
+    value: '"\016DownloadFolder"'
+    comment: ICFileSpec -- where to put newly downloaded files
+
+# ####
+
+- define:
+    name: kICSignature
+    value: '"\011Signature"'
+    comment: TEXT -- append to news and mail messages
+
+# ####
+
+- define:
+    name: kICOrganization
+    value: '"\014Organization"'
+    comment: PString -- for X-Organization string
+
+# ####
+
+- define:
+    name: kICPlan
+    value: '"\004Plan"'
+    comment: TEXT -- default response for finger servers
+
+# ####
+
+- define:
+    name: kICQuotingString
+    value: '"\015QuotingString"'
+    comment: PString -- used to quote responses in news and mail
+
+# ####
+
+- define:
+    name: kICMailHeaders
+    value: '"\013MailHeaders"'
+    comment: TEXT -- extra headers for mail messages
+
+# ####
+
+- define:
+    name: kICNewsHeaders
+    value: '"\013NewsHeaders"'
+    comment: TEXT -- extra headers for news messages
+
+# ####
+
+- define:
+    name: kICMapping
+    value: '"\007Mapping"'
+    comment: ICMapEntries -- file type mapping, see documentation
+
+# ####
+
+- define:
+    name: kICCharacterSet
+    value: '"\014CharacterSet"'
+    comment: ICCharTable -- Mac-to-Net and Net-to-Mac character translation
+
+# ####
+
+- define:
+    name: kICHelper
+    value: '"\007Helper¥"'
+    comment: ICAppSpec -- helpers for URL schemes
+
+# ####
+
+- define:
+    name: kICServices
+    value: '"\010Services"'
+    comment: ICServices -- TCP and IP port-to-name mapping
+
+# ####
+
+- define:
+    name: kICNewMailFlashIcon
+    value: '"\020NewMailFlashIcon"'
+    comment: Boolean -- how to announce new mail
+
+# ####
+
+- define:
+    name: kICNewMailDialog
+    value: '"\015NewMailDialog"'
+    comment: Boolean
+
+# ####
+
+- define:
+    name: kICNewMailPlaySound
+    value: '"\020NewMailPlaySound"'
+    comment: Boolean
+
+# ####
+
+- define:
+    name: kICNewMailSoundName
+    value: '"\020NewMailSoundName"'
+    comment: PString
+
+# ####
+
+- define:
+    name: kICWebBackgroundColour
+    value: '"\023WebBackgroundColour"'
+    comment: RGBColor -- background colour for web pages
+
+# ####
+
+- define:
+    name: kICNoProxyDomains
+    value: '"\016NoProxyDomains"'
+    comment: STR# -- list of domains not to be proxied
+
+# ####
+
+- define:
+    name: kICUseSocks
+    value: '"\010UseSocks"'
+    comment: Boolean
+
+# ####
+
+- define:
+    name: kICSocksHost
+    value: '"\011SocksHost"'
+    comment: PString -- host.domain, remember that host.domain format allows ":port" and " port"
+
+# ####
+
+- define:
+    name: kICUseHTTPProxy
+    value: '"\014UseHTTPProxy"'
+    comment: Boolean
+
+# ####
+
+- define:
+    name: kICHTTPProxyHost
+    value: '"\015HTTPProxyHost"'
+    comment: PString -- host.domain
+
+# ####
+
+- define:
+    name: kICUseGopherProxy
+    value: '"\016UseGopherProxy"'
+    comment: Boolean
+
+# ####
+
+- define:
+    name: kICGopherProxy
+    value: '"\013GopherProxy"'
+    comment: PString -- host.domain, see note in Prog Docs
+
+# ####
+
+- define:
+    name: kICUseFTPProxy
+    value: '"\013UseFTPProxy"'
+    comment: Boolean
+
+# ####
+
+- define:
+    name: kICFTPProxyHost
+    value: '"\014FTPProxyHost"'
+    comment: PString -- host.domain
+
+# ####
+
+- define:
+    name: kICFTPProxyUser
+    value: '"\014FTPProxyUser"'
+    comment: PString -- first level FTP proxy authorisation
+
+# ####
+
+- define:
+    name: kICFTPProxyPassword
+    value: '"\020FTPProxyPassword"'
+    comment: PString -- scrambled, password for FTPProxyUser
+
+# ####
+
+- define:
+    name: kICFTPProxyAccount
+    value: '"\017FTPProxyAccount"'
+    comment: PString -- second level FTP proxy authorisation
+
+# ####
+
+- define:
+    name: kICUsePassiveFTP
+    value: '"\015UsePassiveFTP"'
+    comment: Boolean -- use PASV command for FTP transfers
+
+# ####
+
+- define:
+    name: kICSnailMailAddress
+    value: '"\020SnailMailAddress"'
+    comment: TEXT -- preferred mailing address
+
+# ####
+
+- define:
+    name: kICMacSearchHost
+    value: '"\015MacSearchHost"'
+    comment: PString -- host for MacSearch queries
+
+# ####
+
+- define:
+    name: kICWebSearchPagePrefs
+    value: '"\022WebSearchPagePrefs"'
+    comment: PString -- URL, users default search page
+
+# ####
+
+- define:
+    name: kICWebTextColor
+    value: '"\014WebTextColor"'
+    comment: RGBColor -- colour for normal text
+
+# ####
+
+- define:
+    name: kICWebReadColor
+    value: '"\025646F6777¥WebReadColor"'
+    comment: RGBColor -- colour for read links
+
+# ####
+
+- define:
+    name: kICWebUnreadColor
+    value: '"\027646F6777¥WebUnreadColor"'
+    comment: RGBColor -- colour for unread links
+
+# ####
+
+- define:
+    name: kICWebUnderlineLinks
+    value: '"\032646F6777¥WebUnderlineLinks"'
+    comment: Boolean -- whether to underline links
+
+# ####
+
+- define:
+    name: kICNTPHost
+    value: '"\007NTPHost"'
+    comment: PString -- host.domain, Network Time Protocol (NTP)
+
+# ####
+
+- define:
+    name: kICIRCHost
+    value: '"\007IRCHost"'
+    comment: PString -- host.domain, Internet Relay Chat server
+
+# ####
+
+- define:
+    name: kICHelperList
+    value: '"\013HelperList¥"'
+    comment: ICAppSpecList -- list of common helpers for URL schemes
+
+# ####
+
+- define:
+    name: kICHelperDesc
+    value: '"\013HelperDesc¥"'
+    comment: PString -- description for URL scheme
+
+# ####
+
+- enum:
+    values:
+    - {name: icPrefNotFoundErr, value: -666}
+    - {name: icPermErr, value: -667}
+    - {name: icPrefDataErr, value: -668}
+    - {name: icInternalErr, value: -669}
+    - {name: icTruncatedErr, value: -670}
+    - {name: icNoMoreWritersErr, value: -671}
+    - {name: icNothingToOverrideErr, value: -672}
+    - {name: icNoURLErr, value: -673}
+    - {name: icConfigNotFoundErr, value: -674}
+    - {name: icConfigInappropriateErr, value: -675}
+    - {name: icProfileNotFoundErr, value: -676}
+    - {name: icTooManyProfilesErr, value: -677}
+
+# ####
+
+- enum:
+    values:
+    - {name: ICattr_no_change, value: 4294967295}
+    - {name: ICattr_locked_bit, value: 0}
+    - {name: ICattr_locked_mask, value: 1}
+    - {name: ICattr_volatile_bit, value: 1}
+    - {name: ICattr_volatile_mask, value: 2}
+    - {name: icNoUserInteraction_bit, value: 0}
+    - {name: icNoUserInteraction_mask, value: 1}
+
+# ####
+
+- struct:
+    name: ICDirSpec
+    members:
+    - {name: vRefNum, type: INTEGER}
+    - {name: dirID, type: int32_t}
+    size: 6
+
+# ####
+
+- typedef: {name: ICDirSpecArray, type: 'ICDirSpec[4]'}
+
+# ####
+
+- typedef: {name: ICDirSpecArrayPtr, type: ICDirSpec*}
+
+# ####
+
+- typedef: {name: ICAttr, type: int32_t}
+
+# ####
+
+- typedef: {name: ICError, type: int32_t}
+
+# ####
+
+- typedef: {name: ICInstance, type: Ptr}
+
+# ####
+
+- enum:
+    values:
+    - {name: icNoPerm, value: 0}
+    - {name: icReadOnlyPerm, value: 1}
+    - {name: icReadWritePerm, value: 2}
+
+# ####
+
+- typedef: {name: ICPerm, type: uint8_t}
+
+# ####
+
+- struct:
+    name: ICConfigRef
+    members:
+    - {name: manufacturer, type: OSType}
+    size: 4
+
+# ####
+
+- typedef: {name: ICConfigRefPtr, type: struct ICConfigRef*}
+
+# ####
+
+- typedef: {name: ICConfigRefHandle, type: struct ICConfigRef**}
+
+# ####
+
+- enum:
+    values:
+    - {name: kICNilProfileID, value: 0}
+
+# ####
+
+- typedef: {name: ICProfileID, type: int32_t}
+
+# ####
+
+- typedef: {name: ICProfileIDPtr, type: int32_t*}
+
+# ####
+
+- enum:
+    values:
+    - {name: kICEditPreferenceEventClass, value: 1229144432}
+    - {name: kICEditPreferenceEvent, value: 1229144432}
+    - {name: keyICEditPreferenceDestination, value: 1684370292}
+
+# ####
+
+- struct:
+    name: ICFontRecord
+    members:
+    - {name: size, type: INTEGER}
+    - {name: face, type: Style}
+    - {name: pad, type: char}
+    - {name: font, type: Str255}
+    size: 260
+
+# ####
+
+- typedef: {name: ICFontRecordPtr, type: struct ICFontRecord*}
+
+# ####
+
+- typedef: {name: ICFontRecordHandle, type: struct ICFontRecord**}
+
+# ####
+
+- struct:
+    name: ICCharTable
+    members:
+    - {name: net_to_mac, type: 'uint8_t[256]'}
+    - {name: mac_to_net, type: 'uint8_t[256]'}
+    size: 512
+
+# ####
+
+- typedef: {name: ICCharTablePtr, type: struct ICCharTable*}
+
+# ####
+
+- typedef: {name: ICCharTableHandle, type: struct ICCharTable**}
+
+# ####
+
+- struct:
+    name: ICAppSpec
+    members:
+    - {name: fCreator, type: OSType}
+    - {name: name, type: Str63}
+    size: 68
+
+# ####
+
+- typedef: {name: ICAppSpecPtr, type: struct ICAppSpec*}
+
+# ####
+
+- typedef: {name: ICAppSpecHandle, type: struct ICAppSpec**}
+
+# ####
+
+- struct:
+    name: ICAppSpecList
+    members:
+    - {name: numberOfItems, type: INTEGER}
+    - {name: appSpecs, type: 'ICAppSpec[1]'}
+    size: 70
+
+# ####
+
+- typedef: {name: ICAppSpecListPtr, type: struct ICAppSpecList*}
+
+# ####
+
+- typedef: {name: ICAppSpecListHandle, type: struct ICAppSpecList**}
+
+# ####
+
+- struct:
+    name: ICFileSpec
+    members:
+    - {name: vol_name, type: Str31}
+    - {name: vol_creation_date, type: int32_t}
+    - {name: fss, type: FSSpec}
+    - {name: alias, type: AliasRecord}
+    size: 112
+
+# ####
+
+- typedef: {name: ICFileSpecPtr, type: struct ICFileSpec*}
+
+# ####
+
+- typedef: {name: ICFileSpecHandle, type: struct ICFileSpec**}
+
+# ####
+
+- enum:
+    values:
+    - {name: ICfile_spec_header_size, value: 106}
+
+# ####
+
+- struct:
+    name: ICMapEntry
+    members:
+    - {name: total_length, type: INTEGER}
+    - {name: fixed_length, type: INTEGER}
+    - {name: version, type: INTEGER}
+    - {name: file_type, type: OSType}
+    - {name: file_creator, type: OSType}
+    - {name: post_creator, type: OSType}
+    - {name: flags, type: int32_t}
+    - {name: extension, type: Str255}
+    - {name: creator_app_name, type: Str255}
+    - {name: post_app_name, type: Str255}
+    - {name: MIME_type, type: Str255}
+    - {name: entry_name, type: Str255}
+    size: 1302
+
+# ####
+
+- typedef: {name: ICMapEntryPtr, type: struct ICMapEntry*}
+
+# ####
+
+- typedef: {name: ICMapEntryHandle, type: struct ICMapEntry**}
+
+# ####
+
+- enum:
+    values:
+    - {name: ICmap_binary_bit, value: 0}
+    - {name: ICmap_binary_mask, value: 1}
+    - {name: ICmap_resource_fork_bit, value: 1}
+    - {name: ICmap_resource_fork_mask, value: 2}
+    - {name: ICmap_data_fork_bit, value: 2}
+    - {name: ICmap_data_fork_mask, value: 4}
+    - {name: ICmap_post_bit, value: 3}
+    - {name: ICmap_post_mask, value: 8}
+    - {name: ICmap_not_incoming_bit, value: 4}
+    - {name: ICmap_not_incoming_mask, value: 16}
+    - {name: ICmap_not_outgoing_bit, value: 5}
+    - {name: ICmap_not_outgoing_mask, value: 32}
+    - {name: ICmap_fixed_length, value: 22}
+
+# ####
+
+- struct:
+    name: ICServiceEntry
+    members:
+    - {name: name, type: Str255}
+    - {name: port, type: INTEGER}
+    - {name: flags, type: INTEGER}
+    size: 260
+
+# ####
+
+- typedef: {name: ICServiceEntryPtr, type: struct ICServiceEntry*}
+
+# ####
+
+- typedef: {name: ICServiceEntryHandle, type: struct ICServiceEntry**}
+
+# ####
+
+- struct:
+    name: ICServices
+    members:
+    - {name: count, type: INTEGER}
+    - {name: services, type: 'ICServiceEntry[1]'}
+    size: 262
+
+# ####
+
+- typedef: {name: ICServicesPtr, type: struct ICServices*}
+
+# ####
+
+- typedef: {name: ICServicesHandle, type: struct ICServices**}
+
+# ####
+
+- enum:
+    values:
+    - {name: ICservices_tcp_bit, value: 0}
+    - {name: ICservices_tcp_mask, value: 1}
+    - {name: ICservices_udp_bit, value: 1}
+    - {name: ICservices_udp_mask, value: 2}
+
+# ####
+
+- function:
+    name: ICStart
+    return: ICError
+    args:
+    - {name: inst, type: ICInstance*}
+    - {name: creator, type: OSType}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICStop
+    return: ICError
+    args:
+    - {name: inst, type: ICInstance}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICFindConfigFile
+    return: ICError
+    args:
+    - {name: inst, type: ICInstance}
+    - {name: count, type: INTEGER}
+    - {name: folders, type: ICDirSpecArrayPtr}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICFindUserConfigFile
+    return: ICError
+    args:
+    - {name: inst, type: ICInstance}
+    - {name: where, type: ICDirSpec*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICGeneralFindConfigFile
+    return: ICError
+    args:
+    - {name: inst, type: ICInstance}
+    - {name: searchPrefs, type: Boolean}
+    - {name: canCreate, type: Boolean}
+    - {name: count, type: INTEGER}
+    - {name: folders, type: ICDirSpecArrayPtr}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICChooseConfig
+    return: ICError
+    args:
+    - {name: inst, type: ICInstance}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICChooseNewConfig
+    return: ICError
+    args:
+    - {name: inst, type: ICInstance}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICGetConfigName
+    return: ICError
+    args:
+    - {name: inst, type: ICInstance}
+    - {name: longname, type: Boolean}
+    - {name: name, type: Byte*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICGetConfigReference
+    return: ICError
+    args:
+    - {name: inst, type: ICInstance}
+    - {name: ref, type: ICConfigRefHandle}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICSetConfigReference
+    return: ICError
+    args:
+    - {name: inst, type: ICInstance}
+    - {name: ref, type: ICConfigRefHandle}
+    - {name: flags, type: int32_t}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICSpecifyConfigFile
+    return: ICError
+    args:
+    - {name: inst, type: ICInstance}
+    - {name: config, type: FSSpec*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICRefreshCaches
+    return: ICError
+    args:
+    - {name: inst, type: ICInstance}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICGetSeed
+    return: ICError
+    args:
+    - {name: inst, type: ICInstance}
+    - {name: seed, type: int32_t*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICGetPerm
+    return: ICError
+    args:
+    - {name: inst, type: ICInstance}
+    - {name: perm, type: ICPerm*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICDefaultFileName
+    return: ICError
+    args:
+    - {name: inst, type: ICInstance}
+    - {name: name, type: Byte*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICGetComponentInstance
+    return: ICError
+    args:
+    - {name: inst, type: ICInstance}
+    - {name: componentInst, type: ComponentInstance*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICBegin
+    return: ICError
+    args:
+    - {name: inst, type: ICInstance}
+    - {name: perm, type: ICPerm}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICGetPref
+    return: ICError
+    args:
+    - {name: inst, type: ICInstance}
+    - {name: key, type: ConstStr255Param}
+    - {name: attr, type: ICAttr*}
+    - {name: buf, type: Ptr}
+    - {name: size, type: int32_t*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICSetPref
+    return: ICError
+    args:
+    - {name: inst, type: ICInstance}
+    - {name: key, type: ConstStr255Param}
+    - {name: attr, type: ICAttr}
+    - {name: buf, type: Ptr}
+    - {name: size, type: int32_t}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICFindPrefHandle
+    return: ICError
+    args:
+    - {name: inst, type: ICInstance}
+    - {name: key, type: ConstStr255Param}
+    - {name: attr, type: ICAttr*}
+    - {name: prefh, type: Handle}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICGetPrefHandle
+    return: ICError
+    args:
+    - {name: inst, type: ICInstance}
+    - {name: key, type: ConstStr255Param}
+    - {name: attr, type: ICAttr*}
+    - {name: prefh, type: Handle*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICSetPrefHandle
+    return: ICError
+    args:
+    - {name: inst, type: ICInstance}
+    - {name: key, type: ConstStr255Param}
+    - {name: attr, type: ICAttr}
+    - {name: prefh, type: Handle}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICCountPref
+    return: ICError
+    args:
+    - {name: inst, type: ICInstance}
+    - {name: count, type: int32_t*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICGetIndPref
+    return: ICError
+    args:
+    - {name: inst, type: ICInstance}
+    - {name: index, type: int32_t}
+    - {name: key, type: Byte*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICDeletePref
+    return: ICError
+    args:
+    - {name: inst, type: ICInstance}
+    - {name: key, type: ConstStr255Param}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICEnd
+    return: ICError
+    args:
+    - {name: inst, type: ICInstance}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICEditPreferences
+    return: ICError
+    args:
+    - {name: inst, type: ICInstance}
+    - {name: key, type: ConstStr255Param}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICParseURL
+    return: ICError
+    args:
+    - {name: inst, type: ICInstance}
+    - {name: hint, type: ConstStr255Param}
+    - {name: data, type: Ptr}
+    - {name: len, type: int32_t}
+    - {name: selStart, type: int32_t*}
+    - {name: selEnd, type: int32_t*}
+    - {name: url, type: Handle}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICLaunchURL
+    return: ICError
+    args:
+    - {name: inst, type: ICInstance}
+    - {name: hint, type: ConstStr255Param}
+    - {name: data, type: Ptr}
+    - {name: len, type: int32_t}
+    - {name: selStart, type: int32_t*}
+    - {name: selEnd, type: int32_t*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICMapFilename
+    return: ICError
+    args:
+    - {name: inst, type: ICInstance}
+    - {name: filename, type: ConstStr255Param}
+    - {name: entry, type: ICMapEntry*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICMapTypeCreator
+    return: ICError
+    args:
+    - {name: inst, type: ICInstance}
+    - {name: fType, type: OSType}
+    - {name: fCreator, type: OSType}
+    - {name: filename, type: ConstStr255Param}
+    - {name: entry, type: ICMapEntry*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICMapEntriesFilename
+    return: ICError
+    args:
+    - {name: inst, type: ICInstance}
+    - {name: entries, type: Handle}
+    - {name: filename, type: ConstStr255Param}
+    - {name: entry, type: ICMapEntry*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICMapEntriesTypeCreator
+    return: ICError
+    args:
+    - {name: inst, type: ICInstance}
+    - {name: entries, type: Handle}
+    - {name: fType, type: OSType}
+    - {name: fCreator, type: OSType}
+    - {name: filename, type: ConstStr255Param}
+    - {name: entry, type: ICMapEntry*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICCountMapEntries
+    return: ICError
+    args:
+    - {name: inst, type: ICInstance}
+    - {name: entries, type: Handle}
+    - {name: count, type: int32_t*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICGetIndMapEntry
+    return: ICError
+    args:
+    - {name: inst, type: ICInstance}
+    - {name: entries, type: Handle}
+    - {name: index, type: int32_t}
+    - {name: pos, type: int32_t*}
+    - {name: entry, type: ICMapEntry*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICGetMapEntry
+    return: ICError
+    args:
+    - {name: inst, type: ICInstance}
+    - {name: entries, type: Handle}
+    - {name: pos, type: int32_t}
+    - {name: entry, type: ICMapEntry*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICSetMapEntry
+    return: ICError
+    args:
+    - {name: inst, type: ICInstance}
+    - {name: entries, type: Handle}
+    - {name: pos, type: int32_t}
+    - {name: entry, type: ICMapEntry*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICDeleteMapEntry
+    return: ICError
+    args:
+    - {name: inst, type: ICInstance}
+    - {name: entries, type: Handle}
+    - {name: pos, type: int32_t}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICAddMapEntry
+    return: ICError
+    args:
+    - {name: inst, type: ICInstance}
+    - {name: entries, type: Handle}
+    - {name: entry, type: ICMapEntry*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICGetCurrentProfile
+    return: ICError
+    args:
+    - {name: inst, type: ICInstance}
+    - {name: currentID, type: ICProfileID*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICSetCurrentProfile
+    return: ICError
+    args:
+    - {name: inst, type: ICInstance}
+    - {name: newID, type: ICProfileID}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICCountProfiles
+    return: ICError
+    args:
+    - {name: inst, type: ICInstance}
+    - {name: count, type: int32_t*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICGetIndProfile
+    return: ICError
+    args:
+    - {name: inst, type: ICInstance}
+    - {name: index, type: int32_t}
+    - {name: thisID, type: ICProfileID*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICGetProfileName
+    return: ICError
+    args:
+    - {name: inst, type: ICInstance}
+    - {name: thisID, type: ICProfileID}
+    - {name: name, type: Byte*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICSetProfileName
+    return: ICError
+    args:
+    - {name: inst, type: ICInstance}
+    - {name: thisID, type: ICProfileID}
+    - {name: name, type: ConstStr255Param}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICAddProfile
+    return: ICError
+    args:
+    - {name: inst, type: ICInstance}
+    - {name: prototypeID, type: ICProfileID}
+    - {name: newID, type: ICProfileID*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICDeleteProfile
+    return: ICError
+    args:
+    - {name: inst, type: ICInstance}
+    - {name: thisID, type: ICProfileID}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICRequiresInterruptSafe
+    return: ICError
+    args:
+    - {name: inst, type: ICInstance}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICGetMappingInterruptSafe
+    return: ICError
+    args:
+    - {name: inst, type: ICInstance}
+    - {name: mappingPref, type: Ptr*}
+    - {name: mappingPrefSize, type: int32_t*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICGetSeedInterruptSafe
+    return: ICError
+    args:
+    - {name: inst, type: ICInstance}
+    - {name: seed, type: int32_t*}
+    m68k: none
+
+# ####
+
+- enum:
+    values:
+    - {name: kICComponentType, value: 1347568966}
+    - {name: kICComponentSubType, value: 1229144432}
+    - {name: kICComponentManufacturer, value: 1246777669}
+    - {name: kICComponentInterfaceVersion0, value: 0}
+    - {name: kICComponentInterfaceVersion1, value: 65536}
+    - {name: kICComponentInterfaceVersion2, value: 131072}
+    - {name: kICComponentInterfaceVersion3, value: 196608}
+    - {name: kICComponentInterfaceVersion, value: 196608}
+
+# ####
+
+- enum:
+    values:
+    - {name: kICCStart, value: 0}
+    - {name: kICCStop, value: 1}
+    - {name: kICCFindConfigFile, value: 2}
+    - {name: kICCFindUserConfigFile, value: 14}
+    - {name: kICCGeneralFindConfigFile, value: 30}
+    - {name: kICCChooseConfig, value: 33}
+    - {name: kICCChooseNewConfig, value: 34}
+    - {name: kICCGetConfigName, value: 35}
+    - {name: kICCGetConfigReference, value: 31}
+    - {name: kICCSetConfigReference, value: 32}
+    - {name: kICCSpecifyConfigFile, value: 3}
+    - {name: kICCRefreshCaches, value: 47}
+    - {name: kICCGetSeed, value: 4}
+    - {name: kICCGetPerm, value: 13}
+    - {name: kICCDefaultFileName, value: 11}
+    - {name: kICCBegin, value: 5}
+    - {name: kICCGetPref, value: 6}
+    - {name: kICCSetPref, value: 7}
+    - {name: kICCFindPrefHandle, value: 36}
+    - {name: kICCGetPrefHandle, value: 26}
+    - {name: kICCSetPrefHandle, value: 27}
+    - {name: kICCCountPref, value: 8}
+    - {name: kICCGetIndPref, value: 9}
+    - {name: kICCDeletePref, value: 12}
+    - {name: kICCEnd, value: 10}
+    - {name: kICCEditPreferences, value: 15}
+    - {name: kICCParseURL, value: 16}
+    - {name: kICCLaunchURL, value: 17}
+    - {name: kICCMapFilename, value: 24}
+    - {name: kICCMapTypeCreator, value: 25}
+    - {name: kICCMapEntriesFilename, value: 28}
+    - {name: kICCMapEntriesTypeCreator, value: 29}
+    - {name: kICCCountMapEntries, value: 18}
+    - {name: kICCGetIndMapEntry, value: 19}
+    - {name: kICCGetMapEntry, value: 20}
+    - {name: kICCSetMapEntry, value: 21}
+    - {name: kICCDeleteMapEntry, value: 22}
+    - {name: kICCAddMapEntry, value: 23}
+    - {name: kICCGetCurrentProfile, value: 37}
+    - {name: kICCSetCurrentProfile, value: 38}
+    - {name: kICCCountProfiles, value: 39}
+    - {name: kICCGetIndProfile, value: 40}
+    - {name: kICCGetProfileName, value: 41}
+    - {name: kICCSetProfileName, value: 42}
+    - {name: kICCAddProfile, value: 43}
+    - {name: kICCDeleteProfile, value: 44}
+    - {name: kICCRequiresInterruptSafe, value: 45}
+    - {name: kICCGetMappingInterruptSafe, value: 46}
+    - {name: kICCGetSeedInterruptSafe, value: 48}
+    - {name: kICCFirstSelector, value: 0}
+    - {name: kICCLastSelector, value: 48}
+
+# ####
+
+- function:
+    name: ICCStart
+    return: ICError
+    args:
+    - {name: inst, type: ComponentInstance*}
+    - {name: creator, type: OSType}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICCStop
+    return: ICError
+    args:
+    - {name: inst, type: ComponentInstance}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICCFindConfigFile
+    return: ICError
+    args:
+    - {name: inst, type: ComponentInstance}
+    - {name: count, type: INTEGER}
+    - {name: folders, type: ICDirSpecArrayPtr}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICCFindUserConfigFile
+    return: ICError
+    args:
+    - {name: inst, type: ComponentInstance}
+    - {name: where, type: ICDirSpec*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICCGeneralFindConfigFile
+    return: ICError
+    args:
+    - {name: inst, type: ComponentInstance}
+    - {name: searchPrefs, type: Boolean}
+    - {name: canCreate, type: Boolean}
+    - {name: count, type: INTEGER}
+    - {name: folders, type: ICDirSpecArrayPtr}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICCChooseConfig
+    return: ICError
+    args:
+    - {name: inst, type: ComponentInstance}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICCChooseNewConfig
+    return: ICError
+    args:
+    - {name: inst, type: ComponentInstance}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICCGetConfigName
+    return: ICError
+    args:
+    - {name: inst, type: ComponentInstance}
+    - {name: longname, type: Boolean}
+    - {name: name, type: Byte*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICCGetConfigReference
+    return: ICError
+    args:
+    - {name: inst, type: ComponentInstance}
+    - {name: ref, type: ICConfigRefHandle}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICCSetConfigReference
+    return: ICError
+    args:
+    - {name: inst, type: ComponentInstance}
+    - {name: ref, type: ICConfigRefHandle}
+    - {name: flags, type: int32_t}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICCSpecifyConfigFile
+    return: ICError
+    args:
+    - {name: inst, type: ComponentInstance}
+    - {name: config, type: FSSpec*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICCRefreshCaches
+    return: ICError
+    args:
+    - {name: inst, type: ComponentInstance}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICCGetSeed
+    return: ICError
+    args:
+    - {name: inst, type: ComponentInstance}
+    - {name: seed, type: int32_t*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICCGetPerm
+    return: ICError
+    args:
+    - {name: inst, type: ComponentInstance}
+    - {name: perm, type: ICPerm*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICCDefaultFileName
+    return: ICError
+    args:
+    - {name: inst, type: ComponentInstance}
+    - {name: name, type: Byte*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICCGetComponentInstance
+    return: ICError
+    args:
+    - {name: inst, type: ComponentInstance}
+    - {name: componentInst, type: ComponentInstance*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICCBegin
+    return: ICError
+    args:
+    - {name: inst, type: ComponentInstance}
+    - {name: perm, type: ICPerm}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICCGetPref
+    return: ICError
+    args:
+    - {name: inst, type: ComponentInstance}
+    - {name: key, type: ConstStr255Param}
+    - {name: attr, type: ICAttr*}
+    - {name: buf, type: Ptr}
+    - {name: size, type: int32_t*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICCSetPref
+    return: ICError
+    args:
+    - {name: inst, type: ComponentInstance}
+    - {name: key, type: ConstStr255Param}
+    - {name: attr, type: ICAttr}
+    - {name: buf, type: Ptr}
+    - {name: size, type: int32_t}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICCFindPrefHandle
+    return: ICError
+    args:
+    - {name: inst, type: ComponentInstance}
+    - {name: key, type: ConstStr255Param}
+    - {name: attr, type: ICAttr*}
+    - {name: prefh, type: Handle}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICCGetPrefHandle
+    return: ICError
+    args:
+    - {name: inst, type: ComponentInstance}
+    - {name: key, type: ConstStr255Param}
+    - {name: attr, type: ICAttr*}
+    - {name: prefh, type: Handle*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICCSetPrefHandle
+    return: ICError
+    args:
+    - {name: inst, type: ComponentInstance}
+    - {name: key, type: ConstStr255Param}
+    - {name: attr, type: ICAttr}
+    - {name: prefh, type: Handle}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICCCountPref
+    return: ICError
+    args:
+    - {name: inst, type: ComponentInstance}
+    - {name: count, type: int32_t*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICCGetIndPref
+    return: ICError
+    args:
+    - {name: inst, type: ComponentInstance}
+    - {name: index, type: int32_t}
+    - {name: key, type: Byte*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICCDeletePref
+    return: ICError
+    args:
+    - {name: inst, type: ComponentInstance}
+    - {name: key, type: ConstStr255Param}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICCEnd
+    return: ICError
+    args:
+    - {name: inst, type: ComponentInstance}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICCEditPreferences
+    return: ICError
+    args:
+    - {name: inst, type: ComponentInstance}
+    - {name: key, type: ConstStr255Param}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICCParseURL
+    return: ICError
+    args:
+    - {name: inst, type: ComponentInstance}
+    - {name: hint, type: ConstStr255Param}
+    - {name: data, type: Ptr}
+    - {name: len, type: int32_t}
+    - {name: selStart, type: int32_t*}
+    - {name: selEnd, type: int32_t*}
+    - {name: url, type: Handle}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICCLaunchURL
+    return: ICError
+    args:
+    - {name: inst, type: ComponentInstance}
+    - {name: hint, type: ConstStr255Param}
+    - {name: data, type: Ptr}
+    - {name: len, type: int32_t}
+    - {name: selStart, type: int32_t*}
+    - {name: selEnd, type: int32_t*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICCMapFilename
+    return: ICError
+    args:
+    - {name: inst, type: ComponentInstance}
+    - {name: filename, type: ConstStr255Param}
+    - {name: entry, type: ICMapEntry*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICCMapTypeCreator
+    return: ICError
+    args:
+    - {name: inst, type: ComponentInstance}
+    - {name: fType, type: OSType}
+    - {name: fCreator, type: OSType}
+    - {name: filename, type: ConstStr255Param}
+    - {name: entry, type: ICMapEntry*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICCMapEntriesFilename
+    return: ICError
+    args:
+    - {name: inst, type: ComponentInstance}
+    - {name: entries, type: Handle}
+    - {name: filename, type: ConstStr255Param}
+    - {name: entry, type: ICMapEntry*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICCMapEntriesTypeCreator
+    return: ICError
+    args:
+    - {name: inst, type: ComponentInstance}
+    - {name: entries, type: Handle}
+    - {name: fType, type: OSType}
+    - {name: fCreator, type: OSType}
+    - {name: filename, type: ConstStr255Param}
+    - {name: entry, type: ICMapEntry*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICCCountMapEntries
+    return: ICError
+    args:
+    - {name: inst, type: ComponentInstance}
+    - {name: entries, type: Handle}
+    - {name: count, type: int32_t*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICCGetIndMapEntry
+    return: ICError
+    args:
+    - {name: inst, type: ComponentInstance}
+    - {name: entries, type: Handle}
+    - {name: index, type: int32_t}
+    - {name: pos, type: int32_t*}
+    - {name: entry, type: ICMapEntry*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICCGetMapEntry
+    return: ICError
+    args:
+    - {name: inst, type: ComponentInstance}
+    - {name: entries, type: Handle}
+    - {name: pos, type: int32_t}
+    - {name: entry, type: ICMapEntry*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICCSetMapEntry
+    return: ICError
+    args:
+    - {name: inst, type: ComponentInstance}
+    - {name: entries, type: Handle}
+    - {name: pos, type: int32_t}
+    - {name: entry, type: ICMapEntry*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICCDeleteMapEntry
+    return: ICError
+    args:
+    - {name: inst, type: ComponentInstance}
+    - {name: entries, type: Handle}
+    - {name: pos, type: int32_t}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICCAddMapEntry
+    return: ICError
+    args:
+    - {name: inst, type: ComponentInstance}
+    - {name: entries, type: Handle}
+    - {name: entry, type: ICMapEntry*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICCGetCurrentProfile
+    return: ICError
+    args:
+    - {name: inst, type: ComponentInstance}
+    - {name: currentID, type: ICProfileID*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICCSetCurrentProfile
+    return: ICError
+    args:
+    - {name: inst, type: ComponentInstance}
+    - {name: newID, type: ICProfileID}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICCCountProfiles
+    return: ICError
+    args:
+    - {name: inst, type: ComponentInstance}
+    - {name: count, type: int32_t*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICCGetIndProfile
+    return: ICError
+    args:
+    - {name: inst, type: ComponentInstance}
+    - {name: index, type: int32_t}
+    - {name: thisID, type: ICProfileID*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICCGetProfileName
+    return: ICError
+    args:
+    - {name: inst, type: ComponentInstance}
+    - {name: thisID, type: ICProfileID}
+    - {name: name, type: Byte*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICCSetProfileName
+    return: ICError
+    args:
+    - {name: inst, type: ComponentInstance}
+    - {name: thisID, type: ICProfileID}
+    - {name: name, type: ConstStr255Param}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICCAddProfile
+    return: ICError
+    args:
+    - {name: inst, type: ComponentInstance}
+    - {name: prototypeID, type: ICProfileID}
+    - {name: newID, type: ICProfileID*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICCDeleteProfile
+    return: ICError
+    args:
+    - {name: inst, type: ComponentInstance}
+    - {name: thisID, type: ICProfileID}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICCRequiresInterruptSafe
+    return: ICError
+    args:
+    - {name: inst, type: ComponentInstance}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICCGetMappingInterruptSafe
+    return: ICError
+    args:
+    - {name: inst, type: ComponentInstance}
+    - {name: mappingPref, type: Ptr*}
+    - {name: mappingPrefSize, type: int32_t*}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICCGetSeedInterruptSafe
+    return: ICError
+    args:
+    - {name: inst, type: ComponentInstance}
+    - {name: seed, type: int32_t*}
+    m68k: none
