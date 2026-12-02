@@ -118,6 +118,23 @@ and we corrected them:
   44 reserved bytes, as the reference chapter shows. The summary chapter
   shows the older form with 48 reserved bytes. The size is the same.
 
+Apple Guide (`<AppleGuide.h>`) is declared for PowerPC only, from
+Inside Macintosh: Apple Guide Complete (1996). The book does not give
+the 68k dispatch code. A local check against Apple's Universal
+Interfaces 3.2 header found these errors in the book, and we corrected
+them:
+
+- The function names are `AGFileGetHelpMenuBalloonText` and
+  `AGFileGetSelectorCount`. The book shows `AGFileGetHelpBalloonText`
+  and `AGFileGetDBSelectorCount`.
+- The calls use the Pascal calling convention, and the handler calls
+  take a `CoachReplyUPP` or a `ContextReplyUPP`.
+- `AGFileGetIndDB` takes an `AGFileDBType` and an `AGFileFSSpecType *`.
+- The constant names are `kAGDBTypeBitAny` and
+  `kAGErrMissingContextObject`.
+
+The book does not document `AGGetSystemDB`, so it is not declared.
+
 - Mac OS 9 still runs 68k applications in its emulator, and the
   PowerPC glue in 9.2.1's InterfaceLib and its other libraries still
   calls a 68k trap for many of these. Those calls have that trap and

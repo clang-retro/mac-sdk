@@ -1,0 +1,489 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Copyright (C) clang-retro contributors.
+#
+# Written for clang-retro from Inside Macintosh: Apple Guide Complete
+# (Apple, 1996). The calls are for PowerPC only (m68k: none).
+
+# ####
+
+- enum:
+    values:
+    - {name: kAGViewFullHowdy, value: 1}
+    - {name: kAGViewTopicAreas, value: 2}
+    - {name: kAGViewIndex, value: 3}
+    - {name: kAGViewLookFor, value: 4}
+    - {name: kAGViewSingleHowdy, value: 5}
+    - {name: kAGViewSingleTopics, value: 6}
+
+# ####
+
+- enum:
+    values:
+    - {name: kAGDBTypeBitAny, value: 1}
+    - {name: kAGDBTypeBitHelp, value: 2}
+    - {name: kAGDBTypeBitTutorial, value: 4}
+    - {name: kAGDBTypeBitShortcuts, value: 8}
+    - {name: kAGDBTypeBitAbout, value: 16}
+    - {name: kAGDBTypeBitOther, value: 128}
+
+# ####
+
+- enum:
+    values:
+    - {name: kAGEventDoCoach, value: 1685021551}
+    - {name: kAGEventDoHuh, value: 1684567400}
+    - {name: kAGEventGoNext, value: 1735356016}
+    - {name: kAGEventGoPrev, value: 1735356528}
+    - {name: kAGEventHidePanel, value: 1885431913}
+    - {name: kAGEventReturnBack, value: 1735352939}
+    - {name: kAGEventShowPanel, value: 1885434728}
+    - {name: kAGEventTogglePanel, value: 1885434983}
+
+# ####
+
+- enum:
+    values:
+    - {name: kAGFrontDatabase, value: 1}
+
+# ####
+
+- enum:
+    values:
+    - {name: kAGNoWindow, value: 0}
+    - {name: kAGAccessWindow, value: 1}
+    - {name: kAGPresentationWindow, value: 2}
+
+# ####
+
+- enum:
+    values:
+    - {name: kAGIsNotRunning, value: 0}
+    - {name: kAGIsSleeping, value: 1}
+    - {name: kAGIsActive, value: 2}
+
+# ####
+
+- enum:
+    values:
+    - {name: kAGFileDBTypeAny, value: 0}
+    - {name: kAGFileDBTypeHelp, value: 1}
+    - {name: kAGFileDBTypeTutorial, value: 2}
+    - {name: kAGFileDBTypeShortcuts, value: 3}
+    - {name: kAGFileDBTypeAbout, value: 4}
+    - {name: kAGFileDBTypeOther, value: 8}
+
+# ####
+
+- enum:
+    values:
+    - {name: kAGErrCannotInitCoach, value: -2952}
+    - {name: kAGErrCannotInitContext, value: -2953}
+    - {name: kAGErrCannotOpenAliasFile, value: -2954}
+    - {name: kAGErrNoAliasResource, value: -2955}
+    - {name: kAGErrDatabaseNotAvailable, value: -2956}
+    - {name: kAGErrDatabaseNotOpen, value: -2957}
+    - {name: kAGErrMissingAppInfoHdl, value: -2958}
+    - {name: kAGErrMissingContextObject, value: -2959}
+    - {name: kAGErrInvalidRefNum, value: -2960}
+    - {name: kAGErrDatabaseOpen, value: -2961}
+    - {name: kAGErrInsufficientMemory, value: -2962}
+
+# ####
+
+- typedef: {name: AGRefNum, type: UInt32}
+
+# ####
+
+- typedef: {name: AGCoachRefNum, type: UInt32}
+
+# ####
+
+- typedef: {name: AGContextRefNum, type: UInt32}
+
+# ####
+
+- typedef: {name: AGStatus, type: UInt16}
+
+# ####
+
+- typedef: {name: AGWindowKind, type: UInt16}
+
+# ####
+
+- typedef: {name: AGEvent, type: UInt32}
+
+# ####
+
+- typedef: {name: AGErr, type: SInt16}
+
+# ####
+
+- struct:
+    name: AGAppInfo
+    members:
+    - {name: eventId, type: AEEventID}
+    - {name: refCon, type: int32_t}
+    - {name: contextObj, type: void*}
+    size: 12
+
+# ####
+
+- typedef: {name: AGAppInfoPtr, type: AGAppInfo*}
+
+# ####
+
+- typedef: {name: AGAppInfoHdl, type: AGAppInfoPtr*}
+
+# ####
+
+- funptr:
+    name: CoachReplyProcPtr
+    return: OSErr
+    args:
+    - {name: arg0, type: Rect*}
+    - {name: arg1, type: Ptr}
+    - {name: arg2, type: int32_t}
+
+# ####
+
+- funptr:
+    name: ContextReplyProcPtr
+    return: OSErr
+    args:
+    - {name: arg0, type: Ptr}
+    - {name: arg1, type: Size}
+    - {name: arg2, type: Ptr*}
+    - {name: arg3, type: Size*}
+    - {name: arg4, type: AGAppInfoHdl}
+
+# ####
+
+- typedef: {name: AGFileFSSpecType, type: FSSpec}
+
+# ####
+
+- typedef: {name: AGFileSelectorCountType, type: INTEGER}
+
+# ####
+
+- typedef: {name: AGFileSelectorIndexType, type: INTEGER}
+
+# ####
+
+- typedef: {name: AGFileSelectorType, type: OSType}
+
+# ####
+
+- typedef: {name: AGFileSelectorValueType, type: int32_t}
+
+# ####
+
+- typedef: {name: AGFileDBType, type: INTEGER}
+
+# ####
+
+- typedef: {name: AGFileDBMenuNamePtr, type: ConstStr63Param}
+
+# ####
+
+- typedef: {name: AGFileDBScriptType, type: INTEGER}
+
+# ####
+
+- typedef: {name: AGFileDBRegionType, type: INTEGER}
+
+# ####
+
+- typedef: {name: AGFileMajorRevType, type: INTEGER}
+
+# ####
+
+- typedef: {name: AGFileMinorRevType, type: INTEGER}
+
+# ####
+
+- typedef: {name: AGFileCountType, type: INTEGER}
+
+# ####
+
+- function: {name: AGStart, return: AGErr, m68k: none}
+
+# ####
+
+- function: {name: AGQuit, return: AGErr, m68k: none}
+
+# ####
+
+- function: {name: AGGetStatus, return: AGStatus, m68k: none}
+
+# ####
+
+- function: {name: AGGetAvailableDBTypes, return: UInt32, m68k: none}
+
+# ####
+
+- function:
+    name: AGFileGetDBCount
+    return: AGFileCountType
+    args:
+    - {name: vRefNum, type: INTEGER}
+    - {name: dirID, type: int32_t}
+    - {name: databaseType, type: AGFileDBType}
+    - {name: wantMixin, type: Boolean}
+    m68k: none
+
+# ####
+
+- function:
+    name: AGFileGetIndDB
+    return: OSErr
+    args:
+    - {name: vRefNum, type: INTEGER}
+    - {name: dirID, type: int32_t}
+    - {name: databaseType, type: AGFileDBType}
+    - {name: wantMixin, type: Boolean}
+    - {name: dbIndex, type: INTEGER}
+    - {name: fileSpec, type: AGFileFSSpecType*}
+    m68k: none
+
+# ####
+
+- function:
+    name: AGOpen
+    return: AGErr
+    args:
+    - {name: fileSpec, type: FSSpec*}
+    - {name: flags, type: UInt32}
+    - {name: mixinControl, type: Handle}
+    - {name: resultRefNum, type: AGRefNum*}
+    m68k: none
+
+# ####
+
+- function:
+    name: AGOpenWithView
+    return: AGErr
+    args:
+    - {name: fileSpec, type: FSSpec*}
+    - {name: flags, type: UInt32}
+    - {name: mixinControl, type: Handle}
+    - {name: viewNum, type: INTEGER}
+    - {name: resultRefNum, type: AGRefNum*}
+    m68k: none
+
+# ####
+
+- function:
+    name: AGOpenWithSearch
+    return: AGErr
+    args:
+    - {name: fileSpec, type: FSSpec*}
+    - {name: flags, type: UInt32}
+    - {name: mixinControl, type: Handle}
+    - {name: searchString, type: ConstStr255Param}
+    - {name: resultRefNum, type: AGRefNum*}
+    m68k: none
+
+# ####
+
+- function:
+    name: AGOpenWithSequence
+    return: AGErr
+    args:
+    - {name: fileSpec, type: FSSpec*}
+    - {name: flags, type: UInt32}
+    - {name: mixinControl, type: Handle}
+    - {name: sequenceID, type: INTEGER}
+    - {name: resultRefNum, type: AGRefNum*}
+    m68k: none
+
+# ####
+
+- function:
+    name: AGClose
+    return: AGErr
+    args:
+    - {name: resultRefNum, type: AGRefNum*}
+    m68k: none
+
+# ####
+
+- function:
+    name: AGIsDatabaseOpen
+    return: Boolean
+    args:
+    - {name: refNum, type: AGRefNum}
+    m68k: none
+
+# ####
+
+- function:
+    name: AGGetFrontWindowKind
+    return: AGWindowKind
+    args:
+    - {name: refNum, type: AGRefNum}
+    m68k: none
+
+# ####
+
+- function:
+    name: AGGeneral
+    return: AGErr
+    args:
+    - {name: refNum, type: AGRefNum}
+    - {name: theEvent, type: AGEvent}
+    m68k: none
+
+# ####
+
+- function:
+    name: AGGetFSSpec
+    return: AGErr
+    args:
+    - {name: refNum, type: AGRefNum}
+    - {name: fileSpec, type: FSSpec*}
+    m68k: none
+
+# ####
+
+- function:
+    name: AGFileGetDBMenuName
+    return: OSErr
+    args:
+    - {name: fileSpec, type: AGFileFSSpecType*}
+    - {name: menuItemNameStr, type: AGFileDBMenuNamePtr}
+    m68k: none
+
+# ####
+
+- function:
+    name: AGFileGetHelpMenuBalloonText
+    return: OSErr
+    args:
+    - {name: fileSpec, type: AGFileFSSpecType*}
+    - {name: helpMenuBalloonString, type: Byte*}
+    m68k: none
+
+# ####
+
+- function:
+    name: AGFileGetHelpMenuAppCreator
+    return: OSErr
+    args:
+    - {name: fileSpec, type: AGFileFSSpecType*}
+    - {name: helpMenuAppCreator, type: OSType*}
+    m68k: none
+
+# ####
+
+- function:
+    name: AGFileGetDBType
+    return: OSErr
+    args:
+    - {name: fileSpec, type: AGFileFSSpecType*}
+    - {name: databaseType, type: AGFileDBType*}
+    m68k: none
+
+# ####
+
+- function:
+    name: AGFileGetDBCountry
+    return: OSErr
+    args:
+    - {name: fileSpec, type: AGFileFSSpecType*}
+    - {name: script, type: AGFileDBScriptType*}
+    - {name: region, type: AGFileDBRegionType*}
+    m68k: none
+
+# ####
+
+- function:
+    name: AGFileGetDBVersion
+    return: OSErr
+    args:
+    - {name: fileSpec, type: AGFileFSSpecType*}
+    - {name: majorRev, type: AGFileMajorRevType*}
+    - {name: minorRev, type: AGFileMinorRevType*}
+    m68k: none
+
+# ####
+
+- function:
+    name: AGFileGetSelectorCount
+    return: AGFileSelectorCountType
+    args:
+    - {name: fileSpec, type: AGFileFSSpecType*}
+    m68k: none
+
+# ####
+
+- function:
+    name: AGFileGetSelector
+    return: OSErr
+    args:
+    - {name: fileSpec, type: AGFileFSSpecType*}
+    - {name: selectorNumber, type: AGFileSelectorIndexType}
+    - {name: selector, type: AGFileSelectorType*}
+    - {name: value, type: AGFileSelectorValueType*}
+    m68k: none
+
+# ####
+
+- function:
+    name: AGFileIsMixin
+    return: Boolean
+    args:
+    - {name: fileSpec, type: AGFileFSSpecType*}
+    - {name: menuItemNameStr, type: AGFileDBMenuNamePtr}
+    m68k: none
+
+# ####
+
+- function:
+    name: AGFileGetMixinMatchSelector
+    return: OSErr
+    args:
+    - {name: fileSpec, type: AGFileFSSpecType*}
+    - {name: mixinMatchSelector, type: OSType*}
+    m68k: none
+
+# ####
+
+- function:
+    name: AGInstallCoachHandler
+    return: OSErr
+    args:
+    - {name: coachReplyProc, type: CoachReplyUPP}
+    - {name: refCon, type: int32_t}
+    - {name: resultRefNum, type: AGCoachRefNum*}
+    m68k: none
+
+# ####
+
+- function:
+    name: AGRemoveCoachHandler
+    return: OSErr
+    args:
+    - {name: resultRefNum, type: AGCoachRefNum*}
+    m68k: none
+
+# ####
+
+- function:
+    name: AGInstallContextHandler
+    return: OSErr
+    args:
+    - {name: contextReplyProc, type: ContextReplyUPP}
+    - {name: eventID, type: AEEventID}
+    - {name: refCon, type: int32_t}
+    - {name: resultRefNum, type: AGContextRefNum*}
+    m68k: none
+
+# ####
+
+- function:
+    name: AGRemoveContextHandler
+    return: OSErr
+    args:
+    - {name: resultRefNum, type: AGContextRefNum*}
+    m68k: none

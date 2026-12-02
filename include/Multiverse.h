@@ -28,6 +28,7 @@
 #include "mv/PPC.h"
 #include "mv/ProcessMgr.h"
 #include "mv/Appearance.h"
+#include "mv/AppleGuide.h"
 #include "mv/BinaryDecimal.h"
 #include "mv/Displays.h"
 #include "mv/ScrapMgr.h"
