@@ -336,6 +336,34 @@ OSStatus ISpElementList_ExtractByKind(ISpElementListReference inElementList, ISp
 OSStatus ISpElementList_ExtractByLabel(ISpElementListReference inElementList, ISpElementLabel theLabel, UInt32 inBufferCount, UInt32 *outCount, ISpElementReference *buffer) MAC_IMPORT(ISpElementList_ExtractByLabel);
 #endif
 
+#if !TARGET_CPU_68K
+OSStatus ISpDevices_ActivateClass(ISpDeviceClass inClass) MAC_IMPORT(ISpDevices_ActivateClass);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus ISpDevices_DeactivateClass(ISpDeviceClass inClass) MAC_IMPORT(ISpDevices_DeactivateClass);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus ISpShutdown(void) MAC_IMPORT(ISpShutdown);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus ISpStartup(void) MAC_IMPORT(ISpStartup);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus ISpTickle(void) MAC_IMPORT(ISpTickle);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus ISpTimeToMicroseconds(const AbsoluteTime *inTime, UnsignedWide *outMicroseconds) MAC_IMPORT(ISpTimeToMicroseconds);
+#endif
+
+#if !TARGET_CPU_68K
+AbsoluteTime ISpUptime(void) MAC_IMPORT(ISpUptime);
+#endif
+
 #ifdef __cplusplus
 }
 #endif

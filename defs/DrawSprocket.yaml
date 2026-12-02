@@ -622,3 +622,137 @@
     - {name: inRefCon, type: void*}
     callconv: C
     m68k: none
+
+# ####
+
+- verbatim: |
+    struct DSpBlitInfo;
+
+# ####
+
+- funptr:
+    name: DSpBlitDoneProc
+    return: void
+    args:
+    - {name: info, type: struct DSpBlitInfo*}
+    callconv: C
+
+# ####
+
+- enum:
+    values:
+    - {name: kDSpBlitMode_Plain, value: 0}
+    - {name: kDSpBlitMode_SrcKey, value: 1}
+    - {name: kDSpBlitMode_DstKey, value: 2}
+    - {name: kDSpBlitMode_Interpolation, value: 4}
+
+# ####
+
+- typedef: {name: DSpBlitMode, type: uint32_t}
+
+# ####
+
+- struct:
+    name: DSpBlitInfo
+    members:
+    - {name: completionFlag, type: Boolean}
+    - {name: filler, type: 'char[3]'}
+    - {name: completionProc, type: DSpBlitDoneProc}
+    - {name: srcContext, type: DSpContextReference}
+    - {name: srcBuffer, type: CGrafPtr}
+    - {name: srcRect, type: Rect}
+    - {name: srcKey, type: UInt32}
+    - {name: dstContext, type: DSpContextReference}
+    - {name: dstBuffer, type: CGrafPtr}
+    - {name: dstRect, type: Rect}
+    - {name: dstKey, type: UInt32}
+    - {name: mode, type: DSpBlitMode}
+    - {name: reserved, type: 'UInt32[4]'}
+    align: power
+
+# ####
+
+- typedef: {name: DSpBlitInfoPtr, type: DSpBlitInfo*}
+
+# ####
+
+- function:
+    name: DSpBlit_Faster
+    return: OSStatus
+    args:
+    - {name: inBlitInfo, type: DSpBlitInfoPtr}
+    - {name: inAsyncFlag, type: Boolean}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: DSpBlit_Fastest
+    return: OSStatus
+    args:
+    - {name: inBlitInfo, type: DSpBlitInfoPtr}
+    - {name: inAsyncFlag, type: Boolean}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: DSpContext_GetFrontBuffer
+    return: OSStatus
+    args:
+    - {name: inContext, type: DSpContextReference}
+    - {name: outBackBuffer, type: CGrafPtr*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: DSpContext_Queue
+    return: OSStatus
+    args:
+    - {name: inParentContext, type: DSpContextReference}
+    - {name: inChildContext, type: DSpContextReference}
+    - {name: inDesiredAttributes, type: DSpContextAttributesPtr}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: DSpContext_Switch
+    return: OSStatus
+    args:
+    - {name: inOldContext, type: DSpContextReference}
+    - {name: inNewContext, type: DSpContextReference}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: DSpFindBestContextOnDisplayID
+    return: OSStatus
+    args:
+    - {name: inDesiredAttributes, type: DSpContextAttributesPtr}
+    - {name: outContext, type: DSpContextReference*}
+    - {name: inDisplayID, type: DisplayIDType}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: DSpGetCurrentContext
+    return: OSStatus
+    args:
+    - {name: inDisplayID, type: DisplayIDType}
+    - {name: outContext, type: DSpContextReference*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function: {name: DSpGetVersion, return: NumVersion, callconv: C, m68k: none}

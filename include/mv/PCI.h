@@ -33,6 +33,58 @@ pascal OSErr ExpMgrConfigWriteWord(RegEntryIDPtr node, LogicalAddress configAddr
 
 pascal OSErr ExpMgrConfigWriteLong(RegEntryIDPtr node, LogicalAddress configAddr, UInt32 value) MAC_IMPORT(ExpMgrConfigWriteLong);
 
+#if !TARGET_CPU_68K
+UInt16 EndianSwap16Bit(UInt16 data16) MAC_IMPORT(EndianSwap16Bit);
+#endif
+
+#if !TARGET_CPU_68K
+UInt32 EndianSwap32Bit(UInt32 data32) MAC_IMPORT(EndianSwap32Bit);
+#endif
+
+#if !TARGET_CPU_68K
+OSErr ExpMgrIOReadByte(RegEntryIDPtr node, LogicalAddress ioAddr, UInt8 *valuePtr) MAC_IMPORT(ExpMgrIOReadByte);
+#endif
+
+#if !TARGET_CPU_68K
+OSErr ExpMgrIOReadLong(RegEntryIDPtr node, LogicalAddress ioAddr, UInt32 *valuePtr) MAC_IMPORT(ExpMgrIOReadLong);
+#endif
+
+#if !TARGET_CPU_68K
+OSErr ExpMgrIOReadWord(RegEntryIDPtr node, LogicalAddress ioAddr, UInt16 *valuePtr) MAC_IMPORT(ExpMgrIOReadWord);
+#endif
+
+#if !TARGET_CPU_68K
+OSErr ExpMgrIOWriteByte(RegEntryIDPtr node, LogicalAddress ioAddr, UInt8 value) MAC_IMPORT(ExpMgrIOWriteByte);
+#endif
+
+#if !TARGET_CPU_68K
+OSErr ExpMgrIOWriteLong(RegEntryIDPtr node, LogicalAddress ioAddr, UInt32 value) MAC_IMPORT(ExpMgrIOWriteLong);
+#endif
+
+#if !TARGET_CPU_68K
+OSErr ExpMgrIOWriteWord(RegEntryIDPtr node, LogicalAddress ioAddr, UInt16 value) MAC_IMPORT(ExpMgrIOWriteWord);
+#endif
+
+#if !TARGET_CPU_68K
+OSErr ExpMgrInterruptAcknowledgeReadByte(RegEntryIDPtr entry, UInt8 *valuePtr) MAC_IMPORT(ExpMgrInterruptAcknowledgeReadByte);
+#endif
+
+#if !TARGET_CPU_68K
+OSErr ExpMgrInterruptAcknowledgeReadLong(RegEntryIDPtr entry, UInt32 *valuePtr) MAC_IMPORT(ExpMgrInterruptAcknowledgeReadLong);
+#endif
+
+#if !TARGET_CPU_68K
+OSErr ExpMgrInterruptAcknowledgeReadWord(RegEntryIDPtr entry, UInt16 *valuePtr) MAC_IMPORT(ExpMgrInterruptAcknowledgeReadWord);
+#endif
+
+#if !TARGET_CPU_68K
+OSErr ExpMgrSpecialCycleBroadcastLong(UInt32 value) MAC_IMPORT(ExpMgrSpecialCycleBroadcastLong);
+#endif
+
+#if !TARGET_CPU_68K
+OSErr ExpMgrSpecialCycleWriteLong(RegEntryIDPtr entry, UInt32 value) MAC_IMPORT(ExpMgrSpecialCycleWriteLong);
+#endif
+
 #ifdef __cplusplus
 }
 #endif

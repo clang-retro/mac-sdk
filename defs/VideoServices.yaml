@@ -1,0 +1,140 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Copyright (C) clang-retro contributors.
+#
+# Written for clang-retro from "Designing PCI Cards and Drivers for Power
+# Macintosh Computers" (Apple, 1999), chapter 13, "Graphics Drivers",
+# section "Video Services Library". The calls are in VideoServicesLib and
+# are for PowerPC only (m68k: none). The book names the service types
+# kVBLService, kHBLService and kFrameService. The kVBLInterruptServiceType
+# names have the same values and are also declared.
+
+# ####
+
+- typedef: {name: InterruptServiceId, type: uint32_t}
+
+# ####
+
+- typedef: {name: InterruptServiceType, type: ResType}
+
+# ####
+
+- enum:
+    values:
+    - {name: kVBLService, value: '''vbl '''}
+    - {name: kHBLService, value: '''hbl '''}
+    - {name: kFrameService, value: '''fram'''}
+    - {name: kVBLInterruptServiceType, value: '''vbl '''}
+    - {name: kHBLInterruptServiceType, value: '''hbl '''}
+    - {name: kFrameInterruptServiceType, value: '''fram'''}
+
+# ####
+
+- enum:
+    values:
+    - {name: kTransparentEncoding, value: 0}
+    - {name: kInvertingEncoding, value: 1}
+
+# ####
+
+- enum:
+    values:
+    - {name: kTransparentEncodingShift, value: 0}
+    - {name: kTransparentEncodedPixel, value: 1}
+    - {name: kInvertingEncodingShift, value: 2}
+    - {name: kInvertingEncodedPixel, value: 4}
+
+# ####
+
+- enum:
+    values:
+    - {name: kHardwareCursorDescriptorMajorVersion, value: 1}
+    - {name: kHardwareCursorDescriptorMinorVersion, value: 0}
+
+# ####
+
+- struct:
+    name: HardwareCursorDescriptorRec
+    members:
+    - {name: majorVersion, type: UInt16}
+    - {name: minorVersion, type: UInt16}
+    - {name: height, type: UInt32}
+    - {name: width, type: UInt32}
+    - {name: bitDepth, type: UInt32}
+    - {name: maskBitDepth, type: UInt32}
+    - {name: numColors, type: UInt32}
+    - {name: colorEncodings, type: UInt32*}
+    - {name: flags, type: UInt32}
+    - {name: supportedSpecialEncodings, type: UInt32}
+    - {name: specialEncodings, type: 'UInt32[16]'}
+
+# ####
+
+- typedef: {name: HardwareCursorDescriptorPtr, type: struct HardwareCursorDescriptorRec*}
+
+# ####
+
+- enum:
+    values:
+    - {name: kHardwareCursorInfoMajorVersion, value: 1}
+    - {name: kHardwareCursorInfoMinorVersion, value: 0}
+
+# ####
+
+- struct:
+    name: HardwareCursorInfoRec
+    members:
+    - {name: majorVersion, type: UInt16}
+    - {name: minorVersion, type: UInt16}
+    - {name: cursorHeight, type: UInt32}
+    - {name: cursorWidth, type: UInt32}
+    - {name: colorMap, type: CTabPtr}
+    - {name: hardwareCursor, type: Ptr}
+    - {name: reserved, type: 'UInt32[6]'}
+
+# ####
+
+- typedef: {name: HardwareCursorInfoPtr, type: struct HardwareCursorInfoRec*}
+
+# ####
+
+- function:
+    name: VSLPrepareCursorForHardwareCursor
+    return: Boolean
+    args:
+    - {name: cursorRef, type: void*}
+    - {name: hardwareDescriptor, type: HardwareCursorDescriptorPtr}
+    - {name: hwCursorInfo, type: HardwareCursorInfoPtr}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: VSLDisposeInterruptService
+    return: OSErr
+    args:
+    - {name: serviceID, type: InterruptServiceId}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: VSLDoInterruptService
+    return: OSErr
+    args:
+    - {name: serviceID, type: InterruptServiceId}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: VSLNewInterruptService
+    return: OSErr
+    args:
+    - {name: serviceOwner, type: RegEntryIDPtr}
+    - {name: serviceType, type: InterruptServiceType}
+    - {name: serviceID, type: InterruptServiceId*}
+    callconv: C
+    m68k: none

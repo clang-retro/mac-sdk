@@ -77,8 +77,19 @@ structures use PowerPC alignment. Some notes:
   The book's `DSpContext_SetScale`, `DSpContext_GetScale`, the overlay
   calls and `DSpAltBuffer_RebuildTransparencyMask` are not in the
   libraries, so they are not declared.
-- Calls that came after the book (`DSpGetVersion`, `ISpStartup`, the
-  SoundSprocket `3f` and `fv` calls, and others) are not declared yet.
+- Some calls came after the 1996 book. The source for these calls is
+  the Game Sprockets 1.7 reference books for DrawSprocket, InputSprocket
+  and NetSprocket (1999). The headers declare `DSpGetVersion`,
+  `DSpBlit_Faster`, `DSpBlit_Fastest` (with `DSpBlitInfo`),
+  `DSpContext_Queue`, `DSpContext_Switch`, `ISpStartup`, `ISpShutdown`,
+  `ISpTickle`, `ISpUptime`, `NSpGetVersion`, `NSpMessage_SendTo` and
+  others. The 1.7 books do not document `ISpDevice_New`,
+  `ISpElement_New` and the other driver calls of InputSprocket, and the
+  SoundSprocket `3f` and `fv` calls. These calls are not declared.
+- The 1.7 book has `typedef DSpBlitInfo DSpBlitInfoPtr;`. This is an
+  error: `DSpBlitInfoPtr` is a pointer to `DSpBlitInfo`.
+- NetSprocket 1.7 adds the `playerName` field to `NSpPlayerLeftMessage`
+  (68 bytes).
 
 JManager 2.0 (`<JManager.h>`) is declared for PowerPC only, from Inside
 Macintosh: Programming With JManager. The calls and the callbacks use
@@ -487,6 +498,21 @@ Universal Interfaces 3.4:
   `OSStatus`, not `void`.
 - `DriverInitInfo`, `DriverFinalInfo` and `FileBasedDriverRecord` use
   68k alignment (18, 18 and 110 bytes).
+
+The headers also declare these calls from the same book:
+
+- `<PCI.h>`: the Expansion Bus Manager I/O space calls
+  (`ExpMgrIORead...`, `ExpMgrIOWrite...`), the interrupt acknowledge
+  and special cycle calls, and `EndianSwap16Bit` and `EndianSwap32Bit`
+  (chapter 12, `PCILib`).
+- `<VideoServices.h>`: the Video Services Library calls
+  `VSLNewInterruptService`, `VSLDoInterruptService`,
+  `VSLDisposeInterruptService` and `VSLPrepareCursorForHardwareCursor`,
+  and the hardware cursor structures (chapter 13, `VideoServicesLib`).
+  The book names the service types `kVBLService`, `kHBLService` and
+  `kFrameService`. The header also declares the names
+  `kVBLInterruptServiceType`, `kHBLInterruptServiceType` and
+  `kFrameInterruptServiceType`, with the same values.
 
 The book does not document the power management calls
 (`GetDevicePowerLevel`, `SetDevicePowerLevel`, ...), `RegisterDoDriverIO`,

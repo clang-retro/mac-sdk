@@ -240,14 +240,18 @@
 
 # ####
 
+- typedef: {name: NSpPlayerName, type: Str31}
+
+# ####
+
 - struct:
     name: NSpPlayerLeftMessage
     members:
     - {name: header, type: NSpMessageHeader}
     - {name: playerCount, type: UInt32}
     - {name: playerID, type: NSpPlayerID}
+    - {name: playerName, type: NSpPlayerName}
     align: power
-    size: 36
 
 # ####
 
@@ -822,5 +826,80 @@
     return: void
     args:
     - {name: inAddress, type: NSpAddressReference}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: NSpGame_GetInfo
+    return: OSStatus
+    args:
+    - {name: inGame, type: NSpGameReference}
+    - {name: ioInfo, type: NSpGameInfo*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function: {name: NSpGetVersion, return: NumVersion, callconv: C, m68k: none}
+
+# ####
+
+- function:
+    name: NSpMessage_SendTo
+    return: OSStatus
+    args:
+    - {name: inGame, type: NSpGameReference}
+    - {name: inTo, type: NSpPlayerID}
+    - {name: inWhat, type: SInt32}
+    - {name: inData, type: void*}
+    - {name: inDataLen, type: UInt32}
+    - {name: inFlags, type: NSpFlags}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: NSpPlayer_ChangeType
+    return: OSStatus
+    args:
+    - {name: inGame, type: NSpGameReference}
+    - {name: inPlayerID, type: NSpPlayerID}
+    - {name: inNewType, type: NSpPlayerType}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: NSpPlayer_GetAddress
+    return: OSStatus
+    args:
+    - {name: inGame, type: NSpGameReference}
+    - {name: inPlayerID, type: NSpPlayerID}
+    - {name: outAddress, type: OTAddress**}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: NSpPlayer_Remove
+    return: OSStatus
+    args:
+    - {name: inGame, type: NSpGameReference}
+    - {name: inPlayerID, type: NSpPlayerID}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: NSpSetConnectTimeout
+    return: void
+    args:
+    - {name: inSeconds, type: UInt32}
     callconv: C
     m68k: none
