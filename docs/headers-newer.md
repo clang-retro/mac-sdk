@@ -467,6 +467,34 @@ values are the same, with these differences from RAVE 1.6:
   `QABigMemoryNew`, `QARegisterEngineWithRefCon`, ...) are not in the
   book, so they are not declared.
 
+## Sound components
+
+`<Sound.h>` declares the calls that a sound component and an audio
+component supply, from Inside Macintosh: Sound, chapters 5 and 6:
+
+- The sound component calls (`SoundComponentInitOutputDevice`,
+  `SoundComponentSetOutput`, `SoundComponentAddSource`,
+  `SoundComponentGetInfo`, `SoundComponentPlaySourceBuffer`, ...), the
+  selectors, the information selectors (`siSampleRate`, `siVolume`,
+  ...), the flags, `SoundParamBlock`, `SoundInfoList` and
+  `CompressionInfo`.
+- The audio component calls (`AudioGetVolume`, `AudioSetMute`,
+  `AudioGetInfo`, ...), the selectors, the channel and mute values and
+  `AudioInfo`.
+
+These calls are component calls. On 68k each call is a
+`_ComponentDispatch` trap with the selector and the parameter size. On
+PowerPC the calls are in `SoundLib`.
+
+`CompressionInfoPtr` is now a pointer to `CompressionInfo`, not a
+`Ptr`. `kClassicSubType` is `'clas'`, as in the book. Some names in the
+book are not in Universal Interfaces 3.4, which uses other names for
+them (for example `kSoundHardwareType` is `kSoundOutputDeviceType`).
+The header declares both names. The book does not document
+`AudioGetBass`, `AudioSetBass`, `AudioGetTreble`, `AudioSetTreble`,
+`AudioGetOutputDevice` and `AudioMuteOnEvent`, so they are not
+declared.
+
 ## Native drivers
 
 `<DriverServices.h>`, `<NameRegistry.h>` and `<Devices.h>` declare the
