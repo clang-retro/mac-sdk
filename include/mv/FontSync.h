@@ -11,7 +11,6 @@
 #include "FileMgr.h"
 #include "FontMgr.h"
 #include "MacTypes.h"
-#include "QuickDraw.h"
 
 #pragma options align=mac68k
 /* The headers' own inline code may call newer calls behind a
@@ -61,6 +60,7 @@ enum {
 typedef UInt32 FNSFeatureFlags;
 
 typedef struct FNSSysInfo FNSSysInfo;
+#pragma options align=power
 struct FNSSysInfo {
     FNSObjectVersion iSysInfoVersion;
     FNSFeatureFlags oFeatures;
@@ -70,6 +70,7 @@ struct FNSSysInfo {
     FNSObjectVersion oMinProfileVersion;
     UInt16 oFontSyncVersion;
 };
+#pragma options align=reset
 
 enum {
     kFNSInvalidReferenceErr = -29580,
@@ -148,7 +149,7 @@ OSStatus FNSReferenceCreate(FMFont iFont, FNSObjectVersion iDesiredVersion, FNSF
 #endif
 
 #if !TARGET_CPU_68K
-OSStatus FNSReferenceCreateFromFamily(FMFontFamily iFamily, Style iStyle, FNSObjectVersion iDesiredVersion, FNSFontReference *oReference, Style *oActualStyle) MAC_IMPORT(FNSReferenceCreateFromFamily);
+OSStatus FNSReferenceCreateFromFamily(FMFontFamily iFamily, FMFontStyle iStyle, FNSObjectVersion iDesiredVersion, FNSFontReference *oReference, FMFontStyle *oActualStyle) MAC_IMPORT(FNSReferenceCreateFromFamily);
 #endif
 
 #if !TARGET_CPU_68K
@@ -168,7 +169,7 @@ OSStatus FNSReferenceFlattenedSize(FNSFontReference iReference, ByteCount *oFlat
 #endif
 
 #if !TARGET_CPU_68K
-OSStatus FNSReferenceGetFamilyInfo(FNSFontReference iReference, Byte *oFamilyName, ScriptCode *oFamilyNameScript, Style *oActualStyle) MAC_IMPORT(FNSReferenceGetFamilyInfo);
+OSStatus FNSReferenceGetFamilyInfo(FNSFontReference iReference, Byte *oFamilyName, ScriptCode *oFamilyNameScript, FMFontStyle *oActualStyle) MAC_IMPORT(FNSReferenceGetFamilyInfo);
 #endif
 
 #if !TARGET_CPU_68K

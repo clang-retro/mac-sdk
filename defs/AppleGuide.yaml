@@ -434,7 +434,6 @@
     return: Boolean
     args:
     - {name: fileSpec, type: AGFileFSSpecType*}
-    - {name: menuItemNameStr, type: AGFileDBMenuNamePtr}
     m68k: none
 
 # ####

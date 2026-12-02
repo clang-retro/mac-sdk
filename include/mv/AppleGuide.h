@@ -259,7 +259,7 @@ pascal OSErr AGFileGetSelector(AGFileFSSpecType *fileSpec, AGFileSelectorIndexTy
 #endif
 
 #if !TARGET_CPU_68K
-pascal Boolean AGFileIsMixin(AGFileFSSpecType *fileSpec, AGFileDBMenuNamePtr menuItemNameStr) MAC_IMPORT(AGFileIsMixin);
+pascal Boolean AGFileIsMixin(AGFileFSSpecType *fileSpec) MAC_IMPORT(AGFileIsMixin);
 #endif
 
 #if !TARGET_CPU_68K

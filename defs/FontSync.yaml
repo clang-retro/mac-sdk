@@ -61,6 +61,7 @@
 
 - struct:
     name: FNSSysInfo
+    align: power
     members:
     - {name: iSysInfoVersion, type: FNSObjectVersion}
     - {name: oFeatures, type: FNSFeatureFlags}
@@ -69,7 +70,6 @@
     - {name: oCurProfileVersion, type: FNSObjectVersion}
     - {name: oMinProfileVersion, type: FNSObjectVersion}
     - {name: oFontSyncVersion, type: UInt16}
-    size: 26
 
 # ####
 
@@ -261,10 +261,10 @@
     return: OSStatus
     args:
     - {name: iFamily, type: FMFontFamily}
-    - {name: iStyle, type: Style}
+    - {name: iStyle, type: FMFontStyle}
     - {name: iDesiredVersion, type: FNSObjectVersion}
     - {name: oReference, type: FNSFontReference*}
-    - {name: oActualStyle, type: Style*}
+    - {name: oActualStyle, type: FMFontStyle*}
     callconv: C
     m68k: none
 
@@ -328,7 +328,7 @@
     - {name: iReference, type: FNSFontReference}
     - {name: oFamilyName, type: Byte*}
     - {name: oFamilyNameScript, type: ScriptCode*}
-    - {name: oActualStyle, type: Style*}
+    - {name: oActualStyle, type: FMFontStyle*}
     callconv: C
     m68k: none
 

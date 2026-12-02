@@ -93,7 +93,7 @@ enum {
     kATSUByWord = 2,
 };
 
-typedef long ATSUCursorMovementType;
+typedef UInt16 ATSUCursorMovementType;
 
 enum {
     kATSUDefaultFontFallbacks = 0,
@@ -336,7 +336,7 @@ enum {
     kATSUUseCallbacks = 3,
 };
 
-typedef UInt32 ATSUHeapSpec;
+typedef UInt16 ATSUHeapSpec;
 
 enum {
     kATSUInvalidFontID = 0,
@@ -383,8 +383,8 @@ enum {
     kATSLineHasNoHangers = 2,
     kATSLineHasNoOpticalAlignment = 4,
     kATSLineKeepSpacesOutOfMargin = 8,
-    kATSLineNoSpecialJustification = 1,
-    kATSLineLastNoJustification = 1,
+    kATSLineNoSpecialJustification = 16,
+    kATSLineLastNoJustification = 32,
     kATSLineFractDisable = 64,
     kATSLineImposeNoAngleForEnds = 128,
     kATSLineFillOutToWidth = 256,

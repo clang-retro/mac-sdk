@@ -94,7 +94,7 @@
 
 # ####
 
-- typedef: {name: ATSUCursorMovementType, type: int32_t}
+- typedef: {name: ATSUCursorMovementType, type: UInt16}
 
 # ####
 
@@ -373,7 +373,7 @@
 
 # ####
 
-- typedef: {name: ATSUHeapSpec, type: UInt32}
+- typedef: {name: ATSUHeapSpec, type: UInt16}
 
 # ####
 
@@ -439,8 +439,8 @@
     - {name: kATSLineHasNoHangers, value: 2}
     - {name: kATSLineHasNoOpticalAlignment, value: 4}
     - {name: kATSLineKeepSpacesOutOfMargin, value: 8}
-    - {name: kATSLineNoSpecialJustification, value: 1}
-    - {name: kATSLineLastNoJustification, value: 1}
+    - {name: kATSLineNoSpecialJustification, value: 16}
+    - {name: kATSLineLastNoJustification, value: 32}
     - {name: kATSLineFractDisable, value: 64}
     - {name: kATSLineImposeNoAngleForEnds, value: 128}
     - {name: kATSLineFillOutToWidth, value: 256}

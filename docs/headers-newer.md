@@ -133,7 +133,10 @@ them:
 - The constant names are `kAGDBTypeBitAny` and
   `kAGErrMissingContextObject`.
 
-The book does not document `AGGetSystemDB`, so it is not declared.
+The book does not document `AGGetSystemDB`, so it is not declared. A
+later check against Universal Interfaces 3.4 found one more error:
+`AGFileIsMixin` takes only the file specification. The book adds a menu
+name parameter.
 
 ATSUI (`<ATSUnicode.h>`) is declared for PowerPC only, from Inside
 Macintosh: Apple Type Services for Unicode Imaging Reference (1999,
@@ -152,6 +155,18 @@ book:
 - `kATSUEndAlignment` and `kATSUCenterAlignment` use the values of
   `fract1` and `fract1 / 2`, because no header declares `fract1`.
 
+A later check against Universal Interfaces 3.4 (ATSUI 2.0) found these
+differences, and we changed the header:
+
+- `ATSUCursorMovementType` and `ATSUHeapSpec` are `UInt16`. The book
+  shows `int` and `UInt32`. On PowerPC the value goes in a register,
+  thus the two forms are compatible.
+- `kATSLineNoSpecialJustification` is 0x10 and
+  `kATSLineLastNoJustification` is 0x20, as the book shows.
+
+The values of `kATSUMaxStyleTag` and `kATSLineAppleReserved` are
+different in ATSUI 2.0. The header keeps the ATSUI 1.1 values.
+
 The 15 calls, the constants and the memory callbacks that ATSUI 1.1
 adds are written from the book only. The glyph calls of later ATSUI
 versions (`ATSUGetGlyphInfo`, `ATSUGlyphGetCubicPaths`, ...) are not in
@@ -159,8 +174,12 @@ the book, so they are not declared.
 
 The Multilingual Text Engine (`<MacTextEditor.h>`, the Textension
 library) is declared for PowerPC only, from Apple's MLTE documentation
-(preliminary draft of 19 October 1999, MLTE 1.0). The local Apple
-headers are older than MLTE, so no ABI check was possible. These
+(preliminary draft of 19 October 1999, MLTE 1.0). We compared the
+declarations with Apple's Universal Interfaces 3.4 headers on a local
+computer. The check found one error: `TXNGetIndexedRunInfoFromRange`
+returns the data type of the run and fills an array of
+`TXNTypeAttributes`, as the MLTE 1.1 document (May 2000) tells in its
+text. The prototype in the two documents returns a `Collection`. These
 declarations come from the document only:
 
 - The document does not declare `TXNFrameType`. We use `UInt32`, as
@@ -179,8 +198,7 @@ The calls that MLTE 1.1 adds (`TXNGetLineCount`, `TXNPointToOffset`,
 
 FontSync (`<FontSync.h>`) is declared for PowerPC only, from Apple's
 FontSync API documentation (preliminary draft of 15 October 1999,
-FontSync 1.0). The local Apple headers are older than FontSync, so no
-ABI check was possible. The document uses the Interfacer `.i` syntax
+FontSync 1.0). The document uses the Interfacer `.i` syntax
 and does not mark the calls as Pascal, so they use the C calling
 convention. On PowerPC the two conventions are the same. We made these
 changes to the document:
@@ -195,12 +213,20 @@ changes to the document:
   the description of the call says. The prototype in the document uses
   `FMFontSpecification`, which no Font Manager header declares.
 
+A local check against Apple's Universal Interfaces 3.4 header found
+these errors, and we corrected them:
+
+- `FNSReferenceCreateFromFamily` and `FNSReferenceGetFamilyInfo` use
+  the 16-bit `FMFontStyle`. The document uses the 8-bit `Style`.
+- `FNSSysInfo` uses PowerPC alignment, so its size is 28 bytes, not 26.
+
 Internet Config (`<InternetConfig.h>`) is declared for PowerPC only,
 from the Internet Config 2.0.2 Programmer's Kit (1998). Its authors,
 Peter N. Lewis and Quinn, placed the kit in the public domain, so we can
 use its C header as a source. A local check against Apple's Universal
-Interfaces 3.2 header found no differences in the 100 calls and the
-constants. Some differences from the kit:
+Interfaces 3.2 and 3.4 headers found no differences in the 100 calls
+and the constants, apart from the version and selector count of
+Internet Config 2.5. Some differences from the kit:
 
 - The preference key names (`kICRealName`, `kICEmail`, ...) are Pascal
   strings. The kit writes them as `"\p..."`, which needs the
