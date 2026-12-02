@@ -411,3 +411,35 @@ The reference does not document `DataHGetInfo`, `RTPMPGetSettings` and
 ![QuickTime on Mac OS 9](images/quicktime-macos9-ppc.png)
 <figcaption>A QuickTime movie on Mac OS 9 (PowerPC).</figcaption>
 </figure>
+
+## QuickDraw 3D RAVE
+
+`<RAVE.h>` declares QuickDraw 3D RAVE 1.1, the low-level 3D drawing
+engine interface. The source is the chapter "QuickDraw 3D RAVE" of
+"3D Graphics Programming with QuickDraw 3D 1.5.4" (1997). The header
+has the constants, the Mac OS device and clip structures, the method
+types, the draw context structure, the `QASetInt`, `QADrawTriGouraud`
+and other draw context macros, and 20 calls. The calls are in the
+QuickDraw 3D Accelerator library. They are for PowerPC only and use the
+C calling convention. The structures use PowerPC alignment.
+`<RAVESystem.h>` includes the same declarations. `<Multiverse.h>` does
+not include them, because Quesa declares some of the same constants.
+Include `<RAVE.h>` to use RAVE.
+
+The book does not give a definition of `TQAError`. The header declares
+it as an enumeration of the result codes (`kQANoErr` to
+`kQADisplayModeUnsupported`).
+
+We compared the declarations with Apple's Universal Interfaces 3.4
+headers on a local computer. The calls, the structures and the constant
+values are the same, with these differences from RAVE 1.6:
+
+- `TQADrawContext` has the 24 methods of RAVE 1.1 (104 bytes). RAVE 1.6
+  adds more methods at the end (148 bytes). An application gets the
+  draw context from `QADrawContextNew`, so the smaller structure is
+  safe for RAVE 1.1 calls.
+- `kQAGestalt_NumSelectors` is 9, as in the book. RAVE 1.6 has 17
+  selectors.
+- The RAVE 1.6 calls (`QAInit`, `QAExit`, `QAAccessTexture`,
+  `QABigMemoryNew`, `QARegisterEngineWithRefCon`, ...) are not in the
+  book, so they are not declared.

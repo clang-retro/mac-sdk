@@ -54,6 +54,9 @@ STANDALONE = {
     # They need Open Transport and QuickDraw 3D, as Apple's headers do.
     "NetSprocket": ["NetSprocket"],
     "SoundSprocket": ["SoundSprocket"],
+    # Quesa's QuesaRenderer.h declares the RAVE vendor, engine and
+    # texture filter constants itself, as Apple's QD3D 1.6 headers did.
+    "RAVE": ["RAVE", "RAVESystem"],
 }
 
 # Headers from Apple's Universal Interfaces that programs include. Each
