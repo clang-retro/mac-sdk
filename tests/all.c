@@ -3,6 +3,7 @@
 #include <OpenTransport.h>
 #include <OpenTransportProviders.h>
 #include <OpenTptInternet.h>
+#include <OpenTptAppleTalk.h>
 #include <NetSprocket.h>
 #include <SoundSprocket.h>
 #include <RAVE.h>

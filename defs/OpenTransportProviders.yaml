@@ -350,3 +350,393 @@
     - name: str
       type: char*
     callconv: C
+
+# ####
+
+- verbatim: |
+    /* Open Transport AppleTalk: addresses, NBP names, AppleTalk services
+       (zones and network information) and the DDP, ATP, ADSP and PAP
+       options. From Inside Macintosh: Networking With Open Transport,
+       chapter 30, and the Open Transport AppleTalk developer note. */
+
+# ####
+
+- define: {name: kNBPName, value: '"nbp"'}
+
+# ####
+
+- define: {name: kDDPName, value: '"ddp"'}
+
+# ####
+
+- define: {name: kATPName, value: '"atp"'}
+
+# ####
+
+- define: {name: kADSPName, value: '"adsp"'}
+
+# ####
+
+- define: {name: kPAPName, value: '"pap"'}
+
+# ####
+
+- define: {name: kDefaultAppleTalkServicesPath, value: ((OTConfigurationRef)(long)-3)}
+
+# ####
+
+- enum:
+    values:
+    - {name: AF_ATALK_DDP, value: 256}
+    - {name: AF_ATALK_DDPNBP, value: 257}
+    - {name: AF_ATALK_NBP, value: 258}
+    - {name: AF_ATALK_MNODE, value: 259}
+
+# ####
+
+- struct:
+    name: DDPAddress
+    members:
+    - {name: fAddressType, type: OTAddressType}
+    - {name: fNetwork, type: UInt16}
+    - {name: fNodeID, type: UInt8}
+    - {name: fSocket, type: UInt8}
+    - {name: fDDPType, type: UInt8}
+    - {name: fPad, type: UInt8}
+
+# ####
+
+- enum:
+    values:
+    - {name: kNBPMaxNameLength, value: 32}
+    - {name: kNBPMaxTypeLength, value: 32}
+    - {name: kNBPMaxZoneLength, value: 32}
+    - {name: kNBPSlushLength, value: 9}
+    - {name: kNBPMaxEntityLength, value: 99}
+    - {name: kNBPEntityBufferSize, value: 105}
+    - {name: kNBPWildCard, value: 61}
+    - {name: kNBPImbeddedWildCard, value: 197}
+    - {name: kNBPDefaultZone, value: 42}
+    - {name: kZIPMaxZoneLength, value: 32}
+    - {name: kDDPAddressLength, value: 8}
+    - {name: kNBPAddressLength, value: 105}
+    - {name: kAppleTalkAddressLength, value: 113}
+
+# ####
+
+- struct:
+    name: NBPAddress
+    members:
+    - {name: fAddressType, type: OTAddressType}
+    - {name: fNBPNameBuffer, type: 'UInt8[105]'}
+
+# ####
+
+- struct:
+    name: DDPNBPAddress
+    members:
+    - {name: fAddressType, type: OTAddressType}
+    - {name: fNetwork, type: UInt16}
+    - {name: fNodeID, type: UInt8}
+    - {name: fSocket, type: UInt8}
+    - {name: fDDPType, type: UInt8}
+    - {name: fPad, type: UInt8}
+    - {name: fNBPNameBuffer, type: 'UInt8[105]'}
+
+# ####
+
+- struct:
+    name: NBPEntity
+    members:
+    - {name: fEntity, type: 'UInt8[99]'}
+
+# ####
+
+- typedef: {name: ATSvcRef, type: ProviderRef}
+
+# ####
+
+- enum:
+    values:
+    - {name: T_GETMYZONECOMPLETE, value: 0x23010001}
+    - {name: T_GETLOCALZONESCOMPLETE, value: 0x23010002}
+    - {name: T_GETZONELISTCOMPLETE, value: 0x23010003}
+    - {name: T_GETATALKINFOCOMPLETE, value: 0x23010004}
+
+# ####
+
+- struct:
+    name: AppleTalkInfo
+    members:
+    - {name: fOurAddress, type: DDPAddress}
+    - {name: fRouterAddress, type: DDPAddress}
+    - {name: fCableRange, type: 'UInt16[2]'}
+    - {name: fFlags, type: UInt16}
+
+# ####
+
+- enum:
+    values:
+    - {name: kATalkInfoIsExtended, value: 1}
+    - {name: kATalkInfoHasRouter, value: 2}
+
+# ####
+
+- enum:
+    values:
+    - {name: ATK_DDP, value: '''DDP '''}
+    - {name: ATK_ADSP, value: '''ADSP'''}
+    - {name: ATK_ATP, value: '''ATP '''}
+    - {name: ATK_PAP, value: '''PAP '''}
+
+# ####
+
+- enum:
+    values:
+    - {name: DDP_OPT_SRCADDR, value: 8449}
+    - {name: ATP_OPT_REPLYCNT, value: 8464}
+    - {name: ATP_OPT_DATALEN, value: 8465}
+    - {name: ATP_OPT_RELTIMER, value: 8466}
+    - {name: ATP_OPT_TRANID, value: 8467}
+    - {name: PAP_OPT_OPENRETRY, value: 8480}
+
+# ####
+
+- function:
+    name: OTInitDDPAddress
+    return: void
+    args:
+    - {name: address, type: DDPAddress*}
+    - {name: net, type: UInt16}
+    - {name: node, type: UInt8}
+    - {name: socket, type: UInt8}
+    - {name: ddpType, type: UInt8}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTInitNBPAddress
+    return: size_t
+    args:
+    - {name: address, type: NBPAddress*}
+    - {name: name, type: const char*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTInitDDPNBPAddress
+    return: size_t
+    args:
+    - {name: address, type: DDPNBPAddress*}
+    - {name: name, type: const char*}
+    - {name: net, type: UInt16}
+    - {name: node, type: UInt8}
+    - {name: socket, type: UInt8}
+    - {name: ddpType, type: UInt8}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCompareDDPAddresses
+    return: Boolean
+    args:
+    - {name: addr1, type: const DDPAddress*}
+    - {name: addr2, type: const DDPAddress*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTInitNBPEntity
+    return: void
+    args:
+    - {name: nbpEntity, type: NBPEntity*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTGetNBPEntityLengthAsAddress
+    return: size_t
+    args:
+    - {name: nbpEntity, type: const NBPEntity*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTSetAddressFromNBPEntity
+    return: size_t
+    args:
+    - {name: nameBuf, type: UInt8*}
+    - {name: entity, type: const NBPEntity*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTSetNBPEntityFromAddress
+    return: Boolean
+    args:
+    - {name: entity, type: NBPEntity*}
+    - {name: addrBuf, type: const UInt8*}
+    - {name: len, type: size_t}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTSetAddressFromNBPString
+    return: size_t
+    args:
+    - {name: addrBuf, type: UInt8*}
+    - {name: nbpName, type: const char*}
+    - {name: len, type: SInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTSetNBPName
+    return: Boolean
+    args:
+    - {name: entity, type: NBPEntity*}
+    - {name: name, type: const char*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTSetNBPType
+    return: Boolean
+    args:
+    - {name: entity, type: NBPEntity*}
+    - {name: typeVal, type: const char*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTSetNBPZone
+    return: Boolean
+    args:
+    - {name: entity, type: NBPEntity*}
+    - {name: zone, type: const char*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTExtractNBPName
+    return: void
+    args:
+    - {name: entity, type: const NBPEntity*}
+    - {name: name, type: char*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTExtractNBPType
+    return: void
+    args:
+    - {name: entity, type: const NBPEntity*}
+    - {name: typeVal, type: char*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTExtractNBPZone
+    return: void
+    args:
+    - {name: entity, type: const NBPEntity*}
+    - {name: zone, type: char*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTAsyncOpenAppleTalkServices
+    return: OSStatus
+    args:
+    - {name: cfig, type: OTConfigurationRef}
+    - {name: flags, type: OTOpenFlags}
+    - {name: proc, type: OTNotifyUPP}
+    - {name: contextPtr, type: void*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTOpenAppleTalkServices
+    return: ATSvcRef
+    args:
+    - {name: cfig, type: OTConfigurationRef}
+    - {name: flags, type: OTOpenFlags}
+    - {name: err, type: OSStatus*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTATalkGetMyZone
+    return: OSStatus
+    args:
+    - {name: ref, type: ATSvcRef}
+    - {name: zone, type: TNetbuf*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTATalkGetLocalZones
+    return: OSStatus
+    args:
+    - {name: ref, type: ATSvcRef}
+    - {name: zones, type: TNetbuf*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTATalkGetZoneList
+    return: OSStatus
+    args:
+    - {name: ref, type: ATSvcRef}
+    - {name: zones, type: TNetbuf*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTATalkGetInfo
+    return: OSStatus
+    args:
+    - {name: ref, type: ATSvcRef}
+    - {name: info, type: TNetbuf*}
+    callconv: C
+    m68k: none

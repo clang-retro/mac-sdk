@@ -148,6 +148,12 @@ long OTCreateSystemTask(OTProcessUPP proc, void *contextInfo) {
   return OTCreateSystemTaskPriv(proc, contextInfo, &client);
 }
 
+/* Gives the address of the program's client record. otatalk.c uses it
+   for the AppleTalk services calls. */
+void *__ot_client(void) {
+  return &client;
+}
+
 /* Opens the Internet services provider and waits until it is open. */
 InetSvcRef OTOpenInternetServices(OTConfigurationRef cfig, OTOpenFlags oflag, OSStatus *err) {
   return OTOpenInternetServicesPriv(cfig, oflag, err, &client);

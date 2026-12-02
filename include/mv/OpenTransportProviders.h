@@ -259,6 +259,200 @@ void OTInitInetAddress(InetAddress *addr, InetPort port, InetHost host) MAC_IMPO
 
 OTByteCount OTInitDNSAddress(DNSAddress *addr, char *str) MAC_IMPORT(OTInitDNSAddress);
 
+/* Open Transport AppleTalk: addresses, NBP names, AppleTalk services
+   (zones and network information) and the DDP, ATP, ADSP and PAP
+   options. From Inside Macintosh: Networking With Open Transport,
+   chapter 30, and the Open Transport AppleTalk developer note. */
+
+#define kNBPName "nbp"
+
+#define kDDPName "ddp"
+
+#define kATPName "atp"
+
+#define kADSPName "adsp"
+
+#define kPAPName "pap"
+
+#define kDefaultAppleTalkServicesPath ((OTConfigurationRef)(long)-3)
+
+enum {
+    AF_ATALK_DDP = 256,
+    AF_ATALK_DDPNBP = 257,
+    AF_ATALK_NBP = 258,
+    AF_ATALK_MNODE = 259,
+};
+
+typedef struct DDPAddress DDPAddress;
+struct DDPAddress {
+    OTAddressType fAddressType;
+    UInt16 fNetwork;
+    UInt8 fNodeID;
+    UInt8 fSocket;
+    UInt8 fDDPType;
+    UInt8 fPad;
+};
+
+enum {
+    kNBPMaxNameLength = 32,
+    kNBPMaxTypeLength = 32,
+    kNBPMaxZoneLength = 32,
+    kNBPSlushLength = 9,
+    kNBPMaxEntityLength = 99,
+    kNBPEntityBufferSize = 105,
+    kNBPWildCard = 61,
+    kNBPImbeddedWildCard = 197,
+    kNBPDefaultZone = 42,
+    kZIPMaxZoneLength = 32,
+    kDDPAddressLength = 8,
+    kNBPAddressLength = 105,
+    kAppleTalkAddressLength = 113,
+};
+
+typedef struct NBPAddress NBPAddress;
+struct NBPAddress {
+    OTAddressType fAddressType;
+    UInt8 fNBPNameBuffer[105];
+};
+
+typedef struct DDPNBPAddress DDPNBPAddress;
+struct DDPNBPAddress {
+    OTAddressType fAddressType;
+    UInt16 fNetwork;
+    UInt8 fNodeID;
+    UInt8 fSocket;
+    UInt8 fDDPType;
+    UInt8 fPad;
+    UInt8 fNBPNameBuffer[105];
+};
+
+typedef struct NBPEntity NBPEntity;
+struct NBPEntity {
+    UInt8 fEntity[99];
+};
+
+typedef ProviderRef ATSvcRef;
+
+enum {
+    T_GETMYZONECOMPLETE = 587268097,
+    T_GETLOCALZONESCOMPLETE = 587268098,
+    T_GETZONELISTCOMPLETE = 587268099,
+    T_GETATALKINFOCOMPLETE = 587268100,
+};
+
+typedef struct AppleTalkInfo AppleTalkInfo;
+struct AppleTalkInfo {
+    DDPAddress fOurAddress;
+    DDPAddress fRouterAddress;
+    UInt16 fCableRange[2];
+    UInt16 fFlags;
+};
+
+enum {
+    kATalkInfoIsExtended = 1,
+    kATalkInfoHasRouter = 2,
+};
+
+enum {
+    ATK_DDP = 'DDP ',
+    ATK_ADSP = 'ADSP',
+    ATK_ATP = 'ATP ',
+    ATK_PAP = 'PAP ',
+};
+
+enum {
+    DDP_OPT_SRCADDR = 8449,
+    ATP_OPT_REPLYCNT = 8464,
+    ATP_OPT_DATALEN = 8465,
+    ATP_OPT_RELTIMER = 8466,
+    ATP_OPT_TRANID = 8467,
+    PAP_OPT_OPENRETRY = 8480,
+};
+
+#if !TARGET_CPU_68K
+void OTInitDDPAddress(DDPAddress *address, UInt16 net, UInt8 node, UInt8 socket, UInt8 ddpType) MAC_IMPORT(OTInitDDPAddress);
+#endif
+
+#if !TARGET_CPU_68K
+size_t OTInitNBPAddress(NBPAddress *address, const char *name) MAC_IMPORT(OTInitNBPAddress);
+#endif
+
+#if !TARGET_CPU_68K
+size_t OTInitDDPNBPAddress(DDPNBPAddress *address, const char *name, UInt16 net, UInt8 node, UInt8 socket, UInt8 ddpType) MAC_IMPORT(OTInitDDPNBPAddress);
+#endif
+
+#if !TARGET_CPU_68K
+Boolean OTCompareDDPAddresses(const DDPAddress *addr1, const DDPAddress *addr2) MAC_IMPORT(OTCompareDDPAddresses);
+#endif
+
+#if !TARGET_CPU_68K
+void OTInitNBPEntity(NBPEntity *nbpEntity) MAC_IMPORT(OTInitNBPEntity);
+#endif
+
+#if !TARGET_CPU_68K
+size_t OTGetNBPEntityLengthAsAddress(const NBPEntity *nbpEntity) MAC_IMPORT(OTGetNBPEntityLengthAsAddress);
+#endif
+
+#if !TARGET_CPU_68K
+size_t OTSetAddressFromNBPEntity(UInt8 *nameBuf, const NBPEntity *entity) MAC_IMPORT(OTSetAddressFromNBPEntity);
+#endif
+
+#if !TARGET_CPU_68K
+Boolean OTSetNBPEntityFromAddress(NBPEntity *entity, const UInt8 *addrBuf, size_t len) MAC_IMPORT(OTSetNBPEntityFromAddress);
+#endif
+
+#if !TARGET_CPU_68K
+size_t OTSetAddressFromNBPString(UInt8 *addrBuf, const char *nbpName, SInt32 len) MAC_IMPORT(OTSetAddressFromNBPString);
+#endif
+
+#if !TARGET_CPU_68K
+Boolean OTSetNBPName(NBPEntity *entity, const char *name) MAC_IMPORT(OTSetNBPName);
+#endif
+
+#if !TARGET_CPU_68K
+Boolean OTSetNBPType(NBPEntity *entity, const char *typeVal) MAC_IMPORT(OTSetNBPType);
+#endif
+
+#if !TARGET_CPU_68K
+Boolean OTSetNBPZone(NBPEntity *entity, const char *zone) MAC_IMPORT(OTSetNBPZone);
+#endif
+
+#if !TARGET_CPU_68K
+void OTExtractNBPName(const NBPEntity *entity, char *name) MAC_IMPORT(OTExtractNBPName);
+#endif
+
+#if !TARGET_CPU_68K
+void OTExtractNBPType(const NBPEntity *entity, char *typeVal) MAC_IMPORT(OTExtractNBPType);
+#endif
+
+#if !TARGET_CPU_68K
+void OTExtractNBPZone(const NBPEntity *entity, char *zone) MAC_IMPORT(OTExtractNBPZone);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus OTAsyncOpenAppleTalkServices(OTConfigurationRef cfig, OTOpenFlags flags, OTNotifyUPP proc, void *contextPtr) MAC_IMPORT(OTAsyncOpenAppleTalkServices);
+#endif
+
+#if !TARGET_CPU_68K
+ATSvcRef OTOpenAppleTalkServices(OTConfigurationRef cfig, OTOpenFlags flags, OSStatus *err) MAC_IMPORT(OTOpenAppleTalkServices);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus OTATalkGetMyZone(ATSvcRef ref, TNetbuf *zone) MAC_IMPORT(OTATalkGetMyZone);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus OTATalkGetLocalZones(ATSvcRef ref, TNetbuf *zones) MAC_IMPORT(OTATalkGetLocalZones);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus OTATalkGetZoneList(ATSvcRef ref, TNetbuf *zones) MAC_IMPORT(OTATalkGetZoneList);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus OTATalkGetInfo(ATSvcRef ref, TNetbuf *info) MAC_IMPORT(OTATalkGetInfo);
+#endif
+
 #ifdef __cplusplus
 }
 #endif

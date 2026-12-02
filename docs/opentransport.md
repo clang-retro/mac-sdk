@@ -75,6 +75,40 @@ corrected them:
 - `OTBufferInfo` uses 68k alignment (10 bytes).
 - `OTProcessProcPtr` is the same type as `OTProcessUPP`.
 
+### AppleTalk
+
+`<OpenTptAppleTalk.h>` (the same file as `<OpenTransportProviders.h>`)
+declares the AppleTalk part of Open Transport for PowerPC:
+
+- The address formats (`AF_ATALK_DDP`, `AF_ATALK_NBP`, ...) and the
+  structures `DDPAddress`, `NBPAddress`, `DDPNBPAddress` and
+  `NBPEntity`.
+- The NBP name calls (`OTInitNBPEntity`, `OTSetNBPName`,
+  `OTExtractNBPZone`, ...) and the address calls (`OTInitDDPAddress`,
+  `OTInitNBPAddress`, `OTCompareDDPAddresses`, ...).
+- The AppleTalk services provider (`OTOpenAppleTalkServices`,
+  `OTATalkGetMyZone`, `OTATalkGetZoneList`, `OTATalkGetInfo`, ...), its
+  completion events and `AppleTalkInfo`.
+- The provider names (`kDDPName`, `kNBPName`, ...) and the DDP, ATP and
+  PAP options (`DDP_OPT_SRCADDR`, `ATP_OPT_REPLYCNT`, ...).
+
+The calls are in `OTATalkConfigCreateLib`. This library exports the
+open calls only in the private form. `runtime/libc/otatalk.c` gives
+`OTOpenAppleTalkServices` and `OTAsyncOpenAppleTalkServices`, with the
+client record of `ot.c`. This file is separate from `ot.c`. Thus only a
+program that opens AppleTalk services imports these calls.
+
+The sources are chapter 30 of Inside Macintosh: Networking With Open
+Transport and the Open Transport AppleTalk developer note. A local check
+against Universal Interfaces 3.4 found these errors in the book, and we
+corrected them:
+
+- `OTInitDDPAddress` returns `void`, not `size_t`.
+- `NBPAddress` has a semicolon after `fAddressType`, and the typedef of
+  `NBPEntity` is `typedef`, not `typdef`.
+- `ATK_ADSP` is `'ADSP'` (four characters).
+- `NBPEntity` uses 68k alignment (100 bytes).
+
 ## Open Transport on 68k
 
 On 68k, the C library has two forms of each Open Transport call:
@@ -217,6 +251,6 @@ installed. The SDK cannot supply them.
 ## Not done yet
 
 - A test of the native form on System 7.5 with Open Transport 1.1.
-- AppleTalk, serial and raw IP endpoints.
+- A test of AppleTalk, serial and raw IP endpoints.
 - An Open Transport path for the BSD sockets on PowerPC. The sockets use
   MacTCP's `.IPP` driver, which Open Transport supplies.
