@@ -49,7 +49,7 @@ TYPE_SIZE = {"uint8_t": 1, "uint16_t": 2, "uint32_t": 4, "uint64_t": 8,
 STANDALONE = {
     "AddressXlation": ["AddressXlation"],
     "OpenTransport": ["OpenTransport"],
-    "OpenTransportProviders": ["OpenTransportProviders", "OpenTptInternet"],
+    "OpenTransportProviders": ["OpenTransportProviders", "OpenTptInternet", "OpenTptAppleTalk"],
     "LibraryManager": ["LibraryManager"],
     # They need Open Transport and QuickDraw 3D, as Apple's headers do.
     "NetSprocket": ["NetSprocket"],
