@@ -22,6 +22,14 @@ typedef ProcPtr AliasFilterUPP;
 
 typedef Handle AliasHandle;
 
+// The public header of an alias record (Inside Macintosh: Files,
+// Alias Manager). The Alias Manager keeps private data after it.
+typedef struct AliasRecord AliasRecord;
+struct AliasRecord {
+    OSType userType;
+    uint16_t aliasSize;
+};
+
 typedef int16_t AliasTypeInfo;
 
 enum {
