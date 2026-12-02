@@ -7,6 +7,7 @@
 #include "MacTypes.h"
 #include "OpenTransport.h"
 #include "OpenTransportProviders.h"
+#include "SoundMgr.h"
 
 #pragma options align=mac68k
 /* The headers' own inline code may call newer calls behind a
@@ -194,12 +195,15 @@ struct NSpPlayerJoinedMessage {
 };
 #pragma options align=reset
 
+typedef Str31 NSpPlayerName;
+
 typedef struct NSpPlayerLeftMessage NSpPlayerLeftMessage;
 #pragma options align=power
 struct NSpPlayerLeftMessage {
     NSpMessageHeader header;
     UInt32 playerCount;
     NSpPlayerID playerID;
+    NSpPlayerName playerName;
 };
 #pragma options align=reset
 
@@ -445,6 +449,34 @@ OTAddress* NSpConvertAddressReferenceToOTAddr(NSpAddressReference inAddress) MAC
 
 #if !TARGET_CPU_68K
 void NSpReleaseAddressReference(NSpAddressReference inAddress) MAC_IMPORT(NSpReleaseAddressReference);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus NSpGame_GetInfo(NSpGameReference inGame, NSpGameInfo *ioInfo) MAC_IMPORT(NSpGame_GetInfo);
+#endif
+
+#if !TARGET_CPU_68K
+NumVersion NSpGetVersion(void) MAC_IMPORT(NSpGetVersion);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus NSpMessage_SendTo(NSpGameReference inGame, NSpPlayerID inTo, SInt32 inWhat, void *inData, UInt32 inDataLen, NSpFlags inFlags) MAC_IMPORT(NSpMessage_SendTo);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus NSpPlayer_ChangeType(NSpGameReference inGame, NSpPlayerID inPlayerID, NSpPlayerType inNewType) MAC_IMPORT(NSpPlayer_ChangeType);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus NSpPlayer_GetAddress(NSpGameReference inGame, NSpPlayerID inPlayerID, OTAddress **outAddress) MAC_IMPORT(NSpPlayer_GetAddress);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus NSpPlayer_Remove(NSpGameReference inGame, NSpPlayerID inPlayerID) MAC_IMPORT(NSpPlayer_Remove);
+#endif
+
+#if !TARGET_CPU_68K
+void NSpSetConnectTimeout(UInt32 inSeconds) MAC_IMPORT(NSpSetConnectTimeout);
 #endif
 
 #ifdef __cplusplus

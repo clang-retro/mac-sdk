@@ -623,3 +623,50 @@
     - {name: buffer, type: ISpElementReference*}
     callconv: C
     m68k: none
+
+# ####
+
+- function:
+    name: ISpDevices_ActivateClass
+    return: OSStatus
+    args:
+    - {name: inClass, type: ISpDeviceClass}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: ISpDevices_DeactivateClass
+    return: OSStatus
+    args:
+    - {name: inClass, type: ISpDeviceClass}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function: {name: ISpShutdown, return: OSStatus, callconv: C, m68k: none}
+
+# ####
+
+- function: {name: ISpStartup, return: OSStatus, callconv: C, m68k: none}
+
+# ####
+
+- function: {name: ISpTickle, return: OSStatus, callconv: C, m68k: none}
+
+# ####
+
+- function:
+    name: ISpTimeToMicroseconds
+    return: OSStatus
+    args:
+    - {name: inTime, type: const AbsoluteTime*}
+    - {name: outMicroseconds, type: UnsignedWide*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function: {name: ISpUptime, return: AbsoluteTime, callconv: C, m68k: none}

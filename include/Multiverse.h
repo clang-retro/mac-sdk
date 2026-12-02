@@ -118,6 +118,7 @@
 #include "mv/USB.h"
 #include "mv/UnicodeConverter.h"
 #include "mv/UnicodeUtilities.h"
+#include "mv/VideoServices.h"
 
 #ifdef __cplusplus
 extern "C" QDGlobals qd;

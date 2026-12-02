@@ -415,9 +415,22 @@
 
 # ####
 
-- typedef:
+- struct:
     name: NumVersion
-    type: LONGINT
+    members:
+      - name: majorRev
+        type: UInt8
+      - name: minorAndBugRev
+        type: UInt8
+      - name: stage
+        type: UInt8
+      - name: nonRelRev
+        type: UInt8
+    size: 4
+    comment: |
+      A version number, as in a 'vers' resource. It is a structure, not a
+      long integer. On PowerPC a function returns a structure through a
+      hidden pointer, so a long integer return type gives the wrong ABI.
 
 # ####
 

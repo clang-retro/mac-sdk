@@ -8,6 +8,7 @@
 #include "EventMgr.h"
 #include "MacTypes.h"
 #include "QuickDraw.h"
+#include "SoundMgr.h"
 
 #pragma options align=mac68k
 /* The headers' own inline code may call newer calls behind a
@@ -284,6 +285,72 @@ OSStatus DSpSetDebugMode(Boolean inDebugMode) MAC_IMPORT(DSpSetDebugMode);
 
 #if !TARGET_CPU_68K
 OSStatus DSpContext_SetVBLProc(DSpContextReference inContext, DSpCallbackProcPtr inProcPtr, void *inRefCon) MAC_IMPORT(DSpContext_SetVBLProc);
+#endif
+
+struct DSpBlitInfo;
+
+typedef void (*DSpBlitDoneProc)(struct DSpBlitInfo *info);
+
+enum {
+    kDSpBlitMode_Plain = 0,
+    kDSpBlitMode_SrcKey = 1,
+    kDSpBlitMode_DstKey = 2,
+    kDSpBlitMode_Interpolation = 4,
+};
+
+typedef unsigned long DSpBlitMode;
+
+typedef struct DSpBlitInfo DSpBlitInfo;
+#pragma options align=power
+struct DSpBlitInfo {
+    Boolean completionFlag;
+    char filler[3];
+    DSpBlitDoneProc completionProc;
+    DSpContextReference srcContext;
+    CGrafPtr srcBuffer;
+    Rect srcRect;
+    UInt32 srcKey;
+    DSpContextReference dstContext;
+    CGrafPtr dstBuffer;
+    Rect dstRect;
+    UInt32 dstKey;
+    DSpBlitMode mode;
+    UInt32 reserved[4];
+};
+#pragma options align=reset
+
+typedef DSpBlitInfo *DSpBlitInfoPtr;
+
+#if !TARGET_CPU_68K
+OSStatus DSpBlit_Faster(DSpBlitInfoPtr inBlitInfo, Boolean inAsyncFlag) MAC_IMPORT(DSpBlit_Faster);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus DSpBlit_Fastest(DSpBlitInfoPtr inBlitInfo, Boolean inAsyncFlag) MAC_IMPORT(DSpBlit_Fastest);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus DSpContext_GetFrontBuffer(DSpContextReference inContext, CGrafPtr *outBackBuffer) MAC_IMPORT(DSpContext_GetFrontBuffer);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus DSpContext_Queue(DSpContextReference inParentContext, DSpContextReference inChildContext, DSpContextAttributesPtr inDesiredAttributes) MAC_IMPORT(DSpContext_Queue);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus DSpContext_Switch(DSpContextReference inOldContext, DSpContextReference inNewContext) MAC_IMPORT(DSpContext_Switch);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus DSpFindBestContextOnDisplayID(DSpContextAttributesPtr inDesiredAttributes, DSpContextReference *outContext, DisplayIDType inDisplayID) MAC_IMPORT(DSpFindBestContextOnDisplayID);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus DSpGetCurrentContext(DisplayIDType inDisplayID, DSpContextReference *outContext) MAC_IMPORT(DSpGetCurrentContext);
+#endif
+
+#if !TARGET_CPU_68K
+NumVersion DSpGetVersion(void) MAC_IMPORT(DSpGetVersion);
 #endif
 
 #ifdef __cplusplus

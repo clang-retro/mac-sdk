@@ -87,3 +87,149 @@
         type: LogicalAddress
       - name: value
         type: UInt32
+
+# ####
+
+- function:
+    name: EndianSwap16Bit
+    return: UInt16
+    args:
+    - {name: data16, type: UInt16}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: EndianSwap32Bit
+    return: UInt32
+    args:
+    - {name: data32, type: UInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: ExpMgrIOReadByte
+    return: OSErr
+    args:
+    - {name: node, type: RegEntryIDPtr}
+    - {name: ioAddr, type: LogicalAddress}
+    - {name: valuePtr, type: UInt8*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: ExpMgrIOReadLong
+    return: OSErr
+    args:
+    - {name: node, type: RegEntryIDPtr}
+    - {name: ioAddr, type: LogicalAddress}
+    - {name: valuePtr, type: UInt32*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: ExpMgrIOReadWord
+    return: OSErr
+    args:
+    - {name: node, type: RegEntryIDPtr}
+    - {name: ioAddr, type: LogicalAddress}
+    - {name: valuePtr, type: UInt16*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: ExpMgrIOWriteByte
+    return: OSErr
+    args:
+    - {name: node, type: RegEntryIDPtr}
+    - {name: ioAddr, type: LogicalAddress}
+    - {name: value, type: UInt8}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: ExpMgrIOWriteLong
+    return: OSErr
+    args:
+    - {name: node, type: RegEntryIDPtr}
+    - {name: ioAddr, type: LogicalAddress}
+    - {name: value, type: UInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: ExpMgrIOWriteWord
+    return: OSErr
+    args:
+    - {name: node, type: RegEntryIDPtr}
+    - {name: ioAddr, type: LogicalAddress}
+    - {name: value, type: UInt16}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: ExpMgrInterruptAcknowledgeReadByte
+    return: OSErr
+    args:
+    - {name: entry, type: RegEntryIDPtr}
+    - {name: valuePtr, type: UInt8*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: ExpMgrInterruptAcknowledgeReadLong
+    return: OSErr
+    args:
+    - {name: entry, type: RegEntryIDPtr}
+    - {name: valuePtr, type: UInt32*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: ExpMgrInterruptAcknowledgeReadWord
+    return: OSErr
+    args:
+    - {name: entry, type: RegEntryIDPtr}
+    - {name: valuePtr, type: UInt16*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: ExpMgrSpecialCycleBroadcastLong
+    return: OSErr
+    args:
+    - {name: value, type: UInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: ExpMgrSpecialCycleWriteLong
+    return: OSErr
+    args:
+    - {name: entry, type: RegEntryIDPtr}
+    - {name: value, type: UInt32}
+    callconv: C
+    m68k: none
