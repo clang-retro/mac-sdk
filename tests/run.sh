@@ -39,6 +39,11 @@ for t in m68k-apple-macos powerpc-apple-macos9; do
   done
   echo "$t: ok"
 done
+# The vecLib vector calls (vBasicOps.h, vBigNum.h, vectorOps.h, vfp.h)
+# need AltiVec.
+for lang in c c++; do
+  $CLANG --target=powerpc-apple-macos9 -maltivec -x $lang -fsyntax-only -Wall -Werror -Iinclude tests/all.c
+done
 # Link every example into a fat application (68k CODE and PowerPC PEF).
 APPS=$(mktemp -d "${TMPDIR:-/tmp}/apps.XXXXXX")
 trap 'rm -rf "$SIZES" "$INLINES" "$BLOCKS" "$APPS"' EXIT

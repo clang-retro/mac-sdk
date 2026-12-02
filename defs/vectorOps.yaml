@@ -1,0 +1,393 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Copyright (C) clang-retro contributors.
+#
+# Written for clang-retro from Apple's public Accelerate reference
+# (developer.apple.com/documentation/accelerate). The reference gives
+# most declarations in Swift; this file has the C form of each one
+# (UnsafePointer<T> is "const T*", UnsafeMutablePointer<T> is "T*",
+# Int32 is int). No Apple header text is reproduced. The calls are for
+# PowerPC only (vecLib) and use AltiVec vector types, so the header
+# declares them only when the compiler defines __VEC__ (-maltivec).
+
+# ####
+
+- verbatim: |
+    #ifdef __VEC__
+
+# ####
+
+- function:
+    name: vIsamax
+    return: int
+    args:
+    - {name: count, type: int}
+    - {name: x, type: const vFloat*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vIsamin
+    return: int
+    args:
+    - {name: count, type: int}
+    - {name: x, type: const vFloat*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vIsmax
+    return: int
+    args:
+    - {name: count, type: int}
+    - {name: x, type: const vFloat*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vIsmin
+    return: int
+    args:
+    - {name: count, type: int}
+    - {name: x, type: const vFloat*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vSasum
+    return: float
+    args:
+    - {name: count, type: int}
+    - {name: x, type: const vFloat*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vSaxpy
+    return: void
+    args:
+    - {name: n, type: int}
+    - {name: alpha, type: float}
+    - {name: x, type: const vFloat*}
+    - {name: y, type: vFloat*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vScopy
+    return: void
+    args:
+    - {name: n, type: int}
+    - {name: x, type: const vFloat*}
+    - {name: y, type: vFloat*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vSdot
+    return: float
+    args:
+    - {name: n, type: int}
+    - {name: x, type: const vFloat*}
+    - {name: y, type: const vFloat*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vSgeadd
+    return: void
+    args:
+    - {name: height, type: int}
+    - {name: width, type: int}
+    - {name: a, type: const vFloat*}
+    - {name: forma, type: char}
+    - {name: b, type: const vFloat*}
+    - {name: formb, type: char}
+    - {name: c, type: vFloat*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vSgemm
+    return: void
+    args:
+    - {name: l, type: int}
+    - {name: m, type: int}
+    - {name: n, type: int}
+    - {name: a, type: const vFloat*}
+    - {name: forma, type: char}
+    - {name: b, type: const vFloat*}
+    - {name: formb, type: char}
+    - {name: c, type: vFloat*}
+    - {name: alpha, type: float}
+    - {name: beta, type: float}
+    - {name: matrix, type: vFloat*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vSgemtx
+    return: void
+    args:
+    - {name: m, type: int}
+    - {name: n, type: int}
+    - {name: alpha, type: float}
+    - {name: a, type: const vFloat*}
+    - {name: x, type: const vFloat*}
+    - {name: y, type: vFloat*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vSgemul
+    return: void
+    args:
+    - {name: l, type: int}
+    - {name: m, type: int}
+    - {name: n, type: int}
+    - {name: a, type: const vFloat*}
+    - {name: forma, type: char}
+    - {name: b, type: const vFloat*}
+    - {name: formb, type: char}
+    - {name: matrix, type: vFloat*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vSgemv
+    return: void
+    args:
+    - {name: forma, type: char}
+    - {name: m, type: int}
+    - {name: n, type: int}
+    - {name: alpha, type: float}
+    - {name: a, type: const vFloat*}
+    - {name: x, type: const vFloat*}
+    - {name: beta, type: float}
+    - {name: y, type: vFloat*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vSgemx
+    return: void
+    args:
+    - {name: m, type: int}
+    - {name: n, type: int}
+    - {name: alpha, type: float}
+    - {name: a, type: const vFloat*}
+    - {name: x, type: const vFloat*}
+    - {name: y, type: vFloat*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vSgesub
+    return: void
+    args:
+    - {name: height, type: int}
+    - {name: width, type: int}
+    - {name: a, type: const vFloat*}
+    - {name: forma, type: char}
+    - {name: b, type: const vFloat*}
+    - {name: formb, type: char}
+    - {name: c, type: vFloat*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vSgetmi
+    return: void
+    args:
+    - {name: size, type: int}
+    - {name: x, type: vFloat*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vSgetmo
+    return: void
+    args:
+    - {name: height, type: int}
+    - {name: width, type: int}
+    - {name: x, type: const vFloat*}
+    - {name: y, type: vFloat*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vSgevv
+    return: void
+    args:
+    - {name: l, type: int}
+    - {name: n, type: int}
+    - {name: A, type: const vFloat*}
+    - {name: B, type: const vFloat*}
+    - {name: M, type: vFloat*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vSnaxpy
+    return: void
+    args:
+    - {name: n, type: int}
+    - {name: m, type: int}
+    - {name: a, type: const vFloat*}
+    - {name: x, type: const vFloat*}
+    - {name: y, type: vFloat*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vSndot
+    return: void
+    args:
+    - {name: n, type: int}
+    - {name: m, type: int}
+    - {name: s, type: float*}
+    - {name: isw, type: int}
+    - {name: x, type: const vFloat*}
+    - {name: y, type: const vFloat*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vSnorm2
+    return: float
+    args:
+    - {name: count, type: int}
+    - {name: x, type: const vFloat*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vSnrm2
+    return: float
+    args:
+    - {name: count, type: int}
+    - {name: x, type: const vFloat*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vSrot
+    return: void
+    args:
+    - {name: n, type: int}
+    - {name: x, type: vFloat*}
+    - {name: y, type: vFloat*}
+    - {name: c, type: float}
+    - {name: s, type: float}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vSscal
+    return: void
+    args:
+    - {name: n, type: int}
+    - {name: alpha, type: float}
+    - {name: x, type: vFloat*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vSsum
+    return: float
+    args:
+    - {name: count, type: int}
+    - {name: x, type: const vFloat*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vSswap
+    return: void
+    args:
+    - {name: n, type: int}
+    - {name: x, type: vFloat*}
+    - {name: y, type: vFloat*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vSyax
+    return: void
+    args:
+    - {name: n, type: int}
+    - {name: alpha, type: float}
+    - {name: x, type: const vFloat*}
+    - {name: y, type: vFloat*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vSzaxpy
+    return: void
+    args:
+    - {name: n, type: int}
+    - {name: alpha, type: float}
+    - {name: x, type: const vFloat*}
+    - {name: y, type: const vFloat*}
+    - {name: z, type: vFloat*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- verbatim: |
+    #endif

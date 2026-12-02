@@ -706,11 +706,11 @@ The local check also found that `NSLStandardRegisterURL` and
 not document `NSLFreeURL` and `NSLSaveURLAliasToFolder`, so they are
 not declared.
 
-## vecLib signal processing and BLAS
+## vecLib
 
-`<vDSP.h>` and `<vBLAS.h>` declare part of vecLib, the PowerPC math
-library of Mac OS 9. Multiverse.h does not include them, because the
-names are short (`conv`, `vadd`, `dotpr`).
+`<vDSP.h>`, `<vBLAS.h>` and the AltiVec headers below declare vecLib,
+the PowerPC math library of Mac OS 9. Multiverse.h does not include
+them, because the names are short (`conv`, `vadd`, `dotpr`).
 
 - `<vDSP.h>` declares the FFT, convolution, dot product and vector
   calls. The source is Apple's Accelerate reference, which gives the
@@ -725,5 +725,19 @@ names are short (`conv`, `vadd`, `dotpr`).
   exports and `SetBLASParamErrorProc`. The source is the CBLAS standard
   (Reference-LAPACK, BSD license) and the Accelerate reference.
 - The calls are for PowerPC only (`vecLib`).
-- The AltiVec calls of vecLib (`vBasicOps`, `vBigNum`, `vectorOps`,
-  `vfp` and the `vS...` BLAS calls) are not declared.
+- `<vecLibTypes.h>`, `<vBasicOps.h>`, `<vBigNum.h>`, `<vectorOps.h>`
+  and `<vfp.h>` declare the AltiVec calls of vecLib: integer vector
+  arithmetic, 128-bit to 1024-bit integers, the `vS...` vector BLAS
+  calls and the vector math calls (`vsinf`, `vexpf`, ...). The headers
+  declare these calls only when the compiler defines `__VEC__`. Compile
+  with `-maltivec`.
+- The Accelerate reference gives most of these calls in Swift. The
+  header uses the C form: `UnsafePointer<T>` is `const T*`,
+  `UnsafeMutablePointer<T>` is `T*` and `Int32` is `int`.
+- The reference gives `vS64Add` and `vS64Sub` a `vUInt32` type. A local
+  check found `vSInt32`, and the header uses `vSInt32`.
+- The big integer unions (`vU128` to `vS1024`) have only the vector
+  member `v`, because the reference does not give the names of the
+  other members. The vector types and the unions use 16-byte alignment.
+- The reference does not document `vMultMatMat_...`, `vMultMatVec_...`
+  and `vMultVecMat_...`. These 12 calls are not declared.

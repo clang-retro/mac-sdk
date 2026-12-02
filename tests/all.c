@@ -14,6 +14,11 @@
 #include <RAVE.h>
 #include <vDSP.h>
 #include <vBLAS.h>
+#include <vecLibTypes.h>
+#include <vBasicOps.h>
+#include <vBigNum.h>
+#include <vectorOps.h>
+#include <vfp.h>
 #include <AGL/agl.h>
 #include <GL/gl.h>
 #include <GL/glext.h>

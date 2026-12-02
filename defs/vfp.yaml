@@ -1,0 +1,331 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Copyright (C) clang-retro contributors.
+#
+# Written for clang-retro from Apple's public Accelerate reference
+# (developer.apple.com/documentation/accelerate). The reference gives
+# most declarations in Swift; this file has the C form of each one
+# (UnsafePointer<T> is "const T*", UnsafeMutablePointer<T> is "T*",
+# Int32 is int). No Apple header text is reproduced. The calls are for
+# PowerPC only (vecLib) and use AltiVec vector types, so the header
+# declares them only when the compiler defines __VEC__ (-maltivec).
+
+# ####
+
+- verbatim: |
+    #ifdef __VEC__
+
+# ####
+
+- function:
+    name: vacosf
+    return: vFloat
+    args:
+    - {name: x1, type: vFloat}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vacoshf
+    return: vFloat
+    args:
+    - {name: x1, type: vFloat}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vasinf
+    return: vFloat
+    args:
+    - {name: x1, type: vFloat}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vasinhf
+    return: vFloat
+    args:
+    - {name: x1, type: vFloat}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vatanf
+    return: vFloat
+    args:
+    - {name: x1, type: vFloat}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vatanhf
+    return: vFloat
+    args:
+    - {name: x1, type: vFloat}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vclassifyf
+    return: vUInt32
+    args:
+    - {name: x1, type: vFloat}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vcopysignf
+    return: vFloat
+    args:
+    - {name: x1, type: vFloat}
+    - {name: x2, type: vFloat}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vcosf
+    return: vFloat
+    args:
+    - {name: x1, type: vFloat}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vcoshf
+    return: vFloat
+    args:
+    - {name: x1, type: vFloat}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vdivf
+    return: vFloat
+    args:
+    - {name: x1, type: vFloat}
+    - {name: x2, type: vFloat}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vexpf
+    return: vFloat
+    args:
+    - {name: x1, type: vFloat}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vfabf
+    return: vFloat
+    args:
+    - {name: x1, type: vFloat}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vfmodf
+    return: vFloat
+    args:
+    - {name: x1, type: vFloat}
+    - {name: x2, type: vFloat}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vipowf
+    return: vFloat
+    args:
+    - {name: x1, type: vFloat}
+    - {name: x2, type: vSInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vlogbf
+    return: vFloat
+    args:
+    - {name: x1, type: vFloat}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vlogf
+    return: vFloat
+    args:
+    - {name: x1, type: vFloat}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vnextafterf
+    return: vFloat
+    args:
+    - {name: x1, type: vFloat}
+    - {name: x2, type: vFloat}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vpowf
+    return: vFloat
+    args:
+    - {name: x1, type: vFloat}
+    - {name: x2, type: vFloat}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vremainderf
+    return: vFloat
+    args:
+    - {name: x1, type: vFloat}
+    - {name: x2, type: vFloat}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vremquof
+    return: vFloat
+    args:
+    - {name: x1, type: vFloat}
+    - {name: x2, type: vFloat}
+    - {name: x3, type: vUInt32*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vrsqrtf
+    return: vFloat
+    args:
+    - {name: x1, type: vFloat}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vscalbf
+    return: vFloat
+    args:
+    - {name: x1, type: vFloat}
+    - {name: x2, type: vSInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vsignbitf
+    return: vUInt32
+    args:
+    - {name: x1, type: vFloat}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vsinf
+    return: vFloat
+    args:
+    - {name: x1, type: vFloat}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vsinhf
+    return: vFloat
+    args:
+    - {name: x1, type: vFloat}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vsqrtf
+    return: vFloat
+    args:
+    - {name: x1, type: vFloat}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vtablelookup
+    return: vUInt32
+    args:
+    - {name: x1, type: vSInt32}
+    - {name: x2, type: unsigned int*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vtanf
+    return: vFloat
+    args:
+    - {name: x1, type: vFloat}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vtanhf
+    return: vFloat
+    args:
+    - {name: x1, type: vFloat}
+    callconv: C
+    m68k: none
+
+# ####
+
+- verbatim: |
+    #endif

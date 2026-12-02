@@ -64,8 +64,10 @@ def declared_in(defines):
 
 def declared():
     """Return the names that the headers declare for PowerPC, with the
-    default settings or with TARGET_API_MAC_CARBON set."""
-    return declared_in([]) | declared_in(["-DTARGET_API_MAC_CARBON=1"])
+    default settings, with TARGET_API_MAC_CARBON set, or with AltiVec
+    (-maltivec) for the vecLib vector calls."""
+    return (declared_in([]) | declared_in(["-DTARGET_API_MAC_CARBON=1"])
+            | declared_in(["-maltivec"]))
 
 
 def main():
@@ -94,8 +96,9 @@ def main():
            "2. A symbol is declared when the headers, compiled for PowerPC by "
            "clang, declare a function or a variable with that name, or define "
            "a function-like macro with that name. The tool compiles "
-           "`tests/all.c`, which includes all of the headers, two times: with "
-           "the default settings and with `TARGET_API_MAC_CARBON=1`.",
+           "`tests/all.c`, which includes all of the headers, three times: with "
+           "the default settings, with `TARGET_API_MAC_CARBON=1` and with "
+           "`-maltivec` (the vecLib vector calls).",
            "",
            "3. Completeness is the number of declared symbols divided by the "
            "number of symbols in the reference. A name that two libraries "

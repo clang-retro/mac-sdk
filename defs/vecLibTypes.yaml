@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Copyright (C) clang-retro contributors.
+#
+# Written for clang-retro from Apple's public Accelerate reference
+# (developer.apple.com/documentation/accelerate). The reference gives
+# most declarations in Swift; this file has the C form of each one
+# (UnsafePointer<T> is "const T*", UnsafeMutablePointer<T> is "T*",
+# Int32 is int). No Apple header text is reproduced. The calls are for
+# PowerPC only (vecLib) and use AltiVec vector types, so the header
+# declares them only when the compiler defines __VEC__ (-maltivec).
+
+# ####
+
+- verbatim: |
+    #ifdef __VEC__
+    #pragma options align=power
+    /* 128-bit AltiVec vectors. */
+    typedef vector unsigned char vUInt8;
+    typedef vector signed char vSInt8;
+    typedef vector unsigned short vUInt16;
+    typedef vector signed short vSInt16;
+    typedef vector unsigned int vUInt32;
+    typedef vector signed int vSInt32;
+    typedef vector float vFloat;
+    #pragma options align=reset
+    #endif
