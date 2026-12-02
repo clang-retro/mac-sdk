@@ -1,0 +1,880 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Copyright (C) clang-retro contributors.
+#
+# Written for clang-retro from Apple's public Accelerate reference
+# (developer.apple.com/documentation/accelerate). The reference gives
+# most declarations in Swift; this file has the C form of each one
+# (UnsafePointer<T> is "const T*", UnsafeMutablePointer<T> is "T*",
+# Int32 is int). No Apple header text is reproduced. The calls are for
+# PowerPC only (vecLib) and use AltiVec vector types, so the header
+# declares them only when the compiler defines __VEC__ (-maltivec).
+
+# ####
+
+- verbatim: |
+    #ifdef __VEC__
+
+# ####
+
+- verbatim: |
+    #include "vecLibTypes.h"
+    #pragma options align=power
+    /* Big integers. The reference documents the vector member v only. */
+    typedef union {
+        vUInt32 v;
+    } vU128;
+    typedef union {
+        vUInt32 v;
+    } vS128;
+    typedef union {
+        vUInt32 v[2];
+    } vU256;
+    typedef union {
+        vUInt32 v[2];
+    } vS256;
+    typedef union {
+        vUInt32 v[4];
+    } vU512;
+    typedef union {
+        vUInt32 v[4];
+    } vS512;
+    typedef union {
+        vUInt32 v[8];
+    } vU1024;
+    typedef union {
+        vUInt32 v[8];
+    } vS1024;
+    #pragma options align=reset
+
+# ####
+
+- function:
+    name: vA1024Shift
+    return: void
+    args:
+    - {name: a, type: const vS1024*}
+    - {name: shiftAmount, type: unsigned int}
+    - {name: result, type: vS1024*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vA256Shift
+    return: void
+    args:
+    - {name: a, type: const vS256*}
+    - {name: shiftAmount, type: unsigned int}
+    - {name: result, type: vS256*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vA512Shift
+    return: void
+    args:
+    - {name: a, type: const vS512*}
+    - {name: shiftAmount, type: unsigned int}
+    - {name: result, type: vS512*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vL1024Rotate
+    return: void
+    args:
+    - {name: a, type: const vU1024*}
+    - {name: rotateAmount, type: unsigned int}
+    - {name: result, type: vU1024*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vL256Rotate
+    return: void
+    args:
+    - {name: a, type: const vU256*}
+    - {name: rotateAmount, type: unsigned int}
+    - {name: result, type: vU256*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vL512Rotate
+    return: void
+    args:
+    - {name: a, type: const vU512*}
+    - {name: rotateAmount, type: unsigned int}
+    - {name: result, type: vU512*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vLL1024Shift
+    return: void
+    args:
+    - {name: a, type: const vU1024*}
+    - {name: shiftAmount, type: unsigned int}
+    - {name: result, type: vU1024*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vLL256Shift
+    return: void
+    args:
+    - {name: a, type: const vU256*}
+    - {name: shiftAmount, type: unsigned int}
+    - {name: result, type: vU256*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vLL512Shift
+    return: void
+    args:
+    - {name: a, type: const vU512*}
+    - {name: shiftAmount, type: unsigned int}
+    - {name: result, type: vU512*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vLR1024Shift
+    return: void
+    args:
+    - {name: a, type: const vU1024*}
+    - {name: shiftAmount, type: unsigned int}
+    - {name: result, type: vU1024*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vLR256Shift
+    return: void
+    args:
+    - {name: a, type: const vU256*}
+    - {name: shiftAmount, type: unsigned int}
+    - {name: result, type: vU256*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vLR512Shift
+    return: void
+    args:
+    - {name: a, type: const vU512*}
+    - {name: shiftAmount, type: unsigned int}
+    - {name: result, type: vU512*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vR1024Rotate
+    return: void
+    args:
+    - {name: a, type: const vU1024*}
+    - {name: rotateAmount, type: unsigned int}
+    - {name: result, type: vU1024*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vR256Rotate
+    return: void
+    args:
+    - {name: a, type: const vU256*}
+    - {name: rotateAmount, type: unsigned int}
+    - {name: result, type: vU256*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vR512Rotate
+    return: void
+    args:
+    - {name: a, type: const vU512*}
+    - {name: rotateAmount, type: unsigned int}
+    - {name: result, type: vU512*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vS1024Add
+    return: void
+    args:
+    - {name: a, type: const vS1024*}
+    - {name: b, type: const vS1024*}
+    - {name: result, type: vS1024*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vS1024AddS
+    return: void
+    args:
+    - {name: a, type: const vS1024*}
+    - {name: b, type: const vS1024*}
+    - {name: result, type: vS1024*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vS1024Divide
+    return: void
+    args:
+    - {name: numerator, type: const vS1024*}
+    - {name: divisor, type: const vS1024*}
+    - {name: result, type: vS1024*}
+    - {name: remainder, type: vS1024*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vS1024HalfMultiply
+    return: void
+    args:
+    - {name: a, type: const vS1024*}
+    - {name: b, type: const vS1024*}
+    - {name: result, type: vS1024*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vS1024Mod
+    return: void
+    args:
+    - {name: numerator, type: const vS1024*}
+    - {name: divisor, type: const vS1024*}
+    - {name: remainder, type: vS1024*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vS1024Neg
+    return: void
+    args:
+    - {name: a, type: const vS1024*}
+    - {name: result, type: vS1024*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vS1024Sub
+    return: void
+    args:
+    - {name: a, type: const vS1024*}
+    - {name: b, type: const vS1024*}
+    - {name: result, type: vS1024*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vS1024SubS
+    return: void
+    args:
+    - {name: a, type: const vS1024*}
+    - {name: b, type: const vS1024*}
+    - {name: result, type: vS1024*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vS128FullMultiply
+    return: void
+    args:
+    - {name: a, type: const vS128*}
+    - {name: b, type: const vS128*}
+    - {name: result, type: vS256*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vS256Add
+    return: void
+    args:
+    - {name: a, type: const vS256*}
+    - {name: b, type: const vS256*}
+    - {name: result, type: vS256*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vS256AddS
+    return: void
+    args:
+    - {name: a, type: const vS256*}
+    - {name: b, type: const vS256*}
+    - {name: result, type: vS256*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vS256Divide
+    return: void
+    args:
+    - {name: numerator, type: const vS256*}
+    - {name: divisor, type: const vS256*}
+    - {name: result, type: vS256*}
+    - {name: remainder, type: vS256*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vS256FullMultiply
+    return: void
+    args:
+    - {name: a, type: const vS256*}
+    - {name: b, type: const vS256*}
+    - {name: result, type: vS512*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vS256HalfMultiply
+    return: void
+    args:
+    - {name: a, type: const vS256*}
+    - {name: b, type: const vS256*}
+    - {name: result, type: vS256*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vS256Mod
+    return: void
+    args:
+    - {name: numerator, type: const vS256*}
+    - {name: divisor, type: const vS256*}
+    - {name: remainder, type: vS256*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vS256Neg
+    return: void
+    args:
+    - {name: a, type: const vS256*}
+    - {name: result, type: vS256*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vS256Sub
+    return: void
+    args:
+    - {name: a, type: const vS256*}
+    - {name: b, type: const vS256*}
+    - {name: result, type: vS256*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vS256SubS
+    return: void
+    args:
+    - {name: a, type: const vS256*}
+    - {name: b, type: const vS256*}
+    - {name: result, type: vS256*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vS512Add
+    return: void
+    args:
+    - {name: a, type: const vS512*}
+    - {name: b, type: const vS512*}
+    - {name: result, type: vS512*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vS512AddS
+    return: void
+    args:
+    - {name: a, type: const vS512*}
+    - {name: b, type: const vS512*}
+    - {name: result, type: vS512*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vS512Divide
+    return: void
+    args:
+    - {name: numerator, type: const vS512*}
+    - {name: divisor, type: const vS512*}
+    - {name: result, type: vS512*}
+    - {name: remainder, type: vS512*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vS512FullMultiply
+    return: void
+    args:
+    - {name: a, type: const vS512*}
+    - {name: b, type: const vS512*}
+    - {name: result, type: vS1024*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vS512HalfMultiply
+    return: void
+    args:
+    - {name: a, type: const vS512*}
+    - {name: b, type: const vS512*}
+    - {name: result, type: vS512*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vS512Mod
+    return: void
+    args:
+    - {name: numerator, type: const vS512*}
+    - {name: divisor, type: const vS512*}
+    - {name: remainder, type: vS512*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vS512Neg
+    return: void
+    args:
+    - {name: a, type: const vS512*}
+    - {name: result, type: vS512*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vS512Sub
+    return: void
+    args:
+    - {name: a, type: const vS512*}
+    - {name: b, type: const vS512*}
+    - {name: result, type: vS512*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vS512SubS
+    return: void
+    args:
+    - {name: a, type: const vS512*}
+    - {name: b, type: const vS512*}
+    - {name: result, type: vS512*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vU1024Add
+    return: void
+    args:
+    - {name: a, type: const vU1024*}
+    - {name: b, type: const vU1024*}
+    - {name: result, type: vU1024*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vU1024AddS
+    return: void
+    args:
+    - {name: a, type: const vU1024*}
+    - {name: b, type: const vU1024*}
+    - {name: result, type: vU1024*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vU1024Divide
+    return: void
+    args:
+    - {name: numerator, type: const vU1024*}
+    - {name: divisor, type: const vU1024*}
+    - {name: result, type: vU1024*}
+    - {name: remainder, type: vU1024*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vU1024HalfMultiply
+    return: void
+    args:
+    - {name: a, type: const vU1024*}
+    - {name: b, type: const vU1024*}
+    - {name: result, type: vU1024*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vU1024Mod
+    return: void
+    args:
+    - {name: numerator, type: const vU1024*}
+    - {name: divisor, type: const vU1024*}
+    - {name: remainder, type: vU1024*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vU1024Neg
+    return: void
+    args:
+    - {name: a, type: const vU1024*}
+    - {name: result, type: vU1024*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vU1024Sub
+    return: void
+    args:
+    - {name: a, type: const vU1024*}
+    - {name: b, type: const vU1024*}
+    - {name: result, type: vU1024*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vU1024SubS
+    return: void
+    args:
+    - {name: a, type: const vU1024*}
+    - {name: b, type: const vU1024*}
+    - {name: result, type: vU1024*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vU128FullMultiply
+    return: void
+    args:
+    - {name: a, type: const vU128*}
+    - {name: b, type: const vU128*}
+    - {name: result, type: vU256*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vU256Add
+    return: void
+    args:
+    - {name: a, type: const vU256*}
+    - {name: b, type: const vU256*}
+    - {name: result, type: vU256*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vU256AddS
+    return: void
+    args:
+    - {name: a, type: const vU256*}
+    - {name: b, type: const vU256*}
+    - {name: result, type: vU256*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vU256Divide
+    return: void
+    args:
+    - {name: numerator, type: const vU256*}
+    - {name: divisor, type: const vU256*}
+    - {name: result, type: vU256*}
+    - {name: remainder, type: vU256*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vU256FullMultiply
+    return: void
+    args:
+    - {name: a, type: const vU256*}
+    - {name: b, type: const vU256*}
+    - {name: result, type: vU512*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vU256HalfMultiply
+    return: void
+    args:
+    - {name: a, type: const vU256*}
+    - {name: b, type: const vU256*}
+    - {name: result, type: vU256*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vU256Mod
+    return: void
+    args:
+    - {name: numerator, type: const vU256*}
+    - {name: divisor, type: const vU256*}
+    - {name: remainder, type: vU256*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vU256Neg
+    return: void
+    args:
+    - {name: a, type: const vU256*}
+    - {name: result, type: vU256*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vU256Sub
+    return: void
+    args:
+    - {name: a, type: const vU256*}
+    - {name: b, type: const vU256*}
+    - {name: result, type: vU256*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vU256SubS
+    return: void
+    args:
+    - {name: a, type: const vU256*}
+    - {name: b, type: const vU256*}
+    - {name: result, type: vU256*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vU512Add
+    return: void
+    args:
+    - {name: a, type: const vU512*}
+    - {name: b, type: const vU512*}
+    - {name: result, type: vU512*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vU512AddS
+    return: void
+    args:
+    - {name: a, type: const vU512*}
+    - {name: b, type: const vU512*}
+    - {name: result, type: vU512*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vU512Divide
+    return: void
+    args:
+    - {name: numerator, type: const vU512*}
+    - {name: divisor, type: const vU512*}
+    - {name: result, type: vU512*}
+    - {name: remainder, type: vU512*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vU512FullMultiply
+    return: void
+    args:
+    - {name: a, type: const vU512*}
+    - {name: b, type: const vU512*}
+    - {name: result, type: vU1024*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vU512HalfMultiply
+    return: void
+    args:
+    - {name: a, type: const vU512*}
+    - {name: b, type: const vU512*}
+    - {name: result, type: vU512*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vU512Mod
+    return: void
+    args:
+    - {name: numerator, type: const vU512*}
+    - {name: divisor, type: const vU512*}
+    - {name: remainder, type: vU512*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vU512Neg
+    return: void
+    args:
+    - {name: a, type: const vU512*}
+    - {name: result, type: vU512*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vU512Sub
+    return: void
+    args:
+    - {name: a, type: const vU512*}
+    - {name: b, type: const vU512*}
+    - {name: result, type: vU512*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vU512SubS
+    return: void
+    args:
+    - {name: a, type: const vU512*}
+    - {name: b, type: const vU512*}
+    - {name: result, type: vU512*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- verbatim: |
+    #endif

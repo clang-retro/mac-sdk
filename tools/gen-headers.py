@@ -62,6 +62,12 @@ STANDALONE = {
     # vecLib: short names such as conv, vadd and dotpr.
     "vDSP": ["vDSP"],
     "vBLAS": ["vBLAS"],
+    # vecLib AltiVec calls, declared when the compiler defines __VEC__.
+    "vecLibTypes": ["vecLibTypes"],
+    "vBasicOps": ["vBasicOps"],
+    "vBigNum": ["vBigNum"],
+    "vectorOps": ["vectorOps"],
+    "vfp": ["vfp"],
 }
 
 # Headers from Apple's Universal Interfaces that programs include. Each

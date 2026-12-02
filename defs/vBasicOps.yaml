@@ -1,0 +1,657 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Copyright (C) clang-retro contributors.
+#
+# Written for clang-retro from Apple's public Accelerate reference
+# (developer.apple.com/documentation/accelerate). The reference gives
+# most declarations in Swift; this file has the C form of each one
+# (UnsafePointer<T> is "const T*", UnsafeMutablePointer<T> is "T*",
+# Int32 is int). No Apple header text is reproduced. The calls are for
+# PowerPC only (vecLib) and use AltiVec vector types, so the header
+# declares them only when the compiler defines __VEC__ (-maltivec).
+
+# ####
+
+- verbatim: |
+    #ifdef __VEC__
+
+# ####
+
+- function:
+    name: vA128Shift
+    return: vUInt32
+    args:
+    - {name: vA, type: vUInt32}
+    - {name: vShiftFactor, type: vUInt8}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vA64Shift
+    return: vUInt32
+    args:
+    - {name: vA, type: vUInt32}
+    - {name: vShiftFactor, type: vUInt8}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vA64Shift2
+    return: vUInt32
+    args:
+    - {name: vA, type: vUInt32}
+    - {name: vShiftFactor, type: vUInt8}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vL128Rotate
+    return: vUInt32
+    args:
+    - {name: vA, type: vUInt32}
+    - {name: vRotateFactor, type: vUInt8}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vL64Rotate
+    return: vUInt32
+    args:
+    - {name: vA, type: vUInt32}
+    - {name: vRotateFactor, type: vUInt8}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vL64Rotate2
+    return: vUInt32
+    args:
+    - {name: vA, type: vUInt32}
+    - {name: vRotateFactor, type: vUInt8}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vLL64Shift
+    return: vUInt32
+    args:
+    - {name: vA, type: vUInt32}
+    - {name: vShiftFactor, type: vUInt8}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vLL64Shift2
+    return: vUInt32
+    args:
+    - {name: vA, type: vUInt32}
+    - {name: vShiftFactor, type: vUInt8}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vLR64Shift
+    return: vUInt32
+    args:
+    - {name: vA, type: vUInt32}
+    - {name: vShiftFactor, type: vUInt8}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vLR64Shift2
+    return: vUInt32
+    args:
+    - {name: vA, type: vUInt32}
+    - {name: vShiftFactor, type: vUInt8}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vR128Rotate
+    return: vUInt32
+    args:
+    - {name: vA, type: vUInt32}
+    - {name: vRotateFactor, type: vUInt8}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vR64Rotate
+    return: vUInt32
+    args:
+    - {name: vA, type: vUInt32}
+    - {name: vRotateFactor, type: vUInt8}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vR64Rotate2
+    return: vUInt32
+    args:
+    - {name: vA, type: vUInt32}
+    - {name: vRotateFactor, type: vUInt8}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vS128Add
+    return: vSInt32
+    args:
+    - {name: vA, type: vSInt32}
+    - {name: vB, type: vSInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vS128AddS
+    return: vSInt32
+    args:
+    - {name: vA, type: vSInt32}
+    - {name: vB, type: vSInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vS128Divide
+    return: vSInt32
+    args:
+    - {name: vN, type: vSInt32}
+    - {name: vD, type: vSInt32}
+    - {name: vRemainder, type: vSInt32*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vS128HalfMultiply
+    return: vSInt32
+    args:
+    - {name: vA, type: vSInt32}
+    - {name: vB, type: vSInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vS128Sub
+    return: vSInt32
+    args:
+    - {name: vA, type: vSInt32}
+    - {name: vB, type: vSInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vS128SubS
+    return: vSInt32
+    args:
+    - {name: vA, type: vSInt32}
+    - {name: vB, type: vSInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vS16Divide
+    return: vSInt16
+    args:
+    - {name: vN, type: vSInt16}
+    - {name: vD, type: vSInt16}
+    - {name: vRemainder, type: vSInt16*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vS16HalfMultiply
+    return: vSInt16
+    args:
+    - {name: vA, type: vSInt16}
+    - {name: vB, type: vSInt16}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vS32Divide
+    return: vSInt32
+    args:
+    - {name: vN, type: vSInt32}
+    - {name: vD, type: vSInt32}
+    - {name: vRemainder, type: vSInt32*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vS32FullMulEven
+    return: vSInt32
+    args:
+    - {name: vA, type: vSInt32}
+    - {name: vB, type: vSInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vS32FullMulOdd
+    return: vSInt32
+    args:
+    - {name: vA, type: vSInt32}
+    - {name: vB, type: vSInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vS32HalfMultiply
+    return: vSInt32
+    args:
+    - {name: vA, type: vSInt32}
+    - {name: vB, type: vSInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vS64Add
+    return: vSInt32
+    args:
+    - {name: vA, type: vSInt32}
+    - {name: vB, type: vSInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vS64AddS
+    return: vSInt32
+    args:
+    - {name: vA, type: vSInt32}
+    - {name: vB, type: vSInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vS64Divide
+    return: vSInt32
+    args:
+    - {name: vN, type: vSInt32}
+    - {name: vD, type: vSInt32}
+    - {name: vRemainder, type: vSInt32*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vS64FullMulEven
+    return: vSInt32
+    args:
+    - {name: vA, type: vSInt32}
+    - {name: vB, type: vSInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vS64FullMulOdd
+    return: vSInt32
+    args:
+    - {name: vA, type: vSInt32}
+    - {name: vB, type: vSInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vS64HalfMultiply
+    return: vSInt32
+    args:
+    - {name: vA, type: vSInt32}
+    - {name: vB, type: vSInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vS64Sub
+    return: vSInt32
+    args:
+    - {name: vA, type: vSInt32}
+    - {name: vB, type: vSInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vS64SubS
+    return: vSInt32
+    args:
+    - {name: vA, type: vSInt32}
+    - {name: vB, type: vSInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vS8Divide
+    return: vSInt8
+    args:
+    - {name: vN, type: vSInt8}
+    - {name: vD, type: vSInt8}
+    - {name: vRemainder, type: vSInt8*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vS8HalfMultiply
+    return: vSInt8
+    args:
+    - {name: vA, type: vSInt8}
+    - {name: vB, type: vSInt8}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vU128Add
+    return: vUInt32
+    args:
+    - {name: vA, type: vUInt32}
+    - {name: vB, type: vUInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vU128AddS
+    return: vUInt32
+    args:
+    - {name: vA, type: vUInt32}
+    - {name: vB, type: vUInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vU128Divide
+    return: vUInt32
+    args:
+    - {name: vN, type: vUInt32}
+    - {name: vD, type: vUInt32}
+    - {name: vRemainder, type: vUInt32*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vU128HalfMultiply
+    return: vUInt32
+    args:
+    - {name: vA, type: vUInt32}
+    - {name: vB, type: vUInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vU128Sub
+    return: vUInt32
+    args:
+    - {name: vA, type: vUInt32}
+    - {name: vB, type: vUInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vU128SubS
+    return: vUInt32
+    args:
+    - {name: vA, type: vUInt32}
+    - {name: vB, type: vUInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vU16Divide
+    return: vUInt16
+    args:
+    - {name: vN, type: vUInt16}
+    - {name: vD, type: vUInt16}
+    - {name: vRemainder, type: vUInt16*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vU16HalfMultiply
+    return: vUInt16
+    args:
+    - {name: vA, type: vUInt16}
+    - {name: vB, type: vUInt16}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vU32Divide
+    return: vUInt32
+    args:
+    - {name: vN, type: vUInt32}
+    - {name: vD, type: vUInt32}
+    - {name: vRemainder, type: vUInt32*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vU32FullMulEven
+    return: vUInt32
+    args:
+    - {name: vA, type: vUInt32}
+    - {name: vB, type: vUInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vU32FullMulOdd
+    return: vUInt32
+    args:
+    - {name: vA, type: vUInt32}
+    - {name: vB, type: vUInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vU32HalfMultiply
+    return: vUInt32
+    args:
+    - {name: vA, type: vUInt32}
+    - {name: vB, type: vUInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vU64Add
+    return: vUInt32
+    args:
+    - {name: vA, type: vUInt32}
+    - {name: vB, type: vUInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vU64AddS
+    return: vUInt32
+    args:
+    - {name: vA, type: vUInt32}
+    - {name: vB, type: vUInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vU64Divide
+    return: vUInt32
+    args:
+    - {name: vN, type: vUInt32}
+    - {name: vD, type: vUInt32}
+    - {name: vRemainder, type: vUInt32*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vU64FullMulEven
+    return: vUInt32
+    args:
+    - {name: vA, type: vUInt32}
+    - {name: vB, type: vUInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vU64FullMulOdd
+    return: vUInt32
+    args:
+    - {name: vA, type: vUInt32}
+    - {name: vB, type: vUInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vU64HalfMultiply
+    return: vUInt32
+    args:
+    - {name: vA, type: vUInt32}
+    - {name: vB, type: vUInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vU64Sub
+    return: vUInt32
+    args:
+    - {name: vA, type: vUInt32}
+    - {name: vB, type: vUInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vU64SubS
+    return: vUInt32
+    args:
+    - {name: vA, type: vUInt32}
+    - {name: vB, type: vUInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vU8Divide
+    return: vUInt8
+    args:
+    - {name: vN, type: vUInt8}
+    - {name: vD, type: vUInt8}
+    - {name: vRemainder, type: vUInt8*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vU8HalfMultiply
+    return: vUInt8
+    args:
+    - {name: vA, type: vUInt8}
+    - {name: vB, type: vUInt8}
+    callconv: C
+    m68k: none
+
+# ####
+
+- verbatim: |
+    #endif
