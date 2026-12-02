@@ -1,0 +1,1143 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Copyright (C) clang-retro contributors.
+#
+# Written for clang-retro from Inside Macintosh: Programming With JManager
+# (JManager 2.0, Apple, 1997). The calls are for PowerPC only (m68k: none).
+
+# ####
+
+- typedef: {name: JMClientData, type: void*}
+
+# ####
+
+- typedef: {name: JMTextEncoding, type: TextEncoding}
+
+# ####
+
+- typedef: {name: JMFrameRef, type: struct JMFrame*}
+
+# ####
+
+- typedef: {name: JMTextRef, type: struct JMText*}
+
+# ####
+
+- typedef: {name: JMAppletViewerRef, type: struct JMAppletViewer*}
+
+# ####
+
+- typedef: {name: JMAppletLocatorRef, type: struct JMAppletLocator*}
+
+# ####
+
+- typedef: {name: JMAWTContextRef, type: struct JMAWTContext*}
+
+# ####
+
+- typedef: {name: JMSessionRef, type: struct JMSession*}
+
+# ####
+
+- enum:
+    values:
+    - {name: kJMVersion, value: 288358403}
+    - {name: kDefaultJMTime, value: 1024}
+
+# ####
+
+- enum:
+    values:
+    - {name: eDontCheckCode, value: 0}
+    - {name: eCheckRemoteCode, value: 1}
+    - {name: eCheckAllCode, value: 2}
+
+# ####
+
+- typedef: {name: JMVerifierOptions, type: uint32_t}
+
+# ####
+
+- enum:
+    values:
+    - {name: eHTTPProxy, value: 0}
+    - {name: eFirewallProxy, value: 1}
+    - {name: eFTPProxy, value: 2}
+
+# ####
+
+- typedef: {name: JMProxyType, type: uint32_t}
+
+# ####
+
+- enum:
+    values:
+    - {name: eNoNetworkAccess, value: 0}
+    - {name: eAppletHostAccess, value: 1}
+    - {name: eUnrestrictedAccess, value: 2}
+
+# ####
+
+- typedef: {name: JMNetworkSecurityOptions, type: uint32_t}
+
+# ####
+
+- enum:
+    values:
+    - {name: eNoFSAccess, value: 0}
+    - {name: eLocalAppletAccess, value: 1}
+    - {name: eAllFSAccess, value: 2}
+
+# ####
+
+- typedef: {name: JMFileSystemOptions, type: uint32_t}
+
+# ####
+
+- enum:
+    values:
+    - {name: eJManager2Defaults, value: 0}
+    - {name: eUseAppHeapOnly, value: 1}
+    - {name: eDisableJITC, value: 2}
+    - {name: eEnableDebugger, value: 4}
+    - {name: eDisableInternetConfig, value: 8}
+    - {name: eInhibitClassUnloading, value: 16}
+    - {name: eJManager1Compatible, value: 10}
+
+# ####
+
+- typedef: {name: JMRuntimeOptions, type: uint32_t}
+
+# ####
+
+- enum:
+    values:
+    - {name: eBorderlessModelessWindowFrame, value: 0}
+    - {name: eModelessWindowFrame, value: 1}
+    - {name: eModalWindowFrame, value: 2}
+
+# ####
+
+- typedef: {name: JMFrameKind, type: uint32_t}
+
+# ####
+
+- enum:
+    values:
+    - {name: eBringToFront, value: 0}
+    - {name: eSendToBack, value: 1}
+    - {name: eSendBehindFront, value: 2}
+
+# ####
+
+- typedef: {name: ReorderRequest, type: uint32_t}
+
+# ####
+
+- enum:
+    values:
+    - {name: eLocatorNoErr, value: 0}
+    - {name: eHostNotFound, value: 1}
+    - {name: eFileNotFound, value: 2}
+    - {name: eLocatorTimeout, value: 3}
+    - {name: eLocatorKilled, value: 4}
+
+# ####
+
+- typedef: {name: JMLocatorErrors, type: uint32_t}
+
+# ####
+
+- funptr:
+    name: JMConsoleProcPtr
+    return: void
+    args:
+    - {name: arg0, type: JMSessionRef}
+    - {name: arg1, type: const char*}
+    - {name: arg2, type: UInt32}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: JMConsoleReadProcPtr
+    return: SInt32
+    args:
+    - {name: arg0, type: JMSessionRef}
+    - {name: arg1, type: char*}
+    - {name: arg2, type: SInt32}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: JMExitProcPtr
+    return: Boolean
+    args:
+    - {name: arg0, type: JMSessionRef}
+    - {name: arg1, type: int32_t}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: JMAuthenticateURLProcPtr
+    return: Boolean
+    args:
+    - {name: arg0, type: JMSessionRef}
+    - {name: arg1, type: const char*}
+    - {name: arg2, type: const char*}
+    - {name: arg3, type: char*}
+    - {name: arg4, type: char*}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: JMLowMemoryProcPtr
+    return: Boolean
+    args:
+    - {name: arg0, type: JMSessionRef}
+    callconv: C
+
+# ####
+
+- struct:
+    name: JMSessionCallbacks
+    members:
+    - {name: fVersion, type: UInt32}
+    - {name: fStandardOutput, type: JMConsoleProcPtr}
+    - {name: fStandardError, type: JMConsoleProcPtr}
+    - {name: fStandardIn, type: JMConsoleReadProcPtr}
+    - {name: fExitProc, type: JMExitProcPtr}
+    - {name: fAuthenticateProc, type: JMAuthenticateURLProcPtr}
+    - {name: fLowMemProc, type: JMLowMemoryProcPtr}
+    size: 28
+
+# ####
+
+- struct:
+    name: JMProxyInfo
+    members:
+    - {name: useProxy, type: Boolean}
+    - {name: proxyHost, type: 'char[255]'}
+    - {name: proxyPort, type: UInt16}
+    size: 258
+
+# ####
+
+- funptr:
+    name: JMSetFrameSizeProcPtr
+    return: void
+    args:
+    - {name: arg0, type: JMFrameRef}
+    - {name: arg1, type: const Rect*}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: JMFrameInvalRectProcPtr
+    return: void
+    args:
+    - {name: arg0, type: JMFrameRef}
+    - {name: arg1, type: const Rect*}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: JMFrameShowHideProcPtr
+    return: void
+    args:
+    - {name: arg0, type: JMFrameRef}
+    - {name: arg1, type: Boolean}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: JMSetTitleProcPtr
+    return: void
+    args:
+    - {name: arg0, type: JMFrameRef}
+    - {name: arg1, type: const JMTextRef}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: JMCheckUpdateProcPtr
+    return: void
+    args:
+    - {name: arg0, type: JMFrameRef}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: JMReorderFrame
+    return: void
+    args:
+    - {name: arg0, type: JMFrameRef}
+    - {name: arg1, type: ReorderRequest}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: JMSetResizeable
+    return: void
+    args:
+    - {name: arg0, type: JMFrameRef}
+    - {name: arg1, type: Boolean}
+    callconv: C
+
+# ####
+
+- struct:
+    name: JMFrameCallbacks
+    members:
+    - {name: fVersion, type: UInt32}
+    - {name: fSetFrameSize, type: JMSetFrameSizeProcPtr}
+    - {name: fInvalRect, type: JMFrameInvalRectProcPtr}
+    - {name: fShowHide, type: JMFrameShowHideProcPtr}
+    - {name: fSetTitle, type: JMSetTitleProcPtr}
+    - {name: fCheckUpdate, type: JMCheckUpdateProcPtr}
+    - {name: fReorderFrame, type: JMReorderFrame}
+    - {name: fSetResizeable, type: JMSetResizeable}
+    size: 32
+
+# ####
+
+- funptr:
+    name: JMRequestFrameProcPtr
+    return: OSStatus
+    args:
+    - {name: arg0, type: JMAWTContextRef}
+    - {name: arg1, type: JMFrameRef}
+    - {name: arg2, type: JMFrameKind}
+    - {name: arg3, type: const Rect*}
+    - {name: arg4, type: Boolean}
+    - {name: arg5, type: JMFrameCallbacks*}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: JMReleaseFrameProcPtr
+    return: OSStatus
+    args:
+    - {name: arg0, type: JMAWTContextRef}
+    - {name: arg1, type: JMFrameRef}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: JMUniqueMenuIDProcPtr
+    return: SInt16
+    args:
+    - {name: arg0, type: JMAWTContextRef}
+    - {name: arg1, type: Boolean}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: JMExceptionOccurredProcPtr
+    return: void
+    args:
+    - {name: arg0, type: JMAWTContextRef}
+    - {name: arg1, type: const JMTextRef}
+    - {name: arg2, type: const JMTextRef}
+    - {name: arg3, type: const JMTextRef}
+    callconv: C
+
+# ####
+
+- struct:
+    name: JMAWTContextCallbacks
+    members:
+    - {name: fVersion, type: UInt32}
+    - {name: fRequestFrame, type: JMRequestFrameProcPtr}
+    - {name: fReleaseFrame, type: JMReleaseFrameProcPtr}
+    - {name: fUniqueMenuID, type: JMUniqueMenuIDProcPtr}
+    - {name: fExceptionOccurred, type: JMExceptionOccurredProcPtr}
+    size: 20
+
+# ####
+
+- funptr:
+    name: JMFetchCompleted
+    return: void
+    args:
+    - {name: arg0, type: JMAppletLocatorRef}
+    - {name: arg1, type: JMLocatorErrors}
+    callconv: C
+
+# ####
+
+- struct:
+    name: JMAppletLocatorCallbacks
+    members:
+    - {name: fVersion, type: UInt32}
+    - {name: fCompleted, type: JMFetchCompleted}
+    size: 8
+
+# ####
+
+- struct:
+    name: JMLIBOptionalParams
+    members:
+    - {name: fParamName, type: char*}
+    - {name: fParamValue, type: char*}
+    size: 8
+
+# ####
+
+- struct:
+    name: JMLocatorInfoBlock
+    members:
+    - {name: fVersion, type: UInt32}
+    - {name: fBaseURL, type: JMTextRef}
+    - {name: fAppletCode, type: JMTextRef}
+    - {name: fWidth, type: INTEGER}
+    - {name: fHeight, type: INTEGER}
+    - {name: fOptionalParameterCount, type: int32_t}
+    - {name: fParams, type: JMLIBOptionalParams*}
+    size: 24
+
+# ####
+
+- funptr:
+    name: JMShowDocumentProcPtr
+    return: void
+    args:
+    - {name: arg0, type: JMAppletViewerRef}
+    - {name: arg1, type: const JMTextRef}
+    - {name: arg2, type: const JMTextRef}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: JMSetStatusMsgProcPtr
+    return: void
+    args:
+    - {name: arg0, type: JMAppletViewerRef}
+    - {name: arg1, type: const JMTextRef}
+    callconv: C
+
+# ####
+
+- struct:
+    name: JMAppletViewerCallbacks
+    members:
+    - {name: fVersion, type: UInt32}
+    - {name: fShowDocument, type: JMShowDocumentProcPtr}
+    - {name: fSetStatusMsg, type: JMSetStatusMsgProcPtr}
+    size: 12
+
+# ####
+
+- struct:
+    name: JMAppletSecurity
+    members:
+    - {name: fVersion, type: UInt32}
+    - {name: fNetworkSecurity, type: JMNetworkSecurityOptions}
+    - {name: fFileSystemSecurity, type: JMFileSystemOptions}
+    - {name: fRestrictSystemAccess, type: Boolean}
+    - {name: fRestrictSystemDefine, type: Boolean}
+    - {name: fRestrictApplicationAccess, type: Boolean}
+    - {name: fRestrictApplicationDefine, type: Boolean}
+    size: 16
+
+# ####
+
+- function:
+    name: JMAddToClassPath
+    return: OSStatus
+    args:
+    - {name: session, type: JMSessionRef}
+    - {name: spec, type: const FSSpec*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMCloseSession
+    return: OSStatus
+    args:
+    - {name: session, type: JMSessionRef}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMCountAWTContextFrames
+    return: OSStatus
+    args:
+    - {name: context, type: JMAWTContextRef}
+    - {name: frameCount, type: UInt32*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMCountApplets
+    return: OSStatus
+    args:
+    - {name: locatorRef, type: JMAppletLocatorRef}
+    - {name: appletCount, type: UInt32*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMDisposeAWTContext
+    return: OSStatus
+    args:
+    - {name: context, type: JMAWTContextRef}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMDisposeAppletLocator
+    return: OSStatus
+    args:
+    - {name: locatorRef, type: JMAppletLocatorRef}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMDisposeAppletViewer
+    return: OSStatus
+    args:
+    - {name: viewer, type: JMAppletViewerRef}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMDisposeTextRef
+    return: OSStatus
+    args:
+    - {name: textRef, type: JMTextRef}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMFSSToURL
+    return: Handle
+    args:
+    - {name: session, type: JMSessionRef}
+    - {name: spec, type: const FSSpec*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMFrameActivate
+    return: OSStatus
+    args:
+    - {name: frame, type: JMFrameRef}
+    - {name: activate, type: Boolean}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMFrameClick
+    return: OSStatus
+    args:
+    - {name: frame, type: JMFrameRef}
+    - {name: localPos, type: Point}
+    - {name: modifiers, type: INTEGER}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMFrameGoAway
+    return: OSStatus
+    args:
+    - {name: frame, type: JMFrameRef}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMFrameKey
+    return: OSStatus
+    args:
+    - {name: frame, type: JMFrameRef}
+    - {name: asciiChar, type: char}
+    - {name: keyCode, type: char}
+    - {name: modifiers, type: INTEGER}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMFrameKeyRelease
+    return: OSStatus
+    args:
+    - {name: frame, type: JMFrameRef}
+    - {name: asciiChar, type: char}
+    - {name: keyCode, type: char}
+    - {name: modifiers, type: INTEGER}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMFrameMouseOver
+    return: OSStatus
+    args:
+    - {name: frame, type: JMFrameRef}
+    - {name: localPos, type: Point}
+    - {name: modifiers, type: INTEGER}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMFrameResume
+    return: OSStatus
+    args:
+    - {name: frame, type: JMFrameRef}
+    - {name: resume, type: Boolean}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMFrameShowHide
+    return: OSStatus
+    args:
+    - {name: frame, type: JMFrameRef}
+    - {name: showFrame, type: Boolean}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMFrameUpdate
+    return: OSStatus
+    args:
+    - {name: frame, type: JMFrameRef}
+    - {name: updateRgn, type: const RgnHandle}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMGetAWTContextData
+    return: OSStatus
+    args:
+    - {name: context, type: JMAWTContextRef}
+    - {name: data, type: JMClientData*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMGetAWTContextFrame
+    return: OSStatus
+    args:
+    - {name: context, type: JMAWTContextRef}
+    - {name: frameIndex, type: UInt32}
+    - {name: frame, type: JMFrameRef*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMGetAppletDimensions
+    return: OSStatus
+    args:
+    - {name: locatorRef, type: JMAppletLocatorRef}
+    - {name: appletIndex, type: UInt32}
+    - {name: width, type: UInt32*}
+    - {name: height, type: UInt32*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMGetAppletLocatorData
+    return: OSStatus
+    args:
+    - {name: locatorRef, type: JMAppletLocatorRef}
+    - {name: data, type: JMClientData*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMGetAppletName
+    return: OSStatus
+    args:
+    - {name: locatorRef, type: JMAppletLocatorRef}
+    - {name: appletIndex, type: UInt32}
+    - {name: nameRef, type: JMTextRef*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMGetAppletTag
+    return: OSStatus
+    args:
+    - {name: locatorRef, type: JMAppletLocatorRef}
+    - {name: appletIndex, type: UInt32}
+    - {name: tagRef, type: JMTextRef*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMGetAppletViewerData
+    return: OSStatus
+    args:
+    - {name: viewer, type: JMAppletViewerRef}
+    - {name: data, type: JMClientData*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMGetAppletViewerSecurity
+    return: OSStatus
+    args:
+    - {name: viewer, type: JMAppletViewerRef}
+    - {name: data, type: JMAppletSecurity*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMGetCurrentJRIEnv
+    return: struct JRIEnv*
+    args:
+    - {name: session, type: JMSessionRef}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMGetFrameContext
+    return: JMAWTContextRef
+    args:
+    - {name: frame, type: JMFrameRef}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMGetFrameData
+    return: OSStatus
+    args:
+    - {name: frame, type: JMFrameRef}
+    - {name: data, type: JMClientData*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMGetFrameSize
+    return: OSStatus
+    args:
+    - {name: frame, type: JMFrameRef}
+    - {name: result, type: Rect*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMGetFrameViewer
+    return: OSStatus
+    args:
+    - {name: frame, type: JMFrameRef}
+    - {name: viewer, type: JMAppletViewerRef*}
+    - {name: parentFrame, type: JMFrameRef*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMGetJRIRuntimeInstance
+    return: struct JRIRuntimeInstance*
+    args:
+    - {name: session, type: JMSessionRef}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMGetProxyInfo
+    return: OSStatus
+    args:
+    - {name: session, type: JMSessionRef}
+    - {name: type, type: JMProxyType}
+    - {name: proxyInfo, type: JMProxyInfo*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMGetSessionData
+    return: OSStatus
+    args:
+    - {name: session, type: JMSessionRef}
+    - {name: data, type: JMClientData*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMGetVerifyMode
+    return: OSStatus
+    args:
+    - {name: session, type: JMSessionRef}
+    - {name: verifierOptions, type: JMVerifierOptions*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function: {name: JMGetVersion, return: UInt32, callconv: C, m68k: none}
+
+# ####
+
+- function:
+    name: JMGetViewerFrame
+    return: OSStatus
+    args:
+    - {name: viewer, type: JMAppletViewerRef}
+    - {name: frame, type: JMFrameRef*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMIdle
+    return: OSStatus
+    args:
+    - {name: session, type: JMSessionRef}
+    - {name: JMTimeMillis, type: UInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMMenuSelected
+    return: OSStatus
+    args:
+    - {name: context, type: JMAWTContextRef}
+    - {name: hMenu, type: MenuHandle}
+    - {name: menuItem, type: INTEGER}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMNewAWTContext
+    return: OSStatus
+    args:
+    - {name: context, type: JMAWTContextRef*}
+    - {name: session, type: JMSessionRef}
+    - {name: callbacks, type: const JMAWTContextCallbacks*}
+    - {name: data, type: JMClientData}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMNewAppletLocator
+    return: OSStatus
+    args:
+    - {name: locatorRef, type: JMAppletLocatorRef*}
+    - {name: session, type: JMSessionRef}
+    - {name: callbacks, type: const JMAppletLocatorCallbacks*}
+    - {name: url, type: const JMTextRef}
+    - {name: htmlText, type: const JMTextRef}
+    - {name: data, type: JMClientData}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMNewAppletLocatorFromInfo
+    return: OSStatus
+    args:
+    - {name: locatorRef, type: JMAppletLocatorRef*}
+    - {name: session, type: JMSessionRef}
+    - {name: info, type: const JMLocatorInfoBlock*}
+    - {name: data, type: JMClientData}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMNewAppletViewer
+    return: OSStatus
+    args:
+    - {name: viewer, type: JMAppletViewerRef*}
+    - {name: context, type: JMAWTContextRef}
+    - {name: locatorRef, type: JMAppletLocatorRef}
+    - {name: appletIndex, type: UInt32}
+    - {name: security, type: const JMAppletSecurity*}
+    - {name: callbacks, type: const JMAppletViewerCallbacks*}
+    - {name: data, type: JMClientData}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMOpenSession
+    return: OSStatus
+    args:
+    - {name: session, type: JMSessionRef*}
+    - {name: runtimeOptions, type: JMRuntimeOptions}
+    - {name: verifyMode, type: JMVerifierOptions}
+    - {name: callbacks, type: const JMSessionCallbacks*}
+    - {name: desiredEncoding, type: JMTextEncoding}
+    - {name: data, type: JMClientData}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMPutSessionProperty
+    return: OSStatus
+    args:
+    - {name: session, type: JMSessionRef}
+    - {name: propertyName, type: const JMTextRef}
+    - {name: propertyValue, type: const JMTextRef}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMReloadApplet
+    return: OSStatus
+    args:
+    - {name: viewer, type: JMAppletViewerRef}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMRestartApplet
+    return: OSStatus
+    args:
+    - {name: viewer, type: JMAppletViewerRef}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMResumeApplet
+    return: OSStatus
+    args:
+    - {name: viewer, type: JMAppletViewerRef}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMSetAWTContextData
+    return: OSStatus
+    args:
+    - {name: context, type: JMAWTContextRef}
+    - {name: data, type: JMClientData}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMSetAppletLocatorData
+    return: OSStatus
+    args:
+    - {name: locatorRef, type: JMAppletLocatorRef}
+    - {name: data, type: JMClientData}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMSetAppletViewerData
+    return: OSStatus
+    args:
+    - {name: viewer, type: JMAppletViewerRef}
+    - {name: data, type: JMClientData}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMSetAppletViewerSecurity
+    return: OSStatus
+    args:
+    - {name: viewer, type: JMAppletViewerRef}
+    - {name: data, type: const JMAppletSecurity*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMSetFrameData
+    return: OSStatus
+    args:
+    - {name: frame, type: JMFrameRef}
+    - {name: data, type: JMClientData}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMSetFrameSize
+    return: OSStatus
+    args:
+    - {name: frame, type: JMFrameRef}
+    - {name: newSize, type: const Rect*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMSetFrameVisibility
+    return: OSStatus
+    args:
+    - {name: frame, type: JMFrameRef}
+    - {name: framePort, type: GrafPtr}
+    - {name: frameOrigin, type: Point}
+    - {name: frameClip, type: const RgnHandle}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMSetProxyInfo
+    return: OSStatus
+    args:
+    - {name: session, type: JMSessionRef}
+    - {name: type, type: JMProxyType}
+    - {name: proxyInfo, type: const JMProxyInfo*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMSetSessionData
+    return: OSStatus
+    args:
+    - {name: session, type: JMSessionRef}
+    - {name: data, type: JMClientData}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMSetVerifyMode
+    return: OSStatus
+    args:
+    - {name: session, type: JMSessionRef}
+    - {name: verifierOptions, type: JMVerifierOptions}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMSuspendApplet
+    return: OSStatus
+    args:
+    - {name: viewer, type: JMAppletViewerRef}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMURLToFSS
+    return: OSStatus
+    args:
+    - {name: session, type: JMSessionRef}
+    - {name: urlString, type: const JMTextRef}
+    - {name: spec, type: FSSpec*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: JMNewTextRef
+    return: OSStatus
+    args:
+    - {name: session, type: JMSessionRef}
+    - {name: textRef, type: JMTextRef*}
+    - {name: encoding, type: JMTextEncoding}
+    - {name: charBuffer, type: const void*}
+    - {name: bufferLengthInBytes, type: UInt32}
+    callconv: C
+    m68k: none
