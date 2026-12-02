@@ -1,0 +1,686 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Copyright (C) clang-retro contributors.
+#
+# Written for clang-retro from the Mac OS USB DDK API Reference
+# (preliminary working draft, revision 26, 23 December 1999), chapters 4
+# and 7, for HID Library 1.x and the version 2 HID device dispatch
+# table. The calls are for PowerPC only (m68k: none) and use the C
+# calling convention.
+
+
+# ####
+
+# The document does not give the base types of HIDUsage and
+# HIDReportType. UInt32 is our choice.
+- typedef: {name: HIDUsage, type: UInt32}
+
+# ####
+
+- typedef: {name: HIDReportType, type: UInt32}
+
+# ####
+
+# The document does not define the reference types. They are opaque
+# pointers.
+- typedef: {name: HIDPreparsedDataRef, type: struct OpaqueHIDPreparsedDataRef*}
+
+# ####
+
+- typedef: {name: HIDDeviceConnectionRef, type: struct OpaqueHIDDeviceConnectionRef*}
+
+# ####
+
+- enum:
+    values:
+    - {name: kHIDInputReport, value: 1}
+    - {name: kHIDOutputReport, value: 2}
+    - {name: kHIDFeatureReport, value: 3}
+    - {name: kHIDUnknownReport, value: 255}
+
+# ####
+
+- enum:
+    values:
+    - {name: kHIDFlag_StrictErrorChecking, value: 1}
+
+# ####
+
+- enum:
+    values:
+    - {name: kHIDGetInfo_VendorID, value: 1}
+    - {name: kHIDGetInfo_ProductID, value: 2}
+    - {name: kHIDGetInfo_VersionNumber, value: 3}
+    - {name: kHIDGetInfo_MaxReportSize, value: 16}
+    - {name: kHIDGetInfo_GetManufacturerString, value: 256}
+    - {name: kHIDGetInfo_GetProductString, value: 257}
+    - {name: kHIDGetInfo_GetSerialNumberString, value: 258}
+    - {name: kHIDGetInfo_GetIndexedString, value: 259}
+    - {name: kHIDGetInfo_VendorSpecificStart, value: 65536}
+
+# ####
+
+- enum:
+    values:
+    - {name: kHIDPerm_ReadOnly, value: 1}
+    - {name: kHIDPerm_ReadWriteShared, value: 3}
+    - {name: kHIDPerm_ReadWriteExclusive, value: 19}
+
+# ####
+
+- enum:
+    values:
+    - {name: kHIDFlag_CallbackIsResident, value: 1}
+
+# ####
+
+- enum:
+    values:
+    - {name: kHIDVendorSpecificControlStart, value: 65536}
+
+# ####
+
+- enum:
+    values:
+    - {name: kHIDCurrentDispatchTableVersion, value: 2}
+    - {name: kHIDOldestCompatableDispatchTableVersion, value: 1}
+
+# ####
+
+- enum:
+    values:
+    - {name: kHIDSuccess, value: 0}
+    - {name: kHIDBaseError, value: -13950}
+    - {name: kHIDNullStateErr, value: -13949}
+    - {name: kHIDBufferTooSmallErr, value: -13948}
+    - {name: kHIDValueOutOfRangeErr, value: -13947}
+    - {name: kHIDUsageNotFoundErr, value: -13946}
+    - {name: kHIDNotValueArrayErr, value: -13945}
+    - {name: kHIDInvalidPreparsedDataErr, value: -13944}
+    - {name: kHIDIncompatibleReportErr, value: -13943}
+    - {name: kHIDBadLogPhysValuesErr, value: -13942}
+    - {name: kHIDInvalidReportTypeErr, value: -13941}
+    - {name: kHIDInvalidReportLengthErr, value: -13940}
+    - {name: kHIDNullPointerErr, value: -13939}
+    - {name: kHIDBadParameterErr, value: -13938}
+    - {name: kHIDNotEnoughMemoryErr, value: -13937}
+    - {name: kHIDEndOfDescriptorErr, value: -13936}
+    - {name: kHIDUsagePageZeroErr, value: -13935}
+    - {name: kHIDBadLogicalMinimumErr, value: -13934}
+    - {name: kHIDBadLogicalMaximumErr, value: -13933}
+    - {name: kHIDInvertedLogicalRangeErr, value: -13932}
+    - {name: kHIDInvertedPhysicalRangeErr, value: -13931}
+    - {name: kHIDUnmatchedUsageRangeErr, value: -13930}
+    - {name: kHIDInvertedUsageRangeErr, value: -13929}
+    - {name: kHIDUnmatchedStringRangeErr, value: -13928}
+    - {name: kHIDUnmatchedDesignatorRangeErr, value: -13927}
+    - {name: kHIDReportSizeZeroErr, value: -13926}
+    - {name: kHIDReportCountZeroErr, value: -13925}
+    - {name: kHIDReportIDZeroErr, value: -13924}
+    - {name: kHIDInvalidRangePageErr, value: -13923}
+    - {name: kHIDDeviceNotReady, value: -13910}
+    - {name: kHIDVersionIncompatibleErr, value: -13909}
+
+# ####
+
+- struct:
+    name: HIDUsageAndPage
+    members:
+    - {name: usage, type: HIDUsage}
+    - {name: usagePage, type: HIDUsage}
+    size: 8
+
+# ####
+
+- typedef: {name: HIDUsageAndPagePtr, type: HIDUsageAndPage*}
+
+# ####
+
+- struct:
+    name: HIDCaps
+    members:
+    - {name: usage, type: HIDUsage}
+    - {name: usagePage, type: HIDUsage}
+    - {name: inputReportByteLength, type: UInt32}
+    - {name: outputReportByteLength, type: UInt32}
+    - {name: featureReportByteLength, type: UInt32}
+    - {name: numberCollectionNodes, type: UInt32}
+    - {name: numberInputButtonCaps, type: UInt32}
+    - {name: numberInputValueCaps, type: UInt32}
+    - {name: numberOutputButtonCaps, type: UInt32}
+    - {name: numberOutputValueCaps, type: UInt32}
+    - {name: numberFeatureButtonCaps, type: UInt32}
+    - {name: numberFeatureValueCaps, type: UInt32}
+    size: 48
+
+# ####
+
+- typedef: {name: HIDCapsPtr, type: HIDCaps*}
+
+# ####
+
+- struct:
+    name: HIDCollectionNode
+    members:
+    - {name: collectionUsage, type: HIDUsage}
+    - {name: collectionUsagePage, type: HIDUsage}
+    - {name: parent, type: UInt32}
+    - {name: numberOfChildren, type: UInt32}
+    - {name: nextSibling, type: UInt32}
+    - {name: firstChild, type: UInt32}
+    size: 24
+
+# ####
+
+- typedef: {name: HIDCollectionNodePtr, type: HIDCollectionNode*}
+
+# ####
+
+- struct:
+    name: HIDButtonCaps
+    members:
+    - {name: usagePage, type: HIDUsage}
+    - {name: reportID, type: UInt32}
+    - {name: bitField, type: UInt32}
+    - {name: collection, type: UInt32}
+    - {name: collectionUsage, type: HIDUsage}
+    - {name: collectionUsagePage, type: HIDUsage}
+    - {name: isRange, type: Boolean}
+    - {name: isStringRange, type: Boolean}
+    - {name: isDesignatorRange, type: Boolean}
+    - {name: isAbsolute, type: Boolean}
+    - name: u
+      union:
+      - name: range
+        struct:
+        - {name: usageMin, type: HIDUsage}
+        - {name: usageMax, type: HIDUsage}
+        - {name: stringMin, type: UInt32}
+        - {name: stringMax, type: UInt32}
+        - {name: designatorMin, type: UInt32}
+        - {name: designatorMax, type: UInt32}
+      - name: notRange
+        struct:
+        - {name: usage, type: HIDUsage}
+        - {name: reserved1, type: HIDUsage}
+        - {name: stringIndex, type: UInt32}
+        - {name: reserved2, type: UInt32}
+        - {name: designatorIndex, type: UInt32}
+        - {name: reserved3, type: UInt32}
+    size: 52
+
+# ####
+
+- typedef: {name: HIDButtonCapsPtr, type: HIDButtonCaps*}
+
+# ####
+
+- struct:
+    name: HIDValueCaps
+    members:
+    - {name: usagePage, type: HIDUsage}
+    - {name: reportID, type: UInt32}
+    - {name: bitField, type: UInt32}
+    - {name: collection, type: UInt32}
+    - {name: collectionUsage, type: HIDUsage}
+    - {name: collectionUsagePage, type: HIDUsage}
+    - {name: isRange, type: Boolean}
+    - {name: isStringRange, type: Boolean}
+    - {name: isDesignatorRange, type: Boolean}
+    - {name: isAbsolute, type: Boolean}
+    - {name: bitSize, type: UInt32}
+    - {name: reportCount, type: UInt32}
+    - {name: logicalMin, type: SInt32}
+    - {name: logicalMax, type: SInt32}
+    - {name: physicalMin, type: SInt32}
+    - {name: physicalMax, type: SInt32}
+    - name: u
+      union:
+      - name: range
+        struct:
+        - {name: usageMin, type: HIDUsage}
+        - {name: usageMax, type: HIDUsage}
+        - {name: stringMin, type: UInt32}
+        - {name: stringMax, type: UInt32}
+        - {name: designatorMin, type: UInt32}
+        - {name: designatorMax, type: UInt32}
+      - name: notRange
+        struct:
+        - {name: usage, type: HIDUsage}
+        - {name: reserved1, type: HIDUsage}
+        - {name: stringIndex, type: UInt32}
+        - {name: reserved2, type: UInt32}
+        - {name: designatorIndex, type: UInt32}
+        - {name: reserved3, type: UInt32}
+    size: 76
+
+# ####
+
+- typedef: {name: HIDValueCapsPtr, type: HIDValueCaps*}
+
+# ####
+
+- funptr:
+    name: HIDGetDeviceInfoProcPtr
+    return: OSStatus
+    args:
+    - {name: inInfoSelector, type: UInt32}
+    - {name: outInfo, type: void*}
+    - {name: ioSize, type: UInt32*}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: HIDGetHIDDescriptorProcPtr
+    return: OSStatus
+    args:
+    - {name: inDescriptorType, type: UInt32}
+    - {name: inDescriptorIndex, type: UInt32}
+    - {name: outDescriptor, type: void*}
+    - {name: ioBufferSize, type: UInt32*}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: HIDOpenDeviceProcPtr
+    return: OSStatus
+    args:
+    - {name: outConnectionRef, type: HIDDeviceConnectionRef*}
+    - {name: permissions, type: UInt32}
+    - {name: reserved, type: UInt32}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: HIDCloseDeviceProcPtr
+    return: OSStatus
+    args:
+    - {name: inConnectionRef, type: HIDDeviceConnectionRef}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: HIDReportHandlerProcPtr
+    return: void
+    args:
+    - {name: inHIDReport, type: void*}
+    - {name: inHIDReportLength, type: UInt32}
+    - {name: inRefcon, type: UInt32}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: HIDInstallReportHandlerProcPtr
+    return: OSStatus
+    args:
+    - {name: inConnectionRef, type: HIDDeviceConnectionRef}
+    - {name: flags, type: UInt32}
+    - {name: inReportHandlerProc, type: HIDReportHandlerProcPtr}
+    - {name: inRefcon, type: UInt32}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: HIDRemoveReportHandlerProcPtr
+    return: OSStatus
+    args:
+    - {name: inConnectionRef, type: HIDDeviceConnectionRef}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: HIDCallPreviousReportHandlerProcPtr
+    return: OSStatus
+    args:
+    - {name: inConnectionRef, type: HIDDeviceConnectionRef}
+    - {name: inHIDReport, type: void*}
+    - {name: inHIDReportLength, type: UInt32}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: HIDGetReportProcPtr
+    return: OSStatus
+    args:
+    - {name: inConnectionRef, type: HIDDeviceConnectionRef}
+    - {name: inReportType, type: UInt32}
+    - {name: inReportID, type: UInt32}
+    - {name: inReportHandlerProc, type: HIDReportHandlerProcPtr}
+    - {name: inRefcon, type: UInt32}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: HIDSetReportProcPtr
+    return: OSStatus
+    args:
+    - {name: inConnectionRef, type: HIDDeviceConnectionRef}
+    - {name: inReportType, type: UInt32}
+    - {name: inReportID, type: UInt32}
+    - {name: inInfo, type: void*}
+    - {name: inSize, type: ByteCount}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: HIDControlDeviceProcPtr
+    return: OSStatus
+    args:
+    - {name: inConnectionRef, type: HIDDeviceConnectionRef}
+    - {name: inControlSelector, type: UInt32}
+    - {name: ioControlData, type: void*}
+    callconv: C
+
+# ####
+
+- struct:
+    name: HIDDeviceDispatchTable
+    members:
+    - {name: dispatchTableCurrentVersion, type: UInt32}
+    - {name: dispatchTableOldestVersion, type: UInt32}
+    - {name: vendorID, type: UInt32}
+    - {name: vendorSpecific, type: UInt32}
+    - {name: reserved, type: UInt32}
+    - {name: pHIDGetDeviceInfo, type: HIDGetDeviceInfoProcPtr}
+    - {name: pHIDGetHIDDescriptor, type: HIDGetHIDDescriptorProcPtr}
+    - {name: pHIDOpenDevice, type: HIDOpenDeviceProcPtr}
+    - {name: pHIDCloseDevice, type: HIDCloseDeviceProcPtr}
+    - {name: pHIDInstallReportHandler, type: HIDInstallReportHandlerProcPtr}
+    - {name: pHIDRemoveReportHandler, type: HIDRemoveReportHandlerProcPtr}
+    - {name: pHIDCallPreviousReportHandler, type: HIDCallPreviousReportHandlerProcPtr}
+    - {name: pHIDGetReport, type: HIDGetReportProcPtr}
+    - {name: pHIDSetReport, type: HIDSetReportProcPtr}
+    - {name: pHIDControlDevice, type: HIDControlDeviceProcPtr}
+    size: 60
+
+# ####
+
+- function:
+    name: HIDCloseReportDescriptor
+    return: OSStatus
+    args:
+    - {name: preparsedDataRef, type: HIDPreparsedDataRef}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: HIDGetButtonCaps
+    return: OSStatus
+    args:
+    - {name: reportType, type: HIDReportType}
+    - {name: buttonCaps, type: HIDButtonCapsPtr}
+    - {name: buttonCapsSize, type: UInt32*}
+    - {name: preparsedDataRef, type: HIDPreparsedDataRef}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: HIDGetButtons
+    return: OSStatus
+    args:
+    - {name: reportType, type: HIDReportType}
+    - {name: collection, type: UInt32}
+    - {name: usageList, type: HIDUsageAndPagePtr*}
+    - {name: usageListSize, type: UInt32*}
+    - {name: preparsedDataRef, type: HIDPreparsedDataRef}
+    - {name: report, type: void*}
+    - {name: reportLength, type: ByteCount}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: HIDGetCaps
+    return: OSStatus
+    args:
+    - {name: preparsedDataRef, type: HIDPreparsedDataRef}
+    - {name: capabilities, type: HIDCapsPtr}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: HIDGetCollectionNodes
+    return: OSStatus
+    args:
+    - {name: collectionNodes, type: HIDCollectionNodePtr}
+    - {name: collectionNodesLength, type: UInt32*}
+    - {name: preparsedDataRef, type: HIDPreparsedDataRef}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: HIDGetScaledUsageValue
+    return: OSStatus
+    args:
+    - {name: reportType, type: HIDReportType}
+    - {name: usagePage, type: HIDUsage}
+    - {name: collection, type: UInt32}
+    - {name: usage, type: HIDUsage}
+    - {name: usageValue, type: SInt32*}
+    - {name: preparsedDataRef, type: HIDPreparsedDataRef}
+    - {name: report, type: void*}
+    - {name: reportLength, type: ByteCount}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: HIDGetSpecificButtonCaps
+    return: OSStatus
+    args:
+    - {name: reportType, type: HIDReportType}
+    - {name: usagePage, type: HIDUsage}
+    - {name: collection, type: UInt32}
+    - {name: usage, type: HIDUsage}
+    - {name: buttonCaps, type: HIDButtonCapsPtr}
+    - {name: buttonCapsLength, type: UInt32*}
+    - {name: preparsedDataRef, type: HIDPreparsedDataRef}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: HIDGetSpecificValueCaps
+    return: OSStatus
+    args:
+    - {name: reportType, type: HIDReportType}
+    - {name: usagePage, type: HIDUsage}
+    - {name: collection, type: UInt32}
+    - {name: usage, type: HIDUsage}
+    - {name: valueCaps, type: HIDValueCapsPtr}
+    - {name: valueCapsLength, type: UInt32*}
+    - {name: preparsedDataRef, type: HIDPreparsedDataRef}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: HIDGetUsageValue
+    return: OSStatus
+    args:
+    - {name: reportType, type: HIDReportType}
+    - {name: usagePage, type: HIDUsage}
+    - {name: collection, type: UInt32}
+    - {name: usage, type: HIDUsage}
+    - {name: usageValue, type: SInt32*}
+    - {name: preparsedDataRef, type: HIDPreparsedDataRef}
+    - {name: report, type: void*}
+    - {name: reportLength, type: ByteCount}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: HIDGetUsageValueArray
+    return: OSStatus
+    args:
+    - {name: reportType, type: HIDReportType}
+    - {name: usagePage, type: HIDUsage}
+    - {name: collection, type: UInt32}
+    - {name: usage, type: HIDUsage}
+    - {name: usageValueBuffer, type: Byte*}
+    - {name: usageValueBufferSize, type: ByteCount}
+    - {name: preparsedDataRef, type: HIDPreparsedDataRef}
+    - {name: report, type: void*}
+    - {name: reportLength, type: ByteCount}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: HIDGetValueCaps
+    return: OSStatus
+    args:
+    - {name: reportType, type: HIDReportType}
+    - {name: valueCaps, type: HIDValueCapsPtr}
+    - {name: valueCapsSize, type: UInt32*}
+    - {name: preparsedDataRef, type: HIDPreparsedDataRef}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: HIDMaxUsageListLength
+    return: UInt32
+    args:
+    - {name: reportType, type: HIDReportType}
+    - {name: usagePage, type: HIDUsage}
+    - {name: preparsedDataRef, type: HIDPreparsedDataRef}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: HIDOpenReportDescriptor
+    return: OSStatus
+    args:
+    - {name: hidReportDescriptor, type: void*}
+    - {name: descriptorLength, type: ByteCount}
+    - {name: preparsedDataRef, type: HIDPreparsedDataRef*}
+    - {name: flags, type: UInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: HIDSetButton
+    return: OSStatus
+    args:
+    - {name: reportType, type: HIDReportType}
+    - {name: usagePage, type: HIDUsage}
+    - {name: collection, type: UInt32}
+    - {name: usage, type: HIDUsage}
+    - {name: preparsedDataRef, type: HIDPreparsedDataRef}
+    - {name: report, type: void*}
+    - {name: reportLength, type: ByteCount}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: HIDSetButtons
+    return: OSStatus
+    args:
+    - {name: reportType, type: HIDReportType}
+    - {name: usagePage, type: HIDUsage}
+    - {name: collection, type: UInt32}
+    - {name: usageList, type: HIDUsage*}
+    - {name: usageListSize, type: UInt32*}
+    - {name: preparsedDataRef, type: HIDPreparsedDataRef}
+    - {name: report, type: void*}
+    - {name: reportLength, type: ByteCount}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: HIDSetScaledUsageValue
+    return: OSStatus
+    args:
+    - {name: reportType, type: HIDReportType}
+    - {name: usagePage, type: HIDUsage}
+    - {name: collection, type: UInt32}
+    - {name: usage, type: HIDUsage}
+    - {name: usageValue, type: SInt32}
+    - {name: preparsedDataRef, type: HIDPreparsedDataRef}
+    - {name: report, type: void*}
+    - {name: reportLength, type: ByteCount}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: HIDSetUsageValue
+    return: OSStatus
+    args:
+    - {name: reportType, type: HIDReportType}
+    - {name: usagePage, type: HIDUsage}
+    - {name: collection, type: UInt32}
+    - {name: usage, type: HIDUsage}
+    - {name: usageValue, type: SInt32}
+    - {name: preparsedDataRef, type: HIDPreparsedDataRef}
+    - {name: report, type: void*}
+    - {name: reportLength, type: ByteCount}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: HIDSetUsageValueArray
+    return: OSStatus
+    args:
+    - {name: reportType, type: HIDReportType}
+    - {name: usagePage, type: HIDUsage}
+    - {name: collection, type: UInt32}
+    - {name: usage, type: HIDUsage}
+    - {name: usageValueBuffer, type: Byte*}
+    - {name: usageValueBufferLength, type: ByteCount}
+    - {name: preparsedDataRef, type: HIDPreparsedDataRef}
+    - {name: report, type: void*}
+    - {name: reportLength, type: ByteCount}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: HIDUsageListDifference
+    return: OSStatus
+    args:
+    - {name: previousUsageList, type: HIDUsage*}
+    - {name: currentUsageList, type: HIDUsage*}
+    - {name: breakUsageList, type: HIDUsage*}
+    - {name: makeUsageList, type: HIDUsage*}
+    - {name: usageListsLength, type: HIDUsage}
+    callconv: C
+    m68k: none
