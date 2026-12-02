@@ -110,6 +110,7 @@
 #include "mv/TimeMgr.h"
 #include "mv/ToolboxEvent.h"
 #include "mv/URLAccess.h"
+#include "mv/USB.h"
 #include "mv/UnicodeConverter.h"
 #include "mv/UnicodeUtilities.h"
 
