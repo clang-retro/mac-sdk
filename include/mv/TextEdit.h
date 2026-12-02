@@ -320,7 +320,7 @@ MAC_SINCE(0x0200, "2.0") pascal void TEStyleInsert(Ptr text, LONGINT length, StS
 enum { _TEGetOffset = 0xA83C };
 MAC_SINCE(0x0200, "2.0") pascal INTEGER TEGetOffset(Point pt, TEHandle teh) MAC_IMPORT(TEGetOffset) M68K_INLINE(0xA83C);
 
-MAC_SINCE(0x0200, "2.0") pascal LONGINT TEGetPoint(INTEGER offset, TEHandle teh) MAC_IMPORT(TEGetPoint) M68K_INLINE(0x3F3C, 0x0008, 0xA83D);
+MAC_SINCE(0x0200, "2.0") pascal Point TEGetPoint(INTEGER offset, TEHandle teh) MAC_IMPORT(TEGetPoint) M68K_INLINE(0x3F3C, 0x0008, 0xA83D);
 
 MAC_SINCE(0x0200, "2.0") pascal long TEGetHeight(LONGINT endLine, LONGINT startLine, TEHandle teh) MAC_IMPORT(TEGetHeight) M68K_INLINE(0x3F3C, 0x0009, 0xA83D);
 

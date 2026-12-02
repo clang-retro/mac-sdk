@@ -82,11 +82,9 @@
 
 - function:
     name: ProcessIsContextualMenuClient
-    return: OSStatus
+    return: Boolean
     args:
     - name: inPSN
       type: ProcessSerialNumber*
-    - name: outIsClient
-      type: Boolean*
     dispatcher: ContextualMenuDispatch
     selector: 4

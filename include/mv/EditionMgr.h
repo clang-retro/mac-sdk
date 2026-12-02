@@ -210,7 +210,7 @@ MAC_SINCE_GESTALT(0x0701, "7.0.1", "'edtn'") pascal OSErr OpenEdition(SectionHan
 
 MAC_SINCE_GESTALT(0x0701, "7.0.1", "'edtn'") pascal OSErr EditionHasFormat(EditionRefNum edition, FormatType format, Size *format_size) MAC_IMPORT(EditionHasFormat) M68K_INLINE(0x303C, 0x0618, 0xA82D);
 
-MAC_SINCE_GESTALT(0x0701, "7.0.1", "'edtn'") pascal OSErr ReadEdition(EditionRefNum edition, FormatType format, Ptr buffer, Size buffer_size) MAC_IMPORT(ReadEdition) M68K_INLINE(0x303C, 0x081A, 0xA82D);
+MAC_SINCE_GESTALT(0x0701, "7.0.1", "'edtn'") pascal OSErr ReadEdition(EditionRefNum edition, FormatType format, Ptr buffer, Size *buffer_size) MAC_IMPORT(ReadEdition) M68K_INLINE(0x303C, 0x081A, 0xA82D);
 
 MAC_SINCE_GESTALT(0x0701, "7.0.1", "'edtn'") pascal OSErr OpenNewEdition(SectionHandle publisher_section, OSType creator, FSSpecPtr publisher_section_doc, EditionRefNum *ref_num) MAC_IMPORT(OpenNewEdition) M68K_INLINE(0x303C, 0x0814, 0xA82D);
 

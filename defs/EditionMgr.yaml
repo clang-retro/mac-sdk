@@ -561,7 +561,7 @@
       - name: buffer
         type: Ptr
       - name: buffer_size
-        type: Size
+        type: Size*
     dispatcher: Pack11
     selector: 0x081A
     executor: C_

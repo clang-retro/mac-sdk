@@ -30,6 +30,12 @@ clang --target=powerpc-apple-macos9 -O2 -Iinclude -c hello.c   # PowerPC
   `gestaltHasFSSpecCalls` are bit numbers, not masks. Use them with
   `BitTst`-style tests: `(response >> gestaltVMPresent) & 1`. The
   toolbox trap table selector is `'tbtt'`.
+- These calls have the types that Inside Macintosh gives:
+  `TEGetPoint` returns a `Point` (on PowerPC through a hidden pointer),
+  the last parameter of `ReadEdition` is `Size *`,
+  `ProcessIsContextualMenuClient` takes one parameter and returns
+  `Boolean`, and `SetUpControlTextColor` and `AppendDialogItemList`
+  return `OSErr`.
 
 `examples/hello.c` uses them; built as a fat application it runs on
 every System we have, from System 0.1 on the Mac 128K to Mac OS 9.2.1

@@ -931,7 +931,7 @@ pascal OSStatus GetControlByID(WindowRef inWindow, const ControlID *inID, Contro
 #endif
 
 #if !TARGET_CPU_68K
-pascal OSStatus SetUpControlTextColor(ControlRef inControl, SInt16 inDepth, Boolean inIsColorDevice) MAC_IMPORT(SetUpControlTextColor);
+pascal OSErr SetUpControlTextColor(ControlRef inControl, SInt16 inDepth, Boolean inIsColorDevice) MAC_IMPORT(SetUpControlTextColor);
 #endif
 
 #if !TARGET_CPU_68K

@@ -7,6 +7,7 @@
 #include <Translation.h>
 #include <TranslationExtensions.h>
 #include <Editions.h>
+#include <ColorPicker.h>
 #include <NetSprocket.h>
 #include <SoundSprocket.h>
 #include <RAVE.h>

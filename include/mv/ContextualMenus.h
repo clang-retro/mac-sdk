@@ -43,7 +43,7 @@ MAC_SINCE_GESTALT(0x0921, "9.2.1", "'cmnu'") pascal Boolean IsShowContextualMenu
 
 MAC_SINCE_GESTALT(0x0921, "9.2.1", "'cmnu'") pascal OSStatus ContextualMenuSelect(MenuHandle inMenu, Point inGlobalLocation, Boolean inReserved, UInt32 inHelpType, ConstStr255Param inHelpItemString, const AEDesc *inSelection, UInt32 *outUserSelectionType, SInt16 *outMenuID, UInt16 *outMenuItem) MAC_IMPORT(ContextualMenuSelect) M68K_INLINE(0x7003, 0xAA72);
 
-MAC_SINCE_GESTALT(0x0921, "9.2.1", "'cmnu'") pascal OSStatus ProcessIsContextualMenuClient(ProcessSerialNumber *inPSN, Boolean *outIsClient) MAC_IMPORT(ProcessIsContextualMenuClient) M68K_INLINE(0x7004, 0xAA72);
+MAC_SINCE_GESTALT(0x0921, "9.2.1", "'cmnu'") pascal Boolean ProcessIsContextualMenuClient(ProcessSerialNumber *inPSN) MAC_IMPORT(ProcessIsContextualMenuClient) M68K_INLINE(0x7004, 0xAA72);
 
 #ifdef __cplusplus
 }
