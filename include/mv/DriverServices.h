@@ -385,6 +385,340 @@ struct DriverDescription {
 
 typedef DriverDescription *DriverDescriptionPtr;
 
+typedef KernelID TaskID;
+
+typedef KernelID SoftwareInterruptID;
+
+typedef KernelID AreaID;
+
+typedef KernelID IOCommandID;
+
+typedef SInt16 DriverRefNum;
+
+typedef OptionBits InterruptSetOptions;
+
+typedef UInt32 PBVersion;
+
+typedef void (*SoftwareInterruptHandler)(void *p1, void *p2);
+
+typedef OSStatus (*SecondaryInterruptHandlerProc2)(void *p1, void *p2);
+
+typedef unsigned long PageStateInformation;
+
+enum {
+    kPageIsProtected = 1,
+    kPageIsProtectedPrivileged = 2,
+    kPageIsModified = 4,
+    kPageIsReferenced = 8,
+    kPageIsLocked = 16,
+    kPageIsResident = 32,
+    kPageIsShared = 64,
+    kPageIsWriteThroughCached = 128,
+    kPageIsCopyBackCached = 256,
+};
+
+typedef struct PageInformation PageInformation;
+#pragma options align=power
+struct PageInformation {
+    AreaID area;
+    ItemCount count;
+    PageStateInformation information[1];
+};
+#pragma options align=reset
+
+typedef unsigned long ProcessorCacheMode;
+
+enum {
+    kProcessorCacheModeDefault = 0,
+    kProcessorCacheModeInhibited = 1,
+    kProcessorCacheModeWriteThrough = 2,
+    kProcessorCacheModeCopyBack = 3,
+};
+
+#if !TARGET_CPU_68K
+Nanoseconds AbsoluteDeltaToNanoseconds(AbsoluteTime leftAbsoluteTime, AbsoluteTime rightAbsoluteTime) MAC_IMPORT(AbsoluteDeltaToNanoseconds);
+#endif
+
+#if !TARGET_CPU_68K
+Nanoseconds AbsoluteToNanoseconds(AbsoluteTime absoluteTime) MAC_IMPORT(AbsoluteToNanoseconds);
+#endif
+
+#if !TARGET_CPU_68K
+AbsoluteTime AddAbsoluteToAbsolute(AbsoluteTime absoluteTime1, AbsoluteTime absoluteTime2) MAC_IMPORT(AddAbsoluteToAbsolute);
+#endif
+
+#if !TARGET_CPU_68K
+SInt32 AddAtomic(SInt32 amount, SInt32 *value) MAC_IMPORT(AddAtomic);
+#endif
+
+#if !TARGET_CPU_68K
+SInt16 AddAtomic16(SInt32 amount, SInt16 *value) MAC_IMPORT(AddAtomic16);
+#endif
+
+#if !TARGET_CPU_68K
+SInt8 AddAtomic8(SInt32 amount, SInt8 *value) MAC_IMPORT(AddAtomic8);
+#endif
+
+#if !TARGET_CPU_68K
+AbsoluteTime AddNanosecondsToAbsolute(Nanoseconds nanoseconds, AbsoluteTime absoluteTime) MAC_IMPORT(AddNanosecondsToAbsolute);
+#endif
+
+#if !TARGET_CPU_68K
+UInt32 BitAndAtomic(UInt32 mask, UInt32 *value) MAC_IMPORT(BitAndAtomic);
+#endif
+
+#if !TARGET_CPU_68K
+UInt16 BitAndAtomic16(UInt32 mask, UInt16 *value) MAC_IMPORT(BitAndAtomic16);
+#endif
+
+#if !TARGET_CPU_68K
+UInt8 BitAndAtomic8(UInt32 mask, UInt8 *value) MAC_IMPORT(BitAndAtomic8);
+#endif
+
+#if !TARGET_CPU_68K
+UInt32 BitOrAtomic(UInt32 mask, UInt32 *value) MAC_IMPORT(BitOrAtomic);
+#endif
+
+#if !TARGET_CPU_68K
+UInt16 BitOrAtomic16(UInt32 mask, UInt16 *value) MAC_IMPORT(BitOrAtomic16);
+#endif
+
+#if !TARGET_CPU_68K
+UInt8 BitOrAtomic8(UInt32 mask, UInt8 *value) MAC_IMPORT(BitOrAtomic8);
+#endif
+
+#if !TARGET_CPU_68K
+UInt32 BitXorAtomic(UInt32 mask, UInt32 *value) MAC_IMPORT(BitXorAtomic);
+#endif
+
+#if !TARGET_CPU_68K
+UInt16 BitXorAtomic16(UInt32 mask, UInt16 *value) MAC_IMPORT(BitXorAtomic16);
+#endif
+
+#if !TARGET_CPU_68K
+UInt8 BitXorAtomic8(UInt32 mask, UInt8 *value) MAC_IMPORT(BitXorAtomic8);
+#endif
+
+#if !TARGET_CPU_68K
+void BlockCopy(const void *srcPtr, void *destPtr, Size byteCount) MAC_IMPORT(BlockCopy);
+#endif
+
+#if !TARGET_CPU_68K
+char* CStrCat(char *dst, const char *src) MAC_IMPORT(CStrCat);
+#endif
+
+#if !TARGET_CPU_68K
+INTEGER CStrCmp(const char *str1, const char *str2) MAC_IMPORT(CStrCmp);
+#endif
+
+#if !TARGET_CPU_68K
+char* CStrCopy(char *dst, const char *src) MAC_IMPORT(CStrCopy);
+#endif
+
+#if !TARGET_CPU_68K
+UInt32 CStrLen(const char *src) MAC_IMPORT(CStrLen);
+#endif
+
+#if !TARGET_CPU_68K
+char* CStrNCat(char *dst, const char *src, UInt32 max) MAC_IMPORT(CStrNCat);
+#endif
+
+#if !TARGET_CPU_68K
+INTEGER CStrNCmp(const char *str1, const char *str2, UInt32 max) MAC_IMPORT(CStrNCmp);
+#endif
+
+#if !TARGET_CPU_68K
+char* CStrNCopy(char *dst, const char *src, UInt32 max) MAC_IMPORT(CStrNCopy);
+#endif
+
+#if !TARGET_CPU_68K
+void CStrToPStr(Byte *dst, const char *src) MAC_IMPORT(CStrToPStr);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus ChangeInterruptSetOptions(InterruptSetID setID, InterruptSetOptions options) MAC_IMPORT(ChangeInterruptSetOptions);
+#endif
+
+#if !TARGET_CPU_68K
+Boolean CompareAndSwap(long oldValue, long newValue, long *Value) MAC_IMPORT(CompareAndSwap);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus CreateInterruptSet(InterruptSetID parentSet, InterruptMemberNumber parentMember, InterruptMemberNumber setSize, InterruptSetID *setID, InterruptSetOptions options) MAC_IMPORT(CreateInterruptSet);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus CreateSoftwareInterrupt(SoftwareInterruptHandler handler, TaskID task, const void *p1, Boolean persistent, SoftwareInterruptID *softwareInterrupt) MAC_IMPORT(CreateSoftwareInterrupt);
+#endif
+
+#if !TARGET_CPU_68K
+TaskID CurrentTaskID(void) MAC_IMPORT(CurrentTaskID);
+#endif
+
+#if !TARGET_CPU_68K
+SInt32 DecrementAtomic(SInt32 *value) MAC_IMPORT(DecrementAtomic);
+#endif
+
+#if !TARGET_CPU_68K
+SInt16 DecrementAtomic16(SInt16 *value) MAC_IMPORT(DecrementAtomic16);
+#endif
+
+#if !TARGET_CPU_68K
+SInt8 DecrementAtomic8(SInt8 *value) MAC_IMPORT(DecrementAtomic8);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus DeleteSoftwareInterrupt(SoftwareInterruptID softwareInterrupt) MAC_IMPORT(DeleteSoftwareInterrupt);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus DeviceProbe(void *theSrc, void *theDest, UInt32 AccessType) MAC_IMPORT(DeviceProbe);
+#endif
+
+#if !TARGET_CPU_68K
+Nanoseconds DurationToNanoseconds(Duration duration) MAC_IMPORT(DurationToNanoseconds);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus FlushProcessorCache(AddressSpaceID spaceID, LogicalAddress base, ByteCount length) MAC_IMPORT(FlushProcessorCache);
+#endif
+
+#if !TARGET_CPU_68K
+ByteCount GetDataCacheLineSize(void) MAC_IMPORT(GetDataCacheLineSize);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus GetInterruptSetOptions(InterruptSetID setID, InterruptSetOptions *options) MAC_IMPORT(GetInterruptSetOptions);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus GetPageInformation(AddressSpaceID theAddressSpace, LogicalAddress theBase, ByteCount theLength, PBVersion theVersion, PageInformation *thePageInfo) MAC_IMPORT(GetPageInformation);
+#endif
+
+#if !TARGET_CPU_68K
+void GetTimeBaseInfo(UInt32 *minAbsoluteTimeDelta, UInt32 *theAbsoluteTimeToNanosecondNumerator, UInt32 *theAbsoluteTimeToNanosecondDenominator, UInt32 *theProcessorToAbsoluteTimeNumerator, UInt32 *theProcessorToAbsoluteTimeDenominator) MAC_IMPORT(GetTimeBaseInfo);
+#endif
+
+#if !TARGET_CPU_68K
+SInt32 IncrementAtomic(SInt32 *value) MAC_IMPORT(IncrementAtomic);
+#endif
+
+#if !TARGET_CPU_68K
+SInt16 IncrementAtomic16(SInt16 *value) MAC_IMPORT(IncrementAtomic16);
+#endif
+
+#if !TARGET_CPU_68K
+SInt8 IncrementAtomic8(SInt8 *value) MAC_IMPORT(IncrementAtomic8);
+#endif
+
+#if !TARGET_CPU_68K
+AbsoluteTime NanosecondsToAbsolute(Nanoseconds nanoseconds) MAC_IMPORT(NanosecondsToAbsolute);
+#endif
+
+#if !TARGET_CPU_68K
+Duration NanosecondsToDuration(Nanoseconds nanoseconds) MAC_IMPORT(NanosecondsToDuration);
+#endif
+
+#if !TARGET_CPU_68K
+OSErr PBDequeue(QElemPtr qElement, QHdrPtr qHeader) MAC_IMPORT(PBDequeue);
+#endif
+
+#if !TARGET_CPU_68K
+OSErr PBDequeueFirst(QHdrPtr qHeader, QElemPtr *theFirstqElem) MAC_IMPORT(PBDequeueFirst);
+#endif
+
+#if !TARGET_CPU_68K
+OSErr PBDequeueLast(QHdrPtr qHeader, QElemPtr *theLastqElem) MAC_IMPORT(PBDequeueLast);
+#endif
+
+#if !TARGET_CPU_68K
+void PBEnqueue(QElemPtr qElement, QHdrPtr qHeader) MAC_IMPORT(PBEnqueue);
+#endif
+
+#if !TARGET_CPU_68K
+OSErr PBEnqueueLast(QElemPtr qElement, QHdrPtr qHeader) MAC_IMPORT(PBEnqueueLast);
+#endif
+
+#if !TARGET_CPU_68K
+OSErr PBQueueCreate(QHdrPtr *qHeader) MAC_IMPORT(PBQueueCreate);
+#endif
+
+#if !TARGET_CPU_68K
+OSErr PBQueueDelete(QHdrPtr qHeader) MAC_IMPORT(PBQueueDelete);
+#endif
+
+#if !TARGET_CPU_68K
+OSErr PBQueueInit(QHdrPtr qHeader) MAC_IMPORT(PBQueueInit);
+#endif
+
+#if !TARGET_CPU_68K
+StringPtr PStrCat(StringPtr dst, ConstStr255Param src) MAC_IMPORT(PStrCat);
+#endif
+
+#if !TARGET_CPU_68K
+INTEGER PStrCmp(ConstStr255Param str1, ConstStr255Param str2) MAC_IMPORT(PStrCmp);
+#endif
+
+#if !TARGET_CPU_68K
+StringPtr PStrCopy(StringPtr dst, ConstStr255Param src) MAC_IMPORT(PStrCopy);
+#endif
+
+#if !TARGET_CPU_68K
+UInt32 PStrLen(ConstStr255Param src) MAC_IMPORT(PStrLen);
+#endif
+
+#if !TARGET_CPU_68K
+StringPtr PStrNCat(StringPtr dst, ConstStr255Param src, UInt32 max) MAC_IMPORT(PStrNCat);
+#endif
+
+#if !TARGET_CPU_68K
+INTEGER PStrNCmp(ConstStr255Param str1, ConstStr255Param str2, UInt32 max) MAC_IMPORT(PStrNCmp);
+#endif
+
+#if !TARGET_CPU_68K
+StringPtr PStrNCopy(StringPtr dst, ConstStr255Param src, UInt32 max) MAC_IMPORT(PStrNCopy);
+#endif
+
+#if !TARGET_CPU_68K
+void PStrToCStr(char *dst, const Byte *src) MAC_IMPORT(PStrToCStr);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus SendSoftwareInterrupt(SoftwareInterruptID softwareInterrupt, const void *p2) MAC_IMPORT(SendSoftwareInterrupt);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus SetProcessorCacheMode(AddressSpaceID theAddressSpace, void *theBase, ByteCount theLength, ProcessorCacheMode theMode) MAC_IMPORT(SetProcessorCacheMode);
+#endif
+
+#if !TARGET_CPU_68K
+AbsoluteTime SubAbsoluteFromAbsolute(AbsoluteTime leftAbsoluteTime, AbsoluteTime rightAbsoluteTime) MAC_IMPORT(SubAbsoluteFromAbsolute);
+#endif
+
+#if !TARGET_CPU_68K
+AbsoluteTime SubDurationFromAbsolute(Duration duration, AbsoluteTime absoluteTime) MAC_IMPORT(SubDurationFromAbsolute);
+#endif
+
+#if !TARGET_CPU_68K
+AbsoluteTime SubNanosecondsFromAbsolute(Nanoseconds nanoseconds, AbsoluteTime absoluteTime) MAC_IMPORT(SubNanosecondsFromAbsolute);
+#endif
+
+#if !TARGET_CPU_68K
+void SysDebug(void) MAC_IMPORT(SysDebug);
+#endif
+
+#if !TARGET_CPU_68K
+void SysDebugStr(StringPtr str) MAC_IMPORT(SysDebugStr);
+#endif
+
+#if !TARGET_CPU_68K
+Boolean TestAndClear(UInt32 bit, UInt8 *startAddress) MAC_IMPORT(TestAndClear);
+#endif
+
+#if !TARGET_CPU_68K
+Boolean TestAndSet(UInt32 bit, UInt8 *startAddress) MAC_IMPORT(TestAndSet);
+#endif
+
 #ifdef __cplusplus
 }
 #endif

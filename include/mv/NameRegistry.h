@@ -80,6 +80,111 @@ pascal OSStatus RegistryPropertyGet(const RegEntryID *entryID, const RegProperty
 
 pascal OSStatus RegistryPropertySet(const RegEntryID *entryID, const RegPropertyName *propertyName, const void *propertyValue, RegPropertyValueSize propertySize) MAC_IMPORT(RegistryPropertySet);
 
+typedef unsigned long RegModifiers;
+
+typedef RegModifiers RegEntryModifiers;
+
+typedef RegModifiers RegPropertyModifiers;
+
+typedef struct RegPropertyIter RegPropertyIter;
+#pragma options align=power
+struct RegPropertyIter {
+    void *opaque;
+};
+#pragma options align=reset
+
+typedef struct RegPropertyIter *RegPropertyIterPtr;
+
+typedef unsigned long RegPathNameSize;
+
+typedef char RegCStrPathName;
+
+typedef char RegCStrEntryName;
+
+#if !TARGET_CPU_68K
+OSStatus RegistryCStrEntryCreate(const RegEntryID *parentEntry, const RegCStrPathName *name, RegEntryID *newEntry) MAC_IMPORT(RegistryCStrEntryCreate);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus RegistryCStrEntryLookup(const RegEntryID *searchPointID, const RegCStrPathName *pathName, RegEntryID *foundEntry) MAC_IMPORT(RegistryCStrEntryLookup);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus RegistryCStrEntryToName(const RegEntryID *entryID, RegEntryID *parentEntry, RegCStrEntryName *nameComponent, Boolean *done) MAC_IMPORT(RegistryCStrEntryToName);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus RegistryCStrEntryToPath(const RegEntryID *entryID, RegCStrPathName *pathName, RegPathNameSize pathSize) MAC_IMPORT(RegistryCStrEntryToPath);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus RegistryEntryDelete(const RegEntryID *id) MAC_IMPORT(RegistryEntryDelete);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus RegistryEntryGetMod(const RegEntryID *entry, RegEntryModifiers *modifiers) MAC_IMPORT(RegistryEntryGetMod);
+#endif
+
+#if !TARGET_CPU_68K
+Boolean RegistryEntryIDCompare(const RegEntryID *id1, const RegEntryID *id2) MAC_IMPORT(RegistryEntryIDCompare);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus RegistryEntryIDCopy(const RegEntryID *src, RegEntryID *dst) MAC_IMPORT(RegistryEntryIDCopy);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus RegistryEntryIDInit(RegEntryID *id) MAC_IMPORT(RegistryEntryIDInit);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus RegistryEntryIterateSet(RegEntryIter *cookie, const RegEntryID *startEntryID) MAC_IMPORT(RegistryEntryIterateSet);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus RegistryEntryMod(RegEntryIter *cookie, RegEntryIterationOp relationship, RegEntryID *foundEntry, Boolean *done, RegEntryModifiers matchingModifiers) MAC_IMPORT(RegistryEntryMod);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus RegistryEntryPropertyMod(RegEntryIter *cookie, RegEntryIterationOp relationship, RegEntryID *foundEntry, Boolean *done, RegEntryModifiers matchingModifiers) MAC_IMPORT(RegistryEntryPropertyMod);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus RegistryEntrySearch(RegEntryIter *cookie, RegEntryIterationOp relationship, RegEntryID *foundEntry, Boolean *done, const RegPropertyName *propertyName, const void *propertyValue, RegPropertyValueSize propertySize) MAC_IMPORT(RegistryEntrySearch);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus RegistryEntrySetMod(const RegEntryID *entry, const RegEntryModifiers modifiers) MAC_IMPORT(RegistryEntrySetMod);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus RegistryEntryToPathSize(const RegEntryID *entryID, RegPathNameSize *pathSize) MAC_IMPORT(RegistryEntryToPathSize);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus RegistryPropertyDelete(const RegEntryID *entryID, const RegPropertyName *propertyName) MAC_IMPORT(RegistryPropertyDelete);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus RegistryPropertyGetMod(const RegEntryID *entry, const RegPropertyName *name, RegPropertyModifiers *modifiers) MAC_IMPORT(RegistryPropertyGetMod);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus RegistryPropertyIterate(RegPropertyIter *cookie, RegPropertyName *foundProperty, Boolean *done) MAC_IMPORT(RegistryPropertyIterate);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus RegistryPropertyIterateCreate(const RegEntryID *entry, RegPropertyIter *cookie) MAC_IMPORT(RegistryPropertyIterateCreate);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus RegistryPropertyIterateDispose(RegPropertyIter *cookie) MAC_IMPORT(RegistryPropertyIterateDispose);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus RegistryPropertySetMod(const RegEntryID *entry, const RegPropertyName *name, RegPropertyModifiers modifiers) MAC_IMPORT(RegistryPropertySetMod);
+#endif
+
 #ifdef __cplusplus
 }
 #endif

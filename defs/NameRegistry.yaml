@@ -8,8 +8,8 @@
 #
 # Written from Designing PCI Cards and Drivers for Power Macintosh Computers
 # (Apple, 1995-1999), chapter 10, "Name Registry".  No Apple header text is
-# reproduced.  This covers the entry ID, iteration and property access; the
-# search, modifier and name-parsing routines are not declared yet.
+# reproduced.  This covers the entry ID, iteration, property access,
+# search, modifier and C string path routines.
 #
 # Natural (PowerPC) alignment through `align: power`, like DriverServices.yaml,
 # and for the same reason: RegEntryID is embedded in drivers' own structures.
@@ -205,3 +205,291 @@
         type: const void*
       - name: propertySize
         type: RegPropertyValueSize
+
+# ####
+
+# The search, modifier, copy and C string path routines (chapter 10).
+# These calls use the C convention and are for PowerPC only (m68k: none).
+
+# ####
+
+- typedef: {name: RegModifiers, type: uint32_t}
+
+# ####
+
+- typedef: {name: RegEntryModifiers, type: RegModifiers}
+
+# ####
+
+- typedef: {name: RegPropertyModifiers, type: RegModifiers}
+
+# ####
+
+- struct:
+    name: RegPropertyIter
+    members:
+    - {name: opaque, type: void*}
+    align: power
+
+# ####
+
+- typedef: {name: RegPropertyIterPtr, type: struct RegPropertyIter*}
+
+# ####
+
+- typedef: {name: RegPathNameSize, type: uint32_t}
+
+# ####
+
+- typedef: {name: RegCStrPathName, type: char}
+
+# ####
+
+- typedef: {name: RegCStrEntryName, type: char}
+
+# ####
+
+- function:
+    name: RegistryCStrEntryCreate
+    return: OSStatus
+    args:
+    - {name: parentEntry, type: const RegEntryID*}
+    - {name: name, type: const RegCStrPathName*}
+    - {name: newEntry, type: RegEntryID*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: RegistryCStrEntryLookup
+    return: OSStatus
+    args:
+    - {name: searchPointID, type: const RegEntryID*}
+    - {name: pathName, type: const RegCStrPathName*}
+    - {name: foundEntry, type: RegEntryID*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: RegistryCStrEntryToName
+    return: OSStatus
+    args:
+    - {name: entryID, type: const RegEntryID*}
+    - {name: parentEntry, type: RegEntryID*}
+    - {name: nameComponent, type: RegCStrEntryName*}
+    - {name: done, type: Boolean*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: RegistryCStrEntryToPath
+    return: OSStatus
+    args:
+    - {name: entryID, type: const RegEntryID*}
+    - {name: pathName, type: RegCStrPathName*}
+    - {name: pathSize, type: RegPathNameSize}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: RegistryEntryDelete
+    return: OSStatus
+    args:
+    - {name: id, type: const RegEntryID*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: RegistryEntryGetMod
+    return: OSStatus
+    args:
+    - {name: entry, type: const RegEntryID*}
+    - {name: modifiers, type: RegEntryModifiers*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: RegistryEntryIDCompare
+    return: Boolean
+    args:
+    - {name: id1, type: const RegEntryID*}
+    - {name: id2, type: const RegEntryID*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: RegistryEntryIDCopy
+    return: OSStatus
+    args:
+    - {name: src, type: const RegEntryID*}
+    - {name: dst, type: RegEntryID*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: RegistryEntryIDInit
+    return: OSStatus
+    args:
+    - {name: id, type: RegEntryID*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: RegistryEntryIterateSet
+    return: OSStatus
+    args:
+    - {name: cookie, type: RegEntryIter*}
+    - {name: startEntryID, type: const RegEntryID*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: RegistryEntryMod
+    return: OSStatus
+    args:
+    - {name: cookie, type: RegEntryIter*}
+    - {name: relationship, type: RegEntryIterationOp}
+    - {name: foundEntry, type: RegEntryID*}
+    - {name: done, type: Boolean*}
+    - {name: matchingModifiers, type: RegEntryModifiers}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: RegistryEntryPropertyMod
+    return: OSStatus
+    args:
+    - {name: cookie, type: RegEntryIter*}
+    - {name: relationship, type: RegEntryIterationOp}
+    - {name: foundEntry, type: RegEntryID*}
+    - {name: done, type: Boolean*}
+    - {name: matchingModifiers, type: RegEntryModifiers}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: RegistryEntrySearch
+    return: OSStatus
+    args:
+    - {name: cookie, type: RegEntryIter*}
+    - {name: relationship, type: RegEntryIterationOp}
+    - {name: foundEntry, type: RegEntryID*}
+    - {name: done, type: Boolean*}
+    - {name: propertyName, type: const RegPropertyName*}
+    - {name: propertyValue, type: const void*}
+    - {name: propertySize, type: RegPropertyValueSize}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: RegistryEntrySetMod
+    return: OSStatus
+    args:
+    - {name: entry, type: const RegEntryID*}
+    - {name: modifiers, type: const RegEntryModifiers}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: RegistryEntryToPathSize
+    return: OSStatus
+    args:
+    - {name: entryID, type: const RegEntryID*}
+    - {name: pathSize, type: RegPathNameSize*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: RegistryPropertyDelete
+    return: OSStatus
+    args:
+    - {name: entryID, type: const RegEntryID*}
+    - {name: propertyName, type: const RegPropertyName*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: RegistryPropertyGetMod
+    return: OSStatus
+    args:
+    - {name: entry, type: const RegEntryID*}
+    - {name: name, type: const RegPropertyName*}
+    - {name: modifiers, type: RegPropertyModifiers*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: RegistryPropertyIterate
+    return: OSStatus
+    args:
+    - {name: cookie, type: RegPropertyIter*}
+    - {name: foundProperty, type: RegPropertyName*}
+    - {name: done, type: Boolean*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: RegistryPropertyIterateCreate
+    return: OSStatus
+    args:
+    - {name: entry, type: const RegEntryID*}
+    - {name: cookie, type: RegPropertyIter*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: RegistryPropertyIterateDispose
+    return: OSStatus
+    args:
+    - {name: cookie, type: RegPropertyIter*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: RegistryPropertySetMod
+    return: OSStatus
+    args:
+    - {name: entry, type: const RegEntryID*}
+    - {name: name, type: const RegPropertyName*}
+    - {name: modifiers, type: RegPropertyModifiers}
+    callconv: C
+    m68k: none

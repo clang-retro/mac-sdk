@@ -6,6 +6,7 @@
 #define __MV_USB__
 
 #include "../ConditionalMacros.h"
+#include "CodeFragments.h"
 #include "DriverServices.h"
 #include "FileMgr.h"
 #include "MacTypes.h"

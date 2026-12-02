@@ -10,8 +10,8 @@
 #
 # Written from Designing PCI Cards and Drivers for Power Macintosh Computers
 # (Apple, 1995-1999), chapters 8 and 11.  No Apple header text is
-# reproduced.  Coverage is partial: what a PCI block-storage driver needs,
-# not the whole library.
+# reproduced.  The book does not document the power management calls, so
+# they are not declared.  defs/DriverLoader.yaml has four more calls.
 #
 # These are PowerPC-native structures, laid out with natural (PowerPC)
 # alignment rather than the 2-byte 68k packing the generator applies to
@@ -896,3 +896,866 @@
 - typedef:
     name: DriverDescriptionPtr
     type: DriverDescription*
+
+# ####
+
+# The rest of the Driver Services Library (chapters 9 and 11): task and
+# software interrupt IDs, interrupt sets, atomic operations, string and
+# queue utilities, time conversion, and page and cache control. These
+# calls use the C convention and are for PowerPC only (m68k: none).
+
+# ####
+
+- typedef: {name: TaskID, type: KernelID}
+
+# ####
+
+- typedef: {name: SoftwareInterruptID, type: KernelID}
+
+# ####
+
+- typedef: {name: AreaID, type: KernelID}
+
+# ####
+
+- typedef: {name: IOCommandID, type: KernelID}
+
+# ####
+
+- typedef: {name: DriverRefNum, type: SInt16}
+
+# ####
+
+- typedef: {name: InterruptSetOptions, type: OptionBits}
+
+# ####
+
+- typedef: {name: PBVersion, type: UInt32}
+
+# ####
+
+- funptr:
+    name: SoftwareInterruptHandler
+    return: void
+    args:
+    - {name: p1, type: void*}
+    - {name: p2, type: void*}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: SecondaryInterruptHandlerProc2
+    return: OSStatus
+    args:
+    - {name: p1, type: void*}
+    - {name: p2, type: void*}
+    callconv: C
+
+# ####
+
+- typedef: {name: PageStateInformation, type: uint32_t}
+
+# ####
+
+- enum:
+    values:
+    - {name: kPageIsProtected, value: 1}
+    - {name: kPageIsProtectedPrivileged, value: 2}
+    - {name: kPageIsModified, value: 4}
+    - {name: kPageIsReferenced, value: 8}
+    - {name: kPageIsLocked, value: 16}
+    - {name: kPageIsResident, value: 32}
+    - {name: kPageIsShared, value: 64}
+    - {name: kPageIsWriteThroughCached, value: 128}
+    - {name: kPageIsCopyBackCached, value: 256}
+
+# ####
+
+- struct:
+    name: PageInformation
+    members:
+    - {name: area, type: AreaID}
+    - {name: count, type: ItemCount}
+    - {name: information, type: 'PageStateInformation[1]'}
+    align: power
+
+# ####
+
+- typedef: {name: ProcessorCacheMode, type: uint32_t}
+
+# ####
+
+- enum:
+    values:
+    - {name: kProcessorCacheModeDefault, value: 0}
+    - {name: kProcessorCacheModeInhibited, value: 1}
+    - {name: kProcessorCacheModeWriteThrough, value: 2}
+    - {name: kProcessorCacheModeCopyBack, value: 3}
+
+# ####
+
+- function:
+    name: AbsoluteDeltaToNanoseconds
+    return: Nanoseconds
+    args:
+    - {name: leftAbsoluteTime, type: AbsoluteTime}
+    - {name: rightAbsoluteTime, type: AbsoluteTime}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: AbsoluteToNanoseconds
+    return: Nanoseconds
+    args:
+    - {name: absoluteTime, type: AbsoluteTime}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: AddAbsoluteToAbsolute
+    return: AbsoluteTime
+    args:
+    - {name: absoluteTime1, type: AbsoluteTime}
+    - {name: absoluteTime2, type: AbsoluteTime}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: AddAtomic
+    return: SInt32
+    args:
+    - {name: amount, type: SInt32}
+    - {name: value, type: SInt32*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: AddAtomic16
+    return: SInt16
+    args:
+    - {name: amount, type: SInt32}
+    - {name: value, type: SInt16*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: AddAtomic8
+    return: SInt8
+    args:
+    - {name: amount, type: SInt32}
+    - {name: value, type: SInt8*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: AddNanosecondsToAbsolute
+    return: AbsoluteTime
+    args:
+    - {name: nanoseconds, type: Nanoseconds}
+    - {name: absoluteTime, type: AbsoluteTime}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: BitAndAtomic
+    return: UInt32
+    args:
+    - {name: mask, type: UInt32}
+    - {name: value, type: UInt32*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: BitAndAtomic16
+    return: UInt16
+    args:
+    - {name: mask, type: UInt32}
+    - {name: value, type: UInt16*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: BitAndAtomic8
+    return: UInt8
+    args:
+    - {name: mask, type: UInt32}
+    - {name: value, type: UInt8*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: BitOrAtomic
+    return: UInt32
+    args:
+    - {name: mask, type: UInt32}
+    - {name: value, type: UInt32*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: BitOrAtomic16
+    return: UInt16
+    args:
+    - {name: mask, type: UInt32}
+    - {name: value, type: UInt16*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: BitOrAtomic8
+    return: UInt8
+    args:
+    - {name: mask, type: UInt32}
+    - {name: value, type: UInt8*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: BitXorAtomic
+    return: UInt32
+    args:
+    - {name: mask, type: UInt32}
+    - {name: value, type: UInt32*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: BitXorAtomic16
+    return: UInt16
+    args:
+    - {name: mask, type: UInt32}
+    - {name: value, type: UInt16*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: BitXorAtomic8
+    return: UInt8
+    args:
+    - {name: mask, type: UInt32}
+    - {name: value, type: UInt8*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: BlockCopy
+    return: void
+    args:
+    - {name: srcPtr, type: const void*}
+    - {name: destPtr, type: void*}
+    - {name: byteCount, type: Size}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: CStrCat
+    return: char*
+    args:
+    - {name: dst, type: char*}
+    - {name: src, type: const char*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: CStrCmp
+    return: INTEGER
+    args:
+    - {name: str1, type: const char*}
+    - {name: str2, type: const char*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: CStrCopy
+    return: char*
+    args:
+    - {name: dst, type: char*}
+    - {name: src, type: const char*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: CStrLen
+    return: UInt32
+    args:
+    - {name: src, type: const char*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: CStrNCat
+    return: char*
+    args:
+    - {name: dst, type: char*}
+    - {name: src, type: const char*}
+    - {name: max, type: UInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: CStrNCmp
+    return: INTEGER
+    args:
+    - {name: str1, type: const char*}
+    - {name: str2, type: const char*}
+    - {name: max, type: UInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: CStrNCopy
+    return: char*
+    args:
+    - {name: dst, type: char*}
+    - {name: src, type: const char*}
+    - {name: max, type: UInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: CStrToPStr
+    return: void
+    args:
+    - {name: dst, type: Byte*}
+    - {name: src, type: const char*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: ChangeInterruptSetOptions
+    return: OSStatus
+    args:
+    - {name: setID, type: InterruptSetID}
+    - {name: options, type: InterruptSetOptions}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: CompareAndSwap
+    return: Boolean
+    args:
+    - {name: oldValue, type: int32_t}
+    - {name: newValue, type: int32_t}
+    - {name: Value, type: int32_t*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: CreateInterruptSet
+    return: OSStatus
+    args:
+    - {name: parentSet, type: InterruptSetID}
+    - {name: parentMember, type: InterruptMemberNumber}
+    - {name: setSize, type: InterruptMemberNumber}
+    - {name: setID, type: InterruptSetID*}
+    - {name: options, type: InterruptSetOptions}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: CreateSoftwareInterrupt
+    return: OSStatus
+    args:
+    - {name: handler, type: SoftwareInterruptHandler}
+    - {name: task, type: TaskID}
+    - {name: p1, type: const void*}
+    - {name: persistent, type: Boolean}
+    - {name: softwareInterrupt, type: SoftwareInterruptID*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function: {name: CurrentTaskID, return: TaskID, callconv: C, m68k: none}
+
+# ####
+
+- function:
+    name: DecrementAtomic
+    return: SInt32
+    args:
+    - {name: value, type: SInt32*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: DecrementAtomic16
+    return: SInt16
+    args:
+    - {name: value, type: SInt16*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: DecrementAtomic8
+    return: SInt8
+    args:
+    - {name: value, type: SInt8*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: DeleteSoftwareInterrupt
+    return: OSStatus
+    args:
+    - {name: softwareInterrupt, type: SoftwareInterruptID}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: DeviceProbe
+    return: OSStatus
+    args:
+    - {name: theSrc, type: void*}
+    - {name: theDest, type: void*}
+    - {name: AccessType, type: UInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: DurationToNanoseconds
+    return: Nanoseconds
+    args:
+    - {name: duration, type: Duration}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: FlushProcessorCache
+    return: OSStatus
+    args:
+    - {name: spaceID, type: AddressSpaceID}
+    - {name: base, type: LogicalAddress}
+    - {name: length, type: ByteCount}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function: {name: GetDataCacheLineSize, return: ByteCount, callconv: C, m68k: none}
+
+# ####
+
+- function:
+    name: GetInterruptSetOptions
+    return: OSStatus
+    args:
+    - {name: setID, type: InterruptSetID}
+    - {name: options, type: InterruptSetOptions*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GetPageInformation
+    return: OSStatus
+    args:
+    - {name: theAddressSpace, type: AddressSpaceID}
+    - {name: theBase, type: LogicalAddress}
+    - {name: theLength, type: ByteCount}
+    - {name: theVersion, type: PBVersion}
+    - {name: thePageInfo, type: PageInformation*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: GetTimeBaseInfo
+    return: void
+    args:
+    - {name: minAbsoluteTimeDelta, type: UInt32*}
+    - {name: theAbsoluteTimeToNanosecondNumerator, type: UInt32*}
+    - {name: theAbsoluteTimeToNanosecondDenominator, type: UInt32*}
+    - {name: theProcessorToAbsoluteTimeNumerator, type: UInt32*}
+    - {name: theProcessorToAbsoluteTimeDenominator, type: UInt32*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: IncrementAtomic
+    return: SInt32
+    args:
+    - {name: value, type: SInt32*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: IncrementAtomic16
+    return: SInt16
+    args:
+    - {name: value, type: SInt16*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: IncrementAtomic8
+    return: SInt8
+    args:
+    - {name: value, type: SInt8*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: NanosecondsToAbsolute
+    return: AbsoluteTime
+    args:
+    - {name: nanoseconds, type: Nanoseconds}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: NanosecondsToDuration
+    return: Duration
+    args:
+    - {name: nanoseconds, type: Nanoseconds}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: PBDequeue
+    return: OSErr
+    args:
+    - {name: qElement, type: QElemPtr}
+    - {name: qHeader, type: QHdrPtr}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: PBDequeueFirst
+    return: OSErr
+    args:
+    - {name: qHeader, type: QHdrPtr}
+    - {name: theFirstqElem, type: QElemPtr*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: PBDequeueLast
+    return: OSErr
+    args:
+    - {name: qHeader, type: QHdrPtr}
+    - {name: theLastqElem, type: QElemPtr*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: PBEnqueue
+    return: void
+    args:
+    - {name: qElement, type: QElemPtr}
+    - {name: qHeader, type: QHdrPtr}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: PBEnqueueLast
+    return: OSErr
+    args:
+    - {name: qElement, type: QElemPtr}
+    - {name: qHeader, type: QHdrPtr}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: PBQueueCreate
+    return: OSErr
+    args:
+    - {name: qHeader, type: QHdrPtr*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: PBQueueDelete
+    return: OSErr
+    args:
+    - {name: qHeader, type: QHdrPtr}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: PBQueueInit
+    return: OSErr
+    args:
+    - {name: qHeader, type: QHdrPtr}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: PStrCat
+    return: StringPtr
+    args:
+    - {name: dst, type: StringPtr}
+    - {name: src, type: ConstStr255Param}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: PStrCmp
+    return: INTEGER
+    args:
+    - {name: str1, type: ConstStr255Param}
+    - {name: str2, type: ConstStr255Param}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: PStrCopy
+    return: StringPtr
+    args:
+    - {name: dst, type: StringPtr}
+    - {name: src, type: ConstStr255Param}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: PStrLen
+    return: UInt32
+    args:
+    - {name: src, type: ConstStr255Param}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: PStrNCat
+    return: StringPtr
+    args:
+    - {name: dst, type: StringPtr}
+    - {name: src, type: ConstStr255Param}
+    - {name: max, type: UInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: PStrNCmp
+    return: INTEGER
+    args:
+    - {name: str1, type: ConstStr255Param}
+    - {name: str2, type: ConstStr255Param}
+    - {name: max, type: UInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: PStrNCopy
+    return: StringPtr
+    args:
+    - {name: dst, type: StringPtr}
+    - {name: src, type: ConstStr255Param}
+    - {name: max, type: UInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: PStrToCStr
+    return: void
+    args:
+    - {name: dst, type: char*}
+    - {name: src, type: const Byte*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SendSoftwareInterrupt
+    return: OSStatus
+    args:
+    - {name: softwareInterrupt, type: SoftwareInterruptID}
+    - {name: p2, type: const void*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SetProcessorCacheMode
+    return: OSStatus
+    args:
+    - {name: theAddressSpace, type: AddressSpaceID}
+    - {name: theBase, type: void*}
+    - {name: theLength, type: ByteCount}
+    - {name: theMode, type: ProcessorCacheMode}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SubAbsoluteFromAbsolute
+    return: AbsoluteTime
+    args:
+    - {name: leftAbsoluteTime, type: AbsoluteTime}
+    - {name: rightAbsoluteTime, type: AbsoluteTime}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SubDurationFromAbsolute
+    return: AbsoluteTime
+    args:
+    - {name: duration, type: Duration}
+    - {name: absoluteTime, type: AbsoluteTime}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SubNanosecondsFromAbsolute
+    return: AbsoluteTime
+    args:
+    - {name: nanoseconds, type: Nanoseconds}
+    - {name: absoluteTime, type: AbsoluteTime}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function: {name: SysDebug, return: void, callconv: C, m68k: none}
+
+# ####
+
+- function:
+    name: SysDebugStr
+    return: void
+    args:
+    - {name: str, type: StringPtr}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: TestAndClear
+    return: Boolean
+    args:
+    - {name: bit, type: UInt32}
+    - {name: startAddress, type: UInt8*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: TestAndSet
+    return: Boolean
+    args:
+    - {name: bit, type: UInt32}
+    - {name: startAddress, type: UInt8*}
+    callconv: C
+    m68k: none
