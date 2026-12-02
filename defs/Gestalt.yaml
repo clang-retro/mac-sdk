@@ -310,6 +310,32 @@
     values:
       - name: gestaltStandardFile58
         value: 0
+      - name: gestaltStandardFileTranslationAware
+        value: 1
+      - name: gestaltStandardFileHasColorIcons
+        value: 2
+
+# ####
+
+- enum:
+    values:
+      - name: gestaltEditionMgrPresent
+        value: 0
+      - name: gestaltEditionMgrTranslationAware
+        value: 1
+
+# ####
+
+- enum:
+    values:
+      - name: gestaltTranslationAttr
+        value: "'xlat'"
+      - name: gestaltTranslationMgrExists
+        value: 0
+      - name: gestaltScrapMgrAttr
+        value: "'scra'"
+      - name: gestaltScrapMgrTranslationAware
+        value: 0
 
 # ####
 

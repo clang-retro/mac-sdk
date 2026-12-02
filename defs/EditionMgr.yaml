@@ -22,9 +22,11 @@
 
 # ####
 
+# Inside Macintosh: Interapplication Communication gives FormatType as
+# unsigned long in C. A char array is passed as a pointer, which is wrong.
 - typedef:
     name: FormatType
-    type: char[4]
+    type: OSType
 
 # ####
 
