@@ -1001,3 +1001,106 @@
       type: AbsoluteTime
     callconv: C
     m68k: none
+
+# ####
+
+# Task state and task information, from Multiprocessing Services 2.1
+# (Apple, 1999), chapter 4.
+
+- typedef: {name: MPTaskStateKind, type: UInt32}
+
+# ####
+
+- enum:
+    values:
+    - {name: kMPTaskStateRegisters, value: 0}
+    - {name: kMPTaskStateFPU, value: 1}
+    - {name: kMPTaskStateVectors, value: 2}
+    - {name: kMPTaskStateMachine, value: 3}
+    - {name: kMPTaskState32BitMemoryException, value: 4}
+    - {name: kMPTaskStateTaskInfo, value: 5}
+
+# ####
+
+- enum:
+    values:
+    - {name: kMPTaskBlocked, value: 0}
+    - {name: kMPTaskReady, value: 1}
+    - {name: kMPTaskRunning, value: 2}
+
+# ####
+
+- enum:
+    values:
+    - {name: kMPTaskInfoVersion, value: 2}
+
+# ####
+
+- struct:
+    name: MPTaskInfo
+    members:
+    - {name: version, type: PBVersion}
+    - {name: name, type: OSType}
+    - {name: queueName, type: OSType}
+    - {name: runState, type: UInt16}
+    - {name: lastCPU, type: UInt16}
+    - {name: weight, type: UInt32}
+    - {name: processID, type: MPProcessID}
+    - {name: cpuTime, type: AbsoluteTime}
+    - {name: schedTime, type: AbsoluteTime}
+    - {name: creationTime, type: AbsoluteTime}
+    - {name: codePageFaults, type: ItemCount}
+    - {name: dataPageFaults, type: ItemCount}
+    - {name: preemptions, type: ItemCount}
+    - {name: cpuID, type: MPCpuID}
+    - {name: reserved, type: 'UInt32[5]'}
+    comment: |
+      The book shows the fields up to cpuID (64 bytes). Later versions of
+      Multiprocessing Services write 84 bytes, so the reserved field
+      keeps MPExtractTaskState from writing past the record.
+
+# ####
+
+- function:
+    name: MPExtractTaskState
+    return: OSStatus
+    args:
+    - {name: task, type: MPTaskID}
+    - {name: kind, type: MPTaskStateKind}
+    - {name: info, type: void*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: MPSetTaskState
+    return: OSStatus
+    args:
+    - {name: task, type: MPTaskID}
+    - {name: kind, type: MPTaskStateKind}
+    - {name: info, type: void*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: MPGetNextTaskID
+    return: OSStatus
+    args:
+    - {name: owningProcessID, type: MPProcessID}
+    - {name: taskID, type: MPTaskID*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: MPGetNextCpuID
+    return: OSStatus
+    args:
+    - {name: owningCoherenceID, type: MPCoherenceID}
+    - {name: cpuID, type: MPCpuID*}
+    callconv: C
+    m68k: none

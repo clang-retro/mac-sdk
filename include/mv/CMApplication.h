@@ -1194,6 +1194,16 @@ pascal CMError CMGetIndImageProfile(const FSSpec *spec, UInt32 index, CMProfileR
 pascal CMError CMSetIndImageProfile(const FSSpec *specFrom, const FSSpec *specInto, Boolean repl, UInt32 index, CMProfileRef prof) MAC_IMPORT(CMSetIndImageProfile);
 #endif
 
+// ColorSync 2.6 on the Mac OS returns 0x00026000. Technote 1160 says
+// that later versions return the Gestalt form (0x00000260).
+#if !TARGET_CPU_68K
+pascal CMError CMGetColorSyncVersion(UInt32 *version) MAC_IMPORT(CMGetColorSyncVersion);
+#endif
+
+#if !TARGET_CPU_68K
+pascal CMError NCMSetSystemProfile(const CMProfileLocation *profLoc) MAC_IMPORT(NCMSetSystemProfile);
+#endif
+
 #ifdef __cplusplus
 }
 #endif

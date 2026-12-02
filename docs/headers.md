@@ -67,6 +67,9 @@ system uses. These records were changed:
   The QuickTime reference does not show all the QuickTime 3 fields of
   `CodecDecompressParams`, so they are not declared.
 - `FTAttributes` is 16 bits, so `FTRecord` is 414 bytes.
+- `MPTaskInfo` ends with 20 reserved bytes, so it is 84 bytes. The
+  book shows 64 bytes, but later versions of Multiprocessing Services
+  write 84 bytes.
 - `VDSetEntryRecord` is available. `VDEntryRecord` keeps the
   Inside Macintosh V layout.
 
