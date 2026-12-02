@@ -1665,3 +1665,873 @@
     - name: dest
       type: SInt32*
     callconv: C
+
+# ####
+
+# Transactions, the mapper, ports, timer tasks, no-copy receive
+# buffers, lists and gates. Written from Inside Macintosh: Networking
+# With Open Transport (Apple, 1997), chapters 22, 25, 26 and 28, and
+# from the Open Transport Module Developer Note and the Open Transport
+# Client Note of the Open Transport 1.3 SDK (gates, OTBufferInfo). These
+# calls are for PowerPC only (m68k: none).
+
+- struct:
+    name: TRequest
+    members:
+    - {name: data, type: TNetbuf}
+    - {name: opt, type: TNetbuf}
+    - {name: sequence, type: OTSequence}
+
+# ####
+
+- struct:
+    name: TReply
+    members:
+    - {name: data, type: TNetbuf}
+    - {name: opt, type: TNetbuf}
+    - {name: sequence, type: OTSequence}
+
+# ####
+
+- struct:
+    name: TUnitRequest
+    members:
+    - {name: addr, type: TNetbuf}
+    - {name: opt, type: TNetbuf}
+    - {name: udata, type: TNetbuf}
+    - {name: sequence, type: OTSequence}
+
+# ####
+
+- struct:
+    name: TUnitReply
+    members:
+    - {name: opt, type: TNetbuf}
+    - {name: udata, type: TNetbuf}
+    - {name: sequence, type: OTSequence}
+
+# ####
+
+- struct:
+    name: TRegisterRequest
+    members:
+    - {name: name, type: TNetbuf}
+    - {name: addr, type: TNetbuf}
+    - {name: flags, type: OTFlags}
+
+# ####
+
+- struct:
+    name: TRegisterReply
+    members:
+    - {name: addr, type: TNetbuf}
+    - {name: nameid, type: OTNameID}
+
+# ####
+
+- struct:
+    name: TLookupRequest
+    members:
+    - {name: name, type: TNetbuf}
+    - {name: addr, type: TNetbuf}
+    - {name: maxcnt, type: UInt32}
+    - {name: timeout, type: OTTimeout}
+    - {name: flags, type: OTFlags}
+
+# ####
+
+- struct:
+    name: TLookupReply
+    members:
+    - {name: names, type: TNetbuf}
+    - {name: rspcount, type: UInt32}
+
+# ####
+
+- enum:
+    values:
+    - {name: kMaxModuleNameLength, value: 31}
+    - {name: kMaxModuleNameSize, value: 32}
+    - {name: kMaxProviderNameLength, value: 35}
+    - {name: kMaxProviderNameSize, value: 36}
+    - {name: kMaxSlotIDLength, value: 7}
+    - {name: kMaxSlotIDSize, value: 8}
+    - {name: kMaxResourceInfoLength, value: 31}
+    - {name: kMaxResourceInfoSize, value: 32}
+    - {name: kMaxPortNameLength, value: 35}
+    - {name: kMaxPortNameSize, value: 36}
+
+# ####
+
+- enum:
+    values:
+    - {name: kOTUnknownBusPort, value: 0}
+    - {name: kOTMotherboardBus, value: 1}
+    - {name: kOTNuBus, value: 2}
+    - {name: kOTPCIBus, value: 3}
+    - {name: kOTGeoPort, value: 4}
+    - {name: kOTPCCardBus, value: 5}
+    - {name: kOTFireWireBus, value: 6}
+    - {name: kOTLastBusIndex, value: 15}
+
+# ####
+
+- enum:
+    values:
+    - {name: kOTPortDisabled, value: 620756993}
+    - {name: kOTPortEnabled, value: 620756994}
+    - {name: kOTPortOffline, value: 620756995}
+    - {name: kOTPortOnline, value: 620756996}
+    - {name: kOTClosePortRequest, value: 620756997}
+    - {name: kOTYieldPortRequest, value: 620756997}
+    - {name: kOTNewPortRegistered, value: 620756998}
+
+# ####
+
+- enum:
+    values:
+    - {name: kOTNoDeviceType, value: 0}
+    - {name: kOTADEVDevice, value: 1}
+    - {name: kOTMDEVDevice, value: 2}
+    - {name: kOTLocalTalkDevice, value: 3}
+    - {name: kOTIRTalkDevice, value: 4}
+    - {name: kOTTokenRingDevice, value: 5}
+    - {name: kOTISDNDevice, value: 6}
+    - {name: kOTATMDevice, value: 7}
+    - {name: kOTSMDSDevice, value: 8}
+    - {name: kOTSerialDevice, value: 9}
+    - {name: kOTEthernetDevice, value: 10}
+    - {name: kOTSLIPDevice, value: 11}
+    - {name: kOTPPPDevice, value: 12}
+    - {name: kOTModemDevice, value: 13}
+    - {name: kOTFastEthernetDevice, value: 14}
+    - {name: kOTFDDIDevice, value: 15}
+    - {name: kOTIrDADevice, value: 16}
+    - {name: kOTATMSNAPDevice, value: 17}
+    - {name: kOTFibreChannelDevice, value: 18}
+    - {name: kOTFireWireDevice, value: 19}
+    - {name: kOTPseudoDevice, value: 1023}
+    - {name: kOTLastDeviceIndex, value: 1022}
+    - {name: kOTLastSlotNumber, value: 255}
+    - {name: kOTLastOtherNumber, value: 255}
+
+# ####
+
+- enum:
+    values:
+    - {name: kOTPortIsActive, value: 1}
+    - {name: kOTPortIsDisabled, value: 2}
+    - {name: kOTPortIsUnavailable, value: 4}
+    - {name: kOTPortIsOffline, value: 8}
+
+# ####
+
+- enum:
+    values:
+    - {name: kOTPortIsDLPI, value: 1}
+    - {name: kOTPortIsTPI, value: 2}
+    - {name: kOTPortCanYield, value: 4}
+    - {name: kOTPortCanArbitrate, value: 8}
+    - {name: kOTPortIsTransitory, value: 16}
+    - {name: kOTPortAutoConnects, value: 32}
+    - {name: kOTPortIsSystemRegistered, value: 16384}
+    - {name: kOTPortIsPrivate, value: 32768}
+    - {name: kOTPortIsAlias, value: 2147483648}
+
+# ####
+
+- enum:
+    values:
+    - {name: kOTFramingEthernet, value: 1}
+    - {name: kOTFramingEthernetIPX, value: 2}
+    - {name: kOTFraming8023, value: 4}
+    - {name: kOTFraming8022, value: 8}
+
+# ####
+
+- struct:
+    name: OTPortRecord
+    members:
+    - {name: fRef, type: OTPortRef}
+    - {name: fPortFlags, type: UInt32}
+    - {name: fInfoFlags, type: UInt32}
+    - {name: fCapabilities, type: UInt32}
+    - {name: fNumChildPorts, type: size_t}
+    - {name: fChildPorts, type: OTPortRef*}
+    - {name: fPortName, type: 'char[36]'}
+    - {name: fModuleName, type: 'char[32]'}
+    - {name: fSlotID, type: 'char[8]'}
+    - {name: fResourceInfo, type: 'char[32]'}
+    - {name: fReserved, type: 'char[164]'}
+
+# ####
+
+- struct:
+    name: OTPortCloseStruct
+    members:
+    - {name: fPortRef, type: OTPortRef}
+    - {name: fTheProvider, type: ProviderRef}
+    - {name: fDenyReason, type: OSStatus}
+
+# ####
+
+- struct:
+    name: OTClientList
+    members:
+    - {name: fNumClients, type: size_t}
+    - {name: fBuffer, type: 'UInt8[4]'}
+
+# ####
+
+- typedef: {name: OTProcessProcPtr, type: OTProcessUPP}
+
+# ####
+
+- funptr:
+    name: OTListSearchProcPtr
+    return: Boolean
+    args:
+    - {name: ref, type: const void*}
+    - {name: linkToCheck, type: OTLink*}
+    callconv: C
+
+# ####
+
+- struct:
+    name: OTBuffer
+    members:
+    - {name: fLink, type: void*}
+    - {name: fLink2, type: void*}
+    - {name: fNext, type: OTBuffer*}
+    - {name: fData, type: UInt8*}
+    - {name: fLen, type: size_t}
+    - {name: fSave, type: void*}
+    - {name: fBand, type: UInt8}
+    - {name: fType, type: UInt8}
+    - {name: fPad1, type: UInt8}
+    - {name: fFlags, type: UInt8}
+
+# ####
+
+- struct:
+    name: OTBufferInfo
+    members:
+    - {name: fBuffer, type: OTBuffer*}
+    - {name: fOffset, type: size_t}
+    - {name: fPad, type: UInt8}
+
+# ####
+
+- enum:
+    values:
+    - {name: kOTNetbufDataIsOTBufferStar, value: 4294967293}
+
+# ####
+
+- typedef: {name: OTLock, type: UInt8}
+
+# ####
+
+- funptr:
+    name: OTGateProcPtr
+    return: Boolean
+    args:
+    - {name: link, type: OTLink*}
+    callconv: C
+
+# ####
+
+- struct:
+    name: OTGate
+    members:
+    - {name: fLIFO, type: OTLIFO}
+    - {name: fList, type: OTList}
+    - {name: fProc, type: OTGateProcPtr}
+    - {name: fNumQueued, type: SInt32}
+    - {name: fInside, type: OTLock}
+    - {name: fFiller, type: 'UInt8[3]'}
+
+# ####
+
+- function:
+    name: OTAtomicAdd16
+    return: SInt16
+    args:
+    - {name: toAdd, type: SInt32}
+    - {name: where, type: SInt16*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTAtomicAdd8
+    return: SInt8
+    args:
+    - {name: toAdd, type: SInt32}
+    - {name: where, type: SInt8*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTBufferDataSize
+    return: size_t
+    args:
+    - {name: buf, type: OTBuffer*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function: {name: OTCanLoadLibraries, return: Boolean, callconv: C, m68k: none}
+
+# ####
+
+- function:
+    name: OTCancelReply
+    return: OSStatus
+    args:
+    - {name: ref, type: EndpointRef}
+    - {name: sequence, type: OTSequence}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCancelRequest
+    return: OSStatus
+    args:
+    - {name: ref, type: EndpointRef}
+    - {name: sequence, type: OTSequence}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCancelTimerTask
+    return: Boolean
+    args:
+    - {name: timerTask, type: int32_t}
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCancelUReply
+    return: OSStatus
+    args:
+    - {name: ref, type: EndpointRef}
+    - {name: seq, type: OTSequence}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCancelURequest
+    return: OSStatus
+    args:
+    - {name: ref, type: EndpointRef}
+    - {name: seq, type: OTSequence}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTChangePortState
+    return: OSStatus
+    args:
+    - {name: ref, type: OTPortRef}
+    - {name: theChange, type: OTEventCode}
+    - {name: why, type: OSStatus}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCompareAndSwap16
+    return: Boolean
+    args:
+    - {name: oldVal, type: UInt32}
+    - {name: newVal, type: UInt32}
+    - {name: where, type: UInt16*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCompareAndSwap8
+    return: Boolean
+    args:
+    - {name: oldVal, type: UInt32}
+    - {name: newVal, type: UInt32}
+    - {name: where, type: UInt8*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCreateOptionString
+    return: OSStatus
+    args:
+    - {name: endptName, type: const char*}
+    - {name: opt, type: TOption**}
+    - {name: bufEnd, type: void*}
+    - {name: string, type: char*}
+    - {name: stringSize, type: size_t}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCreateOptions
+    return: OSStatus
+    args:
+    - {name: endptName, type: const char*}
+    - {name: strPtr, type: char**}
+    - {name: buf, type: TNetbuf*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCreatePortRef
+    return: OTPortRef
+    args:
+    - {name: busType, type: UInt8}
+    - {name: devType, type: UInt16}
+    - {name: slot, type: UInt16}
+    - {name: other, type: UInt16}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCreateTimerTask
+    return: int32_t
+    args:
+    - {name: proc, type: OTProcessProcPtr}
+    - {name: arg, type: void*}
+    m68k: none
+
+# ####
+
+- function:
+    name: OTDeleteName
+    return: OSStatus
+    args:
+    - {name: ref, type: MapperRef}
+    - {name: name, type: TNetbuf*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTDeleteNameByID
+    return: OSStatus
+    args:
+    - {name: ref, type: MapperRef}
+    - {name: nameID, type: OTNameID}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTDequeue
+    return: void*
+    args:
+    - {name: listHead, type: void**}
+    - {name: linkOffset, type: size_t}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTDestroyTimerTask
+    return: void
+    args:
+    - {name: TimerTask, type: int32_t}
+    m68k: none
+
+# ####
+
+- function:
+    name: OTEnqueue
+    return: void
+    args:
+    - {name: listHead, type: void**}
+    - {name: object, type: void*}
+    - {name: linkOffset, type: size_t}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTEnterGate
+    return: Boolean
+    args:
+    - {name: gate, type: OTGate*}
+    - {name: link, type: OTLink*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function: {name: OTEnterInterrupt, return: void, callconv: C, m68k: none}
+
+# ####
+
+- function:
+    name: OTFindAndRemoveLink
+    return: OTLink*
+    args:
+    - {name: list, type: OTList*}
+    - {name: proc, type: OTListSearchProcPtr}
+    - {name: refPtr, type: const void*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTFindLink
+    return: OTLink*
+    args:
+    - {name: list, type: OTList*}
+    - {name: proc, type: OTListSearchProcPtr}
+    - {name: refPtr, type: const void*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTFindPort
+    return: Boolean
+    args:
+    - {name: record, type: OTPortRecord*}
+    - {name: portName, type: const char*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTFindPortByRef
+    return: Boolean
+    args:
+    - {name: record, type: OTPortRecord*}
+    - {name: ref, type: OTPortRef}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTGetBusTypeFromPortRef
+    return: UInt16
+    args:
+    - {name: ref, type: OTPortRef}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTGetDeviceTypeFromPortRef
+    return: UInt16
+    args:
+    - {name: ref, type: OTPortRef}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTGetIndexedPort
+    return: Boolean
+    args:
+    - {name: record, type: OTPortRecord*}
+    - {name: index, type: size_t}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTGetSlotFromPortRef
+    return: UInt16
+    args:
+    - {name: ref, type: OTPortRef}
+    - {name: other, type: UInt16*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTGetUserPortNameFromPortRef
+    return: void
+    args:
+    - {name: ref, type: OTPortRef}
+    - {name: friendlyName, type: Byte*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTInitGate
+    return: void
+    args:
+    - {name: gate, type: OTGate*}
+    - {name: proc, type: OTGateProcPtr}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTLeaveGate
+    return: Boolean
+    args:
+    - {name: gate, type: OTGate*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function: {name: OTLeaveInterrupt, return: void, callconv: C, m68k: none}
+
+# ####
+
+- function:
+    name: OTLookupName
+    return: OSStatus
+    args:
+    - {name: ref, type: MapperRef}
+    - {name: req, type: TLookupRequest*}
+    - {name: reply, type: TLookupReply*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTRcvReply
+    return: OSStatus
+    args:
+    - {name: ref, type: EndpointRef}
+    - {name: reply, type: TReply*}
+    - {name: replyFlags, type: OTFlags*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTRcvRequest
+    return: OSStatus
+    args:
+    - {name: ref, type: EndpointRef}
+    - {name: req, type: TRequest*}
+    - {name: reqFlags, type: OTFlags*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTRcvUReply
+    return: OSStatus
+    args:
+    - {name: ref, type: EndpointRef}
+    - {name: reply, type: TUnitReply*}
+    - {name: replyFlags, type: OTFlags*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTRcvURequest
+    return: OSStatus
+    args:
+    - {name: ref, type: EndpointRef}
+    - {name: req, type: TUnitRequest*}
+    - {name: reqFlags, type: OTFlags*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTReadBuffer
+    return: Boolean
+    args:
+    - {name: info, type: OTBufferInfo*}
+    - {name: buf, type: void*}
+    - {name: len, type: size_t*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTRegisterName
+    return: OSStatus
+    args:
+    - {name: ref, type: MapperRef}
+    - {name: req, type: TRegisterRequest*}
+    - {name: reply, type: TRegisterReply*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTRegisterPort
+    return: OSStatus
+    args:
+    - {name: portInfo, type: OTPortRecord*}
+    - {name: ref, type: void*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTReleaseBuffer
+    return: void
+    args:
+    - {name: buf, type: OTBuffer*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function: {name: OTScanPorts, return: void, callconv: C, m68k: none}
+
+# ####
+
+- function:
+    name: OTScheduleInterruptTask
+    return: Boolean
+    args:
+    - {name: dtCookie, type: int32_t}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTScheduleTimerTask
+    return: Boolean
+    args:
+    - {name: timerTask, type: int32_t}
+    - {name: milliSeconds, type: OTTimeout}
+    m68k: none
+
+# ####
+
+- function:
+    name: OTSndReply
+    return: OSStatus
+    args:
+    - {name: ref, type: EndpointRef}
+    - {name: reply, type: TReply*}
+    - {name: replyFlags, type: OTFlags}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTSndRequest
+    return: OSStatus
+    args:
+    - {name: ref, type: EndpointRef}
+    - {name: req, type: TRequest*}
+    - {name: reqFlags, type: OTFlags}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTSndUReply
+    return: OSStatus
+    args:
+    - {name: ref, type: EndpointRef}
+    - {name: reply, type: TUnitReply*}
+    - {name: replyFlags, type: OTFlags}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTSndURequest
+    return: OSStatus
+    args:
+    - {name: ref, type: EndpointRef}
+    - {name: req, type: TUnitRequest*}
+    - {name: reqFlags, type: OTFlags}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTSync
+    return: OTResult
+    args:
+    - {name: ref, type: EndpointRef}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTUnregisterPort
+    return: OSStatus
+    args:
+    - {name: portName, type: const char*}
+    - {name: ref, type: void**}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTYieldPortRequest
+    return: OSStatus
+    args:
+    - {name: ref, type: ProviderRef}
+    - {name: port, type: OTPortRef}
+    - {name: buffer, type: OTClientList*}
+    - {name: bufferSize, type: size_t}
+    callconv: C
+    m68k: none
+
+# ####
+
+- verbatim: |
+    #define OTInitBufferInfo(infoPtr, theBuffer) \
+        ((infoPtr)->fBuffer = (theBuffer), (infoPtr)->fPad = (theBuffer)->fPad1, \
+         (infoPtr)->fOffset = 0)

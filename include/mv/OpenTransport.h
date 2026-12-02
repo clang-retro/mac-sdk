@@ -758,6 +758,441 @@ Boolean OTCompareAndSwap32(UInt32 oldValue, UInt32 newValue, UInt32 *dest) MAC_I
 
 SInt32 OTAtomicAdd32(SInt32 toAdd, SInt32 *dest) MAC_IMPORT(OTAtomicAdd32);
 
+typedef struct TRequest TRequest;
+struct TRequest {
+    TNetbuf data;
+    TNetbuf opt;
+    OTSequence sequence;
+};
+
+typedef struct TReply TReply;
+struct TReply {
+    TNetbuf data;
+    TNetbuf opt;
+    OTSequence sequence;
+};
+
+typedef struct TUnitRequest TUnitRequest;
+struct TUnitRequest {
+    TNetbuf addr;
+    TNetbuf opt;
+    TNetbuf udata;
+    OTSequence sequence;
+};
+
+typedef struct TUnitReply TUnitReply;
+struct TUnitReply {
+    TNetbuf opt;
+    TNetbuf udata;
+    OTSequence sequence;
+};
+
+typedef struct TRegisterRequest TRegisterRequest;
+struct TRegisterRequest {
+    TNetbuf name;
+    TNetbuf addr;
+    OTFlags flags;
+};
+
+typedef struct TRegisterReply TRegisterReply;
+struct TRegisterReply {
+    TNetbuf addr;
+    OTNameID nameid;
+};
+
+typedef struct TLookupRequest TLookupRequest;
+struct TLookupRequest {
+    TNetbuf name;
+    TNetbuf addr;
+    UInt32 maxcnt;
+    OTTimeout timeout;
+    OTFlags flags;
+};
+
+typedef struct TLookupReply TLookupReply;
+struct TLookupReply {
+    TNetbuf names;
+    UInt32 rspcount;
+};
+
+enum {
+    kMaxModuleNameLength = 31,
+    kMaxModuleNameSize = 32,
+    kMaxProviderNameLength = 35,
+    kMaxProviderNameSize = 36,
+    kMaxSlotIDLength = 7,
+    kMaxSlotIDSize = 8,
+    kMaxResourceInfoLength = 31,
+    kMaxResourceInfoSize = 32,
+    kMaxPortNameLength = 35,
+    kMaxPortNameSize = 36,
+};
+
+enum {
+    kOTUnknownBusPort = 0,
+    kOTMotherboardBus = 1,
+    kOTNuBus = 2,
+    kOTPCIBus = 3,
+    kOTGeoPort = 4,
+    kOTPCCardBus = 5,
+    kOTFireWireBus = 6,
+    kOTLastBusIndex = 15,
+};
+
+enum {
+    kOTPortDisabled = 620756993,
+    kOTPortEnabled = 620756994,
+    kOTPortOffline = 620756995,
+    kOTPortOnline = 620756996,
+    kOTClosePortRequest = 620756997,
+    kOTYieldPortRequest = 620756997,
+    kOTNewPortRegistered = 620756998,
+};
+
+enum {
+    kOTNoDeviceType = 0,
+    kOTADEVDevice = 1,
+    kOTMDEVDevice = 2,
+    kOTLocalTalkDevice = 3,
+    kOTIRTalkDevice = 4,
+    kOTTokenRingDevice = 5,
+    kOTISDNDevice = 6,
+    kOTATMDevice = 7,
+    kOTSMDSDevice = 8,
+    kOTSerialDevice = 9,
+    kOTEthernetDevice = 10,
+    kOTSLIPDevice = 11,
+    kOTPPPDevice = 12,
+    kOTModemDevice = 13,
+    kOTFastEthernetDevice = 14,
+    kOTFDDIDevice = 15,
+    kOTIrDADevice = 16,
+    kOTATMSNAPDevice = 17,
+    kOTFibreChannelDevice = 18,
+    kOTFireWireDevice = 19,
+    kOTPseudoDevice = 1023,
+    kOTLastDeviceIndex = 1022,
+    kOTLastSlotNumber = 255,
+    kOTLastOtherNumber = 255,
+};
+
+enum {
+    kOTPortIsActive = 1,
+    kOTPortIsDisabled = 2,
+    kOTPortIsUnavailable = 4,
+    kOTPortIsOffline = 8,
+};
+
+enum {
+    kOTPortIsDLPI = 1,
+    kOTPortIsTPI = 2,
+    kOTPortCanYield = 4,
+    kOTPortCanArbitrate = 8,
+    kOTPortIsTransitory = 16,
+    kOTPortAutoConnects = 32,
+    kOTPortIsSystemRegistered = 16384,
+    kOTPortIsPrivate = 32768,
+    kOTPortIsAlias = 2147483648,
+};
+
+enum {
+    kOTFramingEthernet = 1,
+    kOTFramingEthernetIPX = 2,
+    kOTFraming8023 = 4,
+    kOTFraming8022 = 8,
+};
+
+typedef struct OTPortRecord OTPortRecord;
+struct OTPortRecord {
+    OTPortRef fRef;
+    UInt32 fPortFlags;
+    UInt32 fInfoFlags;
+    UInt32 fCapabilities;
+    size_t fNumChildPorts;
+    OTPortRef *fChildPorts;
+    char fPortName[36];
+    char fModuleName[32];
+    char fSlotID[8];
+    char fResourceInfo[32];
+    char fReserved[164];
+};
+
+typedef struct OTPortCloseStruct OTPortCloseStruct;
+struct OTPortCloseStruct {
+    OTPortRef fPortRef;
+    ProviderRef fTheProvider;
+    OSStatus fDenyReason;
+};
+
+typedef struct OTClientList OTClientList;
+struct OTClientList {
+    size_t fNumClients;
+    UInt8 fBuffer[4];
+};
+
+typedef OTProcessUPP OTProcessProcPtr;
+
+typedef Boolean (*OTListSearchProcPtr)(const void *ref, OTLink *linkToCheck);
+
+typedef struct OTBuffer OTBuffer;
+struct OTBuffer {
+    void *fLink;
+    void *fLink2;
+    OTBuffer *fNext;
+    UInt8 *fData;
+    size_t fLen;
+    void *fSave;
+    UInt8 fBand;
+    UInt8 fType;
+    UInt8 fPad1;
+    UInt8 fFlags;
+};
+
+typedef struct OTBufferInfo OTBufferInfo;
+struct OTBufferInfo {
+    OTBuffer *fBuffer;
+    size_t fOffset;
+    UInt8 fPad;
+};
+
+enum {
+    kOTNetbufDataIsOTBufferStar = 4294967293,
+};
+
+typedef UInt8 OTLock;
+
+typedef Boolean (*OTGateProcPtr)(OTLink *link);
+
+typedef struct OTGate OTGate;
+struct OTGate {
+    OTLIFO fLIFO;
+    OTList fList;
+    OTGateProcPtr fProc;
+    SInt32 fNumQueued;
+    OTLock fInside;
+    UInt8 fFiller[3];
+};
+
+#if !TARGET_CPU_68K
+SInt16 OTAtomicAdd16(SInt32 toAdd, SInt16 *where) MAC_IMPORT(OTAtomicAdd16);
+#endif
+
+#if !TARGET_CPU_68K
+SInt8 OTAtomicAdd8(SInt32 toAdd, SInt8 *where) MAC_IMPORT(OTAtomicAdd8);
+#endif
+
+#if !TARGET_CPU_68K
+size_t OTBufferDataSize(OTBuffer *buf) MAC_IMPORT(OTBufferDataSize);
+#endif
+
+#if !TARGET_CPU_68K
+Boolean OTCanLoadLibraries(void) MAC_IMPORT(OTCanLoadLibraries);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus OTCancelReply(EndpointRef ref, OTSequence sequence) MAC_IMPORT(OTCancelReply);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus OTCancelRequest(EndpointRef ref, OTSequence sequence) MAC_IMPORT(OTCancelRequest);
+#endif
+
+#if !TARGET_CPU_68K
+pascal Boolean OTCancelTimerTask(long timerTask) MAC_IMPORT(OTCancelTimerTask);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus OTCancelUReply(EndpointRef ref, OTSequence seq) MAC_IMPORT(OTCancelUReply);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus OTCancelURequest(EndpointRef ref, OTSequence seq) MAC_IMPORT(OTCancelURequest);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus OTChangePortState(OTPortRef ref, OTEventCode theChange, OSStatus why) MAC_IMPORT(OTChangePortState);
+#endif
+
+#if !TARGET_CPU_68K
+Boolean OTCompareAndSwap16(UInt32 oldVal, UInt32 newVal, UInt16 *where) MAC_IMPORT(OTCompareAndSwap16);
+#endif
+
+#if !TARGET_CPU_68K
+Boolean OTCompareAndSwap8(UInt32 oldVal, UInt32 newVal, UInt8 *where) MAC_IMPORT(OTCompareAndSwap8);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus OTCreateOptionString(const char *endptName, TOption **opt, void *bufEnd, char *string, size_t stringSize) MAC_IMPORT(OTCreateOptionString);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus OTCreateOptions(const char *endptName, char **strPtr, TNetbuf *buf) MAC_IMPORT(OTCreateOptions);
+#endif
+
+#if !TARGET_CPU_68K
+OTPortRef OTCreatePortRef(UInt8 busType, UInt16 devType, UInt16 slot, UInt16 other) MAC_IMPORT(OTCreatePortRef);
+#endif
+
+#if !TARGET_CPU_68K
+pascal long OTCreateTimerTask(OTProcessProcPtr proc, void *arg) MAC_IMPORT(OTCreateTimerTask);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus OTDeleteName(MapperRef ref, TNetbuf *name) MAC_IMPORT(OTDeleteName);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus OTDeleteNameByID(MapperRef ref, OTNameID nameID) MAC_IMPORT(OTDeleteNameByID);
+#endif
+
+#if !TARGET_CPU_68K
+void* OTDequeue(void **listHead, size_t linkOffset) MAC_IMPORT(OTDequeue);
+#endif
+
+#if !TARGET_CPU_68K
+pascal void OTDestroyTimerTask(long TimerTask) MAC_IMPORT(OTDestroyTimerTask);
+#endif
+
+#if !TARGET_CPU_68K
+void OTEnqueue(void **listHead, void *object, size_t linkOffset) MAC_IMPORT(OTEnqueue);
+#endif
+
+#if !TARGET_CPU_68K
+Boolean OTEnterGate(OTGate *gate, OTLink *link) MAC_IMPORT(OTEnterGate);
+#endif
+
+#if !TARGET_CPU_68K
+void OTEnterInterrupt(void) MAC_IMPORT(OTEnterInterrupt);
+#endif
+
+#if !TARGET_CPU_68K
+OTLink* OTFindAndRemoveLink(OTList *list, OTListSearchProcPtr proc, const void *refPtr) MAC_IMPORT(OTFindAndRemoveLink);
+#endif
+
+#if !TARGET_CPU_68K
+OTLink* OTFindLink(OTList *list, OTListSearchProcPtr proc, const void *refPtr) MAC_IMPORT(OTFindLink);
+#endif
+
+#if !TARGET_CPU_68K
+Boolean OTFindPort(OTPortRecord *record, const char *portName) MAC_IMPORT(OTFindPort);
+#endif
+
+#if !TARGET_CPU_68K
+Boolean OTFindPortByRef(OTPortRecord *record, OTPortRef ref) MAC_IMPORT(OTFindPortByRef);
+#endif
+
+#if !TARGET_CPU_68K
+UInt16 OTGetBusTypeFromPortRef(OTPortRef ref) MAC_IMPORT(OTGetBusTypeFromPortRef);
+#endif
+
+#if !TARGET_CPU_68K
+UInt16 OTGetDeviceTypeFromPortRef(OTPortRef ref) MAC_IMPORT(OTGetDeviceTypeFromPortRef);
+#endif
+
+#if !TARGET_CPU_68K
+Boolean OTGetIndexedPort(OTPortRecord *record, size_t index) MAC_IMPORT(OTGetIndexedPort);
+#endif
+
+#if !TARGET_CPU_68K
+UInt16 OTGetSlotFromPortRef(OTPortRef ref, UInt16 *other) MAC_IMPORT(OTGetSlotFromPortRef);
+#endif
+
+#if !TARGET_CPU_68K
+void OTGetUserPortNameFromPortRef(OTPortRef ref, Byte *friendlyName) MAC_IMPORT(OTGetUserPortNameFromPortRef);
+#endif
+
+#if !TARGET_CPU_68K
+void OTInitGate(OTGate *gate, OTGateProcPtr proc) MAC_IMPORT(OTInitGate);
+#endif
+
+#if !TARGET_CPU_68K
+Boolean OTLeaveGate(OTGate *gate) MAC_IMPORT(OTLeaveGate);
+#endif
+
+#if !TARGET_CPU_68K
+void OTLeaveInterrupt(void) MAC_IMPORT(OTLeaveInterrupt);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus OTLookupName(MapperRef ref, TLookupRequest *req, TLookupReply *reply) MAC_IMPORT(OTLookupName);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus OTRcvReply(EndpointRef ref, TReply *reply, OTFlags *replyFlags) MAC_IMPORT(OTRcvReply);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus OTRcvRequest(EndpointRef ref, TRequest *req, OTFlags *reqFlags) MAC_IMPORT(OTRcvRequest);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus OTRcvUReply(EndpointRef ref, TUnitReply *reply, OTFlags *replyFlags) MAC_IMPORT(OTRcvUReply);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus OTRcvURequest(EndpointRef ref, TUnitRequest *req, OTFlags *reqFlags) MAC_IMPORT(OTRcvURequest);
+#endif
+
+#if !TARGET_CPU_68K
+Boolean OTReadBuffer(OTBufferInfo *info, void *buf, size_t *len) MAC_IMPORT(OTReadBuffer);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus OTRegisterName(MapperRef ref, TRegisterRequest *req, TRegisterReply *reply) MAC_IMPORT(OTRegisterName);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus OTRegisterPort(OTPortRecord *portInfo, void *ref) MAC_IMPORT(OTRegisterPort);
+#endif
+
+#if !TARGET_CPU_68K
+void OTReleaseBuffer(OTBuffer *buf) MAC_IMPORT(OTReleaseBuffer);
+#endif
+
+#if !TARGET_CPU_68K
+void OTScanPorts(void) MAC_IMPORT(OTScanPorts);
+#endif
+
+#if !TARGET_CPU_68K
+Boolean OTScheduleInterruptTask(long dtCookie) MAC_IMPORT(OTScheduleInterruptTask);
+#endif
+
+#if !TARGET_CPU_68K
+pascal Boolean OTScheduleTimerTask(long timerTask, OTTimeout milliSeconds) MAC_IMPORT(OTScheduleTimerTask);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus OTSndReply(EndpointRef ref, TReply *reply, OTFlags replyFlags) MAC_IMPORT(OTSndReply);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus OTSndRequest(EndpointRef ref, TRequest *req, OTFlags reqFlags) MAC_IMPORT(OTSndRequest);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus OTSndUReply(EndpointRef ref, TUnitReply *reply, OTFlags replyFlags) MAC_IMPORT(OTSndUReply);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus OTSndURequest(EndpointRef ref, TUnitRequest *req, OTFlags reqFlags) MAC_IMPORT(OTSndURequest);
+#endif
+
+#if !TARGET_CPU_68K
+OTResult OTSync(EndpointRef ref) MAC_IMPORT(OTSync);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus OTUnregisterPort(const char *portName, void **ref) MAC_IMPORT(OTUnregisterPort);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus OTYieldPortRequest(ProviderRef ref, OTPortRef port, OTClientList *buffer, size_t bufferSize) MAC_IMPORT(OTYieldPortRequest);
+#endif
+
+#define OTInitBufferInfo(infoPtr, theBuffer) \
+    ((infoPtr)->fBuffer = (theBuffer), (infoPtr)->fPad = (theBuffer)->fPad1, \
+     (infoPtr)->fOffset = 0)
+
 #ifdef __cplusplus
 }
 #endif

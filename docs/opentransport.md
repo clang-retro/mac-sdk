@@ -52,6 +52,29 @@ program's providers when the program quits.
 All other calls (for example `OTBind`, `OTSnd`, `OTRcv`, `OTLook`,
 `OTInetStringToAddress`) go directly to the Open Transport libraries.
 
+The headers also declare these PowerPC-only calls and their types:
+
+- Transactions (`OTSndRequest`, `OTRcvReply`, `OTSndURequest`, ...)
+  and the mapper (`OTRegisterName`, `OTLookupName`, `OTDeleteName`).
+- Ports (`OTRegisterPort`, `OTFindPort`, `OTGetIndexedPort`,
+  `OTChangePortState`, ...) with `OTPortRecord` and the bus type, device
+  type and port flag constants.
+- Timer tasks, interrupt sections, lists, atomic 8-bit and 16-bit
+  operations, no-copy receive buffers (`OTBuffer`, `OTBufferInfo`,
+  `OTReadBuffer`) and gates (`OTGate`).
+
+The sources are Inside Macintosh: Networking With Open Transport and the
+developer notes of the Open Transport 1.3 SDK. A local check against
+Universal Interfaces 3.4 found these errors in the book, and we
+corrected them:
+
+- `TUnitReply` has no `addr` field.
+- `OTDequeue` returns `void *`. `OTLeaveGate` returns `Boolean`.
+- The port event names are `kOTPortOffline` and `kOTPortOnline` (3 and
+  4). The bus type name is `kOTPCCardBus`.
+- `OTBufferInfo` uses 68k alignment (10 bytes).
+- `OTProcessProcPtr` is the same type as `OTProcessUPP`.
+
 ## Open Transport on 68k
 
 On 68k, the C library has two forms of each Open Transport call:
