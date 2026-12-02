@@ -97,6 +97,27 @@ against Apple's Universal Interfaces 3.2 header found two errors in the
 book, and we corrected them: `TELHSSetDTMF` takes a `TELHandle`, and
 the last parameter of `TELSetupItem` is a pointer (`long *magicCookie`).
 
+The ColorSync Manager (`<CMApplication.h>`) is declared for PowerPC
+only, from Managing Color With ColorSync (1998, ColorSync 2.5 and 2.6).
+The book does not give the 68k dispatch code, so the calls are not
+declared for 68k. The book does not give the base types of `CMError`,
+`CMMatchFlag`, `CMMatchOption` and `CMBitmapColorSpace`. We use `long`
+for the first three and `unsigned long` for the last. The version 1.0
+profile (`CMProfile`) is declared without fields. A local check against
+Apple's Universal Interfaces 3.2 header found these errors in the book,
+and we corrected them:
+
+- `cmRGBA32Space` is `cm32_8ColorPacking + cmRGBASpace`. The book
+  adds `cmAlphaFirstPacking` too, which gives the value of
+  `cmARGB32Space`.
+- The bitmap type is `CMBitmap`. Some prototypes in the book spell it
+  `CMBitMap`.
+- `CMWorldRef`, `CMMatchRef` and `CMProfileSearchRef` are typedefs. The
+  book omits the word `typedef`.
+- The 2.5 profile header (`CM2Header`) has a `creator` field and
+  44 reserved bytes, as the reference chapter shows. The summary chapter
+  shows the older form with 48 reserved bytes. The size is the same.
+
 - Mac OS 9 still runs 68k applications in its emulator, and the
   PowerPC glue in 9.2.1's InterfaceLib and its other libraries still
   calls a 68k trap for many of these. Those calls have that trap and
