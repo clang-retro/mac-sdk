@@ -157,6 +157,26 @@ adds are written from the book only. The glyph calls of later ATSUI
 versions (`ATSUGetGlyphInfo`, `ATSUGlyphGetCubicPaths`, ...) are not in
 the book, so they are not declared.
 
+The Multilingual Text Engine (`<MacTextEditor.h>`, the Textension
+library) is declared for PowerPC only, from Apple's MLTE documentation
+(preliminary draft of 19 October 1999, MLTE 1.0). The local Apple
+headers are older than MLTE, so no ABI check was possible. These
+declarations come from the document only:
+
+- The document does not declare `TXNFrameType`. We use `UInt32`, as
+  for the other MLTE option types.
+- The document does not give the fields of `TXNMatchTextRecord`, so the
+  structure is declared without fields. Use a pointer to it.
+- The document does not give the parameters of the find callback, so
+  `TXNFindUPP` is a `UniversalProcPtr`.
+- We corrected these errors in the document: the action key type is
+  `TXNActionKey` (the calls use this name), `kTXNUndoLastAction` is
+  spelled correctly, a comma is added after `kTXNPasteAction`, and
+  `kTXNMovieFile` is `'MooV'`, the QuickTime movie file type.
+
+The calls that MLTE 1.1 adds (`TXNGetLineCount`, `TXNPointToOffset`,
+...) are not in the document, so they are not declared.
+
 - Mac OS 9 still runs 68k applications in its emulator, and the
   PowerPC glue in 9.2.1's InterfaceLib and its other libraries still
   calls a 68k trap for many of these. Those calls have that trap and
