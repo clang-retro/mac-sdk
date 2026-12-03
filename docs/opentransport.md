@@ -10,7 +10,7 @@ how to test it.
 
 | Interface | Headers | 68k | PowerPC |
 | --- | --- | --- | --- |
-| Open Transport | `OpenTransport.h`, `OpenTransportProviders.h` (also `OpenTptInternet.h`) | Apple's 68k Open Transport libraries (through ASLM), else the C library over MacTCP | Mac OS's Open Transport libraries |
+| Open Transport | `OpenTransport.h`, `OpenTransportProviders.h` (also `OpenTptInternet.h`), `OpenTransportProtocol.h` | Apple's 68k Open Transport libraries (through ASLM), else the C library over MacTCP | Mac OS's Open Transport libraries |
 | MacTCP | `MacTCP.h` (TCP and UDP parameter blocks) | The `.IPP` driver | The `.IPP` driver |
 | Name resolver | `AddressXlation.h` | The C library, over the `dnrp` resource | The C library, over the `dnrp` resource |
 | BSD sockets | `sys/socket.h`, `netdb.h` | The C library, over MacTCP | The C library, over MacTCP |
@@ -108,6 +108,33 @@ corrected them:
   `NBPEntity` is `typedef`, not `typdef`.
 - `ATK_ADSP` is `'ADSP'` (four characters).
 - `NBPEntity` uses 68k alignment (100 bytes).
+
+### Protocol modules, configurators and STREAMS calls
+
+`<OpenTransportProtocol.h>` declares the calls for protocol modules,
+port scanners and configurators. The calls are for PowerPC only. They
+use the C calling convention.
+
+- Streams (`OTCreateStream`, `OTStreamRead`, `OTStreamPoll`,
+  `OTReadMessage`, ...) with `StreamRef`, `PollRef` and `OTReadInfo`.
+- Configurations and configurators (`OTCfigNewConfiguration`,
+  `OTCfigPushChild`, `OTNewConfigurator`, ...).
+- State machines (`OTCreateStateMachine`, `OTSMCallStateProc`, ...)
+  with `OTStateMachine`.
+- Hash lists (`OTInitHashList`, `OTAddToHashList`,
+  `OTFindInHashList`, ...) with `OTHashList`, and random numbers
+  (`OTGetRandomSeed`, `OTGetRandomNumber`).
+
+`<OpenTransport.h>` also declares the STREAMS message calls
+(`OTGetMessage`, `OTPutMessage` and their priority forms) with
+`strbuf`. `<OpenTptInternet.h>` declares `OTInetGetDHCPConfigInfo` with
+`InetDHCPOption`.
+
+The sources are the Carbon reference on the December 2000 Developer CD
+and the "Open Transport Reference" of the Mac OS X Reference Library. A
+local check against Universal Interfaces 3.4 found the same call types
+and record sizes. It also found that `OTBand` is 32 bits, not 8 bits.
+The Carbon reference agrees, and we corrected the type.
 
 ## Open Transport on 68k
 

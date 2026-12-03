@@ -33,7 +33,8 @@
     type: UInt32
 - typedef:
     name: OTBand
-    type: UInt8
+    type: UInt32
+    comment: A STREAMS priority band (UInt32 in the Carbon reference).
 - typedef:
     name: OTResult
     type: SInt32
@@ -2631,6 +2632,72 @@
     args:
     - {name: ref, type: OTPortRef}
     - {name: iconLocation, type: 'OTResourceLocator*'}
+    callconv: C
+    m68k: none
+
+
+# ####
+
+# From the Carbon reference on the December 2000 Developer CD: the STREAMS message calls and strbuf.
+
+- struct:
+    name: strbuf
+    members:
+    - {name: maxlen, type: SInt32}
+    - {name: len, type: SInt32}
+    - {name: buf, type: char*}
+
+# ####
+
+- function:
+    name: OTPutMessage
+    return: OSStatus
+    args:
+    - {name: ref, type: ProviderRef}
+    - {name: ctlbuf, type: 'const strbuf*'}
+    - {name: databuf, type: 'const strbuf*'}
+    - {name: flags, type: OTFlags}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTPutPriorityMessage
+    return: OSStatus
+    args:
+    - {name: ref, type: ProviderRef}
+    - {name: ctlbuf, type: 'const strbuf*'}
+    - {name: databuf, type: 'const strbuf*'}
+    - {name: band, type: OTBand}
+    - {name: flags, type: OTFlags}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTGetMessage
+    return: OTResult
+    args:
+    - {name: ref, type: ProviderRef}
+    - {name: ctlbuf, type: 'strbuf*'}
+    - {name: databuf, type: 'strbuf*'}
+    - {name: flagsPtr, type: 'OTFlags*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTGetPriorityMessage
+    return: OTResult
+    args:
+    - {name: ref, type: ProviderRef}
+    - {name: ctlbuf, type: 'strbuf*'}
+    - {name: databuf, type: 'strbuf*'}
+    - {name: bandPtr, type: 'OTBand*'}
+    - {name: flagsPtr, type: 'OTFlags*'}
     callconv: C
     m68k: none
 

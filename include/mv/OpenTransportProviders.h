@@ -453,6 +453,17 @@ OSStatus OTATalkGetZoneList(ATSvcRef ref, TNetbuf *zones) MAC_IMPORT(OTATalkGetZ
 OSStatus OTATalkGetInfo(ATSvcRef ref, TNetbuf *info) MAC_IMPORT(OTATalkGetInfo);
 #endif
 
+typedef struct InetDHCPOption InetDHCPOption;
+struct InetDHCPOption {
+    UInt8 fOptionTag;
+    UInt8 fOptionLen;
+    UInt8 fOptionValue;
+};
+
+#if !TARGET_CPU_68K
+OSStatus OTInetGetDHCPConfigInfo(InetDHCPOption *buf, UInt32 bufSize, SInt32 index, SInt32 opt) MAC_IMPORT(OTInetGetDHCPConfigInfo);
+#endif
+
 #ifdef __cplusplus
 }
 #endif

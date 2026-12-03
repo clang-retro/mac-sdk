@@ -1,6 +1,7 @@
 #include <Multiverse.h>
 #include <AddressXlation.h>
 #include <OpenTransport.h>
+#include <OpenTransportProtocol.h>
 #include <OpenTransportProviders.h>
 #include <NetworkSetup.h>
 #include <OpenTptInternet.h>

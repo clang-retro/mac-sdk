@@ -42,7 +42,8 @@ typedef UInt16 OTUnitDataFlags;
 
 typedef UInt32 OTFlags;
 
-typedef UInt8 OTBand;
+// A STREAMS priority band (UInt32 in the Carbon reference).
+typedef UInt32 OTBand;
 
 typedef SInt32 OTResult;
 
@@ -1230,6 +1231,29 @@ OTPortRef OTSetDeviceTypeInPortRef(OTPortRef ref, OTDeviceType devType) MAC_IMPO
 
 #if !TARGET_CPU_68K
 Boolean OTGetPortIconFromPortRef(OTPortRef ref, OTResourceLocator *iconLocation) MAC_IMPORT(OTGetPortIconFromPortRef);
+#endif
+
+typedef struct strbuf strbuf;
+struct strbuf {
+    SInt32 maxlen;
+    SInt32 len;
+    char *buf;
+};
+
+#if !TARGET_CPU_68K
+OSStatus OTPutMessage(ProviderRef ref, const strbuf *ctlbuf, const strbuf *databuf, OTFlags flags) MAC_IMPORT(OTPutMessage);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus OTPutPriorityMessage(ProviderRef ref, const strbuf *ctlbuf, const strbuf *databuf, OTBand band, OTFlags flags) MAC_IMPORT(OTPutPriorityMessage);
+#endif
+
+#if !TARGET_CPU_68K
+OTResult OTGetMessage(ProviderRef ref, strbuf *ctlbuf, strbuf *databuf, OTFlags *flagsPtr) MAC_IMPORT(OTGetMessage);
+#endif
+
+#if !TARGET_CPU_68K
+OTResult OTGetPriorityMessage(ProviderRef ref, strbuf *ctlbuf, strbuf *databuf, OTBand *bandPtr, OTFlags *flagsPtr) MAC_IMPORT(OTGetPriorityMessage);
 #endif
 
 #ifdef __cplusplus

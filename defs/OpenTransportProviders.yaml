@@ -740,3 +740,28 @@
     - {name: info, type: TNetbuf*}
     callconv: C
     m68k: none
+
+# ####
+
+# From the Carbon reference on the December 2000 Developer CD: OTInetGetDHCPConfigInfo and InetDHCPOption.
+
+- struct:
+    name: InetDHCPOption
+    members:
+    - {name: fOptionTag, type: UInt8}
+    - {name: fOptionLen, type: UInt8}
+    - {name: fOptionValue, type: UInt8}
+
+# ####
+
+- function:
+    name: OTInetGetDHCPConfigInfo
+    return: OSStatus
+    args:
+    - {name: buf, type: 'InetDHCPOption*'}
+    - {name: bufSize, type: UInt32}
+    - {name: index, type: SInt32}
+    - {name: opt, type: SInt32}
+    callconv: C
+    m68k: none
+
