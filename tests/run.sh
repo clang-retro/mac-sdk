@@ -92,7 +92,8 @@ PY
 echo "code resource, background application: linked"
 # The runtime library, when LLVM_SRC names a clang-retro/llvm checkout (for
 # compiler-rt): build it, link tests/runtime.c for both CPUs, and run the
-# 68k build as a 68000 and a 68020 in tools/sim68k.py (with unicorn).
+# 68k build as a 68000 and a 68020 in tools/sim68k.py (with unicorn). Also
+# build tests/runtime.c with -mcpu=68020 and run it on a 68020.
 # tests/fixmath.c and tests/glue.c do the same for the 68k glue.
 if [ -n "$LLVM_SRC" ]; then
   CLANG="$CLANG" LLVM_SRC="$LLVM_SRC" runtime/build.sh "$APPS/lib"
@@ -102,6 +103,10 @@ if [ -n "$LLVM_SRC" ]; then
         -o "$APPS/$t-$cpu.bin" -- -Wall -Werror tests/$t.c >/dev/null
     done
   done
+  # A 68020 build of tests/runtime.c too, for the 68020's 32-bit divides.
+  CLANG="$CLANG" python3 tools/macapp.py --cpu 68k --lib "$APPS/lib" \
+    -o "$APPS/runtime-68020.bin" -- -Wall -Werror -mcpu=68020 -O2 \
+    tests/runtime.c >/dev/null
   if python3 -c "import unicorn" 2>/dev/null; then
     for t in runtime fixmath glue; do
       for c in 68000 68020; do
@@ -111,6 +116,10 @@ if [ -n "$LLVM_SRC" ]; then
           echo "$t on a $c:"; grep DrawString "$APPS/sim.txt" | grep -v "'ok'"; exit 1; }
       done
     done
+    python3 tools/sim68k.py --cpu 68020 --os "$APPS/runtime-68020.bin" >"$APPS/sim.txt" || {
+      cat "$APPS/sim.txt"; exit 1; }
+    grep -q "DrawString('all ok')" "$APPS/sim.txt" || {
+      echo "runtime -mcpu=68020 on a 68020:"; grep DrawString "$APPS/sim.txt" | grep -v "'ok'"; exit 1; }
     # The PowerPC builds in tools/simppc.py (not fixmath: InterfaceLib
     # has the FixMath calls there, and the simulator does not fake them).
     for t in runtime glue; do
