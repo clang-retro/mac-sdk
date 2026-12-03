@@ -327,5 +327,36 @@
 
 # ####
 
+- function:
+    name: vatan2f
+    return: vFloat
+    args:
+    - {name: x1, type: vFloat}
+    - {name: x2, type: vFloat}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vexpm1f
+    return: vFloat
+    args:
+    - {name: x1, type: vFloat}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vlog1pf
+    return: vFloat
+    args:
+    - {name: x1, type: vFloat}
+    callconv: C
+    m68k: none
+
+# ####
+
 - verbatim: |
     #endif
