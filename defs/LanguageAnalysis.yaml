@@ -1,0 +1,374 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Copyright (C) clang-retro contributors.
+#
+# Written for clang-retro from "Language Analysis Manager" and "Using
+# Apple Japanese Analysis Engine and Access Method" (Apple Technical
+# Publications, 16 November 1998), for version 1.1.1 of the Language
+# Analysis Manager. No Apple header text is reproduced. The calls are in
+# a shared library and are for PowerPC only (m68k: none). The documents
+# do not give the values of kLAMorphemesArrayVersion,
+# kLAEndOfSourceTextMask, the edge values (kLAFreeEdge, ...), the
+# morpheme and homograph keys and types (keyAEMorphemeTextRange, ...) or
+# the result codes, so this header does not define them.
+
+# ####
+
+- typedef: {name: LAEnvironmentRef, type: struct OpaqueLAEnvironmentRef*}
+
+# ####
+
+- typedef: {name: LAContextRef, type: struct OpaqueLAContextRef*}
+
+# ####
+
+- struct:
+    name: LAMorphemeRec
+    members:
+    - {name: sourceTextLength, type: ByteCount}
+    - {name: sourceTextPtr, type: LogicalAddress}
+    - {name: morphemeTextLength, type: ByteCount}
+    - {name: morphemeTextPtr, type: LogicalAddress}
+    - {name: partOfSpeech, type: UInt32}
+
+# ####
+
+# The document gives "morphemes[]". The array has one element here, so
+# that C++ code can also use the record. The size of the output buffer
+# comes from the bufferSize parameter, not from sizeof.
+- struct:
+    name: LAMorphemesArray
+    members:
+    - {name: morphemesCount, type: ItemCount}
+    - {name: processedTextLength, type: ByteCount}
+    - {name: morphemesTextLength, type: ByteCount}
+    - {name: morphemes, type: 'LAMorphemeRec[1]'}
+
+# ####
+
+- typedef: {name: LAMorphemesArrayPtr, type: LAMorphemesArray*}
+
+# ####
+
+- typedef: {name: LAMorphemeBundle, type: AERecord}
+
+# ####
+
+- typedef: {name: LAMorphemePath, type: AERecord}
+
+# ####
+
+- typedef: {name: LAMorpheme, type: AERecord}
+
+# ####
+
+- typedef: {name: LAHomograph, type: AERecord}
+
+# ####
+
+- enum:
+    values:
+    - {name: typeLAMorphemeBundle, value: typeAERecord}
+    - {name: typeLAMorphemePath, value: typeAERecord}
+    - {name: typeLAMorpheme, value: typeAEList}
+    - {name: typeLAHomograph, value: typeAEList}
+
+# ####
+
+- enum:
+    values:
+    - {name: keyAELAMorphemeBundle, value: "'lmfb'"}
+    - {name: keyAELAMorphemePath, value: "'lmfp'"}
+    - {name: keyAELAMorpheme, value: "'lmfn'"}
+    - {name: keyAELAHomograph, value: "'lmfh'"}
+
+# ####
+
+# The dictionary information of a homograph node from the Apple
+# Japanese analysis engine.
+- struct:
+    name: HomographDicInfoRec
+    members:
+    - {name: dictionaryID, type: DCMDictionaryID}
+    - {name: uniqueID, type: DCMUniqueID}
+
+# ####
+
+- verbatim: |
+    /* The document gives this as a pascal function. Classic code calls
+       it to test for the library before it uses the other calls. */
+    #if TARGET_CPU_68K
+    #define LALanguageAnalysisAvailable() (false)
+    #else
+    #define LALanguageAnalysisAvailable() \
+        ((void *)LALibraryVersion != (void *)kUnresolvedCFragSymbolAddress)
+    #endif
+
+# ####
+
+# Part of speech masks of the Apple Japanese analysis engine.
+- enum:
+    values:
+    - {name: kLASpeechRoughClassMask, value: 0x0000F000}
+    - {name: kLASpeechMediumClassMask, value: 0x0000FF00}
+    - {name: kLASpeechStrictClassMask, value: 0x0000FFF0}
+    - {name: kLASpeechKatsuyouMask, value: 0x0000000F}
+
+# ####
+
+# Parts of speech of the Apple Japanese analysis engine.
+- enum:
+    values:
+    - {name: kLASpeechMeishi, value: 0x00000000}
+    - {name: kLASpeechFutsuuMeishi, value: 0x00000000}
+    - {name: kLASpeechJinmei, value: 0x00000100}
+    - {name: kLASpeechJinmeiSei, value: 0x00000110}
+    - {name: kLASpeechJinmeiMei, value: 0x00000120}
+    - {name: kLASpeechChimei, value: 0x00000200}
+    - {name: kLASpeechSetsubiChimei, value: 0x00000210}
+    - {name: kLASpeechSoshikimei, value: 0x00000300}
+    - {name: kLASpeechKoyuuMeishi, value: 0x00000400}
+    - {name: kLASpeechSahenMeishi, value: 0x00000500}
+    - {name: kLASpeechKeidouMeishi, value: 0x00000600}
+    - {name: kLASpeechRentaishi, value: 0x00001000}
+    - {name: kLASpeechFukushi, value: 0x00002000}
+    - {name: kLASpeechSetsuzokushi, value: 0x00003000}
+    - {name: kLASpeechKandoushi, value: 0x00004000}
+    - {name: kLASpeechDoushi, value: 0x00005000}
+    - {name: kLASpeechGodanDoushi, value: 0x00005000}
+    - {name: kLASpeechKagyouGodan, value: 0x00005000}
+    - {name: kLASpeechSagyouGodan, value: 0x00005010}
+    - {name: kLASpeechTagyouGodan, value: 0x00005020}
+    - {name: kLASpeechNagyouGodan, value: 0x00005030}
+    - {name: kLASpeechMagyouGodan, value: 0x00005040}
+    - {name: kLASpeechRagyouGodan, value: 0x00005050}
+    - {name: kLASpeechWagyouGodan, value: 0x00005060}
+    - {name: kLASpeechGagyouGodan, value: 0x00005070}
+    - {name: kLASpeechBagyouGodan, value: 0x00005080}
+    - {name: kLASpeechIchidanDoushi, value: 0x00005100}
+    - {name: kLASpeechKahenDoushi, value: 0x00005200}
+    - {name: kLASpeechSahenDoushi, value: 0x00005300}
+    - {name: kLASpeechZahenDoushi, value: 0x00005400}
+    - {name: kLASpeechKeiyoushi, value: 0x00006000}
+    - {name: kLASpeechKeiyoudoushi, value: 0x00007000}
+    - {name: kLASpeechSettougo, value: 0x00008000}
+    - {name: kLASpeechSuujiSettougo, value: 0x00008100}
+    - {name: kLASpeechSetsubigo, value: 0x00009000}
+    - {name: kLASpeechJinmeiSetsubigo, value: 0x00009100}
+    - {name: kLASpeechChimeiSetsubigo, value: 0x00009200}
+    - {name: kLASpeechSoshikimeiSetsubigo, value: 0x00009300}
+    - {name: kLASpeechSuujiSetsubigo, value: 0x00009400}
+    - {name: kLASpeechMuhinshi, value: 0x0000A000}
+    - {name: kLASpeechTankanji, value: 0x0000A000}
+    - {name: kLASpeechKigou, value: 0x0000A100}
+    - {name: kLASpeechKuten, value: 0x0000A110}
+    - {name: kLASpeechTouten, value: 0x0000A120}
+    - {name: kLASpeechSuushi, value: 0x0000A200}
+    - {name: kLASpeechDokuritsugo, value: 0x0000A300}
+    - {name: kLASpeechSeiku, value: 0x0000A400}
+    - {name: kLASpeechJodoushi, value: 0x0000B000}
+    - {name: kLASpeechJoshi, value: 0x0000C000}
+
+# ####
+
+# Conjugation forms (katsuyou kei), in the low four bits.
+- enum:
+    values:
+    - {name: kLASpeechKatsuyouGokan, value: 0x00000001}
+    - {name: kLASpeechKatsuyouMizen, value: 0x00000002}
+    - {name: kLASpeechKatsuyouRenyou, value: 0x00000003}
+    - {name: kLASpeechKatsuyouSyuushi, value: 0x00000004}
+    - {name: kLASpeechKatsuyouRentai, value: 0x00000005}
+    - {name: kLASpeechKatsuyouKatei, value: 0x00000006}
+    - {name: kLASpeechKatsuyouMeirei, value: 0x00000007}
+
+# ####
+
+- function:
+    name: LALibraryVersion
+    return: UInt32
+    m68k: none
+
+# ####
+
+- function:
+    name: LAGetEnvironmentList
+    return: OSStatus
+    args:
+    - {name: maxCount, type: UInt32}
+    - {name: actualCount, type: 'UInt32*'}
+    - {name: environmentList, type: 'LAEnvironmentRef*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: LAGetEnvironmentRef
+    return: OSStatus
+    args:
+    - {name: environmentName, type: ConstStr63Param}
+    - {name: environment, type: 'LAEnvironmentRef*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: LAGetEnvironmentName
+    return: OSStatus
+    args:
+    - {name: environment, type: LAEnvironmentRef}
+    - {name: environmentName, type: Str63}
+    m68k: none
+
+# ####
+
+- function:
+    name: LAOpenAnalysisContext
+    return: OSStatus
+    args:
+    - {name: environment, type: LAEnvironmentRef}
+    - {name: context, type: 'LAContextRef*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: LACloseAnalysisContext
+    return: OSStatus
+    args:
+    - {name: context, type: LAContextRef}
+    m68k: none
+
+# ####
+
+- function:
+    name: LATextToMorphemes
+    return: OSStatus
+    args:
+    - {name: context, type: LAContextRef}
+    - {name: preferedEncoding, type: TextEncoding}
+    - {name: textLength, type: ByteCount}
+    - {name: sourceText, type: ConstLogicalAddress}
+    - {name: bufferSize, type: ByteCount}
+    - {name: convertFlags, type: OptionBits}
+    - {name: structureVersion, type: UInt32}
+    - {name: acceptedLength, type: 'ByteCount*'}
+    - {name: resultBuffer, type: LAMorphemesArrayPtr}
+    m68k: none
+
+# ####
+
+- function:
+    name: LACreateCustomEnvironment
+    return: OSStatus
+    args:
+    - {name: baseEnvironment, type: LAEnvironmentRef}
+    - {name: newEnvironmentName, type: ConstStr63Param}
+    - {name: persistent, type: Boolean}
+    - {name: newEnvironment, type: 'LAEnvironmentRef*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: LADeleteCustomEnvironment
+    return: OSStatus
+    args:
+    - {name: environment, type: LAEnvironmentRef}
+    m68k: none
+
+# ####
+
+- function:
+    name: LAOpenDictionary
+    return: OSStatus
+    args:
+    - {name: environment, type: LAEnvironmentRef}
+    - {name: dictionary, type: 'const FSSpec*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: LACloseDictionary
+    return: OSStatus
+    args:
+    - {name: environment, type: LAEnvironmentRef}
+    - {name: dictionary, type: 'const FSSpec*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: LAListAvailableDictionaries
+    return: OSStatus
+    args:
+    - {name: environment, type: LAEnvironmentRef}
+    - {name: maxCount, type: ItemCount}
+    - {name: actualCount, type: 'ItemCount*'}
+    - {name: dictionaryList, type: 'FSSpec*'}
+    - {name: opened, type: 'Boolean*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: LAMorphemeAnalysis
+    return: OSStatus
+    args:
+    - {name: context, type: LAContextRef}
+    - {name: text, type: ConstUniCharArrayPtr}
+    - {name: textLength, type: UniCharCount}
+    - {name: leadingPath, type: 'LAMorphemePath*'}
+    - {name: trailingPath, type: 'LAMorphemePath*'}
+    - {name: pathCount, type: ItemCount}
+    - {name: result, type: 'LAMorphemeBundle*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: LAContinuousMorphemeAnalysis
+    return: OSStatus
+    args:
+    - {name: context, type: LAContextRef}
+    - {name: text, type: ConstUniCharArrayPtr}
+    - {name: textLength, type: UniCharCount}
+    - {name: incrementalText, type: Boolean}
+    - {name: leadingPath, type: 'LAMorphemePath*'}
+    - {name: trailingPath, type: 'LAMorphemePath*'}
+    - {name: modified, type: 'Boolean*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: LAGetMorphemes
+    return: OSStatus
+    args:
+    - {name: context, type: LAContextRef}
+    - {name: result, type: 'LAMorphemePath*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: LAShiftMorphemes
+    return: OSStatus
+    args:
+    - {name: context, type: LAContextRef}
+    - {name: morphemeCount, type: ItemCount}
+    - {name: path, type: 'LAMorphemePath*'}
+    - {name: shiftedLength, type: 'UniCharCount*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: LAResetAnalysis
+    return: OSStatus
+    args:
+    - {name: context, type: LAContextRef}
+    m68k: none
+
+# ####
+

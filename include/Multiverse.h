@@ -92,6 +92,7 @@
 #include "mv/InternetConfig.h"
 #include "mv/JManager.h"
 #include "mv/Keychain.h"
+#include "mv/LanguageAnalysis.h"
 #include "mv/LowMem.h"
 #include "mv/MIDI.h"
 #include "mv/MacLocales.h"

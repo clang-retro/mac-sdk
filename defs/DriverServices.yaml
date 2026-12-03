@@ -61,6 +61,12 @@
 # ####
 
 - typedef:
+    name: ConstLogicalAddress
+    type: const void*
+
+# ####
+
+- typedef:
     name: PhysicalAddress
     type: void*
 
