@@ -1079,3 +1079,12 @@
     - 12348
     - 28
     - 41118
+
+# ####
+
+# From "Power Manager Reference" (Apple, Mac OS X Reference Library). The
+# reference gives no 68k selector, so the call is for PowerPC only.
+- function:
+    name: MinimumProcessorSpeed
+    return: short
+    m68k: none

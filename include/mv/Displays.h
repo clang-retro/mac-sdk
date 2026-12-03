@@ -241,6 +241,141 @@ MAC_SINCE(0x0761, "7.6.1") pascal OSErr DMGetEnableByAVID(AVIDType theAVID, Bool
 
 MAC_SINCE(0x0761, "7.6.1") pascal OSErr DMSetEnableByAVID(AVIDType theAVID, Boolean doEnable, Handle displayState) MAC_IMPORT(DMSetEnableByAVID) M68K_INLINE(0x303C, 0x053D, 0xABEB);
 
+struct VDSwitchInfoRec;
+struct VDResolutionInfoRec;
+struct VDTimingInfoRec;
+struct VDPowerStateRec;
+struct VPBlock;
+
+typedef struct VDSwitchInfoRec *VDSwitchInfoPtr;
+
+typedef struct VDResolutionInfoRec *VDResolutionInfoPtr;
+
+typedef struct VDTimingInfoRec *VDTimingInfoPtr;
+
+typedef struct VPBlock *VPBlockPtr;
+
+typedef struct VDPowerStateRec AVPowerStateRec;
+
+typedef struct VDPowerStateRec *AVPowerStatePtr;
+
+typedef void *DMModalFilterUPP;
+
+typedef struct AVLocationRec AVLocationRec;
+struct AVLocationRec {
+    unsigned long locationConstant;
+};
+
+typedef AVLocationRec *AVLocationPtr;
+
+typedef struct DMComponentListEntryRec DMComponentListEntryRec;
+struct DMComponentListEntryRec {
+    DisplayIDType itemID;
+    Component itemComponent;
+    ComponentDescription itemDescription;
+    ResType itemClass;
+    DMFidelityType itemFidelity;
+    ResType itemSubClass;
+    Point itemSort;
+    unsigned long itemFlags;
+    ResType itemReserved;
+    unsigned long itemFuture1;
+    unsigned long itemFuture2;
+    unsigned long itemFuture3;
+    unsigned long itemFuture4;
+};
+
+typedef DMComponentListEntryRec *DMComponentListEntryPtr;
+
+typedef struct DMDepthInfoRec DMDepthInfoRec;
+struct DMDepthInfoRec {
+    VDSwitchInfoPtr depthSwitchInfo;
+    VPBlockPtr depthVPBlock;
+    UInt32 depthFlags;
+    UInt32 depthReserved1;
+    UInt32 depthReserved2;
+};
+
+typedef DMDepthInfoRec *DMDepthInfoPtr;
+
+typedef struct DMDepthInfoBlockRec DMDepthInfoBlockRec;
+struct DMDepthInfoBlockRec {
+    unsigned long depthBlockCount;
+    DMDepthInfoPtr depthVPBlock;
+    unsigned long depthBlockFlags;
+    unsigned long depthBlockReserved1;
+    unsigned long depthBlockReserved2;
+};
+
+typedef DMDepthInfoBlockRec *DMDepthInfoBlockPtr;
+
+typedef struct DMDisplayTimingInfoRec DMDisplayTimingInfoRec;
+struct DMDisplayTimingInfoRec {
+    UInt32 timingInfoVersion;
+    UInt32 timingInfoAttributes;
+    SInt32 timingInfoRelativeQuality;
+    SInt32 timingInfoRelativeDefault;
+    UInt32 timingInfoReserved[16];
+};
+
+typedef DMDisplayTimingInfoRec *DMDisplayTimingInfoPtr;
+
+typedef struct DMDisplayModeListEntryRec DMDisplayModeListEntryRec;
+struct DMDisplayModeListEntryRec {
+    UInt32 displayModeFlags;
+    VDSwitchInfoPtr displayModeSwitchInfo;
+    VDResolutionInfoPtr displayModeResolutionInfo;
+    VDTimingInfoPtr displayModeTimingInfo;
+    DMDepthInfoBlockPtr displayModeDepthBlockInfo;
+    UInt32 displayModeVersion;
+    StringPtr displayModeName;
+    DMDisplayTimingInfoPtr displayModeDisplayInfo;
+};
+
+typedef DMDisplayModeListEntryRec *DMDisplayModeListEntryPtr;
+
+typedef pascal void (*DMComponentListIteratorProcPtr)(void *userData, DMListIndexType itemIndex, DMComponentListEntryPtr componentInfo);
+#if TARGET_RT_MAC_CFM
+typedef UniversalProcPtr DMComponentListIteratorUPP;
+enum { uppDMComponentListIteratorProcInfo = 0x00000FC0 };
+#define NewDMComponentListIteratorUPP(proc) ((DMComponentListIteratorUPP)NewRoutineDescriptor((ProcPtr)(proc), uppDMComponentListIteratorProcInfo, GetCurrentArchitecture()))
+#define DisposeDMComponentListIteratorUPP(upp) DisposeRoutineDescriptor((UniversalProcPtr)(upp))
+#else
+typedef DMComponentListIteratorProcPtr DMComponentListIteratorUPP;
+#define NewDMComponentListIteratorUPP(proc) (proc)
+#define DisposeDMComponentListIteratorUPP(upp) ((void)0)
+#endif
+#define NewDMComponentListIteratorProc(proc) NewDMComponentListIteratorUPP(proc)
+#define DisposeDMComponentListIteratorProc(proc) DisposeDMComponentListIteratorUPP(proc)
+
+typedef pascal void (*DMDisplayModeListIteratorProcPtr)(void *userData, DMListIndexType itemIndex, DMDisplayModeListEntryPtr displaymodeInfo);
+#if TARGET_RT_MAC_CFM
+typedef UniversalProcPtr DMDisplayModeListIteratorUPP;
+enum { uppDMDisplayModeListIteratorProcInfo = 0x00000FC0 };
+#define NewDMDisplayModeListIteratorUPP(proc) ((DMDisplayModeListIteratorUPP)NewRoutineDescriptor((ProcPtr)(proc), uppDMDisplayModeListIteratorProcInfo, GetCurrentArchitecture()))
+#define DisposeDMDisplayModeListIteratorUPP(upp) DisposeRoutineDescriptor((UniversalProcPtr)(upp))
+#else
+typedef DMDisplayModeListIteratorProcPtr DMDisplayModeListIteratorUPP;
+#define NewDMDisplayModeListIteratorUPP(proc) (proc)
+#define DisposeDMDisplayModeListIteratorUPP(upp) ((void)0)
+#endif
+#define NewDMDisplayModeListIteratorProc(proc) NewDMDisplayModeListIteratorUPP(proc)
+#define DisposeDMDisplayModeListIteratorProc(proc) DisposeDMDisplayModeListIteratorUPP(proc)
+
+pascal OSErr DMConfirmConfiguration(DMModalFilterUPP filterProc, UInt32 confirmFlags, UInt32 reserved, Handle displayState) MAC_IMPORT(DMConfirmConfiguration) M68K_INLINE(0x303C, 0x083F, 0xABEB);
+
+pascal OSErr DMGetAVPowerState(AVIDType theID, AVPowerStatePtr getPowerState, UInt32 reserved1) MAC_IMPORT(DMGetAVPowerState) M68K_INLINE(0x303C, 0x0839, 0xABEB);
+
+pascal OSErr DMGetDisplayMode(GDHandle theDevice, VDSwitchInfoPtr switchInfo) MAC_IMPORT(DMGetDisplayMode) M68K_INLINE(0x303C, 0x043E, 0xABEB);
+
+pascal OSErr DMGetGraphicInfoByAVID(AVIDType theID, PicHandle *theAVPcit, Handle *theAVIconSuite, AVLocationRec *theAVLocation) MAC_IMPORT(DMGetGraphicInfoByAVID) M68K_INLINE(0x303C, 0x0838, 0xABEB);
+
+pascal OSErr DMGetIndexedComponentFromList(DMListType panelList, DMListIndexType itemIndex, UInt32 reserved, DMComponentListIteratorUPP listIterator, void *userData) MAC_IMPORT(DMGetIndexedComponentFromList) M68K_INLINE(0x303C, 0x0A2B, 0xABEB);
+
+pascal OSErr DMGetIndexedDisplayModeFromList(DMListType panelList, DMListIndexType itemIndex, UInt32 reserved, DMDisplayModeListIteratorUPP listIterator, void *userData) MAC_IMPORT(DMGetIndexedDisplayModeFromList) M68K_INLINE(0x303C, 0x0A37, 0xABEB);
+
+pascal OSErr DMSetAVPowerState(AVIDType theID, AVPowerStatePtr setPowerState, UInt32 powerFlags, Handle displayState) MAC_IMPORT(DMSetAVPowerState) M68K_INLINE(0x303C, 0x083A, 0xABEB);
+
 #ifdef __cplusplus
 }
 #endif

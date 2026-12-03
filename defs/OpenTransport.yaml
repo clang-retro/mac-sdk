@@ -2535,3 +2535,102 @@
     #define OTInitBufferInfo(infoPtr, theBuffer) \
         ((infoPtr)->fBuffer = (theBuffer), (infoPtr)->fPad = (theBuffer)->fPad1, \
          (infoPtr)->fOffset = 0)
+
+# ####
+
+# Bit map and port reference utilities, from "Open Transport Reference
+# (Legacy)" (Apple, Mac OS X Reference Library) and Inside Macintosh:
+# Networking With Open Transport.
+
+- typedef: {name: OTBusType, type: UInt8}
+
+# ####
+
+- typedef: {name: OTDeviceType, type: UInt16}
+
+# ####
+
+- struct:
+    name: OTResourceLocator
+    members:
+    - {name: fFile, type: FSSpec}
+    - {name: fResID, type: UInt16}
+
+# ####
+
+- function:
+    name: OTClearBit
+    return: Boolean
+    args:
+    - {name: bitMap, type: 'UInt8*'}
+    - {name: bitNo, type: OTByteCount}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTSetBit
+    return: Boolean
+    args:
+    - {name: bitMap, type: 'UInt8*'}
+    - {name: bitNo, type: OTByteCount}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTTestBit
+    return: Boolean
+    args:
+    - {name: bitMap, type: 'UInt8*'}
+    - {name: bitNo, type: OTByteCount}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTSetFirstClearBit
+    return: OTResult
+    args:
+    - {name: bitMap, type: 'UInt8*'}
+    - {name: startBit, type: OTByteCount}
+    - {name: numBits, type: OTByteCount}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTSetBusTypeInPortRef
+    return: OTPortRef
+    args:
+    - {name: ref, type: OTPortRef}
+    - {name: busType, type: OTBusType}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTSetDeviceTypeInPortRef
+    return: OTPortRef
+    args:
+    - {name: ref, type: OTPortRef}
+    - {name: devType, type: OTDeviceType}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTGetPortIconFromPortRef
+    return: Boolean
+    args:
+    - {name: ref, type: OTPortRef}
+    - {name: iconLocation, type: 'OTResourceLocator*'}
+    callconv: C
+    m68k: none
+

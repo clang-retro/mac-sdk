@@ -340,6 +340,142 @@ OSStatus SSpSource_GetAngularAttenuation(SSpSourceReference inSourceReference, f
 OSStatus SSpSource_SetAngularAttenuation(SSpSourceReference inSourceReference, float inConeAngle, float inConeAttenuation) MAC_IMPORT(SSpSource_SetAngularAttenuation);
 #endif
 
+#if !TARGET_CPU_68K
+OSStatus SSpListener_GetActualVelocityfv(SSpListenerReference inListenerReference, float *outVelocity) MAC_IMPORT(SSpListener_GetActualVelocityfv);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus SSpListener_GetCameraPlacementfv(SSpListenerReference inListenerReference, float *outCameraPlacement, float *outPointOfInterest, float *outUpVector) MAC_IMPORT(SSpListener_GetCameraPlacementfv);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus SSpListener_GetOrientationfv(SSpListenerReference inListenerReference, float *outOrientation) MAC_IMPORT(SSpListener_GetOrientationfv);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus SSpListener_GetPositionfv(SSpListenerReference inListenerReference, float *outPosition) MAC_IMPORT(SSpListener_GetPositionfv);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus SSpListener_GetTransformfv(SSpListenerReference inListenerReference, float *outTransform) MAC_IMPORT(SSpListener_GetTransformfv);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus SSpListener_GetUpVectorfv(SSpListenerReference inListenerReference, float *outUpVector) MAC_IMPORT(SSpListener_GetUpVectorfv);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus SSpListener_GetVelocityfv(SSpListenerReference inListenerReference, float *outVelocity) MAC_IMPORT(SSpListener_GetVelocityfv);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus SSpListener_SetCameraPlacementfv(SSpListenerReference inListenerReference, const float *inCameraLocation, const float *inPointOfInterest, const float *inUpVector) MAC_IMPORT(SSpListener_SetCameraPlacementfv);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus SSpListener_SetOrientation3f(SSpListenerReference inListenerReference, float inX, float inY, float inZ) MAC_IMPORT(SSpListener_SetOrientation3f);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus SSpListener_SetOrientationfv(SSpListenerReference inListenerReference, const float *inOrientation) MAC_IMPORT(SSpListener_SetOrientationfv);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus SSpListener_SetPosition3f(SSpListenerReference inListenerReference, float inX, float inY, float inZ) MAC_IMPORT(SSpListener_SetPosition3f);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus SSpListener_SetPositionfv(SSpListenerReference inListenerReference, const float *inPosition) MAC_IMPORT(SSpListener_SetPositionfv);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus SSpListener_SetTransformfv(SSpListenerReference inListenerReference, const float *inTransform) MAC_IMPORT(SSpListener_SetTransformfv);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus SSpListener_SetUpVector3f(SSpListenerReference inListenerReference, float inX, float inY, float inZ) MAC_IMPORT(SSpListener_SetUpVector3f);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus SSpListener_SetUpVectorfv(SSpListenerReference inListenerReference, const float *inUpVector) MAC_IMPORT(SSpListener_SetUpVectorfv);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus SSpListener_SetVelocity3f(SSpListenerReference inListenerReference, float inX, float inY, float inZ) MAC_IMPORT(SSpListener_SetVelocity3f);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus SSpListener_SetVelocityfv(SSpListenerReference inListenerReference, const float *inVelocity) MAC_IMPORT(SSpListener_SetVelocityfv);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus SSpSource_GetActualVelocityfv(SSpSourceReference inSourceReference, float *outVelocity) MAC_IMPORT(SSpSource_GetActualVelocityfv);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus SSpSource_GetCameraPlacementfv(SSpSourceReference inSourceReference, float *outCameraPlacement, float *outPointOfInterest, float *outUpVector) MAC_IMPORT(SSpSource_GetCameraPlacementfv);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus SSpSource_GetOrientationfv(SSpSourceReference inSourceReference, float *outOrientation) MAC_IMPORT(SSpSource_GetOrientationfv);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus SSpSource_GetPositionfv(SSpSourceReference inSourceReference, float *outPosition) MAC_IMPORT(SSpSource_GetPositionfv);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus SSpSource_GetTransformfv(SSpSourceReference inSourceReference, float *outTransform) MAC_IMPORT(SSpSource_GetTransformfv);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus SSpSource_GetUpVectorfv(SSpSourceReference inSourceReference, float *outUpVector) MAC_IMPORT(SSpSource_GetUpVectorfv);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus SSpSource_GetVelocityfv(SSpSourceReference inSourceReference, float *outVelocity) MAC_IMPORT(SSpSource_GetVelocityfv);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus SSpSource_SetCameraPlacementfv(SSpSourceReference inSourceReference, const float *inCameraLocation, const float *inPointOfInterest, const float *inUpVector) MAC_IMPORT(SSpSource_SetCameraPlacementfv);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus SSpSource_SetOrientation3f(SSpSourceReference inSourceReference, float inX, float inY, float inZ) MAC_IMPORT(SSpSource_SetOrientation3f);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus SSpSource_SetOrientationfv(SSpSourceReference inSourceReference, const float *inOrientation) MAC_IMPORT(SSpSource_SetOrientationfv);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus SSpSource_SetPosition3f(SSpSourceReference inSourceReference, float inX, float inY, float inZ) MAC_IMPORT(SSpSource_SetPosition3f);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus SSpSource_SetPositionfv(SSpSourceReference inSourceReference, const float *inPosition) MAC_IMPORT(SSpSource_SetPositionfv);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus SSpSource_SetTransformfv(SSpSourceReference inSourceReference, const float *inTransform) MAC_IMPORT(SSpSource_SetTransformfv);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus SSpSource_SetUpVector3f(SSpSourceReference inSourceReference, float inX, float inY, float inZ) MAC_IMPORT(SSpSource_SetUpVector3f);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus SSpSource_SetUpVectorfv(SSpSourceReference inSourceReference, const float *inUpVector) MAC_IMPORT(SSpSource_SetUpVectorfv);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus SSpSource_SetVelocity3f(SSpSourceReference inSourceReference, float inX, float inY, float inZ) MAC_IMPORT(SSpSource_SetVelocity3f);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus SSpSource_SetVelocityfv(SSpSourceReference inSourceReference, const float *inVelocity) MAC_IMPORT(SSpSource_SetVelocityfv);
+#endif
+
 #ifdef __cplusplus
 }
 #endif

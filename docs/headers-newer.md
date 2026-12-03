@@ -84,8 +84,11 @@ structures use PowerPC alignment. Some notes:
   `DSpContext_Queue`, `DSpContext_Switch`, `ISpStartup`, `ISpShutdown`,
   `ISpTickle`, `ISpUptime`, `NSpGetVersion`, `NSpMessage_SendTo` and
   others. The 1.7 books do not document `ISpDevice_New`,
-  `ISpElement_New` and the other driver calls of InputSprocket, and the
-  SoundSprocket `3f` and `fv` calls. These calls are not declared.
+  `ISpElement_New` and the other driver calls of InputSprocket. These
+  calls are not declared.
+- The SoundSprocket `3f` and `fv` calls (`SSpListener_SetPosition3f`,
+  `SSpSource_GetVelocityfv`, ...) come from "Game Sprockets Reference
+  (Legacy)" (Apple, Mac OS X Reference Library).
 - The 1.7 book has `typedef DSpBlitInfo DSpBlitInfoPtr;`. This is an
   error: `DSpBlitInfoPtr` is a pointer to `DSpBlitInfo`.
 - NetSprocket 1.7 adds the `playerName` field to `NSpPlayerLeftMessage`
@@ -796,3 +799,23 @@ Carbon error reference on the December 2000 Developer CD.
   the output buffer, not `sizeof`.
 - A local check found the same record sizes, call types and constant
   values as in the documents.
+
+## Other calls from the Mac OS X Reference Library
+
+The legacy references of the Mac OS X Reference Library give these
+calls and records.
+
+- Display Manager: `DMConfirmConfiguration`, `DMGetAVPowerState`,
+  `DMSetAVPowerState`, `DMGetDisplayMode`, `DMGetGraphicInfoByAVID`,
+  `DMGetIndexedComponentFromList` and
+  `DMGetIndexedDisplayModeFromList`, with their records and iterator
+  callbacks. On 68k they use the Display Manager trap 0xABEB. The
+  reference does not give the fields of the video driver records
+  (`VDSwitchInfoRec`, `VDPowerStateRec`, ...), so the header declares
+  them but does not define them.
+- Open Transport: the bit map calls (`OTSetBit`, `OTClearBit`,
+  `OTTestBit`, `OTSetFirstClearBit`) and the port reference calls
+  (`OTSetBusTypeInPortRef`, `OTSetDeviceTypeInPortRef`,
+  `OTGetPortIconFromPortRef`). They are for PowerPC only.
+- Power Manager: `MinimumProcessorSpeed`. The reference does not give
+  a 68k selector, so it is for PowerPC only.

@@ -870,6 +870,10 @@ MAC_SINCE(0x0921, "9.2.1") static __inline__ __attribute__((__always_inline__)) 
 MAC_SINCE(0x0921, "9.2.1") pascal void GetBatteryTimes(INTEGER whichBattery, BatteryTimeRec *theTimes) MAC_IMPORT(GetBatteryTimes);
 #endif
 
+#if !TARGET_CPU_68K
+pascal short MinimumProcessorSpeed(void) MAC_IMPORT(MinimumProcessorSpeed);
+#endif
+
 #if TARGET_CPU_68K
 static __inline__ OSErr BatteryStatus(Byte *status, Byte *power) {
     /* As MPW's glue does: Power Manager command 0x68 (read the battery)

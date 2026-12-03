@@ -4,6 +4,7 @@
 
 #include "../ConditionalMacros.h"
 #include "DriverServices.h"
+#include "FileMgr.h"
 #include "MacTypes.h"
 
 #pragma options align=mac68k
@@ -1192,6 +1193,44 @@ OSStatus OTYieldPortRequest(ProviderRef ref, OTPortRef port, OTClientList *buffe
 #define OTInitBufferInfo(infoPtr, theBuffer) \
     ((infoPtr)->fBuffer = (theBuffer), (infoPtr)->fPad = (theBuffer)->fPad1, \
      (infoPtr)->fOffset = 0)
+
+typedef UInt8 OTBusType;
+
+typedef UInt16 OTDeviceType;
+
+typedef struct OTResourceLocator OTResourceLocator;
+struct OTResourceLocator {
+    FSSpec fFile;
+    UInt16 fResID;
+};
+
+#if !TARGET_CPU_68K
+Boolean OTClearBit(UInt8 *bitMap, OTByteCount bitNo) MAC_IMPORT(OTClearBit);
+#endif
+
+#if !TARGET_CPU_68K
+Boolean OTSetBit(UInt8 *bitMap, OTByteCount bitNo) MAC_IMPORT(OTSetBit);
+#endif
+
+#if !TARGET_CPU_68K
+Boolean OTTestBit(UInt8 *bitMap, OTByteCount bitNo) MAC_IMPORT(OTTestBit);
+#endif
+
+#if !TARGET_CPU_68K
+OTResult OTSetFirstClearBit(UInt8 *bitMap, OTByteCount startBit, OTByteCount numBits) MAC_IMPORT(OTSetFirstClearBit);
+#endif
+
+#if !TARGET_CPU_68K
+OTPortRef OTSetBusTypeInPortRef(OTPortRef ref, OTBusType busType) MAC_IMPORT(OTSetBusTypeInPortRef);
+#endif
+
+#if !TARGET_CPU_68K
+OTPortRef OTSetDeviceTypeInPortRef(OTPortRef ref, OTDeviceType devType) MAC_IMPORT(OTSetDeviceTypeInPortRef);
+#endif
+
+#if !TARGET_CPU_68K
+Boolean OTGetPortIconFromPortRef(OTPortRef ref, OTResourceLocator *iconLocation) MAC_IMPORT(OTGetPortIconFromPortRef);
+#endif
 
 #ifdef __cplusplus
 }

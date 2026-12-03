@@ -715,3 +715,406 @@
     - {name: inConeAttenuation, type: float}
     callconv: C
     m68k: none
+
+# ####
+
+# The float-array and three-float forms of the listener and source calls.
+# From "Game Sprockets Reference (Legacy)" (Apple, Mac OS X Reference
+# Library).
+
+- function:
+    name: SSpListener_GetActualVelocityfv
+    return: OSStatus
+    args:
+    - {name: inListenerReference, type: SSpListenerReference}
+    - {name: outVelocity, type: 'float*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpListener_GetCameraPlacementfv
+    return: OSStatus
+    args:
+    - {name: inListenerReference, type: SSpListenerReference}
+    - {name: outCameraPlacement, type: 'float*'}
+    - {name: outPointOfInterest, type: 'float*'}
+    - {name: outUpVector, type: 'float*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpListener_GetOrientationfv
+    return: OSStatus
+    args:
+    - {name: inListenerReference, type: SSpListenerReference}
+    - {name: outOrientation, type: 'float*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpListener_GetPositionfv
+    return: OSStatus
+    args:
+    - {name: inListenerReference, type: SSpListenerReference}
+    - {name: outPosition, type: 'float*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpListener_GetTransformfv
+    return: OSStatus
+    args:
+    - {name: inListenerReference, type: SSpListenerReference}
+    - {name: outTransform, type: 'float*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpListener_GetUpVectorfv
+    return: OSStatus
+    args:
+    - {name: inListenerReference, type: SSpListenerReference}
+    - {name: outUpVector, type: 'float*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpListener_GetVelocityfv
+    return: OSStatus
+    args:
+    - {name: inListenerReference, type: SSpListenerReference}
+    - {name: outVelocity, type: 'float*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpListener_SetCameraPlacementfv
+    return: OSStatus
+    args:
+    - {name: inListenerReference, type: SSpListenerReference}
+    - {name: inCameraLocation, type: 'const float*'}
+    - {name: inPointOfInterest, type: 'const float*'}
+    - {name: inUpVector, type: 'const float*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpListener_SetOrientation3f
+    return: OSStatus
+    args:
+    - {name: inListenerReference, type: SSpListenerReference}
+    - {name: inX, type: float}
+    - {name: inY, type: float}
+    - {name: inZ, type: float}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpListener_SetOrientationfv
+    return: OSStatus
+    args:
+    - {name: inListenerReference, type: SSpListenerReference}
+    - {name: inOrientation, type: 'const float*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpListener_SetPosition3f
+    return: OSStatus
+    args:
+    - {name: inListenerReference, type: SSpListenerReference}
+    - {name: inX, type: float}
+    - {name: inY, type: float}
+    - {name: inZ, type: float}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpListener_SetPositionfv
+    return: OSStatus
+    args:
+    - {name: inListenerReference, type: SSpListenerReference}
+    - {name: inPosition, type: 'const float*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpListener_SetTransformfv
+    return: OSStatus
+    args:
+    - {name: inListenerReference, type: SSpListenerReference}
+    - {name: inTransform, type: 'const float*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpListener_SetUpVector3f
+    return: OSStatus
+    args:
+    - {name: inListenerReference, type: SSpListenerReference}
+    - {name: inX, type: float}
+    - {name: inY, type: float}
+    - {name: inZ, type: float}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpListener_SetUpVectorfv
+    return: OSStatus
+    args:
+    - {name: inListenerReference, type: SSpListenerReference}
+    - {name: inUpVector, type: 'const float*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpListener_SetVelocity3f
+    return: OSStatus
+    args:
+    - {name: inListenerReference, type: SSpListenerReference}
+    - {name: inX, type: float}
+    - {name: inY, type: float}
+    - {name: inZ, type: float}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpListener_SetVelocityfv
+    return: OSStatus
+    args:
+    - {name: inListenerReference, type: SSpListenerReference}
+    - {name: inVelocity, type: 'const float*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpSource_GetActualVelocityfv
+    return: OSStatus
+    args:
+    - {name: inSourceReference, type: SSpSourceReference}
+    - {name: outVelocity, type: 'float*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpSource_GetCameraPlacementfv
+    return: OSStatus
+    args:
+    - {name: inSourceReference, type: SSpSourceReference}
+    - {name: outCameraPlacement, type: 'float*'}
+    - {name: outPointOfInterest, type: 'float*'}
+    - {name: outUpVector, type: 'float*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpSource_GetOrientationfv
+    return: OSStatus
+    args:
+    - {name: inSourceReference, type: SSpSourceReference}
+    - {name: outOrientation, type: 'float*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpSource_GetPositionfv
+    return: OSStatus
+    args:
+    - {name: inSourceReference, type: SSpSourceReference}
+    - {name: outPosition, type: 'float*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpSource_GetTransformfv
+    return: OSStatus
+    args:
+    - {name: inSourceReference, type: SSpSourceReference}
+    - {name: outTransform, type: 'float*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpSource_GetUpVectorfv
+    return: OSStatus
+    args:
+    - {name: inSourceReference, type: SSpSourceReference}
+    - {name: outUpVector, type: 'float*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpSource_GetVelocityfv
+    return: OSStatus
+    args:
+    - {name: inSourceReference, type: SSpSourceReference}
+    - {name: outVelocity, type: 'float*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpSource_SetCameraPlacementfv
+    return: OSStatus
+    args:
+    - {name: inSourceReference, type: SSpSourceReference}
+    - {name: inCameraLocation, type: 'const float*'}
+    - {name: inPointOfInterest, type: 'const float*'}
+    - {name: inUpVector, type: 'const float*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpSource_SetOrientation3f
+    return: OSStatus
+    args:
+    - {name: inSourceReference, type: SSpSourceReference}
+    - {name: inX, type: float}
+    - {name: inY, type: float}
+    - {name: inZ, type: float}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpSource_SetOrientationfv
+    return: OSStatus
+    args:
+    - {name: inSourceReference, type: SSpSourceReference}
+    - {name: inOrientation, type: 'const float*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpSource_SetPosition3f
+    return: OSStatus
+    args:
+    - {name: inSourceReference, type: SSpSourceReference}
+    - {name: inX, type: float}
+    - {name: inY, type: float}
+    - {name: inZ, type: float}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpSource_SetPositionfv
+    return: OSStatus
+    args:
+    - {name: inSourceReference, type: SSpSourceReference}
+    - {name: inPosition, type: 'const float*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpSource_SetTransformfv
+    return: OSStatus
+    args:
+    - {name: inSourceReference, type: SSpSourceReference}
+    - {name: inTransform, type: 'const float*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpSource_SetUpVector3f
+    return: OSStatus
+    args:
+    - {name: inSourceReference, type: SSpSourceReference}
+    - {name: inX, type: float}
+    - {name: inY, type: float}
+    - {name: inZ, type: float}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpSource_SetUpVectorfv
+    return: OSStatus
+    args:
+    - {name: inSourceReference, type: SSpSourceReference}
+    - {name: inUpVector, type: 'const float*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpSource_SetVelocity3f
+    return: OSStatus
+    args:
+    - {name: inSourceReference, type: SSpSourceReference}
+    - {name: inX, type: float}
+    - {name: inY, type: float}
+    - {name: inZ, type: float}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: SSpSource_SetVelocityfv
+    return: OSStatus
+    args:
+    - {name: inSourceReference, type: SSpSourceReference}
+    - {name: inVelocity, type: 'const float*'}
+    callconv: C
+    m68k: none
+
