@@ -1,0 +1,1175 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Copyright (C) clang-retro contributors.
+#
+# Written for clang-retro from the Open Transport part of the Carbon
+# reference on the December 2000 Developer CD and from the "Open
+# Transport Reference" of the Mac OS X Reference Library. No Apple
+# header text is reproduced. These are the calls for protocol modules,
+# port scanners and configurators: streams, configurations, state
+# machines and hash lists. They are in shared libraries and use the C
+# calling convention. They are for PowerPC only (m68k: none).
+
+- verbatim: "/* Open Transport protocol calls: streams, configurations, configurators,\n   state machines and hash lists. */"
+
+# ####
+
+- typedef: {name: OTBooleanParam, type: Boolean}
+
+# ####
+
+- typedef: {name: StreamRef, type: struct OpaqueStreamRef*}
+
+# ####
+
+- typedef: {name: TOTConfiguratorRef, type: struct OpaqueTOTConfiguratorRef*}
+
+# ####
+
+- struct:
+    name: PollRef
+    members:
+    - {name: filler, type: SInt32}
+    - {name: events, type: SInt16}
+    - {name: revents, type: SInt16}
+    - {name: ref, type: StreamRef}
+
+# ####
+
+- struct:
+    name: OTReadInfo
+    members:
+    - {name: fType, type: UInt32}
+    - {name: fCommand, type: OTCommand}
+    - {name: fFiller, type: UInt32}
+    - {name: fBytes, type: ByteCount}
+    - {name: fError, type: OSStatus}
+
+# ####
+
+- typedef: {name: OTStateMachineDataPad, type: 'UInt8[12]'}
+
+# ####
+
+- struct:
+    name: OTStateMachine
+    members:
+    - {name: fData, type: OTStateMachineDataPad}
+    - {name: fCookie, type: void*}
+    - {name: fCode, type: OTEventCode}
+    - {name: fResult, type: OTResult}
+
+# ####
+
+- funptr:
+    name: OTStateProcPtr
+    return: void
+    args:
+    - {name: sm, type: OTStateMachine*}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: OTSMCompleteProcPtr
+    return: void
+    args:
+    - {name: contextPtr, type: void*}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: OTHashProcPtr
+    return: UInt32
+    args:
+    - {name: linkToHash, type: OTLink*}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: OTHashSearchProcPtr
+    return: Boolean
+    args:
+    - {name: ref, type: const void*}
+    - {name: linkToCheck, type: OTLink*}
+    callconv: C
+
+# ####
+
+- struct:
+    name: OTHashList
+    members:
+    - {name: fHashProc, type: OTHashProcPtr}
+    - {name: fHashTableSize, type: ByteCount}
+    - {name: fHashBuckets, type: OTLink**}
+
+# ####
+
+- funptr:
+    name: OTCFConfigureProcPtr
+    return: OSStatus
+    args:
+    - {name: cfigor, type: TOTConfiguratorRef}
+    - {name: cfig, type: OTConfigurationRef}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: OTCFCreateStreamProcPtr
+    return: OSStatus
+    args:
+    - {name: cfigor, type: TOTConfiguratorRef}
+    - {name: cfig, type: OTConfigurationRef}
+    - {name: oFlags, type: OTOpenFlags}
+    - {name: proc, type: OTNotifyUPP}
+    - {name: contextPtr, type: void*}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: OTCFHandleSystemEventProcPtr
+    return: void
+    args:
+    - {name: cfigor, type: TOTConfiguratorRef}
+    - {name: code, type: OTEventCode}
+    - {name: result, type: OTResult}
+    - {name: cookie, type: void*}
+    callconv: C
+
+# ####
+
+- function:
+    name: OTCfigIsPort
+    return: Boolean
+    args:
+    - {name: cfig, type: OTConfigurationRef}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTIsDependentPort
+    return: Boolean
+    args:
+    - {name: parent, type: OTPortRef}
+    - {name: child, type: OTPortRef}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTIsInHashList
+    return: Boolean
+    args:
+    - {name: hashList, type: 'OTHashList*'}
+    - {name: link, type: 'OTLink*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTIsMasterConfigurator
+    return: Boolean
+    args:
+    - {name: cfigor, type: TOTConfiguratorRef}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTIsPortCompatibleWith
+    return: Boolean
+    args:
+    - {name: port, type: 'const OTPortRecord*'}
+    - {name: protocolName, type: 'char*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTRemoveLinkFromHashList
+    return: Boolean
+    args:
+    - {name: hashList, type: 'OTHashList*'}
+    - {name: linkToRemove, type: 'OTLink*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTSMCallStateProc
+    return: Boolean
+    args:
+    - {name: sm, type: 'OTStateMachine*'}
+    - {name: proc, type: OTStateProcPtr}
+    - {name: state, type: UInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTSMCreateControlStream
+    return: Boolean
+    args:
+    - {name: sm, type: 'OTStateMachine*'}
+    - {name: cfig, type: OTConfigurationRef}
+    - {name: cfigor, type: TOTConfiguratorRef}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTSMCreateStream
+    return: Boolean
+    args:
+    - {name: sm, type: 'OTStateMachine*'}
+    - {name: cfig, type: OTConfigurationRef}
+    - {name: flags, type: OTOpenFlags}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTSMGetMessage
+    return: Boolean
+    args:
+    - {name: sm, type: 'OTStateMachine*'}
+    - {name: strm, type: StreamRef}
+    - {name: ctlbuf, type: 'strbuf*'}
+    - {name: databuf, type: 'strbuf*'}
+    - {name: flagsPtr, type: 'OTFlags*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTSMIoctl
+    return: Boolean
+    args:
+    - {name: sm, type: 'OTStateMachine*'}
+    - {name: strm, type: StreamRef}
+    - {name: cmd, type: UInt32}
+    - {name: data, type: SInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTSMOpenStream
+    return: Boolean
+    args:
+    - {name: sm, type: 'OTStateMachine*'}
+    - {name: name, type: 'const char*'}
+    - {name: flags, type: OTOpenFlags}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTSMPutMessage
+    return: Boolean
+    args:
+    - {name: sm, type: 'OTStateMachine*'}
+    - {name: strm, type: StreamRef}
+    - {name: ctlbuf, type: 'strbuf*'}
+    - {name: databuf, type: 'strbuf*'}
+    - {name: flags, type: OTFlags}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTSMWaitForComplete
+    return: Boolean
+    args:
+    - {name: sm, type: 'OTStateMachine*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTStreamIsBlocking
+    return: Boolean
+    args:
+    - {name: strm, type: StreamRef}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTStreamIsSynchronous
+    return: Boolean
+    args:
+    - {name: strm, type: StreamRef}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: StoreIntoNetbuf
+    return: Boolean
+    args:
+    - {name: netBuf, type: 'TNetbuf*'}
+    - {name: source, type: 'void*'}
+    - {name: len, type: SInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: StoreMsgIntoNetbuf
+    return: Boolean
+    args:
+    - {name: netBuf, type: 'TNetbuf*'}
+    - {name: buffer, type: 'OTBuffer*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTAsyncCreateStream
+    return: OSStatus
+    args:
+    - {name: cfig, type: OTConfigurationRef}
+    - {name: oFlags, type: OTOpenFlags}
+    - {name: proc, type: OTNotifyUPP}
+    - {name: contextPtr, type: 'void*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCfigAddChild
+    return: OSStatus
+    args:
+    - {name: cfig, type: OTConfigurationRef}
+    - {name: child, type: OTConfigurationRef}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCfigPopChild
+    return: OSStatus
+    args:
+    - {name: cfig, type: OTConfigurationRef}
+    - {name: index, type: OTItemCount}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCfigSetPath
+    return: OSStatus
+    args:
+    - {name: cfig, type: OTConfigurationRef}
+    - {name: path, type: 'const char*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTConfigureChildren
+    return: OSStatus
+    args:
+    - {name: cfig, type: OTConfigurationRef}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCreateControlStream
+    return: OSStatus
+    args:
+    - {name: cfig, type: OTConfigurationRef}
+    - {name: cfigor, type: TOTConfiguratorRef}
+    - {name: proc, type: OTNotifyUPP}
+    - {name: contextPtr, type: 'void*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTNotifyUser
+    return: OSStatus
+    args:
+    - {name: theFile, type: 'FSSpec*'}
+    - {name: rsrcID, type: SInt32}
+    - {name: index, type: OTItemCount}
+    - {name: parm1, type: 'char*'}
+    - {name: parm2, type: 'char*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTPeekMessage
+    return: OSStatus
+    args:
+    - {name: strm, type: StreamRef}
+    - {name: readInfo, type: 'OTReadInfo*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTSMReturnToCaller
+    return: OSStatus
+    args:
+    - {name: sm, type: 'OTStateMachine*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTStreamClose
+    return: OSStatus
+    args:
+    - {name: strm, type: StreamRef}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTStreamInstallNotifier
+    return: OSStatus
+    args:
+    - {name: strm, type: StreamRef}
+    - {name: proc, type: OTNotifyUPP}
+    - {name: contextPtr, type: 'void*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTStreamPutMessage
+    return: OSStatus
+    args:
+    - {name: strm, type: StreamRef}
+    - {name: ctlbuf, type: 'const strbuf*'}
+    - {name: databuf, type: 'const strbuf*'}
+    - {name: flags, type: OTFlags}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTStreamPutPriorityMessage
+    return: OSStatus
+    args:
+    - {name: strm, type: StreamRef}
+    - {name: ctlbuf, type: 'const strbuf*'}
+    - {name: databuf, type: 'const strbuf*'}
+    - {name: band, type: OTBand}
+    - {name: flags, type: OTFlags}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTStreamUseSyncIdleEvents
+    return: OSStatus
+    args:
+    - {name: strm, type: StreamRef}
+    - {name: useEvents, type: Boolean}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTReadMessage
+    return: 'OTBuffer *'
+    args:
+    - {name: strm, type: StreamRef}
+    - {name: readInfo, type: 'OTReadInfo*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCalculateHashListMemoryNeeds
+    return: OTByteCount
+    args:
+    - {name: numEntries, type: OTItemCount}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCfigCloneConfiguration
+    return: OTConfigurationRef
+    args:
+    - {name: cfig, type: OTConfigurationRef}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCfigGetChild
+    return: OTConfigurationRef
+    args:
+    - {name: cfig, type: OTConfigurationRef}
+    - {name: index, type: OTItemCount}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCfigGetParent
+    return: OTConfigurationRef
+    args:
+    - {name: cfig, type: OTConfigurationRef}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCfigNewChild
+    return: OTConfigurationRef
+    args:
+    - {name: cfig, type: OTConfigurationRef}
+    - {name: path, type: 'const char*'}
+    - {name: errPtr, type: 'OSStatus*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCfigNewConfiguration
+    return: OTConfigurationRef
+    args:
+    - {name: path, type: 'const char*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCfigPushChild
+    return: OTConfigurationRef
+    args:
+    - {name: cfig, type: OTConfigurationRef}
+    - {name: index, type: OTItemCount}
+    - {name: path, type: 'const char*'}
+    - {name: errPtr, type: 'OSStatus*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCfigPushNewSingleChild
+    return: OTConfigurationRef
+    args:
+    - {name: cfig, type: OTConfigurationRef}
+    - {name: path, type: 'const char*'}
+    - {name: errPtr, type: 'OSStatus*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCfigPushParent
+    return: OTConfigurationRef
+    args:
+    - {name: cfig, type: OTConfigurationRef}
+    - {name: path, type: 'const char*'}
+    - {name: errPtr, type: 'OSStatus*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCfigRemoveChild
+    return: OTConfigurationRef
+    args:
+    - {name: cfig, type: OTConfigurationRef}
+    - {name: index, type: OTItemCount}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTFindInHashList
+    return: 'OTLink *'
+    args:
+    - {name: hashList, type: 'OTHashList*'}
+    - {name: searchProc, type: OTHashSearchProcPtr}
+    - {name: refPtr, type: 'const void*'}
+    - {name: hashValue, type: UInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTRemoveFromHashList
+    return: 'OTLink *'
+    args:
+    - {name: hashList, type: 'OTHashList*'}
+    - {name: searchProc, type: OTHashSearchProcPtr}
+    - {name: refPtr, type: 'const void*'}
+    - {name: hashValue, type: UInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCfigGetPortRef
+    return: OTPortRef
+    args:
+    - {name: cfig, type: OTConfigurationRef}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTAsyncStreamPoll
+    return: OTResult
+    args:
+    - {name: fds, type: 'PollRef*'}
+    - {name: nfds, type: UInt32}
+    - {name: timeout, type: OTTimeout}
+    - {name: proc, type: OTNotifyUPP}
+    - {name: contextPtr, type: 'void*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTInitHashList
+    return: OTResult
+    args:
+    - {name: memory, type: 'void*'}
+    - {name: numBytes, type: OTByteCount}
+    - {name: hashProc, type: OTHashProcPtr}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTStreamGetMessage
+    return: OTResult
+    args:
+    - {name: strm, type: StreamRef}
+    - {name: ctlbuf, type: 'strbuf*'}
+    - {name: databuf, type: 'strbuf*'}
+    - {name: flags, type: 'OTFlags*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTStreamGetPriorityMessage
+    return: OTResult
+    args:
+    - {name: strm, type: StreamRef}
+    - {name: ctlbuf, type: 'strbuf*'}
+    - {name: databuf, type: 'strbuf*'}
+    - {name: band, type: 'OTBand*'}
+    - {name: flags, type: 'OTFlags*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTStreamIoctl
+    return: OTResult
+    args:
+    - {name: strm, type: StreamRef}
+    - {name: cmd, type: UInt32}
+    - {name: data, type: 'void*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTStreamPoll
+    return: OTResult
+    args:
+    - {name: fds, type: 'PollRef*'}
+    - {name: nfds, type: UInt32}
+    - {name: timeout, type: OTTimeout}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTStreamRead
+    return: OTResult
+    args:
+    - {name: strm, type: StreamRef}
+    - {name: buf, type: 'void*'}
+    - {name: len, type: OTByteCount}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTStreamWrite
+    return: OTResult
+    args:
+    - {name: strm, type: StreamRef}
+    - {name: buf, type: 'void*'}
+    - {name: len, type: OTByteCount}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCreateStateMachine
+    return: 'OTStateMachine *'
+    args:
+    - {name: buf, type: 'void*'}
+    - {name: bufSize, type: OTByteCount}
+    - {name: structSize, type: OTByteCount}
+    - {name: proc, type: OTNotifyUPP}
+    - {name: contextPtr, type: 'void*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCreateStream
+    return: StreamRef
+    args:
+    - {name: cfig, type: OTConfigurationRef}
+    - {name: oFlags, type: OTOpenFlags}
+    - {name: errPtr, type: 'OSStatus*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTRemoveStreamFromProvider
+    return: StreamRef
+    args:
+    - {name: ref, type: ProviderRef}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCfigGetOptionNetbuf
+    return: 'TNetbuf *'
+    args:
+    - {name: cfig, type: OTConfigurationRef}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTNewConfigurator
+    return: TOTConfiguratorRef
+    args:
+    - {name: userData, type: 'void*'}
+    - {name: configure, type: OTCFConfigureProcPtr}
+    - {name: createStream, type: OTCFCreateStreamProcPtr}
+    - {name: handleEvent, type: OTCFHandleSystemEventProcPtr}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCfigNumberOfChildren
+    return: UInt16
+    args:
+    - {name: cfig, type: OTConfigurationRef}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTSMGetState
+    return: UInt16
+    args:
+    - {name: sm, type: 'OTStateMachine*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCfigGetInstallFlags
+    return: UInt32
+    args:
+    - {name: cfig, type: OTConfigurationRef}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTGetRandomNumber
+    return: UInt32
+    args:
+    - {name: seed, type: 'UInt32*'}
+    - {name: lo, type: UInt32}
+    - {name: hi, type: UInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTGetRandomSeed
+    return: UInt32
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTNewControlMask
+    return: UInt32
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCfigGetProviderName
+    return: 'const char *'
+    args:
+    - {name: cfig, type: OTConfigurationRef}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTAllocSharedClientMem
+    return: 'void *'
+    args:
+    - {name: size, type: OTByteCount}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTGetConfiguratorUserData
+    return: 'void *'
+    args:
+    - {name: cfigor, type: TOTConfiguratorRef}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTSMGetClientData
+    return: 'void *'
+    args:
+    - {name: sm, type: 'OTStateMachine*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTAddToHashList
+    return: void
+    args:
+    - {name: hashList, type: 'OTHashList*'}
+    - {name: linkToAdd, type: 'OTLink*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCfigChangeProviderName
+    return: void
+    args:
+    - {name: cfig, type: OTConfigurationRef}
+    - {name: name, type: 'const char*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCfigDeleteConfiguration
+    return: void
+    args:
+    - {name: cfig, type: OTConfigurationRef}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCfigSetPortRef
+    return: void
+    args:
+    - {name: cfig, type: OTConfigurationRef}
+    - {name: portRef, type: OTPortRef}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCloseMatchingProviders
+    return: void
+    args:
+    - {name: mask, type: UInt32}
+    - {name: port, type: OTPortRef}
+    - {name: reason, type: OTResult}
+    - {name: doneDeal, type: OTBooleanParam}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCloseProviderByStream
+    return: void
+    args:
+    - {name: ref, type: StreamRef}
+    - {name: reason, type: OTResult}
+    - {name: doneDeal, type: OTBooleanParam}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTCloseProvidersByUseCount
+    return: void
+    args:
+    - {name: useCount, type: 'SInt32*'}
+    - {name: reason, type: OTResult}
+    - {name: doneDeal, type: OTBooleanParam}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTConfiguratorUnloaded
+    return: void
+    args:
+    - {name: cfigor, type: TOTConfiguratorRef}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTDeleteConfigurator
+    return: void
+    args:
+    - {name: cfigor, type: TOTConfiguratorRef}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTDestroyStateMachine
+    return: void
+    args:
+    - {name: sm, type: 'OTStateMachine*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTFreeSharedClientMem
+    return: void
+    args:
+    - {name: mem, type: 'void*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTNotifyAllClients
+    return: void
+    args:
+    - {name: code, type: OTEventCode}
+    - {name: result, type: OTResult}
+    - {name: cookie, type: 'void*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTPutBackBuffer
+    return: void
+    args:
+    - {name: strm, type: StreamRef}
+    - {name: buffer, type: 'OTBuffer*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTSMComplete
+    return: void
+    args:
+    - {name: sm, type: 'OTStateMachine*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTSMInstallCompletionProc
+    return: void
+    args:
+    - {name: sm, type: 'OTStateMachine*'}
+    - {name: completeProc, type: OTSMCompleteProcPtr}
+    - {name: contextPtr, type: 'void*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTSMPopCallback
+    return: void
+    args:
+    - {name: sm, type: 'OTStateMachine*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTSMSetState
+    return: void
+    args:
+    - {name: sm, type: 'OTStateMachine*'}
+    - {name: state, type: UInt32}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTStreamRemoveNotifier
+    return: void
+    args:
+    - {name: strm, type: StreamRef}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTStreamSetAsynchronous
+    return: void
+    args:
+    - {name: strm, type: StreamRef}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTStreamSetBlocking
+    return: void
+    args:
+    - {name: strm, type: StreamRef}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTStreamSetControlMask
+    return: void
+    args:
+    - {name: strm, type: StreamRef}
+    - {name: mask, type: UInt32}
+    - {name: setClear, type: Boolean}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTStreamSetNonBlocking
+    return: void
+    args:
+    - {name: strm, type: StreamRef}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: OTStreamSetSynchronous
+    return: void
+    args:
+    - {name: strm, type: StreamRef}
+    callconv: C
+    m68k: none
+
