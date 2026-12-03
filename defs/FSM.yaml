@@ -1,0 +1,1021 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Copyright (C) clang-retro contributors.
+#
+# Written for clang-retro from "Guide to the File System Manager",
+# version 1.2 (Apple, 1995). No Apple header text is reproduced. The
+# guide does not give the values of the cache option constants (gbDefault,
+# rbDefault, ...), of the GetFSInfo selectors or of the component
+# interface mask bits, so the header does not define them. The 68k trap
+# and selector of each call come from data/trapinfo-os9.json
+# (tools/retrap.py).
+
+# ####
+
+- dispatcher:
+    name: FSMDispatch
+    trap: 0xA824
+    selector-location: D0L
+
+# ####
+
+- enum:
+    values:
+    - {name: fsmIgnoreFSID, value: 0xFFFE}
+    - {name: fsmGenericFSID, value: 0xFFFF}
+
+# ####
+
+- enum:
+    values:
+    - {name: fsmFFSNotFoundErr, value: -431}
+    - {name: fsmBusyFFSErr, value: -432}
+    - {name: fsmBadFFSNameErr, value: -433}
+    - {name: fsmBadFSDLenErr, value: -434}
+    - {name: fsmDuplicateFSIDErr, value: -435}
+    - {name: fsmBadFSDVersionErr, value: -436}
+    - {name: fsmNoAlternateStackErr, value: -437}
+
+# ####
+
+- enum:
+    values:
+    - {name: ffsNopMessage, value: 0}
+    - {name: ffsGetIconMessage, value: 1}
+    - {name: ffsIDDiskMessage, value: 2}
+    - {name: ffsLoadMessage, value: 3}
+    - {name: ffsUnloadMessage, value: 4}
+    - {name: ffsIDVolMountMessage, value: 5}
+    - {name: ffsInformMessage, value: 6}
+
+# ####
+
+- enum:
+    values:
+    - {name: kLargeIcon, value: 1}
+    - {name: kLarge4BitIcon, value: 2}
+    - {name: kLarge8BitIcon, value: 3}
+    - {name: kSmallIcon, value: 4}
+    - {name: kSmall4BitIcon, value: 5}
+    - {name: kSmall8BitIcon, value: 6}
+
+# ####
+
+- enum:
+    values:
+    - {name: kLargeIconSize, value: 256}
+    - {name: kLarge4BitIconSize, value: 512}
+    - {name: kLarge8BitIconSize, value: 1024}
+    - {name: kSmallIconSize, value: 64}
+    - {name: kSmall4BitIconSize, value: 128}
+    - {name: kSmall8BitIconSize, value: 256}
+
+# ####
+
+- enum:
+    values:
+    - {name: chNoBuf, value: 1}
+    - {name: chInUse, value: 2}
+    - {name: chNotfound, value: 3}
+    - {name: chNotInUse, value: 4}
+
+# ####
+
+- enum:
+    values:
+    - {name: diCILoad, value: 1}
+    - {name: diCIUnload, value: 2}
+    - {name: diCIEvaluateSizeChoices, value: 3}
+    - {name: diCIExtendedZero, value: 4}
+    - {name: diCIValidateVolName, value: 5}
+    - {name: diCIGetVolTypeInfo, value: 6}
+    - {name: diCIGetFormatString, value: 7}
+    - {name: diCIGetExtFormatParams, value: 8}
+
+# ####
+
+- enum:
+    values:
+    - {name: diCIUserCancelErr, value: 1}
+    - {name: diCICriticalSectorBadErr, value: 20}
+    - {name: diCISparingFailedErr, value: 21}
+    - {name: diCITooManyBadSectorsErr, value: 22}
+    - {name: diCIUnknownVolTypeErr, value: 23}
+    - {name: diCIUnknownDICallErr, value: 25}
+    - {name: diCINoExtendInfoErr, value: 27}
+    - {name: diCINoMessageTextErr, value: 28}
+
+# ####
+
+- funptr:
+    name: FSDCommProcPtr
+    return: OSErr
+    args:
+    - {name: message, type: INTEGER}
+    - {name: paramBlock, type: void*}
+    - {name: globalsPtr, type: void*}
+
+# ####
+
+- funptr:
+    name: HFSCIProcPtr
+    return: OSErr
+    args:
+    - {name: theVCB, type: VCBPtr}
+    - {name: selectCode, type: INTEGER}
+    - {name: paramBlock, type: void*}
+    - {name: fsdGlobalPtr, type: void*}
+    - {name: fsid, type: INTEGER}
+
+# ####
+
+- funptr:
+    name: DICIProcPtr
+    return: OSErr
+    args:
+    - {name: whatFunction, type: INTEGER}
+    - {name: paramBlock, type: void*}
+    - {name: fsdGlobalPtr, type: void*}
+
+# ####
+
+- struct:
+    name: FCBRec
+    members:
+    - {name: fcbFlNm, type: uint32_t}
+    - {name: fcbFlags, type: SignedByte}
+    - {name: fcbTypByt, type: SignedByte}
+    - {name: fcbSBlk, type: uint16_t}
+    - {name: fcbEOF, type: uint32_t}
+    - {name: fcbPLen, type: uint32_t}
+    - {name: fcbCrPs, type: uint32_t}
+    - {name: fcbVPtr, type: VCBPtr}
+    - {name: fcbBfAdr, type: Ptr}
+    - {name: fcbFlPos, type: uint16_t}
+    - {name: fcbClmpSize, type: uint32_t}
+    - {name: fcbBTCBPtr, type: Ptr}
+    - {name: fcbExtRec, type: 'uint32_t[3]'}
+    - {name: fcbFType, type: OSType}
+    - {name: fcbCatPos, type: uint32_t}
+    - {name: fcbDirID, type: uint32_t}
+    - {name: fcbCName, type: Str31}
+
+# ####
+
+- typedef: {name: FCBRecPtr, type: FCBRec*}
+
+# ####
+
+- funptr:
+    name: Lg2PhysProcPtr
+    return: OSErr
+    args:
+    - {name: fsdGlobalPtr, type: void*}
+    - {name: volCtrlBlockPtr, type: VCBPtr}
+    - {name: fileCtrlBlockPtr, type: FCBRecPtr}
+    - {name: fileRefNum, type: INTEGER}
+    - {name: filePosition, type: uint32_t}
+    - {name: reqCount, type: uint32_t}
+    - {name: volOffset, type: uint32_t*}
+    - {name: contiguousBytes, type: uint32_t*}
+
+# ####
+
+- struct:
+    name: HFSCIRec
+    members:
+    - {name: compInterfMask, type: int32_t}
+    - {name: compInterfProc, type: HFSCIUPP}
+    - {name: log2PhyProc, type: Lg2PhysUPP}
+    - {name: stackTop, type: Ptr}
+    - {name: stackSize, type: int32_t}
+    - {name: stackPtr, type: Ptr}
+    - {name: reserved3, type: int32_t}
+    - {name: idSector, type: int32_t}
+    - {name: reserved2, type: int32_t}
+    - {name: reserved1, type: int32_t}
+
+# ####
+
+- typedef: {name: HFSCIRecPtr, type: HFSCIRec*}
+
+# ####
+
+- struct:
+    name: DICIRec
+    members:
+    - {name: compInterfMask, type: int32_t}
+    - {name: compInterfProc, type: DICIUPP}
+    - {name: maxVolNameLength, type: INTEGER}
+    - {name: blockSize, type: uint16_t}
+    - {name: reserved3, type: int32_t}
+    - {name: reserved2, type: int32_t}
+    - {name: reserved1, type: int32_t}
+
+# ####
+
+- typedef: {name: DICIRecPtr, type: DICIRec*}
+
+# ####
+
+- struct:
+    name: FSDRec
+    members:
+    - {name: fsdLink, type: struct FSDRec*}
+    - {name: fsdLength, type: INTEGER}
+    - {name: fsdVersion, type: INTEGER}
+    - {name: fileSystemFSID, type: INTEGER}
+    - {name: fileSystemName, type: Str31}
+    - {name: fileSystemSpec, type: FSSpec}
+    - {name: fileSystemGlobalsPtr, type: Ptr}
+    - {name: fileSystemCommProc, type: FSDCommUPP}
+    - {name: reserved3, type: int32_t}
+    - {name: reserved2, type: int32_t}
+    - {name: reserved1, type: int32_t}
+    - {name: fsdHFSCI, type: HFSCIRec}
+    - {name: fsdDICI, type: DICIRec}
+
+# ####
+
+- typedef: {name: FSDRecPtr, type: FSDRec*}
+
+# ####
+
+- struct:
+    name: WDCBRec
+    members:
+    - {name: wdVCBPtr, type: VCBPtr}
+    - {name: wdDirID, type: int32_t}
+    - {name: wdCatHint, type: int32_t}
+    - {name: wdProcID, type: int32_t}
+
+# ####
+
+- typedef: {name: WDCBRecPtr, type: WDCBRec*}
+
+# ####
+
+- struct:
+    name: ParsePathRec
+    members:
+    - {name: namePtr, type: StringPtr}
+    - {name: startOffset, type: INTEGER}
+    - {name: componentLength, type: INTEGER}
+    - {name: moreName, type: Boolean}
+    - {name: foundDelimiter, type: Boolean}
+
+# ####
+
+- typedef: {name: ParsePathRecPtr, type: ParsePathRec*}
+
+# ####
+
+- struct:
+    name: XCInfoPBRec
+    members:
+    - {name: qLink, type: QElemPtr}
+    - {name: qType, type: INTEGER}
+    - {name: ioTrap, type: INTEGER}
+    - {name: ioCmdAddr, type: Ptr}
+    - {name: ioCompletion, type: ProcPtr}
+    - {name: ioResult, type: OSErr}
+    - {name: ioNamePtr, type: StringPtr}
+    - {name: ioVRefNum, type: INTEGER}
+    - {name: filler1, type: int32_t}
+    - {name: ioShortNamePtr, type: StringPtr}
+    - {name: filler2, type: INTEGER}
+    - {name: ioPDType, type: INTEGER}
+    - {name: ioPDAuxType, type: int32_t}
+    - {name: filler, type: 'int32_t[2]'}
+    - {name: ioDirID, type: int32_t}
+
+# ####
+
+- typedef: {name: XCInfoPBPtr, type: XCInfoPBRec*}
+
+# ####
+
+- function:
+    name: InstallFS
+    return: INTEGER
+    args:
+    - name: fsdPtr
+      type: FSDRecPtr
+      register: A0
+    returnreg: D0
+    m68k-inline:
+    - 28672
+    - 41132
+
+# ####
+
+- function:
+    name: RemoveFS
+    return: INTEGER
+    args:
+    - name: fsid
+      type: INTEGER
+      register: A0
+    returnreg: D0
+    m68k-inline:
+    - 28673
+    - 41132
+
+# ####
+
+- function:
+    name: GetFSInfo
+    return: INTEGER
+    args:
+    - {name: selector, type: INTEGER}
+    - {name: key, type: INTEGER}
+    - {name: bufSize, type: INTEGER*}
+    - {name: fsdptr, type: FSDRecPtr}
+    m68k: none
+
+# ####
+
+- function:
+    name: SetFSInfo
+    return: INTEGER
+    args:
+    - {name: fsid, type: INTEGER}
+    - {name: bufSize, type: INTEGER}
+    - {name: fsdptr, type: FSDRecPtr}
+    m68k: none
+
+# ####
+
+- function:
+    name: InformFSM
+    return: INTEGER
+    args:
+    - {name: theMessage, type: INTEGER}
+    - {name: paramBlock, type: void*}
+    m68k: none
+
+# ####
+
+- function:
+    name: InformFFS
+    return: INTEGER
+    args:
+    - {name: fsid, type: INTEGER}
+    - {name: paramBlock, type: void*}
+    m68k: none
+
+# ####
+
+- function:
+    name: UTAllocateFCB
+    return: OSErr
+    args:
+    - name: fileRefNum
+      type: INTEGER*
+    - name: fileCtrlBlockPtr
+      type: FCBRecPtr*
+    dispatcher: FSMDispatch
+    selector: 0
+
+# ####
+
+- function:
+    name: UTReleaseFCB
+    return: OSErr
+    args:
+    - name: fileRefNum
+      type: INTEGER
+    dispatcher: FSMDispatch
+    selector: 1
+
+# ####
+
+- function:
+    name: UTLocateFCB
+    return: OSErr
+    args:
+    - name: volCtrlBlockPtr
+      type: VCBPtr
+    - name: fileNum
+      type: uint32_t
+    - name: namePtr
+      type: StringPtr
+    - name: fileRefNum
+      type: INTEGER*
+    - name: fileCtrlBlockPtr
+      type: FCBRecPtr*
+    dispatcher: FSMDispatch
+    selector: 2
+
+# ####
+
+- function:
+    name: UTLocateNextFCB
+    return: OSErr
+    args:
+    - name: volCtrlBlockPtr
+      type: VCBPtr
+    - name: fileNum
+      type: uint32_t
+    - name: namePtr
+      type: StringPtr
+    - name: fileRefNum
+      type: INTEGER*
+    - name: fileCtrlBlockPtr
+      type: FCBRecPtr*
+    dispatcher: FSMDispatch
+    selector: 3
+
+# ####
+
+- function:
+    name: UTIndexFCB
+    return: OSErr
+    args:
+    - name: volCtrlBlockPtr
+      type: VCBPtr
+    - name: fileRefNum
+      type: INTEGER*
+    - name: fileCtrlBlockPtr
+      type: FCBRecPtr*
+    dispatcher: FSMDispatch
+    selector: 4
+
+# ####
+
+- function:
+    name: UTResolveFCB
+    return: OSErr
+    args:
+    - name: fileRefNum
+      type: INTEGER
+    - name: fileCtrlBlockPtr
+      type: FCBRecPtr*
+    dispatcher: FSMDispatch
+    selector: 5
+
+# ####
+
+- function:
+    name: UTAllocateVCB
+    return: OSErr
+    args:
+    - name: sysVCBLength
+      type: uint16_t*
+    - name: volCtrlBlockPtr
+      type: VCBPtr*
+    - name: addSize
+      type: uint16_t
+    dispatcher: FSMDispatch
+    selector: 6
+
+# ####
+
+- function:
+    name: UTAddNewVCB
+    return: OSErr
+    args:
+    - name: driveNum
+      type: INTEGER
+    - name: vRefNum
+      type: INTEGER*
+    - name: volCtrlBlockPtr
+      type: VCBPtr
+    dispatcher: FSMDispatch
+    selector: 7
+
+# ####
+
+- function:
+    name: UTDisposeVCB
+    return: OSErr
+    args:
+    - name: volCtrlBlockPtr
+      type: VCBPtr
+    dispatcher: FSMDispatch
+    selector: 8
+
+# ####
+
+- function:
+    name: UTLocateVCBByRefNum
+    return: OSErr
+    args:
+    - name: refNum
+      type: INTEGER
+    - name: vRefNum
+      type: INTEGER*
+    - name: volCtrlBlockPtr
+      type: VCBPtr*
+    dispatcher: FSMDispatch
+    selector: 9
+
+# ####
+
+- function:
+    name: UTLocateVCBByName
+    return: OSErr
+    args:
+    - name: namePtr
+      type: StringPtr
+    - name: moreMatches
+      type: INTEGER*
+    - name: vRefNum
+      type: INTEGER*
+    - name: volCtrlBlockPtr
+      type: VCBPtr*
+    dispatcher: FSMDispatch
+    selector: 10
+
+# ####
+
+- function:
+    name: UTLocateNextVCB
+    return: OSErr
+    args:
+    - name: namePtr
+      type: StringPtr
+    - name: moreMatches
+      type: INTEGER*
+    - name: vRefNum
+      type: INTEGER*
+    - name: volCtrlBlockPtr
+      type: VCBPtr*
+    dispatcher: FSMDispatch
+    selector: 11
+
+# ####
+
+- function:
+    name: UTAllocateWDCB
+    return: OSErr
+    args:
+    - name: paramBlock
+      type: WDPBPtr
+    dispatcher: FSMDispatch
+    selector: 12
+
+# ####
+
+- function:
+    name: UTReleaseWDCB
+    return: OSErr
+    args:
+    - name: wdRefNum
+      type: INTEGER
+    dispatcher: FSMDispatch
+    selector: 13
+
+# ####
+
+- function:
+    name: UTResolveWDCB
+    return: OSErr
+    args:
+    - name: procID
+      type: int32_t
+    - name: wdIndex
+      type: INTEGER
+    - name: wdRefNum
+      type: INTEGER
+    - name: wdCtrlBlockPtr
+      type: WDCBRecPtr*
+    dispatcher: FSMDispatch
+    selector: 14
+
+# ####
+
+- function:
+    name: UTFindDrive
+    return: OSErr
+    args:
+    - name: driveNum
+      type: INTEGER
+    - name: driveQElementPtr
+      type: DrvQElPtr*
+    dispatcher: FSMDispatch
+    selector: 15
+
+# ####
+
+- function:
+    name: UTAdjustEOF
+    return: OSErr
+    args:
+    - name: fileRefNum
+      type: INTEGER
+    dispatcher: FSMDispatch
+    selector: 16
+
+# ####
+
+- function:
+    name: UTSetDefaultVol
+    return: OSErr
+    args:
+    - name: nodeHint
+      type: int32_t
+    - name: dirID
+      type: uint32_t
+    - name: refNum
+      type: INTEGER
+    dispatcher: FSMDispatch
+    selector: 17
+
+# ####
+
+- function:
+    name: UTGetDefaultVol
+    return: OSErr
+    args:
+    - name: paramBlock
+      type: WDPBPtr
+    dispatcher: FSMDispatch
+    selector: 18
+
+# ####
+
+- function:
+    name: UTEjectVol
+    return: OSErr
+    args:
+    - name: volCtrlBlockPtr
+      type: VCBPtr
+    dispatcher: FSMDispatch
+    selector: 43
+
+# ####
+
+- function:
+    name: UTCheckWDRefNum
+    return: OSErr
+    args:
+    - name: wdRefNum
+      type: INTEGER
+    dispatcher: FSMDispatch
+    selector: 19
+
+# ####
+
+- function:
+    name: UTCheckFileRefNum
+    return: OSErr
+    args:
+    - name: fileRefNum
+      type: INTEGER
+    dispatcher: FSMDispatch
+    selector: 20
+
+# ####
+
+- function:
+    name: UTCheckVolRefNum
+    return: OSErr
+    args:
+    - name: vRefNum
+      type: INTEGER
+    dispatcher: FSMDispatch
+    selector: 21
+
+# ####
+
+- function:
+    name: UTCheckPermission
+    return: OSErr
+    args:
+    - name: volCtrlBlockPtr
+      type: VCBPtr
+    - name: modByte
+      type: INTEGER*
+    - name: fileNum
+      type: uint32_t
+    - name: paramBlock
+      type: ParmBlkPtr
+    dispatcher: FSMDispatch
+    selector: 22
+
+# ####
+
+- function:
+    name: UTCheckVolOffline
+    return: OSErr
+    args:
+    - name: vRefNum
+      type: INTEGER
+    dispatcher: FSMDispatch
+    selector: 23
+
+# ####
+
+- function:
+    name: UTCheckVolModifiable
+    return: OSErr
+    args:
+    - name: vRefNum
+      type: INTEGER
+    dispatcher: FSMDispatch
+    selector: 24
+
+# ####
+
+- function:
+    name: UTCheckFileModifiable
+    return: OSErr
+    args:
+    - name: fileRefNum
+      type: INTEGER
+    dispatcher: FSMDispatch
+    selector: 25
+
+# ####
+
+- function:
+    name: UTCheckDirBusy
+    return: OSErr
+    args:
+    - name: volCtrlBlockPtr
+      type: VCBPtr
+    - name: dirID
+      type: uint32_t
+    dispatcher: FSMDispatch
+    selector: 26
+
+# ####
+
+- function:
+    name: UTDetermineVol
+    return: OSErr
+    args:
+    - name: paramBlock
+      type: ParmBlkPtr
+    - name: status
+      type: INTEGER*
+    - name: moreMatches
+      type: INTEGER*
+    - name: vRefNum
+      type: INTEGER*
+    - name: volCtrlBlockPtr
+      type: VCBPtr*
+    dispatcher: FSMDispatch
+    selector: 29
+
+# ####
+
+- function:
+    name: UTParsePathname
+    return: OSErr
+    args:
+    - name: volNamelength
+      type: INTEGER*
+    - name: namePtr
+      type: StringPtr
+    dispatcher: FSMDispatch
+    selector: 27
+
+# ####
+
+- function:
+    name: UTGetPathComponentName
+    return: OSErr
+    args:
+    - name: parseRec
+      type: ParsePathRecPtr
+    dispatcher: FSMDispatch
+    selector: 28
+
+# ####
+
+- function:
+    name: UTGetBlock
+    return: OSErr
+    args:
+    - name: refNum
+      type: INTEGER
+    - name: log2PhyProc
+      type: void*
+    - name: blockNum
+      type: uint32_t
+    - name: gbOption
+      type: INTEGER
+    - name: buffer
+      type: Ptr*
+    dispatcher: FSMDispatch
+    selector: 31
+
+# ####
+
+- function:
+    name: UTReleaseBlock
+    return: OSErr
+    args:
+    - name: buffer
+      type: Ptr
+    - name: rbOption
+      type: INTEGER
+    dispatcher: FSMDispatch
+    selector: 32
+
+# ####
+
+- function:
+    name: UTFlushCache
+    return: OSErr
+    args:
+    - name: refNum
+      type: INTEGER
+    - name: fcOption
+      type: INTEGER
+    dispatcher: FSMDispatch
+    selector: 33
+
+# ####
+
+- function:
+    name: UTMarkDirty
+    return: OSErr
+    args:
+    - name: buffer
+      type: Ptr
+    dispatcher: FSMDispatch
+    selector: 35
+
+# ####
+
+- function:
+    name: UTTrashVolBlocks
+    return: OSErr
+    args:
+    - name: volCtrlBlockPtr
+      type: VCBPtr
+    dispatcher: FSMDispatch
+    selector: 36
+
+# ####
+
+- function:
+    name: UTTrashFileBlocks
+    return: OSErr
+    args:
+    - name: volCtrlBlockPtr
+      type: VCBPtr
+    - name: fileNum
+      type: uint32_t
+    dispatcher: FSMDispatch
+    selector: 37
+
+# ####
+
+- function:
+    name: UTTrashBlocks
+    return: OSErr
+    args:
+    - name: beginPosition
+      type: uint32_t
+    - name: byteCount
+      type: uint32_t
+    - name: volCtrlBlockPtr
+      type: VCBPtr
+    - name: fileRefNum
+      type: INTEGER
+    - name: tbOption
+      type: INTEGER
+    dispatcher: FSMDispatch
+    selector: 38
+
+# ####
+
+- function:
+    name: UTCacheReadIP
+    return: OSErr
+    args:
+    - name: log2PhyProc
+      type: void*
+    - name: filePosition
+      type: uint32_t
+    - name: ioBuffer
+      type: Ptr
+    - name: fileRefNum
+      type: INTEGER
+    - name: reqCount
+      type: uint32_t
+    - name: actCount
+      type: uint32_t*
+    - name: cacheOption
+      type: INTEGER
+    dispatcher: FSMDispatch
+    selector: 39
+
+# ####
+
+- function:
+    name: UTCacheWriteIP
+    return: OSErr
+    args:
+    - name: log2PhyProc
+      type: void*
+    - name: filePosition
+      type: uint32_t
+    - name: ioBuffer
+      type: Ptr
+    - name: fileRefNum
+      type: INTEGER
+    - name: reqCount
+      type: uint32_t
+    - name: actCount
+      type: uint32_t*
+    - name: cacheOption
+      type: INTEGER
+    dispatcher: FSMDispatch
+    selector: 40
+
+# ####
+
+- function:
+    name: UTBlockInFQHashP
+    return: OSErr
+    args:
+    - name: vRefNum
+      type: INTEGER
+    - name: diskBlock
+      type: uint32_t
+    dispatcher: FSMDispatch
+    selector: 44
+
+# ####
+
+- function:
+    name: DIXFormat
+    return: OSErr
+    args:
+    - name: drvNum
+      type: INTEGER
+    - name: fmtFlag
+      type: Boolean
+    - name: fmtArg
+      type: uint32_t
+    - name: actSize
+      type: uint32_t*
+    dispatcher: Pack2
+    selector: 12
+
+# ####
+
+- function:
+    name: DIXZero
+    return: OSErr
+    args:
+    - name: drvNum
+      type: INTEGER
+    - name: volName
+      type: ConstStr255Param
+    - name: fsid
+      type: INTEGER
+    - name: mediaStatus
+      type: INTEGER
+    - name: volTypeSelector
+      type: INTEGER
+    - name: volSize
+      type: uint32_t
+    - name: extendedInfoPtr
+      type: void*
+    dispatcher: Pack2
+    selector: 14
+
+# ####
+
+- function:
+    name: DIReformat
+    return: OSErr
+    args:
+    - name: drvNum
+      type: INTEGER
+    - name: fsid
+      type: INTEGER
+    - name: volName
+      type: ConstStr255Param
+    - name: msgText
+      type: ConstStr255Param
+    dispatcher: Pack2
+    selector: 16
+
+# ####
+
+- function:
+    name: PBGetXCatInfo
+    return: OSErr
+    args:
+      - name: pb
+        type: XCInfoPBPtr
+        register: A0
+      - name: async
+        type: Boolean
+        register: TrapBit<0x400>
+    executor: true
+    file_trap: true
+    trap: 0xA260
+    dispatcher: FSDispatch
+    selector: 0x3A
+    returnreg: D0
+    variants:
+      - PBGetXCatInfoSync
+      - PBGetXCatInfoAsync
+

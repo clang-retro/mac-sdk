@@ -72,6 +72,7 @@
 #include "mv/ENET.h"
 #include "mv/EditionMgr.h"
 #include "mv/Executor.h"
+#include "mv/FSM.h"
 #include "mv/FileTransfers.h"
 #include "mv/FindByContent.h"
 #include "mv/Finder.h"
