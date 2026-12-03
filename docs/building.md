@@ -108,7 +108,11 @@ helpers of compiler-rt. See [docs/softfloat.md](softfloat.md).
 
 `tests/runtime.c` checks each helper, and `tests/fixmath.c` the FixMath
 glue; `tests/run.sh` runs their 68k builds as a 68000 and a 68020 in
-`tools/sim68k.py`.
+`tools/sim68k.py`. It also builds `tests/runtime.c` with `-mcpu=68020`
+and runs it on a 68020. This build checks the 32-bit divides `divs.l` and
+`divu.l`. A clang before clang-retro/llvm commit f430c45 encodes these
+divides incorrectly. Then the divide writes the remainder to `d0`, and
+the `hms` check fails.
 
 ## The C library
 

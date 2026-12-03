@@ -48,6 +48,26 @@ static void report(const char *what, int ok) {
     failures++;
 }
 
+/* Splits a count of seconds into hours, minutes and seconds as HHMMSS.
+ * tests/run.sh also builds this file with -mcpu=68020. Then clang makes
+ * 32-bit divides (divs.l and divu.l) with the quotient in a register that
+ * is not d0. Before clang-retro/llvm PR 86, the encoding of these divides
+ * also wrote the remainder to d0. */
+static __attribute__((noinline)) long hms(long t, long h, long m) {
+  long hr = t / h, rest = t - hr * h, mn = rest / m;
+  return hr * 10000 + mn * 100 + (rest - mn * m);
+}
+
+/* The unsigned version of hms. */
+static __attribute__((noinline)) unsigned long uhms(unsigned long t,
+                                                    unsigned long h,
+                                                    unsigned long m) {
+  unsigned long hr = t / h, rest = t - hr * h, mn = rest / m;
+  return hr * 10000 + mn * 100 + (rest - mn * m);
+}
+
+static volatile long vsec = 4000, vhour = 3600, vmin = 60;
+
 #define MUL64 (-1235432087646536415LL)
 #define DIV64 (-12337042971LL)
 #define MOD64 (-1548)
@@ -59,6 +79,8 @@ int main(void) {
   report("mul32", a32 * b32 == -109876463);
   report("div32", a32 / b32 == -13871 && a32 % b32 == -48);
   report("udiv32", ua / ub == 571428571UL && ua % ub == 3);
+  report("hms", hms(vsec, vhour, vmin) == 10640 &&
+                    uhms(vsec, vhour, vmin) == 10640);
   report("mul64", a64 * b64 == MUL64);
   report("div64", a64 / b64 == DIV64 && a64 % b64 == MOD64);
   report("shift64", (a64 << 13) >> 13 == -123456789012345LL &&
