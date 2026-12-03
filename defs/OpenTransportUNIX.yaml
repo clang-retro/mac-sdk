@@ -1,0 +1,817 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Copyright (C) clang-retro contributors.
+#
+# Written for clang-retro. The calls are the XTI and STREAMS calls of
+# Open Transport (OTXTILib). The names and the Open Transport argument
+# types come from the Open Transport part of the Carbon reference on the
+# December 2000 Developer CD. That reference leaves out the plain "int"
+# types, so the "int" arguments and results and the XTI records come
+# from the X/Open Transport Interface (XTI) specification. No Apple
+# header text is reproduced. The calls use the C calling convention and
+# are for PowerPC only (m68k: none).
+#
+# Not declared: t_open, t_alloc, t_close, stream_open and stream_pipe
+# (OTXTILib exports them only in a private form, with the client record
+# of the program), and poll, struct pollfd, errno and t_errno (the C
+# library defines them).
+
+- verbatim: "/* Open Transport XTI and STREAMS calls (the X/Open Transport Interface\n   on file descriptors). */"
+
+# ####
+
+- struct:
+    tag-only: true
+    name: netbuf
+    members:
+    - {name: maxlen, type: UInt32}
+    - {name: len, type: UInt32}
+    - {name: buf, type: 'char*'}
+
+# ####
+
+- struct:
+    tag-only: true
+    name: t_bind
+    members:
+    - {name: addr, type: 'struct netbuf'}
+    - {name: qlen, type: UInt32}
+
+# ####
+
+- struct:
+    tag-only: true
+    name: t_optmgmt
+    members:
+    - {name: opt, type: 'struct netbuf'}
+    - {name: flags, type: SInt32}
+
+# ####
+
+- struct:
+    tag-only: true
+    name: t_info
+    members:
+    - {name: addr, type: SInt32}
+    - {name: options, type: SInt32}
+    - {name: tsdu, type: SInt32}
+    - {name: etsdu, type: SInt32}
+    - {name: connect, type: SInt32}
+    - {name: discon, type: SInt32}
+    - {name: servtype, type: SInt32}
+    - {name: flags, type: SInt32}
+
+# ####
+
+- struct:
+    tag-only: true
+    name: t_call
+    members:
+    - {name: addr, type: 'struct netbuf'}
+    - {name: opt, type: 'struct netbuf'}
+    - {name: udata, type: 'struct netbuf'}
+    - {name: sequence, type: SInt32}
+
+# ####
+
+- struct:
+    tag-only: true
+    name: t_discon
+    members:
+    - {name: udata, type: 'struct netbuf'}
+    - {name: reason, type: SInt32}
+    - {name: sequence, type: SInt32}
+
+# ####
+
+- struct:
+    tag-only: true
+    name: t_unitdata
+    members:
+    - {name: addr, type: 'struct netbuf'}
+    - {name: opt, type: 'struct netbuf'}
+    - {name: udata, type: 'struct netbuf'}
+
+# ####
+
+- struct:
+    tag-only: true
+    name: t_uderr
+    members:
+    - {name: addr, type: 'struct netbuf'}
+    - {name: opt, type: 'struct netbuf'}
+    - {name: error, type: SInt32}
+
+# ####
+
+- struct:
+    tag-only: true
+    name: t_request
+    members:
+    - {name: data, type: 'struct netbuf'}
+    - {name: opt, type: 'struct netbuf'}
+    - {name: sequence, type: OTSequence}
+
+# ####
+
+- struct:
+    tag-only: true
+    name: t_reply
+    members:
+    - {name: data, type: 'struct netbuf'}
+    - {name: opt, type: 'struct netbuf'}
+    - {name: sequence, type: OTSequence}
+
+# ####
+
+- struct:
+    tag-only: true
+    name: t_unitrequest
+    members:
+    - {name: addr, type: 'struct netbuf'}
+    - {name: opt, type: 'struct netbuf'}
+    - {name: udata, type: 'struct netbuf'}
+    - {name: sequence, type: OTSequence}
+
+# ####
+
+- struct:
+    tag-only: true
+    name: t_unitreply
+    members:
+    - {name: opt, type: 'struct netbuf'}
+    - {name: udata, type: 'struct netbuf'}
+    - {name: sequence, type: OTSequence}
+
+# ####
+
+- function:
+    name: getmsg
+    return: int
+    args:
+    - {name: fd, type: int}
+    - {name: ctlbuf, type: 'struct strbuf*'}
+    - {name: databuf, type: 'struct strbuf*'}
+    - {name: flagsp, type: 'int*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: getpmsg
+    return: int
+    args:
+    - {name: fd, type: int}
+    - {name: ctlbuf, type: 'struct strbuf*'}
+    - {name: databuf, type: 'struct strbuf*'}
+    - {name: bandp, type: 'int*'}
+    - {name: flagsp, type: 'int*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: putmsg
+    return: int
+    args:
+    - {name: fd, type: int}
+    - {name: ctlbuf, type: 'const struct strbuf*'}
+    - {name: databuf, type: 'const struct strbuf*'}
+    - {name: flags, type: int}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: putpmsg
+    return: int
+    args:
+    - {name: fd, type: int}
+    - {name: ctlbuf, type: 'const struct strbuf*'}
+    - {name: databuf, type: 'const struct strbuf*'}
+    - {name: band, type: int}
+    - {name: flags, type: int}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: stream_asynchronous
+    return: int
+    args:
+    - {name: fd, type: int}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: stream_blocking
+    return: int
+    args:
+    - {name: fd, type: int}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: stream_close
+    return: int
+    args:
+    - {name: fd, type: int}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: stream_installnotifier
+    return: int
+    args:
+    - {name: fd, type: int}
+    - {name: proc, type: OTNotifyProcPtr}
+    - {name: contextPtr, type: 'void*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: stream_ioctl
+    return: int
+    args:
+    - {name: fd, type: int}
+    - {name: cmd, type: UInt32}
+    - {type: '...'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: stream_isblocking
+    return: int
+    args:
+    - {name: fd, type: int}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: stream_issynchronous
+    return: int
+    args:
+    - {name: fd, type: int}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: stream_nonblocking
+    return: int
+    args:
+    - {name: fd, type: int}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: stream_read
+    return: int
+    args:
+    - {name: fd, type: int}
+    - {name: buf, type: 'void*'}
+    - {name: len, type: size_t}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: stream_synchronous
+    return: int
+    args:
+    - {name: fd, type: int}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: stream_write
+    return: int
+    args:
+    - {name: fd, type: int}
+    - {name: buf, type: 'void*'}
+    - {name: len, type: size_t}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: t_accept
+    return: int
+    args:
+    - {name: fd, type: int}
+    - {name: resfd, type: int}
+    - {name: call, type: 'struct t_call*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: t_asynchronous
+    return: int
+    args:
+    - {name: fd, type: int}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: t_bind
+    return: int
+    args:
+    - {name: fd, type: int}
+    - {name: req, type: 'struct t_bind*'}
+    - {name: ret, type: 'struct t_bind*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: t_blocking
+    return: int
+    args:
+    - {name: fd, type: int}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: t_cancelreply
+    return: int
+    args:
+    - {name: fd, type: int}
+    - {name: sequence, type: OTSequence}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: t_cancelrequest
+    return: int
+    args:
+    - {name: fd, type: int}
+    - {name: sequence, type: OTSequence}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: t_cancelsynchronouscalls
+    return: int
+    args:
+    - {name: fd, type: int}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: t_cancelureply
+    return: int
+    args:
+    - {name: fd, type: int}
+    - {name: sequence, type: OTSequence}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: t_cancelurequest
+    return: int
+    args:
+    - {name: fd, type: int}
+    - {name: sequence, type: OTSequence}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: t_connect
+    return: int
+    args:
+    - {name: fd, type: int}
+    - {name: sndcall, type: 'struct t_call*'}
+    - {name: rcvcall, type: 'struct t_call*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: t_free
+    return: int
+    args:
+    - {name: ptr, type: 'char*'}
+    - {name: struct_type, type: int}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: t_getinfo
+    return: int
+    args:
+    - {name: fd, type: int}
+    - {name: info, type: 'struct t_info*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: t_getprotaddr
+    return: int
+    args:
+    - {name: fd, type: int}
+    - {name: boundaddr, type: 'struct t_bind*'}
+    - {name: peeraddr, type: 'struct t_bind*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: t_getstate
+    return: int
+    args:
+    - {name: fd, type: int}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: t_installnotifier
+    return: int
+    args:
+    - {name: fd, type: int}
+    - {name: proc, type: OTNotifyProcPtr}
+    - {name: contextPtr, type: 'void*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: t_isnonblocking
+    return: int
+    args:
+    - {name: fd, type: int}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: t_issynchronous
+    return: int
+    args:
+    - {name: fd, type: int}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: t_listen
+    return: int
+    args:
+    - {name: fd, type: int}
+    - {name: call, type: 'struct t_call*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: t_look
+    return: int
+    args:
+    - {name: fd, type: int}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: t_nonblocking
+    return: int
+    args:
+    - {name: fd, type: int}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: t_optmgmt
+    return: int
+    args:
+    - {name: fd, type: int}
+    - {name: req, type: 'struct t_optmgmt*'}
+    - {name: ret, type: 'struct t_optmgmt*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: t_rcv
+    return: int
+    args:
+    - {name: fd, type: int}
+    - {name: buf, type: 'char*'}
+    - {name: nbytes, type: size_t}
+    - {name: flags, type: 'int*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: t_rcvconnect
+    return: int
+    args:
+    - {name: fd, type: int}
+    - {name: call, type: 'struct t_call*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: t_rcvdis
+    return: int
+    args:
+    - {name: fd, type: int}
+    - {name: discon, type: 'struct t_discon*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: t_rcvrel
+    return: int
+    args:
+    - {name: fd, type: int}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: t_rcvreply
+    return: int
+    args:
+    - {name: fd, type: int}
+    - {name: rep, type: 'struct t_reply*'}
+    - {name: flags, type: 'int*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: t_rcvrequest
+    return: int
+    args:
+    - {name: fd, type: int}
+    - {name: req, type: 'struct t_request*'}
+    - {name: flags, type: 'int*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: t_rcvudata
+    return: int
+    args:
+    - {name: fd, type: int}
+    - {name: unitdata, type: 'struct t_unitdata*'}
+    - {name: flags, type: 'int*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: t_rcvuderr
+    return: int
+    args:
+    - {name: fd, type: int}
+    - {name: uderr, type: 'struct t_uderr*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: t_rcvureply
+    return: int
+    args:
+    - {name: fd, type: int}
+    - {name: urep, type: 'struct t_unitreply*'}
+    - {name: flags, type: 'int*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: t_rcvurequest
+    return: int
+    args:
+    - {name: fd, type: int}
+    - {name: ureq, type: 'struct t_unitrequest*'}
+    - {name: flags, type: 'int*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: t_removenotifier
+    return: void
+    args:
+    - {name: fd, type: int}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: t_resolveaddr
+    return: int
+    args:
+    - {name: fd, type: int}
+    - {name: reqAddr, type: 'struct t_bind*'}
+    - {name: retAddr, type: 'struct t_bind*'}
+    - {name: timeout, type: OTTimeout}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: t_snd
+    return: int
+    args:
+    - {name: fd, type: int}
+    - {name: buf, type: 'char*'}
+    - {name: nbytes, type: size_t}
+    - {name: flags, type: int}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: t_snddis
+    return: int
+    args:
+    - {name: fd, type: int}
+    - {name: call, type: 'struct t_call*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: t_sndrel
+    return: int
+    args:
+    - {name: fd, type: int}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: t_sndreply
+    return: int
+    args:
+    - {name: fd, type: int}
+    - {name: rep, type: 'struct t_reply*'}
+    - {name: flags, type: int}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: t_sndrequest
+    return: int
+    args:
+    - {name: fd, type: int}
+    - {name: req, type: 'struct t_request*'}
+    - {name: flags, type: int}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: t_sndudata
+    return: int
+    args:
+    - {name: fd, type: int}
+    - {name: unitdata, type: 'struct t_unitdata*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: t_sndureply
+    return: int
+    args:
+    - {name: fd, type: int}
+    - {name: urep, type: 'struct t_unitreply*'}
+    - {name: flags, type: int}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: t_sndurequest
+    return: int
+    args:
+    - {name: fd, type: int}
+    - {name: ureq, type: 'struct t_unitrequest*'}
+    - {name: flags, type: int}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: t_sync
+    return: int
+    args:
+    - {name: fd, type: int}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: t_synchronous
+    return: int
+    args:
+    - {name: fd, type: int}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: t_unbind
+    return: int
+    args:
+    - {name: fd, type: int}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: t_usesyncidleevents
+    return: int
+    args:
+    - {name: fd, type: int}
+    - {name: useEvents, type: int}
+    callconv: C
+    m68k: none

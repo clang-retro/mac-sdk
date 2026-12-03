@@ -50,6 +50,7 @@ STANDALONE = {
     "AddressXlation": ["AddressXlation"],
     "OpenTransport": ["OpenTransport"],
     "OpenTransportProtocol": ["OpenTransportProtocol"],
+    "OpenTransportUNIX": ["OpenTransportUNIX", "OpenTptXTI"],
     "OpenTransportProviders": ["OpenTransportProviders", "OpenTptInternet", "OpenTptAppleTalk"],
     "LibraryManager": ["LibraryManager"],
     # Network Setup uses the Open Transport notifier type.
@@ -278,7 +279,10 @@ class Generator:
 
     def struct(self, kind, v, out):
         name = v["name"]
-        out.append(f"typedef {kind} {name} {name};")
+        # tag-only: a C struct tag with no typedef, for XTI records whose
+        # names are also call names (struct t_bind and t_bind()).
+        if not v.get("tag-only"):
+            out.append(f"typedef {kind} {name} {name};")
         if v.get("members") is None:
             return
         power = v.get("align") == "power"

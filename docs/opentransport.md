@@ -10,7 +10,7 @@ how to test it.
 
 | Interface | Headers | 68k | PowerPC |
 | --- | --- | --- | --- |
-| Open Transport | `OpenTransport.h`, `OpenTransportProviders.h` (also `OpenTptInternet.h`), `OpenTransportProtocol.h` | Apple's 68k Open Transport libraries (through ASLM), else the C library over MacTCP | Mac OS's Open Transport libraries |
+| Open Transport | `OpenTransport.h`, `OpenTransportProviders.h` (also `OpenTptInternet.h`), `OpenTransportProtocol.h`, `OpenTransportUNIX.h` | Apple's 68k Open Transport libraries (through ASLM), else the C library over MacTCP | Mac OS's Open Transport libraries |
 | MacTCP | `MacTCP.h` (TCP and UDP parameter blocks) | The `.IPP` driver | The `.IPP` driver |
 | Name resolver | `AddressXlation.h` | The C library, over the `dnrp` resource | The C library, over the `dnrp` resource |
 | BSD sockets | `sys/socket.h`, `netdb.h` | The C library, over MacTCP | The C library, over MacTCP |
@@ -135,6 +135,31 @@ and the "Open Transport Reference" of the Mac OS X Reference Library. A
 local check against Universal Interfaces 3.4 found the same call types
 and record sizes. It also found that `OTBand` is 32 bits, not 8 bits.
 The Carbon reference agrees, and we corrected the type.
+
+### XTI and STREAMS calls on file descriptors
+
+`<OpenTransportUNIX.h>` (also `<OpenTptXTI.h>`) declares the X/Open
+Transport Interface (XTI) calls of Open Transport (`t_bind`,
+`t_connect`, `t_snd`, `t_rcv`, ...), the Open Transport additions
+(`t_installnotifier`, `t_sndrequest`, `t_resolveaddr`, ...) and the
+STREAMS calls (`getmsg`, `putmsg`, `stream_read`, `stream_ioctl`, ...).
+The calls are in `OTXTILib`, are for PowerPC only and use the C calling
+convention.
+
+- The XTI records (`struct t_call`, `struct t_bind`, ...) are C struct
+  tags only, with no typedef. Thus `struct t_bind` and the call
+  `t_bind` can both exist.
+- `OTXTILib` exports `t_open`, `t_alloc`, `t_close`, `stream_open` and
+  `stream_pipe` only in a private form. The SDK does not declare them
+  yet. Thus a program cannot open an XTI descriptor yet.
+- The header does not declare `poll`, `struct pollfd`, `errno` or
+  `t_errno`, because the C library defines them.
+
+The Carbon reference on the December 2000 Developer CD gives the names
+and the Open Transport types. It leaves out the plain `int` types. The
+`int` types and the XTI records come from the X/Open XTI specification.
+A local check against Universal Interfaces 3.4 found the same call types
+and record sizes.
 
 ## Open Transport on 68k
 
