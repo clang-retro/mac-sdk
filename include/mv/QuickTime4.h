@@ -4522,6 +4522,26 @@ pascal ComponentResult VideoMediaGetStatistics(MediaHandler mh) MAC_IMPORT(Video
 pascal ComponentResult VideoMediaResetStatistics(MediaHandler mh) MAC_IMPORT(VideoMediaResetStatistics);
 #endif
 
+#if !TARGET_CPU_68K
+pascal OSErr QTVRGetCacheMemInfo(QTVRInstance qtvr, UInt16 resolution, SInt16 cacheDepth, SInt32 *minCacheBytes, SInt32 *suggestedCacheBytes, SInt32 *fullCacheBytes) MAC_IMPORT(QTVRGetCacheMemInfo);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSErr QTVRGetCacheSettings(QTVRInstance qtvr, UInt16 *resolution, SInt16 *cacheDepth, SInt16 *cacheSize) MAC_IMPORT(QTVRGetCacheSettings);
+#endif
+
+#if !TARGET_CPU_68K
+pascal UInt32 QTVRGetCurrentMouseMode(QTVRInstance qtvr) MAC_IMPORT(QTVRGetCurrentMouseMode);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSErr QTVRInteractionNudge(QTVRInstance qtvr, QTVRNudgeControl direction) MAC_IMPORT(QTVRInteractionNudge);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSErr QTVRSetCachePrefs(QTVRInstance qtvr, UInt16 resolution, SInt16 cacheDepth, SInt16 cacheSize) MAC_IMPORT(QTVRSetCachePrefs);
+#endif
+
 #ifdef __cplusplus
 }
 #endif

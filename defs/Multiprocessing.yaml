@@ -1104,3 +1104,299 @@
     - {name: cpuID, type: MPCpuID*}
     callconv: C
     m68k: none
+
+# ####
+
+# From the Carbon reference on the December 2000 Developer CD (MultiprocessingInfo calls, "Under Evaluation" in that reference). No 68k selectors are given, so the calls are for PowerPC only.
+
+- typedef: {name: MPPageSizeClass, type: UInt32}
+
+# ####
+
+- struct:
+    name: MPAddressSpaceInfo
+    members:
+    - {name: version, type: PBVersion}
+    - {name: processID, type: MPProcessID}
+    - {name: groupID, type: MPCoherenceID}
+    - {name: nTasks, type: ItemCount}
+    - {name: vsid, type: 'UInt32[16]'}
+
+# ####
+
+- struct:
+    name: MPCriticalRegionInfo
+    members:
+    - {name: version, type: PBVersion}
+    - {name: processID, type: MPProcessID}
+    - {name: regionName, type: OSType}
+    - {name: nWaiting, type: ItemCount}
+    - {name: waitingTaskID, type: MPTaskID}
+    - {name: owningTask, type: MPTaskID}
+    - {name: count, type: ItemCount}
+
+# ####
+
+- struct:
+    name: MPEventInfo
+    members:
+    - {name: version, type: PBVersion}
+    - {name: processID, type: MPProcessID}
+    - {name: eventName, type: OSType}
+    - {name: nWaiting, type: ItemCount}
+    - {name: waitingTaskID, type: MPTaskID}
+    - {name: events, type: MPEventFlags}
+
+# ####
+
+- struct:
+    name: MPNotificationInfo
+    members:
+    - {name: version, type: PBVersion}
+    - {name: processID, type: MPProcessID}
+    - {name: notificationName, type: OSType}
+    - {name: queueID, type: MPQueueID}
+    - {name: p1, type: void*}
+    - {name: p2, type: void*}
+    - {name: p3, type: void*}
+    - {name: eventID, type: MPEventID}
+    - {name: events, type: MPEventFlags}
+    - {name: semaphoreID, type: MPSemaphoreID}
+
+# ####
+
+- struct:
+    name: MPQueueInfo
+    members:
+    - {name: version, type: PBVersion}
+    - {name: processID, type: MPProcessID}
+    - {name: queueName, type: OSType}
+    - {name: nWaiting, type: ItemCount}
+    - {name: waitingTaskID, type: MPTaskID}
+    - {name: nMessages, type: ItemCount}
+    - {name: nReserved, type: ItemCount}
+    - {name: p1, type: void*}
+    - {name: p2, type: void*}
+    - {name: p3, type: void*}
+
+# ####
+
+- struct:
+    name: MPSemaphoreInfo
+    members:
+    - {name: version, type: PBVersion}
+    - {name: processID, type: MPProcessID}
+    - {name: semaphoreName, type: OSType}
+    - {name: nWaiting, type: ItemCount}
+    - {name: waitingTaskID, type: MPTaskID}
+    - {name: maximum, type: ItemCount}
+    - {name: count, type: ItemCount}
+
+# ####
+
+- function:
+    name: MPDelayUntilSys
+    return: OSStatus
+    args:
+    - {name: expirationTime, type: 'AbsoluteTime*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: MPGetAddressSpaceInfo
+    return: OSStatus
+    args:
+    - {name: id, type: MPAddressSpaceID}
+    - {name: version, type: PBVersion}
+    - {name: info_o, type: 'MPAddressSpaceInfo*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: MPGetCriticalRegionInfo
+    return: OSStatus
+    args:
+    - {name: id, type: MPCriticalRegionID}
+    - {name: version, type: PBVersion}
+    - {name: info_o, type: 'MPCriticalRegionInfo*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: MPGetEventInfo
+    return: OSStatus
+    args:
+    - {name: id, type: MPEventID}
+    - {name: version, type: PBVersion}
+    - {name: info_o, type: 'MPEventInfo*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: MPGetNextAddressSpaceID
+    return: OSStatus
+    args:
+    - {name: owningProcessID, type: MPProcessID}
+    - {name: addressSpaceID, type: 'MPAddressSpaceID*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: MPGetNextAreaID
+    return: OSStatus
+    args:
+    - {name: owningSpaceID, type: MPAddressSpaceID}
+    - {name: areaID, type: 'MPAreaID*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: MPGetNextCoherenceID
+    return: OSStatus
+    args:
+    - {name: coherenceID, type: 'MPCoherenceID*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: MPGetNextConsoleID
+    return: OSStatus
+    args:
+    - {name: consoleID, type: 'MPConsoleID*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: MPGetNextCriticalRegionID
+    return: OSStatus
+    args:
+    - {name: owningProcessID, type: MPProcessID}
+    - {name: criticalRegionID, type: 'MPCriticalRegionID*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: MPGetNextEventID
+    return: OSStatus
+    args:
+    - {name: owningProcessID, type: MPProcessID}
+    - {name: eventID, type: 'MPEventID*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: MPGetNextID
+    return: OSStatus
+    args:
+    - {name: kind, type: MPOpaqueIDClass}
+    - {name: id, type: 'MPOpaqueID*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: MPGetNextNotificationID
+    return: OSStatus
+    args:
+    - {name: owningProcessID, type: MPProcessID}
+    - {name: notificationID, type: 'MPNotificationID*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: MPGetNextProcessID
+    return: OSStatus
+    args:
+    - {name: processID, type: 'MPProcessID*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: MPGetNextQueueID
+    return: OSStatus
+    args:
+    - {name: owningProcessID, type: MPProcessID}
+    - {name: queueID, type: 'MPQueueID*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: MPGetNextSemaphoreID
+    return: OSStatus
+    args:
+    - {name: owningProcessID, type: MPProcessID}
+    - {name: semaphoreID, type: 'MPSemaphoreID*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: MPGetNextTimerID
+    return: OSStatus
+    args:
+    - {name: owningProcessID, type: MPProcessID}
+    - {name: timerID, type: 'MPTimerID*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: MPGetNotificationInfo
+    return: OSStatus
+    args:
+    - {name: id, type: MPNotificationID}
+    - {name: version, type: PBVersion}
+    - {name: info_o, type: 'MPNotificationInfo*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: MPGetPageSize
+    return: ByteCount
+    args:
+    - {name: pageClass, type: MPPageSizeClass}
+    m68k: none
+
+# ####
+
+- function:
+    name: MPGetPageSizeClasses
+    return: MPPageSizeClass
+    m68k: none
+
+# ####
+
+- function:
+    name: MPGetQueueInfo
+    return: OSStatus
+    args:
+    - {name: id, type: MPQueueID}
+    - {name: version, type: PBVersion}
+    - {name: info_o, type: 'MPQueueInfo*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: MPGetSemaphoreInfo
+    return: OSStatus
+    args:
+    - {name: id, type: MPSemaphoreID}
+    - {name: version, type: PBVersion}
+    - {name: info_o, type: 'MPSemaphoreInfo*'}
+    m68k: none
+

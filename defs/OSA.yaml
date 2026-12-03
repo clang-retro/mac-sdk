@@ -1000,3 +1000,180 @@
     - {name: theScriptID, type: 'OSAID*'}
     - {name: theExactComponent, type: 'ComponentInstance'}
     m68k-inline: [12092, 8, 4102, 28672, 43050]
+
+# ####
+
+# From the Carbon reference on the December 2000 Developer CD (OSA and ASDebugging calls). No 68k selectors are given, so the calls are for PowerPC only.
+
+- function:
+    name: ASGetAppTerminology
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: ComponentInstance}
+    - {name: fileSpec, type: 'FSSpec*'}
+    - {name: terminologID, type: SInt16}
+    - {name: didLaunch, type: 'Boolean*'}
+    - {name: terminologyList, type: 'AEDesc*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: ASGetHandler
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: ComponentInstance}
+    - {name: contextID, type: OSAID}
+    - {name: handlerName, type: 'const AEDesc*'}
+    - {name: resultingCompiledScriptID, type: 'OSAID*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: ASGetProperty
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: ComponentInstance}
+    - {name: contextID, type: OSAID}
+    - {name: variableName, type: 'const AEDesc*'}
+    - {name: resultingScriptValueID, type: 'OSAID*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: ASSetHandler
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: ComponentInstance}
+    - {name: contextID, type: OSAID}
+    - {name: handlerName, type: 'const AEDesc*'}
+    - {name: compiledScriptID, type: OSAID}
+    m68k: none
+
+# ####
+
+- function:
+    name: ASSetProperty
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: ComponentInstance}
+    - {name: contextID, type: OSAID}
+    - {name: variableName, type: 'const AEDesc*'}
+    - {name: scriptValueID, type: OSAID}
+    m68k: none
+
+# ####
+
+- function:
+    name: OSACopyScript
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: ComponentInstance}
+    - {name: fromID, type: OSAID}
+    - {name: toID, type: 'OSAID*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: OSAGetAppTerminology
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: ComponentInstance}
+    - {name: modeFlags, type: SInt32}
+    - {name: fileSpec, type: 'FSSpec*'}
+    - {name: terminologyID, type: SInt16}
+    - {name: didLaunch, type: 'Boolean*'}
+    - {name: terminologyList, type: 'AEDesc*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: OSAGetHandler
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: ComponentInstance}
+    - {name: modeFlags, type: SInt32}
+    - {name: contextID, type: OSAID}
+    - {name: handlerName, type: 'const AEDesc*'}
+    - {name: resultingCompiledScriptID, type: 'OSAID*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: OSAGetHandlerNames
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: ComponentInstance}
+    - {name: modeFlags, type: SInt32}
+    - {name: contextID, type: OSAID}
+    - {name: resultingHandlerNames, type: 'AEDescList*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: OSAGetProperty
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: ComponentInstance}
+    - {name: modeFlags, type: SInt32}
+    - {name: contextID, type: OSAID}
+    - {name: variableName, type: 'const AEDesc*'}
+    - {name: resultingScriptValueID, type: 'OSAID*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: OSAGetPropertyNames
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: ComponentInstance}
+    - {name: modeFlags, type: SInt32}
+    - {name: contextID, type: OSAID}
+    - {name: resultingPropertyNames, type: 'AEDescList*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: OSAGetSysTerminology
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: ComponentInstance}
+    - {name: modeFlags, type: SInt32}
+    - {name: terminologyID, type: SInt16}
+    - {name: terminologyList, type: 'AEDesc*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: OSASetHandler
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: ComponentInstance}
+    - {name: modeFlags, type: SInt32}
+    - {name: contextID, type: OSAID}
+    - {name: handlerName, type: 'const AEDesc*'}
+    - {name: compiledScriptID, type: OSAID}
+    m68k: none
+
+# ####
+
+- function:
+    name: OSASetProperty
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: ComponentInstance}
+    - {name: modeFlags, type: SInt32}
+    - {name: contextID, type: OSAID}
+    - {name: variableName, type: 'const AEDesc*'}
+    - {name: scriptValueID, type: OSAID}
+    m68k: none
+

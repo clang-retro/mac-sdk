@@ -1295,3 +1295,249 @@
 
 # ####
 
+
+# ####
+
+# From the Carbon reference on the December 2000 Developer CD (gamma, make and model, display list and profile list calls).
+
+- struct:
+    name: GammaTbl
+    members:
+    - {name: gVersion, type: SInt16}
+    - {name: gType, type: SInt16}
+    - {name: gFormulaSize, type: SInt16}
+    - {name: gChanCnt, type: SInt16}
+    - {name: gDataCnt, type: SInt16}
+    - {name: gDataWidth, type: SInt16}
+    - {name: gFormulaData, type: 'SInt16[1]'}
+
+# ####
+
+- typedef: {name: GammaTblPtr, type: GammaTbl*}
+
+# ####
+
+- typedef: {name: GammaTblHandle, type: GammaTblPtr*}
+
+# ####
+
+- struct:
+    name: DMMakeAndModelRec
+    members:
+    - {name: manufacturer, type: ResType}
+    - {name: model, type: UInt32}
+    - {name: serialNumber, type: UInt32}
+    - {name: manufactureDate, type: UInt32}
+    - {name: makeReserved, type: 'UInt32[4]'}
+
+# ####
+
+- typedef: {name: DMMakeAndModelPtr, type: DMMakeAndModelRec*}
+
+# ####
+
+- struct:
+    name: DisplayListEntryRec
+    members:
+    - {name: displayListEntryGDevice, type: GDHandle}
+    - {name: displayListEntryDisplayID, type: DisplayIDType}
+    - {name: displayListEntryIncludeFlags, type: UInt32}
+    - {name: displayListEntryReserved1, type: UInt32}
+    - {name: displayListEntryReserved2, type: UInt32}
+    - {name: displayListEntryReserved3, type: UInt32}
+    - {name: displayListEntryReserved4, type: UInt32}
+    - {name: displayListEntryReserved5, type: UInt32}
+
+# ####
+
+- typedef: {name: DisplayListEntryPtr, type: DisplayListEntryRec*}
+
+# ####
+
+- struct:
+    name: DMProfileListEntryRec
+    members:
+    - {name: profileRef, type: struct OpaqueCMProfileRef*}
+    - {name: profileReserved1, type: Ptr}
+    - {name: profileReserved2, type: Ptr}
+    - {name: profileReserved3, type: Ptr}
+
+# ####
+
+- typedef: {name: DMProfileListEntryPtr, type: DMProfileListEntryRec*}
+
+# ####
+
+- funptr:
+    name: DMDisplayListIteratorProcPtr
+    return: void
+    args:
+    - {name: userData, type: void*}
+    - {name: itemIndex, type: DMListIndexType}
+    - {name: displaymodeInfo, type: DisplayListEntryPtr}
+
+# ####
+
+- funptr:
+    name: DMProfileListIteratorProcPtr
+    return: void
+    args:
+    - {name: userData, type: void*}
+    - {name: itemIndex, type: DMListIndexType}
+    - {name: profileInfo, type: DMProfileListEntryPtr}
+
+# ####
+
+- function:
+    name: DMGetGammaByAVID
+    return: OSErr
+    args:
+    - name: gammaAVID
+      type: AVIDType
+    - name: getGammaFlags
+      type: UInt32
+    - name: theGamma
+      type: GammaTblHandle*
+    dispatcher: DisplayDispatch
+    selector: 1744
+
+# ####
+
+- function:
+    name: DMGetIndexedDisplayFromList
+    return: OSErr
+    args:
+    - name: theDisplayList
+      type: DMListType
+    - name: itemIndex
+      type: DMListIndexType
+    - name: reserved
+      type: UInt32
+    - name: listIterator
+      type: DMDisplayListIteratorUPP
+    - name: userData
+      type: void*
+    dispatcher: DisplayDispatch
+    selector: 2773
+
+# ####
+
+- function:
+    name: DMGetIndexedProfileFromList
+    return: OSErr
+    args:
+    - name: profileList
+      type: DMListType
+    - name: itemIndex
+      type: DMListIndexType
+    - name: reserved
+      type: UInt32
+    - name: listIterator
+      type: DMProfileListIteratorUPP
+    - name: userData
+      type: void*
+    dispatcher: DisplayDispatch
+    selector: 2779
+
+# ####
+
+- function:
+    name: DMGetMakeAndModelByAVID
+    return: OSErr
+    args:
+    - name: theAVID
+      type: AVIDType
+    - name: theMakeAndModel
+      type: DMMakeAndModelPtr
+    dispatcher: DisplayDispatch
+    selector: 1239
+
+# ####
+
+- function:
+    name: DMNewDisplayList
+    return: OSErr
+    args:
+    - name: displayListIncludeFlags
+      type: UInt32
+    - name: reserved1
+      type: UInt32
+    - name: reserved2
+      type: UInt32
+    - name: theCount
+      type: DMListIndexType*
+    - name: theDisplayList
+      type: DMListType*
+    dispatcher: DisplayDispatch
+    selector: 2774
+
+# ####
+
+- function:
+    name: DMNewProfileListByAVID
+    return: OSErr
+    args:
+    - name: theAVID
+      type: AVIDType
+    - name: reserved
+      type: UInt32
+    - name: profileCount
+      type: DMListIndexType*
+    - name: profileList
+      type: DMListType*
+    dispatcher: DisplayDispatch
+    selector: 2268
+
+# ####
+
+- function:
+    name: DMResumeConfigure
+    return: OSErr
+    args:
+    - name: displayState
+      type: Handle
+    - name: reserved1
+      type: UInt32
+    dispatcher: DisplayDispatch
+    selector: 1256
+
+# ####
+
+- function:
+    name: DMSetGammaByAVID
+    return: OSErr
+    args:
+    - name: gammaAVID
+      type: AVIDType
+    - name: setGammaFlags
+      type: UInt32
+    - name: theGamma
+      type: GammaTblHandle
+    dispatcher: DisplayDispatch
+    selector: 1745
+
+# ####
+
+- function:
+    name: DMSuspendConfigure
+    return: OSErr
+    args:
+    - name: displayState
+      type: Handle
+    - name: reserved1
+      type: UInt32
+    dispatcher: DisplayDispatch
+    selector: 1257
+
+# ####
+
+- function:
+    name: DMUseScreenPrefs
+    return: OSErr
+    args:
+    - name: usePrefs
+      type: Boolean
+    - name: displayState
+      type: Handle
+    dispatcher: DisplayDispatch
+    selector: 1004

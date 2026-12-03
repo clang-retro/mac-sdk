@@ -717,6 +717,30 @@ pascal ComponentResult AudioGetInfo(ComponentInstance ac, AudioInfoPtr info) MAC
 
 #define kSilenceLong 0x80808080UL
 
+#if !TARGET_CPU_68K
+pascal ComponentResult AudioGetBass(ComponentInstance ac, SInt16 whichChannel, SInt16 *bass) MAC_IMPORT(AudioGetBass);
+#endif
+
+#if !TARGET_CPU_68K
+pascal ComponentResult AudioGetOutputDevice(ComponentInstance ac, Component *outputDevice) MAC_IMPORT(AudioGetOutputDevice);
+#endif
+
+#if !TARGET_CPU_68K
+pascal ComponentResult AudioGetTreble(ComponentInstance ac, SInt16 whichChannel, SInt16 *Treble) MAC_IMPORT(AudioGetTreble);
+#endif
+
+#if !TARGET_CPU_68K
+pascal ComponentResult AudioMuteOnEvent(ComponentInstance ac, SInt16 muteOnEvent) MAC_IMPORT(AudioMuteOnEvent);
+#endif
+
+#if !TARGET_CPU_68K
+pascal ComponentResult AudioSetBass(ComponentInstance ac, SInt16 whichChannel, SInt16 bass) MAC_IMPORT(AudioSetBass);
+#endif
+
+#if !TARGET_CPU_68K
+pascal ComponentResult AudioSetTreble(ComponentInstance ac, SInt16 whichChannel, SInt16 Treble) MAC_IMPORT(AudioSetTreble);
+#endif
+
 #ifdef __cplusplus
 }
 #endif

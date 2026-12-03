@@ -11348,3 +11348,63 @@
     args:
     - {name: mh, type: MediaHandler}
     m68k: none
+
+# ####
+
+# From the Carbon reference on the December 2000 Developer CD (QuickTime VR cache and interaction calls).
+
+- function:
+    name: QTVRGetCacheMemInfo
+    return: OSErr
+    args:
+    - {name: qtvr, type: QTVRInstance}
+    - {name: resolution, type: UInt16}
+    - {name: cacheDepth, type: SInt16}
+    - {name: minCacheBytes, type: 'SInt32*'}
+    - {name: suggestedCacheBytes, type: 'SInt32*'}
+    - {name: fullCacheBytes, type: 'SInt32*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTVRGetCacheSettings
+    return: OSErr
+    args:
+    - {name: qtvr, type: QTVRInstance}
+    - {name: resolution, type: 'UInt16*'}
+    - {name: cacheDepth, type: 'SInt16*'}
+    - {name: cacheSize, type: 'SInt16*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTVRGetCurrentMouseMode
+    return: UInt32
+    args:
+    - {name: qtvr, type: QTVRInstance}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTVRInteractionNudge
+    return: OSErr
+    args:
+    - {name: qtvr, type: QTVRInstance}
+    - {name: direction, type: QTVRNudgeControl}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTVRSetCachePrefs
+    return: OSErr
+    args:
+    - {name: qtvr, type: QTVRInstance}
+    - {name: resolution, type: UInt16}
+    - {name: cacheDepth, type: SInt16}
+    - {name: cacheSize, type: SInt16}
+    m68k: none
+

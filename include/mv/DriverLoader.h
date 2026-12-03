@@ -212,6 +212,34 @@ OSStatus CallSecondaryInterruptHandler2(SecondaryInterruptHandlerProc2 handler, 
 OSStatus QueueSecondaryInterruptHandler(SecondaryInterruptHandler2 handler, ExceptionHandler exceptionHandler, const void *p1, const void *p2) MAC_IMPORT(QueueSecondaryInterruptHandler);
 #endif
 
+#if !TARGET_CPU_68K
+pascal SInt16 CompareFileCandToPropCand(RegEntryID *device, StringPtr deviceName, DriverTypePtr propBasedCandidate, FileBasedDriverRecordPtr fileBasedCandidate) MAC_IMPORT(CompareFileCandToPropCand);
+#endif
+
+#if !TARGET_CPU_68K
+pascal Boolean CompatibleDriverNames(StringPtr nameInfoStr, StringPtr compatibleNames, ItemCount nCompatibleNames, SInt32 *nameCount) MAC_IMPORT(CompatibleDriverNames);
+#endif
+
+#if !TARGET_CPU_68K
+pascal void GetCompatibleProperty(RegEntryID *device, StringPtr *compatibleNames, ItemCount *nCompatibleNames) MAC_IMPORT(GetCompatibleProperty);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSErr GetDriverDescription(LogicalAddress fragmentPtr, DriverDescriptionPtr *theDriverDesc) MAC_IMPORT(GetDriverDescription);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSErr GetNamedDriverDiskFragment(FSSpecPtr fragmentSpec, ConstStr63Param fragName, CFragConnectionID *fragmentConnID, DriverEntryPointPtr *fragmentMain, DriverDescriptionPtr *driverDesc) MAC_IMPORT(GetNamedDriverDiskFragment);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSErr InstallDriverFromResource(SInt16 theRsrcID, ConstStr255Param theRsrcName, RegEntryIDPtr theDevice, UnitNumber theBeginningUnit, UnitNumber theEndingUnit, DriverRefNum *theRefNum) MAC_IMPORT(InstallDriverFromResource);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSErr ReplaceDriverWithFragment(DriverRefNum theRefNum, CFragConnectionID fragmentConnID) MAC_IMPORT(ReplaceDriverWithFragment);
+#endif
+
 #ifdef __cplusplus
 }
 #endif

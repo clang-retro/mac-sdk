@@ -424,6 +424,161 @@ OSStatus MPGetNextTaskID(MPProcessID owningProcessID, MPTaskID *taskID) MAC_IMPO
 OSStatus MPGetNextCpuID(MPCoherenceID owningCoherenceID, MPCpuID *cpuID) MAC_IMPORT(MPGetNextCpuID);
 #endif
 
+typedef UInt32 MPPageSizeClass;
+
+typedef struct MPAddressSpaceInfo MPAddressSpaceInfo;
+struct MPAddressSpaceInfo {
+    PBVersion version;
+    MPProcessID processID;
+    MPCoherenceID groupID;
+    ItemCount nTasks;
+    UInt32 vsid[16];
+};
+
+typedef struct MPCriticalRegionInfo MPCriticalRegionInfo;
+struct MPCriticalRegionInfo {
+    PBVersion version;
+    MPProcessID processID;
+    OSType regionName;
+    ItemCount nWaiting;
+    MPTaskID waitingTaskID;
+    MPTaskID owningTask;
+    ItemCount count;
+};
+
+typedef struct MPEventInfo MPEventInfo;
+struct MPEventInfo {
+    PBVersion version;
+    MPProcessID processID;
+    OSType eventName;
+    ItemCount nWaiting;
+    MPTaskID waitingTaskID;
+    MPEventFlags events;
+};
+
+typedef struct MPNotificationInfo MPNotificationInfo;
+struct MPNotificationInfo {
+    PBVersion version;
+    MPProcessID processID;
+    OSType notificationName;
+    MPQueueID queueID;
+    void *p1;
+    void *p2;
+    void *p3;
+    MPEventID eventID;
+    MPEventFlags events;
+    MPSemaphoreID semaphoreID;
+};
+
+typedef struct MPQueueInfo MPQueueInfo;
+struct MPQueueInfo {
+    PBVersion version;
+    MPProcessID processID;
+    OSType queueName;
+    ItemCount nWaiting;
+    MPTaskID waitingTaskID;
+    ItemCount nMessages;
+    ItemCount nReserved;
+    void *p1;
+    void *p2;
+    void *p3;
+};
+
+typedef struct MPSemaphoreInfo MPSemaphoreInfo;
+struct MPSemaphoreInfo {
+    PBVersion version;
+    MPProcessID processID;
+    OSType semaphoreName;
+    ItemCount nWaiting;
+    MPTaskID waitingTaskID;
+    ItemCount maximum;
+    ItemCount count;
+};
+
+#if !TARGET_CPU_68K
+pascal OSStatus MPDelayUntilSys(AbsoluteTime *expirationTime) MAC_IMPORT(MPDelayUntilSys);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus MPGetAddressSpaceInfo(MPAddressSpaceID id, PBVersion version, MPAddressSpaceInfo *info_o) MAC_IMPORT(MPGetAddressSpaceInfo);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus MPGetCriticalRegionInfo(MPCriticalRegionID id, PBVersion version, MPCriticalRegionInfo *info_o) MAC_IMPORT(MPGetCriticalRegionInfo);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus MPGetEventInfo(MPEventID id, PBVersion version, MPEventInfo *info_o) MAC_IMPORT(MPGetEventInfo);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus MPGetNextAddressSpaceID(MPProcessID owningProcessID, MPAddressSpaceID *addressSpaceID) MAC_IMPORT(MPGetNextAddressSpaceID);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus MPGetNextAreaID(MPAddressSpaceID owningSpaceID, MPAreaID *areaID) MAC_IMPORT(MPGetNextAreaID);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus MPGetNextCoherenceID(MPCoherenceID *coherenceID) MAC_IMPORT(MPGetNextCoherenceID);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus MPGetNextConsoleID(MPConsoleID *consoleID) MAC_IMPORT(MPGetNextConsoleID);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus MPGetNextCriticalRegionID(MPProcessID owningProcessID, MPCriticalRegionID *criticalRegionID) MAC_IMPORT(MPGetNextCriticalRegionID);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus MPGetNextEventID(MPProcessID owningProcessID, MPEventID *eventID) MAC_IMPORT(MPGetNextEventID);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus MPGetNextID(MPOpaqueIDClass kind, MPOpaqueID *id) MAC_IMPORT(MPGetNextID);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus MPGetNextNotificationID(MPProcessID owningProcessID, MPNotificationID *notificationID) MAC_IMPORT(MPGetNextNotificationID);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus MPGetNextProcessID(MPProcessID *processID) MAC_IMPORT(MPGetNextProcessID);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus MPGetNextQueueID(MPProcessID owningProcessID, MPQueueID *queueID) MAC_IMPORT(MPGetNextQueueID);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus MPGetNextSemaphoreID(MPProcessID owningProcessID, MPSemaphoreID *semaphoreID) MAC_IMPORT(MPGetNextSemaphoreID);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus MPGetNextTimerID(MPProcessID owningProcessID, MPTimerID *timerID) MAC_IMPORT(MPGetNextTimerID);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus MPGetNotificationInfo(MPNotificationID id, PBVersion version, MPNotificationInfo *info_o) MAC_IMPORT(MPGetNotificationInfo);
+#endif
+
+#if !TARGET_CPU_68K
+pascal ByteCount MPGetPageSize(MPPageSizeClass pageClass) MAC_IMPORT(MPGetPageSize);
+#endif
+
+#if !TARGET_CPU_68K
+pascal MPPageSizeClass MPGetPageSizeClasses(void) MAC_IMPORT(MPGetPageSizeClasses);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus MPGetQueueInfo(MPQueueID id, PBVersion version, MPQueueInfo *info_o) MAC_IMPORT(MPGetQueueInfo);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus MPGetSemaphoreInfo(MPSemaphoreID id, PBVersion version, MPSemaphoreInfo *info_o) MAC_IMPORT(MPGetSemaphoreInfo);
+#endif
+
 #ifdef __cplusplus
 }
 #endif
