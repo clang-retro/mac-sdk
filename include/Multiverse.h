@@ -105,6 +105,7 @@
 #include "mv/NSL.h"
 #include "mv/Navigation.h"
 #include "mv/OSA.h"
+#include "mv/PCCard.h"
 #include "mv/PCI.h"
 #include "mv/PEFBinaryFormat.h"
 #include "mv/Package.h"
