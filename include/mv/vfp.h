@@ -141,6 +141,18 @@ vFloat vtanf(vFloat x1) MAC_IMPORT(vtanf);
 vFloat vtanhf(vFloat x1) MAC_IMPORT(vtanhf);
 #endif
 
+#if !TARGET_CPU_68K
+vFloat vatan2f(vFloat x1, vFloat x2) MAC_IMPORT(vatan2f);
+#endif
+
+#if !TARGET_CPU_68K
+vFloat vexpm1f(vFloat x1) MAC_IMPORT(vexpm1f);
+#endif
+
+#if !TARGET_CPU_68K
+vFloat vlog1pf(vFloat x1) MAC_IMPORT(vlog1pf);
+#endif
+
 #endif
 
 #ifdef __cplusplus
