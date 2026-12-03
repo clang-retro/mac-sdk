@@ -83,6 +83,10 @@ typedef struct OpaqueDCMObjectIterator *DCMObjectIterator;
 
 typedef DCMObjectIterator DCMDictionaryIterator;
 
+typedef DCMObjectIterator DCMAccessMethodIterator;
+
+typedef OptionBits DCMAccessMethodFeature;
+
 typedef struct OpaqueDCMFoundRecordIterator *DCMFoundRecordIterator;
 
 typedef UInt32 DCMUniqueID;
@@ -95,7 +99,19 @@ typedef OSType DCMFindMethod;
 
 typedef OptionBits DCMFieldAttributes;
 
+typedef pascal Boolean (*DCMProgressFilterProcPtr)(Boolean determinateProcess, UInt16 percentageComplete, UInt32 callbackUD);
+#if TARGET_RT_MAC_CFM
 typedef UniversalProcPtr DCMProgressFilterUPP;
+enum { uppDCMProgressFilterProcInfo = 0x00000E50 };
+#define NewDCMProgressFilterUPP(proc) ((DCMProgressFilterUPP)NewRoutineDescriptor((ProcPtr)(proc), uppDCMProgressFilterProcInfo, GetCurrentArchitecture()))
+#define DisposeDCMProgressFilterUPP(upp) DisposeRoutineDescriptor((UniversalProcPtr)(upp))
+#else
+typedef DCMProgressFilterProcPtr DCMProgressFilterUPP;
+#define NewDCMProgressFilterUPP(proc) (proc)
+#define DisposeDCMProgressFilterUPP(upp) ((void)0)
+#endif
+#define NewDCMProgressFilterProc(proc) NewDCMProgressFilterUPP(proc)
+#define DisposeDCMProgressFilterProc(proc) DisposeDCMProgressFilterUPP(proc)
 
 typedef struct DCMDictionaryHeader DCMDictionaryHeader;
 struct DCMDictionaryHeader {
@@ -106,13 +122,131 @@ struct DCMDictionaryHeader {
 };
 
 enum {
+    kDictionaryFileType = 'dict',
+    kDCMDictionaryHeaderSignature = 'dict',
+    kDCMDictionaryHeaderVersion = 2,
+};
+
+enum {
+    kDCMAnyFieldTag = '****',
+    kDCMAnyFieldType = '****',
+};
+
+enum {
+    keyDCMFieldTag = 'ftag',
+    keyDCMFieldType = 'ftyp',
+    keyDCMMaxRecordSize = 'mrsz',
+    keyDCMFieldAttributes = 'fatr',
+    keyDCMFieldDefaultData = 'fdef',
+    keyDCMFieldName = 'fnam',
+    keyDCMFieldFindMethods = 'ffnd',
+};
+
+enum {
+    typeDCMFieldAttributes = 'fatr',
+    typeDCMFindMethod = 'fmth',
+};
+
+enum {
+    kDCMIndexedFieldMask = 1,
+    kDCMRequiredFieldMask = 2,
+    kDCMIdentifyFieldMask = 4,
+    kDCMFixedSizeFieldMask = 8,
+    kDCMHiddenFieldMask = 2147483648,
+};
+
+enum {
+    pDCMAccessMethod = 'amtd',
     pDCMPermission = 'perm',
     pDCMListing = 'list',
+    pDCMMaintenance = 'mtnc',
+    pDCMLocale = 'locl',
+    pDCMClass = 'pcls',
     pDCMCopyright = 'info',
 };
 
 enum {
+    kDCMReadOnlyDictionary = 0,
+    kDCMReadWriteDictionary = 1,
+};
+
+enum {
+    kDCMAllowListing = 0,
+    kDCMProhibitListing = 1,
+};
+
+enum {
+    kDCMUserDictionaryClass = 0,
+    kDCMSpecificDictionaryClass = 1,
+    kDCMBasicDictionaryClass = 2,
+};
+
+enum {
+    kDCMFindMethodExactMatch = '=   ',
+    kDCMFindMethodBeginningMatch = 'bgwt',
+    kDCMFindMethodContainsMatch = 'cont',
+    kDCMFindMethodEndingMatch = 'ends',
+    kDCMFindMethodForwardTrie = 'ftri',
+    kDCMFindMethodBackwardTrie = 'btri',
+};
+
+enum {
+    kDCMCanUseFileDictionaryMask = 1,
+    kDCMCanUseMemoryDictionaryMask = 2,
+    kDCMCanStreamDictionaryMask = 4,
+    kDCMCanHaveMultipleIndexMask = 8,
+    kDCMCanModifyDictionaryMask = 16,
+    kDCMCanCreateDictionaryMask = 32,
+    kDCMCanAddDictionaryFieldMask = 64,
+    kDCMCanUseTransactionMask = 128,
+};
+
+enum {
+    kDCMJapaneseYomiTag = 'yomi',
+    kDCMJapaneseHyokiTag = 'hyok',
     kDCMJapaneseHinshiTag = 'hins',
+    kDCMJapaneseWeightTag = 'hind',
+    kDCMJapanesePhoneticTag = 'hton',
+    kDCMJapaneseAccentTag = 'acnt',
+    kDCMJapaneseOnKunReadingTag = 'OnKn',
+    kDCMJapaneseFukugouInfoTag = 'fuku',
+};
+
+enum {
+    kDCMJapaneseYomiType = 'utxt',
+    kDCMJapaneseHyokiType = 'utxt',
+    kDCMJapaneseHinshiType = 'hins',
+    kDCMJapaneseWeightType = 'shor',
+    kDCMJapanesePhoneticType = 'utxt',
+    kDCMJapaneseAccentType = 'byte',
+    kDCMJapaneseOnKunReadingType = 'utxt',
+    kDCMJapaneseFukugouInfoType = 'fuku',
+};
+
+enum {
+    dcmParamErr = -7100,
+    dcmNotDictionaryErr = -7101,
+    dcmBadDictionaryErr = -7102,
+    dcmPermissionErr = -7103,
+    dcmDictionaryNotOpenErr = -7104,
+    dcmDictionaryBusyErr = -7105,
+    dcmBlockFullErr = -7107,
+    dcmNoRecordErr = -7108,
+    dcmDupRecordErr = -7109,
+    dcmNecessaryFieldErr = -7110,
+    dcmBadFieldInfoErr = -7111,
+    dcmBadFieldTypeErr = -7112,
+    dcmNoFieldErr = -7113,
+    dcmBadKeyErr = -7115,
+    dcmTooManyKeyErr = -7116,
+    dcmBadDataSizeErr = -7117,
+    dcmBadFindMethodErr = -7118,
+    dcmBadPropertyErr = -7119,
+    dcmProtectedErr = -7121,
+    dcmNoAccessMethodErr = -7122,
+    dcmBadFeatureErr = -7124,
+    dcmIterationCompleteErr = -7126,
+    dcmBufferOverflowErr = -7127,
 };
 
 /* The documents give these as pascal functions. Classic code calls
@@ -230,6 +364,10 @@ pascal OSStatus DCMSetDictionaryProperty(DCMDictionaryID dictionaryID, DCMFieldT
 
 #if !TARGET_CPU_68K
 pascal OSStatus DCMCreateDictionaryIterator(DCMDictionaryIterator *dictionaryIterator) MAC_IMPORT(DCMCreateDictionaryIterator);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus DCMCreateAccessMethodIterator(DCMAccessMethodIterator *accessMethodIterator) MAC_IMPORT(DCMCreateAccessMethodIterator);
 #endif
 
 #if !TARGET_CPU_68K

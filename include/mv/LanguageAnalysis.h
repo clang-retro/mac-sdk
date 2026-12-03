@@ -24,6 +24,26 @@
 extern "C" {
 #endif
 
+enum {
+    laTooSmallBufferErr = -6984,
+    laEnvironmentBusyErr = -6985,
+    laEnvironmentNotFoundErr = -6986,
+    laEnvironmentExistErr = -6987,
+    laInvalidPathErr = -6988,
+    laNoMoreMorphemeErr = -6989,
+    laFailAnalysisErr = -6990,
+    laTextOverFlowErr = -6991,
+    laDictionaryNotOpenedErr = -6992,
+    laDictionaryUnknownErr = -6993,
+    laDictionaryTooManyErr = -6994,
+    laPropertyValueErr = -6995,
+    laPropertyUnknownErr = -6996,
+    laPropertyIsReadOnlyErr = -6997,
+    laPropertyNotFoundErr = -6998,
+    laPropertyErr = -6999,
+    laEngineNotFoundErr = -7000,
+};
+
 typedef struct OpaqueLAEnvironmentRef *LAEnvironmentRef;
 
 typedef struct OpaqueLAContextRef *LAContextRef;

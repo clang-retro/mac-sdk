@@ -775,23 +775,21 @@ System Manager", version 1.2 (Apple, 1995).
 calls) and the parts of speech of the Apple Japanese analysis engine.
 The sources are "Dictionary Manager", "Language Analysis Manager" and
 "Using Apple Japanese Analysis Engine and Access Method" (Apple, 16
-November 1998).
+November 1998), "Dictionary Manager Reference" (Apple, 2010) and the
+Carbon error reference on the December 2000 Developer CD.
 
 - The calls are in shared libraries and are for PowerPC only.
 - `DCMDictionaryManagerAvailable()` and `LALanguageAnalysisAvailable()`
   are macros. They compare the address of the library version call with
   `kUnresolvedCFragSymbolAddress`. On 68k they are `false`.
-- The documents do not give the types of the dictionary IDs,
-  references and iterators. The header makes them opaque pointers.
-- The progress callback is "not currently supported", and the document
-  does not give its parameters. `DCMProgressFilterUPP` is a
-  `UniversalProcPtr`.
-- The documents do not give the values of the find methods, the field
-  attribute masks, the property values (`kDCMReadOnlyDictionary`, ...),
-  `kLAMorphemesArrayVersion`, `kLAEndOfSourceTextMask`, the edge values
-  (`kLAFreeEdge`, ...), the morpheme keys (`keyAEMorphemeTextRange`,
-  ...) or the result codes (`dcmParamErr`, `laEngineNotFoundErr`, ...).
-  The headers do not define them.
+- Some constants use Apple Event codes that the SDK does not define
+  yet (`kAEEquals`, `pClass`, `typeUnicodeText`, `typeShortInteger`).
+  The header gives their four-character codes (`'=   '`, `'pcls'`,
+  `'utxt'`, `'shor'`).
+- No document gives the values of `kLAMorphemesArrayVersion`,
+  `kLAEndOfSourceTextMask`, the edge values (`kLAFreeEdge`, ...) or the
+  morpheme keys (`keyAEMorphemeTextRange`, ...). The header does not
+  define them.
 - The document gives `morphemes[]` as the last field of
   `LAMorphemesArray`. The header uses one element, so that C++ code can
   also use the record. Use the `bufferSize` parameter for the size of
