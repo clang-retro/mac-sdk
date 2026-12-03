@@ -7,7 +7,9 @@
 
 #include "../ConditionalMacros.h"
 #include "AliasMgr.h"
+#include "AppleEvents.h"
 #include "Components.h"
+#include "DriverServices.h"
 #include "FileMgr.h"
 #include "MacTypes.h"
 #include "QuickDraw.h"
@@ -891,6 +893,38 @@ pascal ICError ICCGetMappingInterruptSafe(ComponentInstance inst, Ptr *mappingPr
 
 #if !TARGET_CPU_68K
 pascal ICError ICCGetSeedInterruptSafe(ComponentInstance inst, long *seed) MAC_IMPORT(ICCGetSeedInterruptSafe);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus ICCCreateGURLEvent(ComponentInstance inst, OSType helperCreator, Handle urlH, AppleEvent *theEvent) MAC_IMPORT(ICCCreateGURLEvent);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus ICCGetDefaultPref(ComponentInstance inst, ConstStr255Param key, Handle prefH) MAC_IMPORT(ICCGetDefaultPref);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus ICCGetVersion(ComponentInstance inst, SInt32 whichVersion, UInt32 *version) MAC_IMPORT(ICCGetVersion);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus ICCSendGURLEvent(ComponentInstance inst, AppleEvent *theEvent) MAC_IMPORT(ICCSendGURLEvent);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus ICCreateGURLEvent(ICInstance inst, OSType helperCreator, Handle urlH, AppleEvent *theEvent) MAC_IMPORT(ICCreateGURLEvent);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus ICGetDefaultPref(ICInstance inst, ConstStr255Param key, Handle prefH) MAC_IMPORT(ICGetDefaultPref);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus ICGetVersion(ICInstance inst, SInt32 whichVersion, UInt32 *version) MAC_IMPORT(ICGetVersion);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus ICSendGURLEvent(ICInstance inst, AppleEvent *theEvent) MAC_IMPORT(ICSendGURLEvent);
 #endif
 
 #ifdef __cplusplus

@@ -376,6 +376,104 @@ pascal OSErr DMGetIndexedDisplayModeFromList(DMListType panelList, DMListIndexTy
 
 pascal OSErr DMSetAVPowerState(AVIDType theID, AVPowerStatePtr setPowerState, UInt32 powerFlags, Handle displayState) MAC_IMPORT(DMSetAVPowerState) M68K_INLINE(0x303C, 0x083A, 0xABEB);
 
+typedef struct GammaTbl GammaTbl;
+struct GammaTbl {
+    SInt16 gVersion;
+    SInt16 gType;
+    SInt16 gFormulaSize;
+    SInt16 gChanCnt;
+    SInt16 gDataCnt;
+    SInt16 gDataWidth;
+    SInt16 gFormulaData[1];
+};
+
+typedef GammaTbl *GammaTblPtr;
+
+typedef GammaTblPtr *GammaTblHandle;
+
+typedef struct DMMakeAndModelRec DMMakeAndModelRec;
+struct DMMakeAndModelRec {
+    ResType manufacturer;
+    UInt32 model;
+    UInt32 serialNumber;
+    UInt32 manufactureDate;
+    UInt32 makeReserved[4];
+};
+
+typedef DMMakeAndModelRec *DMMakeAndModelPtr;
+
+typedef struct DisplayListEntryRec DisplayListEntryRec;
+struct DisplayListEntryRec {
+    GDHandle displayListEntryGDevice;
+    DisplayIDType displayListEntryDisplayID;
+    UInt32 displayListEntryIncludeFlags;
+    UInt32 displayListEntryReserved1;
+    UInt32 displayListEntryReserved2;
+    UInt32 displayListEntryReserved3;
+    UInt32 displayListEntryReserved4;
+    UInt32 displayListEntryReserved5;
+};
+
+typedef DisplayListEntryRec *DisplayListEntryPtr;
+
+typedef struct DMProfileListEntryRec DMProfileListEntryRec;
+struct DMProfileListEntryRec {
+    struct OpaqueCMProfileRef *profileRef;
+    Ptr profileReserved1;
+    Ptr profileReserved2;
+    Ptr profileReserved3;
+};
+
+typedef DMProfileListEntryRec *DMProfileListEntryPtr;
+
+typedef pascal void (*DMDisplayListIteratorProcPtr)(void *userData, DMListIndexType itemIndex, DisplayListEntryPtr displaymodeInfo);
+#if TARGET_RT_MAC_CFM
+typedef UniversalProcPtr DMDisplayListIteratorUPP;
+enum { uppDMDisplayListIteratorProcInfo = 0x00000FC0 };
+#define NewDMDisplayListIteratorUPP(proc) ((DMDisplayListIteratorUPP)NewRoutineDescriptor((ProcPtr)(proc), uppDMDisplayListIteratorProcInfo, GetCurrentArchitecture()))
+#define DisposeDMDisplayListIteratorUPP(upp) DisposeRoutineDescriptor((UniversalProcPtr)(upp))
+#else
+typedef DMDisplayListIteratorProcPtr DMDisplayListIteratorUPP;
+#define NewDMDisplayListIteratorUPP(proc) (proc)
+#define DisposeDMDisplayListIteratorUPP(upp) ((void)0)
+#endif
+#define NewDMDisplayListIteratorProc(proc) NewDMDisplayListIteratorUPP(proc)
+#define DisposeDMDisplayListIteratorProc(proc) DisposeDMDisplayListIteratorUPP(proc)
+
+typedef pascal void (*DMProfileListIteratorProcPtr)(void *userData, DMListIndexType itemIndex, DMProfileListEntryPtr profileInfo);
+#if TARGET_RT_MAC_CFM
+typedef UniversalProcPtr DMProfileListIteratorUPP;
+enum { uppDMProfileListIteratorProcInfo = 0x00000FC0 };
+#define NewDMProfileListIteratorUPP(proc) ((DMProfileListIteratorUPP)NewRoutineDescriptor((ProcPtr)(proc), uppDMProfileListIteratorProcInfo, GetCurrentArchitecture()))
+#define DisposeDMProfileListIteratorUPP(upp) DisposeRoutineDescriptor((UniversalProcPtr)(upp))
+#else
+typedef DMProfileListIteratorProcPtr DMProfileListIteratorUPP;
+#define NewDMProfileListIteratorUPP(proc) (proc)
+#define DisposeDMProfileListIteratorUPP(upp) ((void)0)
+#endif
+#define NewDMProfileListIteratorProc(proc) NewDMProfileListIteratorUPP(proc)
+#define DisposeDMProfileListIteratorProc(proc) DisposeDMProfileListIteratorUPP(proc)
+
+pascal OSErr DMGetGammaByAVID(AVIDType gammaAVID, UInt32 getGammaFlags, GammaTblHandle *theGamma) MAC_IMPORT(DMGetGammaByAVID) M68K_INLINE(0x303C, 0x06D0, 0xABEB);
+
+pascal OSErr DMGetIndexedDisplayFromList(DMListType theDisplayList, DMListIndexType itemIndex, UInt32 reserved, DMDisplayListIteratorUPP listIterator, void *userData) MAC_IMPORT(DMGetIndexedDisplayFromList) M68K_INLINE(0x303C, 0x0AD5, 0xABEB);
+
+pascal OSErr DMGetIndexedProfileFromList(DMListType profileList, DMListIndexType itemIndex, UInt32 reserved, DMProfileListIteratorUPP listIterator, void *userData) MAC_IMPORT(DMGetIndexedProfileFromList) M68K_INLINE(0x303C, 0x0ADB, 0xABEB);
+
+pascal OSErr DMGetMakeAndModelByAVID(AVIDType theAVID, DMMakeAndModelPtr theMakeAndModel) MAC_IMPORT(DMGetMakeAndModelByAVID) M68K_INLINE(0x303C, 0x04D7, 0xABEB);
+
+pascal OSErr DMNewDisplayList(UInt32 displayListIncludeFlags, UInt32 reserved1, UInt32 reserved2, DMListIndexType *theCount, DMListType *theDisplayList) MAC_IMPORT(DMNewDisplayList) M68K_INLINE(0x303C, 0x0AD6, 0xABEB);
+
+pascal OSErr DMNewProfileListByAVID(AVIDType theAVID, UInt32 reserved, DMListIndexType *profileCount, DMListType *profileList) MAC_IMPORT(DMNewProfileListByAVID) M68K_INLINE(0x303C, 0x08DC, 0xABEB);
+
+pascal OSErr DMResumeConfigure(Handle displayState, UInt32 reserved1) MAC_IMPORT(DMResumeConfigure) M68K_INLINE(0x303C, 0x04E8, 0xABEB);
+
+pascal OSErr DMSetGammaByAVID(AVIDType gammaAVID, UInt32 setGammaFlags, GammaTblHandle theGamma) MAC_IMPORT(DMSetGammaByAVID) M68K_INLINE(0x303C, 0x06D1, 0xABEB);
+
+pascal OSErr DMSuspendConfigure(Handle displayState, UInt32 reserved1) MAC_IMPORT(DMSuspendConfigure) M68K_INLINE(0x303C, 0x04E9, 0xABEB);
+
+pascal OSErr DMUseScreenPrefs(Boolean usePrefs, Handle displayState) MAC_IMPORT(DMUseScreenPrefs) M68K_INLINE(0x303C, 0x03EC, 0xABEB);
+
 #ifdef __cplusplus
 }
 #endif

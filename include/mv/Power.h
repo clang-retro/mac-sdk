@@ -3,7 +3,10 @@
 #define __MV_POWER__
 
 #include "../ConditionalMacros.h"
+#include "DriverServices.h"
 #include "MacTypes.h"
+#include "Multiprocessing.h"
+#include "NameRegistry.h"
 
 #pragma options align=mac68k
 /* The headers' own inline code may call newer calls behind a
@@ -872,6 +875,92 @@ MAC_SINCE(0x0921, "9.2.1") pascal void GetBatteryTimes(INTEGER whichBattery, Bat
 
 #if !TARGET_CPU_68K
 pascal short MinimumProcessorSpeed(void) MAC_IMPORT(MinimumProcessorSpeed);
+#endif
+
+typedef UInt32 PowerLevel;
+
+typedef SInt16 PowerSourceID;
+
+typedef OSStatus (*PowerHandlerProcPtr)(UInt32 message, void *param, UInt32 refCon, RegEntryID *regEntryID);
+
+typedef struct PowerSourceParamBlock PowerSourceParamBlock;
+struct PowerSourceParamBlock {
+    PowerSourceID sourceID;
+    UInt16 sourceCapacityUsage;
+    UInt32 sourceVersion;
+    OptionBits sourceAttr;
+    OptionBits sourceState;
+    UInt32 currentCapacity;
+    UInt32 maxCapacity;
+    UInt32 timeRemaining;
+    UInt32 timeToFullCharge;
+    UInt32 voltage;
+    SInt32 current;
+    UInt32 lowWarnLevel;
+    UInt32 deadWarnLevel;
+    UInt32 reserved[16];
+};
+
+typedef PowerSourceParamBlock *PowerSourceParamBlockPtr;
+
+#if !TARGET_CPU_68K
+pascal OSStatus AddDevicePowerHandler(RegEntryIDPtr regEntryID, PowerHandlerProcPtr handler, UInt32 refCon, char *deviceType) MAC_IMPORT(AddDevicePowerHandler);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus AddPowerSource(PowerSourceParamBlock *ioPowerSource) MAC_IMPORT(AddPowerSource);
+#endif
+
+#if !TARGET_CPU_68K
+pascal void EnablePCIPowerOff(Boolean inEnable) MAC_IMPORT(EnablePCIPowerOff);
+#endif
+
+#if !TARGET_CPU_68K
+pascal void EnableServerMode(Boolean inEnable) MAC_IMPORT(EnableServerMode);
+#endif
+
+#if !TARGET_CPU_68K
+pascal SInt32 GetCoreProcessorTemperature(MPCpuID inCpuID) MAC_IMPORT(GetCoreProcessorTemperature);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus GetDevicePowerLevel(RegEntryIDPtr regEntryID, PowerLevel *devicePowerLevel) MAC_IMPORT(GetDevicePowerLevel);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OptionBits GetWakeOnNetworkOptions(void) MAC_IMPORT(GetWakeOnNetworkOptions);
+#endif
+
+#if !TARGET_CPU_68K
+pascal Boolean IsPCIPowerOffDisabled(void) MAC_IMPORT(IsPCIPowerOffDisabled);
+#endif
+
+#if !TARGET_CPU_68K
+pascal Boolean IsServerModeEnabled(void) MAC_IMPORT(IsServerModeEnabled);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus RemoveDevicePowerHandler(RegEntryIDPtr regEntryID) MAC_IMPORT(RemoveDevicePowerHandler);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus RemoveDevicePowerHandlerForProc(PowerHandlerProcPtr proc) MAC_IMPORT(RemoveDevicePowerHandlerForProc);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus RemovePowerSource(PowerSourceID inSourceID) MAC_IMPORT(RemovePowerSource);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus SetDevicePowerLevel(RegEntryIDPtr regEntryID, PowerLevel devicePowerLevel) MAC_IMPORT(SetDevicePowerLevel);
+#endif
+
+#if !TARGET_CPU_68K
+pascal void SetWakeOnNetworkOptions(OptionBits inOptions) MAC_IMPORT(SetWakeOnNetworkOptions);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus UpdatePowerSource(PowerSourceParamBlock *ioSource) MAC_IMPORT(UpdatePowerSource);
 #endif
 
 #if TARGET_CPU_68K

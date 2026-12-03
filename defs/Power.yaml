@@ -1088,3 +1088,184 @@
     name: MinimumProcessorSpeed
     return: short
     m68k: none
+
+# ####
+
+# From the Carbon reference on the December 2000 Developer CD (Power Manager calls for PowerPC device drivers and power sources). No 68k selectors are given, so the calls are for PowerPC only.
+
+- typedef: {name: PowerLevel, type: UInt32}
+
+# ####
+
+- typedef: {name: PowerSourceID, type: SInt16}
+
+# ####
+
+- funptr:
+    name: PowerHandlerProcPtr
+    callconv: C
+    return: OSStatus
+    args:
+    - {name: message, type: UInt32}
+    - {name: param, type: void*}
+    - {name: refCon, type: UInt32}
+    - {name: regEntryID, type: RegEntryID*}
+
+# ####
+
+- struct:
+    name: PowerSourceParamBlock
+    members:
+    - {name: sourceID, type: PowerSourceID}
+    - {name: sourceCapacityUsage, type: UInt16}
+    - {name: sourceVersion, type: UInt32}
+    - {name: sourceAttr, type: OptionBits}
+    - {name: sourceState, type: OptionBits}
+    - {name: currentCapacity, type: UInt32}
+    - {name: maxCapacity, type: UInt32}
+    - {name: timeRemaining, type: UInt32}
+    - {name: timeToFullCharge, type: UInt32}
+    - {name: voltage, type: UInt32}
+    - {name: current, type: SInt32}
+    - {name: lowWarnLevel, type: UInt32}
+    - {name: deadWarnLevel, type: UInt32}
+    - {name: reserved, type: 'UInt32[16]'}
+
+# ####
+
+- typedef: {name: PowerSourceParamBlockPtr, type: PowerSourceParamBlock*}
+
+# ####
+
+- function:
+    name: AddDevicePowerHandler
+    return: OSStatus
+    args:
+    - {name: regEntryID, type: RegEntryIDPtr}
+    - {name: handler, type: PowerHandlerProcPtr}
+    - {name: refCon, type: UInt32}
+    - {name: deviceType, type: 'char*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: AddPowerSource
+    return: OSStatus
+    args:
+    - {name: ioPowerSource, type: 'PowerSourceParamBlock*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: EnablePCIPowerOff
+    return: void
+    args:
+    - {name: inEnable, type: Boolean}
+    m68k: none
+
+# ####
+
+- function:
+    name: EnableServerMode
+    return: void
+    args:
+    - {name: inEnable, type: Boolean}
+    m68k: none
+
+# ####
+
+- function:
+    name: GetCoreProcessorTemperature
+    return: SInt32
+    args:
+    - {name: inCpuID, type: MPCpuID}
+    m68k: none
+
+# ####
+
+- function:
+    name: GetDevicePowerLevel
+    return: OSStatus
+    args:
+    - {name: regEntryID, type: RegEntryIDPtr}
+    - {name: devicePowerLevel, type: 'PowerLevel*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: GetWakeOnNetworkOptions
+    return: OptionBits
+    m68k: none
+
+# ####
+
+- function:
+    name: IsPCIPowerOffDisabled
+    return: Boolean
+    m68k: none
+
+# ####
+
+- function:
+    name: IsServerModeEnabled
+    return: Boolean
+    m68k: none
+
+# ####
+
+- function:
+    name: RemoveDevicePowerHandler
+    return: OSStatus
+    args:
+    - {name: regEntryID, type: RegEntryIDPtr}
+    m68k: none
+
+# ####
+
+- function:
+    name: RemoveDevicePowerHandlerForProc
+    return: OSStatus
+    args:
+    - {name: proc, type: PowerHandlerProcPtr}
+    m68k: none
+
+# ####
+
+- function:
+    name: RemovePowerSource
+    return: OSStatus
+    args:
+    - {name: inSourceID, type: PowerSourceID}
+    m68k: none
+
+# ####
+
+- function:
+    name: SetDevicePowerLevel
+    return: OSStatus
+    args:
+    - {name: regEntryID, type: RegEntryIDPtr}
+    - {name: devicePowerLevel, type: PowerLevel}
+    m68k: none
+
+# ####
+
+- function:
+    name: SetWakeOnNetworkOptions
+    return: void
+    args:
+    - {name: inOptions, type: OptionBits}
+    m68k: none
+
+# ####
+
+- function:
+    name: UpdatePowerSource
+    return: OSStatus
+    args:
+    - {name: ioSource, type: 'PowerSourceParamBlock*'}
+    m68k: none
+

@@ -484,3 +484,88 @@
     - {name: p2, type: const void*}
     callconv: C
     m68k: none
+
+# ####
+
+# From the Carbon reference on the December 2000 Developer CD.
+
+- function:
+    name: CompareFileCandToPropCand
+    return: SInt16
+    args:
+    - {name: device, type: 'RegEntryID*'}
+    - {name: deviceName, type: StringPtr}
+    - {name: propBasedCandidate, type: DriverTypePtr}
+    - {name: fileBasedCandidate, type: FileBasedDriverRecordPtr}
+    m68k: none
+
+# ####
+
+- function:
+    name: CompatibleDriverNames
+    return: Boolean
+    args:
+    - {name: nameInfoStr, type: StringPtr}
+    - {name: compatibleNames, type: StringPtr}
+    - {name: nCompatibleNames, type: ItemCount}
+    - {name: nameCount, type: 'SInt32*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: GetCompatibleProperty
+    return: void
+    args:
+    - {name: device, type: 'RegEntryID*'}
+    - {name: compatibleNames, type: 'StringPtr*'}
+    - {name: nCompatibleNames, type: 'ItemCount*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: GetDriverDescription
+    return: OSErr
+    args:
+    - {name: fragmentPtr, type: LogicalAddress}
+    - {name: theDriverDesc, type: 'DriverDescriptionPtr*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: GetNamedDriverDiskFragment
+    return: OSErr
+    args:
+    - {name: fragmentSpec, type: FSSpecPtr}
+    - {name: fragName, type: ConstStr63Param}
+    - {name: fragmentConnID, type: 'CFragConnectionID*'}
+    - {name: fragmentMain, type: 'DriverEntryPointPtr*'}
+    - {name: driverDesc, type: 'DriverDescriptionPtr*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: InstallDriverFromResource
+    return: OSErr
+    args:
+    - {name: theRsrcID, type: SInt16}
+    - {name: theRsrcName, type: ConstStr255Param}
+    - {name: theDevice, type: RegEntryIDPtr}
+    - {name: theBeginningUnit, type: UnitNumber}
+    - {name: theEndingUnit, type: UnitNumber}
+    - {name: theRefNum, type: 'DriverRefNum*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: ReplaceDriverWithFragment
+    return: OSErr
+    args:
+    - {name: theRefNum, type: DriverRefNum}
+    - {name: fragmentConnID, type: CFragConnectionID}
+    m68k: none
+

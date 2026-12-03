@@ -1,0 +1,162 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Copyright (C) clang-retro contributors.
+#
+# Written for clang-retro from the "Debugger Services" part of the Carbon
+# reference on the December 2000 Developer CD. No Apple header text is
+# reproduced. The calls are in DebugLib, a shared library, and are for
+# PowerPC only (m68k: none). The reference does not give dprintf and
+# vdprintf in a usable form, so this file does not declare them.
+
+- enum:
+    values:
+    - {name: k68kInterruptLevelMask, value: 7}
+    - {name: kInVBLTaskMask, value: 16}
+    - {name: kInDeferredTaskMask, value: 32}
+    - {name: kInSecondaryIntHandlerMask, value: 64}
+    - {name: kInNestedInterruptMask, value: 128}
+    comment: Bits in the result of TaskLevel.
+
+# ####
+
+- enum:
+    values:
+    - {name: kComponentDebugOption, value: 0}
+
+# ####
+
+- enum:
+    values:
+    - {name: kGetDebugOption, value: 1}
+    - {name: kSetDebugOption, value: 2}
+    comment: Commands that go to a DebugComponentCallbackProcPtr.
+
+# ####
+
+- enum:
+    values:
+    - {name: kBlessedBusErrorBait, value: 0x68F168F1}
+
+# ####
+
+- funptr:
+    name: DebugComponentCallbackProcPtr
+    return: void
+    args:
+    - {name: optionSelectorNum, type: SInt32}
+    - {name: command, type: UInt32}
+    - {name: optionSetting, type: Boolean*}
+
+# ####
+
+- funptr:
+    name: DebugAssertOutputHandlerProcPtr
+    return: void
+    args:
+    - {name: componentSignature, type: OSType}
+    - {name: options, type: UInt32}
+    - {name: assertionString, type: const char*}
+    - {name: exceptionString, type: const char*}
+    - {name: errorString, type: const char*}
+    - {name: fileName, type: const char*}
+    - {name: lineNumber, type: SInt32}
+    - {name: value, type: void*}
+    - {name: outputMsg, type: ConstStr255Param}
+
+# ####
+
+- function:
+    name: DebugAssert
+    return: void
+    args:
+    - {name: componentSignature, type: OSType}
+    - {name: options, type: UInt32}
+    - {name: assertionString, type: 'const char*'}
+    - {name: exceptionString, type: 'const char*'}
+    - {name: errorString, type: 'const char*'}
+    - {name: fileName, type: 'const char*'}
+    - {name: lineNumber, type: SInt32}
+    - {name: value, type: 'void*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: DisposeDebugComponent
+    return: OSStatus
+    args:
+    - {name: componentSignature, type: OSType}
+    m68k: none
+
+# ####
+
+- function:
+    name: GetDebugComponentInfo
+    return: OSStatus
+    args:
+    - {name: index, type: UInt32}
+    - {name: componentSignature, type: 'OSType*'}
+    - {name: componentName, type: Str255}
+    m68k: none
+
+# ####
+
+- function:
+    name: GetDebugOptionInfo
+    return: OSStatus
+    args:
+    - {name: index, type: UInt32}
+    - {name: componentSignature, type: OSType}
+    - {name: optionSelectorNum, type: 'SInt32*'}
+    - {name: optionName, type: Str255}
+    - {name: optionSetting, type: 'Boolean*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: InstallDebugAssertOutputHandler
+    return: void
+    args:
+    - {name: handler, type: DebugAssertOutputHandlerUPP}
+    m68k: none
+
+# ####
+
+- function:
+    name: NewDebugComponent
+    return: OSStatus
+    args:
+    - {name: componentSignature, type: OSType}
+    - {name: componentName, type: ConstStr255Param}
+    - {name: componentCallback, type: DebugComponentCallbackUPP}
+    m68k: none
+
+# ####
+
+- function:
+    name: NewDebugOption
+    return: OSStatus
+    args:
+    - {name: componentSignature, type: OSType}
+    - {name: optionSelectorNum, type: SInt32}
+    - {name: optionName, type: ConstStr255Param}
+    m68k: none
+
+# ####
+
+- function:
+    name: SetDebugOptionValue
+    return: OSStatus
+    args:
+    - {name: componentSignature, type: OSType}
+    - {name: optionSelectorNum, type: SInt32}
+    - {name: newOptionSetting, type: Boolean}
+    m68k: none
+
+# ####
+
+- function:
+    name: TaskLevel
+    return: UInt32
+    m68k: none
+

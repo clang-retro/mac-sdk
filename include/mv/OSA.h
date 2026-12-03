@@ -5,6 +5,7 @@
 #include "../ConditionalMacros.h"
 #include "AppleEvents.h"
 #include "Components.h"
+#include "FileMgr.h"
 #include "MacTypes.h"
 #include "TextEdit.h"
 
@@ -366,6 +367,62 @@ pascal OSAError OSAGetScriptingComponentFromStored(ComponentInstance genericScri
 pascal OSAError OSAGenericToRealID(ComponentInstance genericScriptingComponent, OSAID *theScriptID, ComponentInstance *theExactComponent) MAC_IMPORT(OSAGenericToRealID) M68K_INLINE(0x2F3C, 0x0008, 0x1005, 0x7000, 0xA82A);
 
 pascal OSAError OSARealToGenericID(ComponentInstance genericScriptingComponent, OSAID *theScriptID, ComponentInstance theExactComponent) MAC_IMPORT(OSARealToGenericID) M68K_INLINE(0x2F3C, 0x0008, 0x1006, 0x7000, 0xA82A);
+
+#if !TARGET_CPU_68K
+pascal OSAError ASGetAppTerminology(ComponentInstance scriptingComponent, FSSpec *fileSpec, SInt16 terminologID, Boolean *didLaunch, AEDesc *terminologyList) MAC_IMPORT(ASGetAppTerminology);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSAError ASGetHandler(ComponentInstance scriptingComponent, OSAID contextID, const AEDesc *handlerName, OSAID *resultingCompiledScriptID) MAC_IMPORT(ASGetHandler);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSAError ASGetProperty(ComponentInstance scriptingComponent, OSAID contextID, const AEDesc *variableName, OSAID *resultingScriptValueID) MAC_IMPORT(ASGetProperty);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSAError ASSetHandler(ComponentInstance scriptingComponent, OSAID contextID, const AEDesc *handlerName, OSAID compiledScriptID) MAC_IMPORT(ASSetHandler);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSAError ASSetProperty(ComponentInstance scriptingComponent, OSAID contextID, const AEDesc *variableName, OSAID scriptValueID) MAC_IMPORT(ASSetProperty);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSAError OSACopyScript(ComponentInstance scriptingComponent, OSAID fromID, OSAID *toID) MAC_IMPORT(OSACopyScript);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSAError OSAGetAppTerminology(ComponentInstance scriptingComponent, SInt32 modeFlags, FSSpec *fileSpec, SInt16 terminologyID, Boolean *didLaunch, AEDesc *terminologyList) MAC_IMPORT(OSAGetAppTerminology);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSAError OSAGetHandler(ComponentInstance scriptingComponent, SInt32 modeFlags, OSAID contextID, const AEDesc *handlerName, OSAID *resultingCompiledScriptID) MAC_IMPORT(OSAGetHandler);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSAError OSAGetHandlerNames(ComponentInstance scriptingComponent, SInt32 modeFlags, OSAID contextID, AEDescList *resultingHandlerNames) MAC_IMPORT(OSAGetHandlerNames);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSAError OSAGetProperty(ComponentInstance scriptingComponent, SInt32 modeFlags, OSAID contextID, const AEDesc *variableName, OSAID *resultingScriptValueID) MAC_IMPORT(OSAGetProperty);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSAError OSAGetPropertyNames(ComponentInstance scriptingComponent, SInt32 modeFlags, OSAID contextID, AEDescList *resultingPropertyNames) MAC_IMPORT(OSAGetPropertyNames);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSAError OSAGetSysTerminology(ComponentInstance scriptingComponent, SInt32 modeFlags, SInt16 terminologyID, AEDesc *terminologyList) MAC_IMPORT(OSAGetSysTerminology);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSAError OSASetHandler(ComponentInstance scriptingComponent, SInt32 modeFlags, OSAID contextID, const AEDesc *handlerName, OSAID compiledScriptID) MAC_IMPORT(OSASetHandler);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSAError OSASetProperty(ComponentInstance scriptingComponent, SInt32 modeFlags, OSAID contextID, const AEDesc *variableName, OSAID scriptValueID) MAC_IMPORT(OSASetProperty);
+#endif
 
 #ifdef __cplusplus
 }

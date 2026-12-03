@@ -819,3 +819,39 @@ calls and records.
   `OTGetPortIconFromPortRef`). They are for PowerPC only.
 - Power Manager: `MinimumProcessorSpeed`. The reference does not give
   a 68k selector, so it is for PowerPC only.
+
+## Calls from the December 2000 Carbon reference
+
+The Carbon reference on the December 2000 Developer CD gives these calls
+and records. The reference also gives the calls that Carbon does not
+support.
+
+- `<Debugging.h>` is a new header. It declares the Debugger Services
+  calls of DebugLib (`DebugAssert`, `NewDebugComponent`, `TaskLevel`,
+  ...), their callbacks and their constants. The reference does not
+  give `dprintf` and `vdprintf` in a usable form, so the header does not
+  declare them.
+- Display Manager: the gamma, make and model, display list and profile
+  list calls (`DMGetGammaByAVID`, `DMNewDisplayList`, ...), with
+  `GammaTbl`, `DMMakeAndModelRec`, `DisplayListEntryRec`,
+  `DMProfileListEntryRec` and their iterator callbacks. On 68k they use
+  the Display Manager trap 0xABEB.
+- Power Manager: the device power calls (`AddDevicePowerHandler`,
+  `SetDevicePowerLevel`, ...), the power source calls
+  (`AddPowerSource`, ...) and the server mode calls, with
+  `PowerSourceParamBlock` and `PowerHandlerProcPtr`.
+- Multiprocessing Services: the `MultiprocessingInfo` calls
+  (`MPGetNextTaskID`, `MPGetQueueInfo`, ...) and their records.
+- Sound Manager: `AudioGetBass`, `AudioSetBass`, `AudioGetTreble`,
+  `AudioSetTreble`, `AudioGetOutputDevice` and `AudioMuteOnEvent`.
+- QuickTime VR: the cache calls, `QTVRGetCurrentMouseMode` and
+  `QTVRInteractionNudge`.
+- Open Scripting Architecture: 14 AppleScript and ASDebugging calls
+  (`OSAGetHandler`, `OSACopyScript`, ...).
+- Driver Loader: 7 calls (`GetDriverDescription`,
+  `InstallDriverFromResource`, ...).
+- Internet Config: 8 calls (`ICGetVersion`, `ICSendGURLEvent`, ...).
+
+The reference does not give 68k selectors for these calls, except for
+the Display Manager. Thus the other calls are for PowerPC only. A local
+check found the same record sizes and call types as in the documents.

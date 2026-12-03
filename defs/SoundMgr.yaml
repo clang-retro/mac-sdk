@@ -2161,3 +2161,70 @@
 
 - verbatim: |
     #define kSilenceLong 0x80808080UL
+
+# ####
+
+# From the Carbon reference on the December 2000 Developer CD (bass, treble and output device calls of sound output components). The reference does not give the component selectors, so the calls are for PowerPC only.
+
+- function:
+    name: AudioGetBass
+    return: ComponentResult
+    args:
+    - {name: ac, type: ComponentInstance}
+    - {name: whichChannel, type: SInt16}
+    - {name: bass, type: 'SInt16*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: AudioGetOutputDevice
+    return: ComponentResult
+    args:
+    - {name: ac, type: ComponentInstance}
+    - {name: outputDevice, type: 'Component*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: AudioGetTreble
+    return: ComponentResult
+    args:
+    - {name: ac, type: ComponentInstance}
+    - {name: whichChannel, type: SInt16}
+    - {name: Treble, type: 'SInt16*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: AudioMuteOnEvent
+    return: ComponentResult
+    args:
+    - {name: ac, type: ComponentInstance}
+    - {name: muteOnEvent, type: SInt16}
+    m68k: none
+
+# ####
+
+- function:
+    name: AudioSetBass
+    return: ComponentResult
+    args:
+    - {name: ac, type: ComponentInstance}
+    - {name: whichChannel, type: SInt16}
+    - {name: bass, type: SInt16}
+    m68k: none
+
+# ####
+
+- function:
+    name: AudioSetTreble
+    return: ComponentResult
+    args:
+    - {name: ac, type: ComponentInstance}
+    - {name: whichChannel, type: SInt16}
+    - {name: Treble, type: SInt16}
+    m68k: none
+

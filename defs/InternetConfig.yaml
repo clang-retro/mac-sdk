@@ -1953,3 +1953,94 @@
     - {name: inst, type: ComponentInstance}
     - {name: seed, type: int32_t*}
     m68k: none
+
+# ####
+
+# From the Carbon reference on the December 2000 Developer CD.
+
+- function:
+    name: ICCCreateGURLEvent
+    return: OSStatus
+    args:
+    - {name: inst, type: ComponentInstance}
+    - {name: helperCreator, type: OSType}
+    - {name: urlH, type: Handle}
+    - {name: theEvent, type: 'AppleEvent*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICCGetDefaultPref
+    return: OSStatus
+    args:
+    - {name: inst, type: ComponentInstance}
+    - {name: key, type: ConstStr255Param}
+    - {name: prefH, type: Handle}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICCGetVersion
+    return: OSStatus
+    args:
+    - {name: inst, type: ComponentInstance}
+    - {name: whichVersion, type: SInt32}
+    - {name: version, type: 'UInt32*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICCSendGURLEvent
+    return: OSStatus
+    args:
+    - {name: inst, type: ComponentInstance}
+    - {name: theEvent, type: 'AppleEvent*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICCreateGURLEvent
+    return: OSStatus
+    args:
+    - {name: inst, type: ICInstance}
+    - {name: helperCreator, type: OSType}
+    - {name: urlH, type: Handle}
+    - {name: theEvent, type: 'AppleEvent*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICGetDefaultPref
+    return: OSStatus
+    args:
+    - {name: inst, type: ICInstance}
+    - {name: key, type: ConstStr255Param}
+    - {name: prefH, type: Handle}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICGetVersion
+    return: OSStatus
+    args:
+    - {name: inst, type: ICInstance}
+    - {name: whichVersion, type: SInt32}
+    - {name: version, type: 'UInt32*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: ICSendGURLEvent
+    return: OSStatus
+    args:
+    - {name: inst, type: ICInstance}
+    - {name: theEvent, type: 'AppleEvent*'}
+    m68k: none
+
