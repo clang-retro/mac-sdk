@@ -79,7 +79,7 @@ APPLE_NAMES = [
     "OSA", "OSAComp", "OSAGeneric", "AppleScript", "DrawSprocket", "InputSprocket",
     "Movies", "ImageCompression", "QuickTimeComponents", "MediaHandler", "ImageCodec", "MoviesFormat",
     "QuickTimeMusic", "QuickTimeVR", "QuickTimeStreaming", "JManager", "Telephones", "CMApplication", "AppleGuide", "ATSUnicode", "MacTextEditor", "FontSync", "InternetConfig", "USB", "HID", "QTSMovie", "QTStreamingComponents", "FindByContent", "CMScriptingPlugin", "NSL", "NSLCore", "VideoServices", "Translation", "TranslationExtensions", "Editions",
-    "GXMath", "GXTypes", "GXErrors", "GXEnvironment", "GXGraphics", "GXLayout", "GXFonts",
+    "FSM", "GXMath", "GXTypes", "GXErrors", "GXEnvironment", "GXGraphics", "GXLayout", "GXFonts",
     "Errors", "Events", "Files", "Finder", "FixMath", "Folders", "Fonts",
     "Gestalt", "Icons", "Interrupts", "Kernel", "Lists", "LowMem",
     "MacErrors", "MacMemory", "MacTCP", "MacTypes", "MacWindows", "Memory", "Menus",

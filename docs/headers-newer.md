@@ -741,3 +741,28 @@ them, because the names are short (`conv`, `vadd`, `dotpr`).
   other members. The vector types and the unions use 16-byte alignment.
 - The reference does not document `vMultMatMat_...`, `vMultMatVec_...`
   and `vMultVecMat_...`. These 12 calls are not declared.
+
+## File System Manager
+
+`<FSM.h>` declares the File System Manager, which foreign file systems
+use to install themselves, and its utility routines (`UTLocateFCB`,
+`UTGetBlock`, ...). It also declares `DIXFormat`, `DIXZero`,
+`DIReformat` and `PBGetXCatInfo`. The source is "Guide to the File
+System Manager", version 1.2 (Apple, 1995).
+
+- On 68k, the utility routines use trap 0xA824 with a selector in D0,
+  and `InstallFS` and `RemoveFS` use trap 0xA0AC. The traps and
+  selectors come from `data/trapinfo-os9.json`.
+- The guide does not give a 68k trap for `GetFSInfo`, `SetFSInfo`,
+  `InformFSM` and `InformFFS`. They are for PowerPC only.
+- The guide does not give the values of the cache options (`gbDefault`,
+  `rbDefault`, ...), the `GetFSInfo` selectors or the component
+  interface mask bits. The header does not define them.
+- The guide gives `chNotInUse` the value 1, which is also `chNoBuf`. A
+  local check found 4, and the header uses 4.
+- The guide gives `short` for the `moreName` and `foundDelimiter`
+  fields of `ParsePathRec`, but its example sets them to `false`. A
+  local check found `Boolean`, and the header uses `Boolean`.
+- The utility routines of later File System Manager versions
+  (`UTCheckFCB`, `UTAddFCBToSearchList`, ...) are not in the guide, so
+  they are not declared.
