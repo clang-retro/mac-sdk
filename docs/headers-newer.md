@@ -855,3 +855,44 @@ support.
 The reference does not give 68k selectors for these calls, except for
 the Display Manager. Thus the other calls are for PowerPC only. A local
 check found the same record sizes and call types as in the documents.
+
+These calls and records come from the same reference. The 68k code
+comes from the glue data in `data/trapinfo-os9.json`.
+
+- `<AVLTree.h>` is a new header. It declares the AVL tree calls of Mac
+  OS 8.5 and later (`AVLInit`, `AVLInsert`, `AVLWalk`, ...), with their
+  callbacks. On 68k they use trap 0xAA80.
+- QuickDraw: the custom transfer mode calls (`GetPortCustomXFerProc`,
+  `SetPortCustomXFerProc`) with `CustomXFerRec`, the cursor component
+  calls (`OpenCursorComponent`, ...) and `GetPixRowBytes`.
+- File Manager: `PBXGetVolInfoSync`, `PBXGetVolInfoAsync` with
+  `XVolumeParam`, `PBHTrashVolumeCachesSync` and `PBUnmountVolImmed`.
+- File System Manager: the `UT` utility calls for file control blocks
+  and the volume cache (`UTCheckFCB`, `UTVolCacheReadIP`, ...).
+- Memory Manager: `GetVolumeVirtualMemoryInfo` with
+  `VolumeVirtualMemoryInfo`, and `PurgeSpaceTotal`,
+  `PurgeSpaceContiguous` and their system heap forms.
+- Other calls: `DriverInstall`, `DriverInstallReserveMem`,
+  `FlushCodeCacheRange`, `FolderManagerRegisterCallNotificationProcs`,
+  `LaunchControlPanel` and `NewCServiceWindow`.
+
+These calls are for PowerPC only, because the reference does not give
+68k selectors for them:
+
+- ColorSync Manager: the ColorSync 1.0 calls (`GetProfile`,
+  `BeginMatching`, ...) and `CMGetDefaultProfileByUse`,
+  `CMLaunchControlPanel` and other calls, with `CMIString` and
+  `CMProfileSearchRecord`. The ColorSync Manager reference in the Mac
+  OS X Reference Library gives the fields of these records, because the
+  December 2000 reference shows them incorrectly.
+- Keychain Manager: the callback calls (`KCAddCallback`,
+  `KCRemoveCallback`), the AppleShare and path calls, and the C string
+  calls (`kcunlock`, `kcfindgenericpassword`, ...). The calls that use
+  Core Foundation types are not declared, because the SDK does not
+  have Core Foundation.
+- ATSUI: the glyph information, glyph metrics and glyph outline calls of
+  ATSUI 1.2 (`ATSUGetGlyphInfo`, `ATSUGlyphGetCubicPaths`, ...), with
+  their records and callbacks.
+- `PBWaitIOComplete` and `UCTextServiceEvent`.
+- `<MacTypes.h>` now also defines `Float32`, `Float64` and
+  `Float32Point`.

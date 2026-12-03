@@ -1861,3 +1861,279 @@
     - {name: iHighlightStart, type: UniCharArrayOffset}
     - {name: iHighlightLength, type: UniCharCount}
     m68k: none
+
+# ####
+
+# From the Carbon reference on the December 2000 Developer CD (glyph information, glyph metrics and glyph outline calls of ATSUI 1.2, "Under Evaluation" in that reference). The calls are for PowerPC only.
+
+- typedef: {name: ATSGlyph, type: UInt16}
+
+# ####
+
+- typedef: {name: GlyphID, type: ATSGlyph}
+
+# ####
+
+- typedef: {name: ATSCurveType, type: UInt16}
+
+# ####
+
+- struct:
+    name: ATSUCurvePath
+    members:
+    - {name: vectors, type: UInt32}
+    - {name: controlBits, type: 'UInt32[1]'}
+    - {name: vector, type: 'Float32Point[1]'}
+
+# ####
+
+- struct:
+    name: ATSUCurvePaths
+    members:
+    - {name: contours, type: UInt32}
+    - {name: contour, type: 'ATSUCurvePath[1]'}
+
+# ####
+
+- struct:
+    name: ATSUGlyphInfo
+    members:
+    - {name: glyphID, type: GlyphID}
+    - {name: reserved, type: UInt16}
+    - {name: layoutFlags, type: UInt32}
+    - {name: charIndex, type: UniCharArrayOffset}
+    - {name: style, type: ATSUStyle}
+    - {name: deltaY, type: Float32}
+    - {name: idealX, type: Float32}
+    - {name: screenX, type: SInt16}
+    - {name: caretX, type: SInt16}
+
+# ####
+
+- struct:
+    name: ATSUGlyphInfoArray
+    members:
+    - {name: layout, type: ATSUTextLayout}
+    - {name: numGlyphs, type: ItemCount}
+    - {name: glyphs, type: 'ATSUGlyphInfo[1]'}
+
+# ####
+
+- struct:
+    name: ATSGlyphIdealMetrics
+    members:
+    - {name: advance, type: Float32Point}
+    - {name: sideBearing, type: Float32Point}
+    - {name: otherSideBearing, type: Float32Point}
+
+# ####
+
+- struct:
+    name: ATSGlyphScreenMetrics
+    members:
+    - {name: deviceAdvance, type: Float32Point}
+    - {name: topLeft, type: Float32Point}
+    - {name: height, type: UInt32}
+    - {name: width, type: UInt32}
+    - {name: sideBearing, type: Float32Point}
+    - {name: otherSideBearing, type: Float32Point}
+
+# ####
+
+- funptr:
+    name: ATSCubicMoveToProcPtr
+    tvector: true
+    return: OSStatus
+    args:
+    - {name: pt, type: 'const Float32Point*'}
+    - {name: callBackDataPtr, type: 'void*'}
+
+# ####
+
+- funptr:
+    name: ATSCubicLineToProcPtr
+    tvector: true
+    return: OSStatus
+    args:
+    - {name: pt, type: 'const Float32Point*'}
+    - {name: callBackDataPtr, type: 'void*'}
+
+# ####
+
+- funptr:
+    name: ATSCubicCurveToProcPtr
+    tvector: true
+    return: OSStatus
+    args:
+    - {name: pt1, type: 'const Float32Point*'}
+    - {name: pt2, type: 'const Float32Point*'}
+    - {name: pt3, type: 'const Float32Point*'}
+    - {name: callBackDataPtr, type: 'void*'}
+
+# ####
+
+- funptr:
+    name: ATSCubicClosePathProcPtr
+    tvector: true
+    return: OSStatus
+    args:
+    - {name: callBackDataPtr, type: 'void*'}
+
+# ####
+
+- funptr:
+    name: ATSQuadraticNewPathProcPtr
+    tvector: true
+    return: OSStatus
+    args:
+    - {name: callBackDataPtr, type: 'void*'}
+
+# ####
+
+- funptr:
+    name: ATSQuadraticLineProcPtr
+    tvector: true
+    return: OSStatus
+    args:
+    - {name: pt1, type: 'const Float32Point*'}
+    - {name: pt2, type: 'const Float32Point*'}
+    - {name: callBackDataPtr, type: 'void*'}
+
+# ####
+
+- funptr:
+    name: ATSQuadraticCurveProcPtr
+    tvector: true
+    return: OSStatus
+    args:
+    - {name: pt1, type: 'const Float32Point*'}
+    - {name: controlPt, type: 'const Float32Point*'}
+    - {name: pt2, type: 'const Float32Point*'}
+    - {name: callBackDataPtr, type: 'void*'}
+
+# ####
+
+- funptr:
+    name: ATSQuadraticClosePathProcPtr
+    tvector: true
+    return: OSStatus
+    args:
+    - {name: callBackDataPtr, type: 'void*'}
+
+# ####
+
+- function:
+    name: ATSUClearLineControls
+    return: OSStatus
+    args:
+    - {name: iLayout, type: ATSUTextLayout}
+    - {name: iLineStart, type: UniCharArrayOffset}
+    - {name: iTagCount, type: ItemCount}
+    - {name: iTag, type: 'ATSUAttributeTag*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUDrawGlyphInfo
+    return: OSStatus
+    args:
+    - {name: iGlyphInfoArray, type: 'ATSUGlyphInfoArray*'}
+    - {name: iLocation, type: Float32Point}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUGetGlyphInfo
+    return: OSStatus
+    args:
+    - {name: iTextLayout, type: ATSUTextLayout}
+    - {name: iLineStart, type: UniCharArrayOffset}
+    - {name: iLineLength, type: UniCharCount}
+    - {name: ioBufferSize, type: 'ByteCount*'}
+    - {name: oGlyphInfoPtr, type: 'ATSUGlyphInfoArray*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUGetNativeCurveType
+    return: OSStatus
+    args:
+    - {name: iATSUStyle, type: ATSUStyle}
+    - {name: oCurveType, type: 'ATSCurveType*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUGlyphGetCubicPaths
+    return: OSStatus
+    args:
+    - {name: iATSUStyle, type: ATSUStyle}
+    - {name: iGlyphID, type: GlyphID}
+    - {name: iMoveToProc, type: ATSCubicMoveToUPP}
+    - {name: iLineToProc, type: ATSCubicLineToUPP}
+    - {name: iCurveToProc, type: ATSCubicCurveToUPP}
+    - {name: iClosePathProc, type: ATSCubicClosePathUPP}
+    - {name: iCallbackDataPtr, type: 'void*'}
+    - {name: oCallbackResult, type: 'OSStatus*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUGlyphGetCurvePaths
+    return: OSStatus
+    args:
+    - {name: iATSUStyle, type: ATSUStyle}
+    - {name: iGlyphID, type: GlyphID}
+    - {name: ioBufferSize, type: 'ByteCount*'}
+    - {name: oPaths, type: 'ATSUCurvePaths*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUGlyphGetIdealMetrics
+    return: OSStatus
+    args:
+    - {name: iATSUStyle, type: ATSUStyle}
+    - {name: iNumOfGlyphs, type: ItemCount}
+    - {name: iGlyphIDs, type: 'GlyphID*'}
+    - {name: iInputOffset, type: ByteOffset}
+    - {name: oIdealMetrics, type: 'ATSGlyphIdealMetrics*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUGlyphGetQuadraticPaths
+    return: OSStatus
+    args:
+    - {name: iATSUStyle, type: ATSUStyle}
+    - {name: iGlyphID, type: GlyphID}
+    - {name: iNewPathProc, type: ATSQuadraticNewPathUPP}
+    - {name: iLineProc, type: ATSQuadraticLineUPP}
+    - {name: iCurveProc, type: ATSQuadraticCurveUPP}
+    - {name: iClosePathProc, type: ATSQuadraticClosePathUPP}
+    - {name: iCallbackDataPtr, type: 'void*'}
+    - {name: oCallbackResult, type: 'OSStatus*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: ATSUGlyphGetScreenMetrics
+    return: OSStatus
+    args:
+    - {name: iATSUStyle, type: ATSUStyle}
+    - {name: iNumOfGlyphs, type: ItemCount}
+    - {name: iGlyphIDs, type: 'GlyphID*'}
+    - {name: iInputOffset, type: ByteOffset}
+    - {name: iForcingAntiAlias, type: Boolean}
+    - {name: iAntiAliasSwitch, type: Boolean}
+    - {name: oScreenMetrics, type: 'ATSGlyphScreenMetrics*'}
+    m68k: none
+

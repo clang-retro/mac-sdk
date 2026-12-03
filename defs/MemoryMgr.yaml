@@ -1605,3 +1605,66 @@
     #define ResrvMem(needed) ReserveMem(needed)
     #define ResrvMemSys(needed) ReserveMemSys(needed)
     #endif
+
+# ####
+
+# From the Carbon reference on the December 2000 Developer CD. The 68k code comes from the glue data (data/trapinfo-os9.json).
+
+- struct:
+    name: VolumeVirtualMemoryInfo
+    members:
+    - {name: version, type: PBVersion}
+    - {name: volumeRefNum, type: SInt16}
+    - {name: inUse, type: Boolean}
+    - {name: _fill, type: UInt8}
+    - {name: vmOptions, type: UInt32}
+
+# ####
+
+- typedef: {name: VolumeVirtualMemoryInfoPtr, type: VolumeVirtualMemoryInfo*}
+
+# ####
+
+- function:
+    name: GetVolumeVirtualMemoryInfo
+    return: OSErr
+    args:
+    - name: volVMInfo
+      type: VolumeVirtualMemoryInfoPtr
+      register: A0
+    returnreg: D0
+    m68k-inline:
+    - 28687
+    - 41052
+
+# ####
+
+- function:
+    name: PurgeSpaceContiguous
+    return: SInt32
+    returnreg: D0
+    trap: 41058
+
+# ####
+
+- function:
+    name: PurgeSpaceSysContiguous
+    return: SInt32
+    returnreg: D0
+    trap: 42338
+
+# ####
+
+- function:
+    name: PurgeSpaceSysTotal
+    return: SInt32
+    returnreg: A0
+    trap: 42338
+
+# ####
+
+- function:
+    name: PurgeSpaceTotal
+    return: SInt32
+    returnreg: A0
+    trap: 41058

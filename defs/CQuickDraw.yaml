@@ -2142,3 +2142,143 @@
     - name: cUpdates
       type: Boolean
     trap: 43669
+
+# ####
+
+# From the Carbon reference on the December 2000 Developer CD. The 68k code comes from the glue data (data/trapinfo-os9.json).
+
+- dispatcher:
+    name: CursorComponentDispatch
+    trap: 0xABE0
+    selector-location: D0L
+
+# ####
+
+- struct:
+    name: CustomXFerRec
+    members:
+    - {name: version, type: UInt32}
+    - {name: srcPixels, type: void*}
+    - {name: destPixels, type: void*}
+    - {name: resultPixels, type: void*}
+    - {name: refCon, type: UInt32}
+    - {name: pixelSize, type: UInt32}
+    - {name: pixelCount, type: UInt32}
+    - {name: firstPixelHV, type: Point}
+    - {name: destBounds, type: Rect}
+
+# ####
+
+- typedef: {name: CustomXFerRecPtr, type: CustomXFerRec*}
+
+# ####
+
+- funptr:
+    name: CustomXFerProcPtr
+    return: void
+    args:
+    - {name: info, type: CustomXFerRecPtr}
+
+# ####
+
+- function:
+    name: CloseCursorComponent
+    return: OSErr
+    args:
+    - name: ci
+      type: ComponentInstance
+    dispatcher: CursorComponentDispatch
+    selector: 262156
+
+# ####
+
+- function:
+    name: CursorComponentChanged
+    return: OSErr
+    args:
+    - name: ci
+      type: ComponentInstance
+    dispatcher: CursorComponentDispatch
+    selector: 262158
+
+# ####
+
+- function:
+    name: CursorComponentSetData
+    return: OSErr
+    args:
+    - name: ci
+      type: ComponentInstance
+    - name: data
+      type: SInt32
+    dispatcher: CursorComponentDispatch
+    selector: 524303
+
+# ####
+
+- function:
+    name: GetPortCustomXFerProc
+    return: OSErr
+    args:
+    - name: port
+      type: CGrafPtr
+    - name: proc
+      type: CustomXFerProcPtr*
+    - name: flags
+      type: UInt32*
+    - name: refCon
+      type: UInt32*
+    dispatcher: QDExtensions
+    selector: 1048601
+
+# ####
+
+- function:
+    name: OpenCursorComponent
+    return: OSErr
+    args:
+    - name: c
+      type: Component
+    - name: ci
+      type: ComponentInstance*
+    dispatcher: CursorComponentDispatch
+    selector: 524299
+
+# ####
+
+- function:
+    name: SetCursorComponent
+    return: OSErr
+    args:
+    - name: ci
+      type: ComponentInstance
+    dispatcher: CursorComponentDispatch
+    selector: 262157
+
+# ####
+
+- function:
+    name: SetPortCustomXFerProc
+    return: OSErr
+    args:
+    - name: port
+      type: CGrafPtr
+    - name: proc
+      type: CustomXFerProcPtr
+    - name: flags
+      type: UInt32
+    - name: refCon
+      type: UInt32
+    dispatcher: QDExtensions
+    selector: 1048602
+
+# ####
+
+- function:
+    name: GetPixRowBytes
+    return: SInt32
+    args:
+    - name: pm
+      type: PixMapHandle
+    dispatcher: QDExtensions
+    selector: 262168

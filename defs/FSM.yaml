@@ -1019,3 +1019,146 @@
       - PBGetXCatInfoSync
       - PBGetXCatInfoAsync
 
+
+# ####
+
+# From the Carbon reference on the December 2000 Developer CD. The 68k code comes from the glue data (data/trapinfo-os9.json).
+
+- function:
+    name: UTAddFCBToSearchList
+    return: OSErr
+    args:
+    - name: fileCtrlBlockPtr
+      type: FCBRecPtr
+    dispatcher: FSMDispatch
+    selector: 57
+
+# ####
+
+- function:
+    name: UTCheckFCB
+    return: OSErr
+    args:
+    - name: fileCtrlBlockPtr
+      type: FCBRecPtr
+    dispatcher: FSMDispatch
+    selector: 55
+
+# ####
+
+- function:
+    name: UTCheckForkPermissions
+    return: OSErr
+    args:
+    - name: volCtrlBlockPtr
+      type: VCBPtr
+    - name: fileNum
+      type: UInt32
+    - name: forkID
+      type: UInt32
+    - name: fileLocked
+      type: Boolean
+    - name: permissions
+      type: SInt8
+    - name: useSearchList
+      type: Boolean
+    - name: fcbFlags
+      type: SInt8*
+    - name: openForkRefNum
+      type: SInt16*
+    dispatcher: FSMDispatch
+    selector: 56
+
+# ####
+
+- function:
+    name: UTGetForkControlBlockSize
+    return: OSErr
+    args:
+    - name: fcbSize
+      type: UInt32*
+    dispatcher: FSMDispatch
+    selector: 60
+
+# ####
+
+- function:
+    name: UTLocateFCBInSearchList
+    return: OSErr
+    args:
+    - name: volCtrlBlockPtr
+      type: VCBPtr
+    - name: fileNum
+      type: UInt32
+    - name: fileRefNum
+      type: SInt16*
+    - name: fileCtrlBlockPtr
+      type: FCBRecPtr*
+    dispatcher: FSMDispatch
+    selector: 59
+
+# ####
+
+- function:
+    name: UTRemoveFCBFromSearchList
+    return: OSErr
+    args:
+    - name: fileCtrlBlockPtr
+      type: FCBRecPtr
+    dispatcher: FSMDispatch
+    selector: 58
+
+# ####
+
+- function:
+    name: UTResolveFileRefNum
+    return: OSErr
+    args:
+    - name: fileCtrlBlockPtr
+      type: FCBRecPtr
+    - name: fileRefNum
+      type: SInt16*
+    dispatcher: FSMDispatch
+    selector: 54
+
+# ####
+
+- function:
+    name: UTVolCacheReadIP
+    return: OSErr
+    args:
+    - name: volCtrlBlockPtr
+      type: VCBPtr
+    - name: blockPosition
+      type: UInt32
+    - name: ioBuffer
+      type: Ptr
+    - name: reqCount
+      type: UInt32
+    - name: actCount
+      type: UInt32*
+    - name: cacheOption
+      type: SInt16
+    dispatcher: FSMDispatch
+    selector: 52
+
+# ####
+
+- function:
+    name: UTVolCacheWriteIP
+    return: OSErr
+    args:
+    - name: volCtrlBlockPtr
+      type: VCBPtr
+    - name: blockPosition
+      type: UInt32
+    - name: ioBuffer
+      type: Ptr
+    - name: reqCount
+      type: UInt32
+    - name: actCount
+      type: UInt32*
+    - name: cacheOption
+      type: SInt16
+    dispatcher: FSMDispatch
+    selector: 53

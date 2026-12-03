@@ -996,6 +996,21 @@ static __inline__ Boolean TrapAvailable(uint16_t trap) {
 }
 
 #if TARGET_CPU_68K
+static __inline__ __attribute__((__always_inline__)) OSErr FlushCodeCacheRange(void *address, UInt32 count) {
+    register OSErr _ret __asm__("d0");
+    register void* _address __asm__("a0") = address;
+    register UInt32 _count __asm__("a1") = count;
+    __asm__ __volatile__(".short 0x7009, 0xA098"
+        : "=r"(_ret), "+r"(_address), "+r"(_count)
+        : 
+        : "d1", "d2", "cc", "memory");
+    return _ret;
+}
+#else
+pascal OSErr FlushCodeCacheRange(void *address, UInt32 count) MAC_IMPORT(FlushCodeCacheRange);
+#endif
+
+#if TARGET_CPU_68K
 static __inline__ INTEGER RelString(ConstStringPtr s1, ConstStringPtr s2, Boolean casesig, Boolean diacsig) {
     /* _RelString: A0, A1 = text, D0 = lengths; CASE = 0x400, MARKS = 0x200 */
     register const unsigned char *a0 __asm__("a0") = s1 + 1;

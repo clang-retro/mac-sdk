@@ -17,6 +17,7 @@ MemDeallocatePhysicallyContiguous
 GetLogicalPageSize
 PrepareMemoryForIO
 CheckpointIO
+PBWaitIOComplete
 ATEvent
 ATPreFlightEvent
 OpenResolver
@@ -195,3 +196,4 @@ ExpMgrConfigWriteByte
 ExpMgrConfigWriteWord
 ExpMgrConfigWriteLong
 GetScriptLanguageSupport
+UCTextServiceEvent

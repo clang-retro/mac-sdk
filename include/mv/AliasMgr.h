@@ -232,6 +232,8 @@ enum {
     kResolveAliasFileNoUI = 1, /* ResolveAliasFileWithMountFlags: do not show a dialog to mount a volume */
 };
 
+pascal OSStatus FolderManagerRegisterCallNotificationProcs(OSType message, void *arg, UInt32 options) MAC_IMPORT(FolderManagerRegisterCallNotificationProcs) M68K_INLINE(0x303C, 0x0631, 0xA823);
+
 #ifdef __cplusplus
 }
 #endif

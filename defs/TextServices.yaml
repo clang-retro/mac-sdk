@@ -691,3 +691,45 @@
       type: ComponentInstance
     - name: scriptHdl
       type: ScriptLanguageSupportHandle*
+
+# ####
+
+# From the Carbon reference on the December 2000 Developer CD. The 68k code comes from the glue data (data/trapinfo-os9.json).
+
+- function:
+    name: NewCServiceWindow
+    return: OSErr
+    args:
+    - name: wStorage
+      type: void*
+    - name: boundsRect
+      type: const Rect*
+    - name: title
+      type: ConstStr255Param
+    - name: visible
+      type: Boolean
+    - name: theProc
+      type: SInt16
+    - name: behind
+      type: WindowRef
+    - name: goAwayFlag
+      type: Boolean
+    - name: ts
+      type: ComponentInstance
+    - name: window
+      type: WindowRef*
+    dispatcher: TSMDispatch
+    selector: 26
+
+# ####
+
+- function:
+    name: UCTextServiceEvent
+    return: ComponentResult
+    args:
+    - {name: ts, type: ComponentInstance}
+    - {name: numOfEvents, type: SInt16}
+    - {name: event, type: 'EventRecord*'}
+    - {name: unicodeString, type: 'UniChar*'}
+    - {name: unicodeStrLength, type: UniCharCount}
+

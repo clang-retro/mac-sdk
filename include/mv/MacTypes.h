@@ -103,6 +103,17 @@ enum {
 
 typedef double Extended;
 
+// IEEE single precision value (Mac OS 8.5 and later headers).
+typedef float Float32;
+
+typedef double Float64;
+
+typedef struct Float32Point Float32Point;
+struct Float32Point {
+    Float32 x;
+    Float32 y;
+};
+
 typedef LONGINT Size;
 
 typedef INTEGER OSErr;

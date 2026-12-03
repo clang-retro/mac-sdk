@@ -152,6 +152,8 @@ MAC_SINCE(0x0700, "7.0") pascal OSErr GetFrontProcess(ProcessSerialNumber *PSN) 
 
 pascal OSErr KillProcess(const ProcessSerialNumber *inProcess) MAC_IMPORT(KillProcess);
 
+pascal OSErr LaunchControlPanel(const FSSpec *pFileSpec) MAC_IMPORT(LaunchControlPanel) M68K_INLINE(0x3F3C, 0x007B, 0xA88F);
+
 #ifdef __cplusplus
 }
 #endif

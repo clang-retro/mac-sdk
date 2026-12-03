@@ -1204,6 +1204,119 @@ pascal CMError CMGetColorSyncVersion(UInt32 *version) MAC_IMPORT(CMGetColorSyncV
 pascal CMError NCMSetSystemProfile(const CMProfileLocation *profLoc) MAC_IMPORT(NCMSetSystemProfile);
 #endif
 
+typedef AVIDType CMDisplayIDType;
+
+typedef struct CMIString CMIString;
+struct CMIString {
+    ScriptCode theScript;
+    Str63 theString;
+};
+
+typedef CMIString IString;
+
+typedef struct CMProfileSearchRecord CMProfileSearchRecord;
+struct CMProfileSearchRecord {
+    CMHeader header;
+    UInt32 fieldMask;
+    UInt32 reserved[2];
+};
+
+typedef CMProfileSearchRecord *CMProfileSearchRecordPtr;
+
+typedef CMProfileSearchRecordPtr *CMProfileSearchRecordHandle;
+
+#if !TARGET_CPU_68K
+pascal CMError BeginMatching(CMProfileHandle src, CMProfileHandle dst, CMMatchRef *myRef) MAC_IMPORT(BeginMatching);
+#endif
+
+#if !TARGET_CPU_68K
+pascal CMError CMCreateProfileIdentifier(CMProfileRef prof, CMProfileIdentifierPtr ident, UInt32 *size) MAC_IMPORT(CMCreateProfileIdentifier);
+#endif
+
+#if !TARGET_CPU_68K
+pascal CMError CMGetDefaultProfileByUse(OSType use, CMProfileRef *prof) MAC_IMPORT(CMGetDefaultProfileByUse);
+#endif
+
+#if !TARGET_CPU_68K
+pascal CMError CMGetGammaByAVID(CMDisplayIDType theID, CMVideoCardGamma *gamma, UInt32 *size) MAC_IMPORT(CMGetGammaByAVID);
+#endif
+
+#if !TARGET_CPU_68K
+pascal SInt32 CMGetProfileAdditionalDataOffset(CMProfileHandle myProfile) MAC_IMPORT(CMGetProfileAdditionalDataOffset);
+#endif
+
+#if !TARGET_CPU_68K
+pascal void CMGetProfileName(CMProfileHandle myProfile, CMIString *IStringResult) MAC_IMPORT(CMGetProfileName);
+#endif
+
+#if !TARGET_CPU_68K
+pascal CMError CMLaunchControlPanel(UInt32 flags) MAC_IMPORT(CMLaunchControlPanel);
+#endif
+
+#if !TARGET_CPU_68K
+pascal CMError CMSetDefaultProfileByUse(OSType use, CMProfileRef prof) MAC_IMPORT(CMSetDefaultProfileByUse);
+#endif
+
+#if !TARGET_CPU_68K
+pascal CMError CMSetGammaByAVID(CMDisplayIDType theID, CMVideoCardGamma *gamma) MAC_IMPORT(CMSetGammaByAVID);
+#endif
+
+#if !TARGET_CPU_68K
+pascal CMError CWNewColorWorld(CMWorldRef *cw, CMProfileHandle src, CMProfileHandle dst) MAC_IMPORT(CWNewColorWorld);
+#endif
+
+#if !TARGET_CPU_68K
+pascal CMError ConcatenateProfiles(CMProfileHandle thru, CMProfileHandle dst, CMProfileHandle *newDst) MAC_IMPORT(ConcatenateProfiles);
+#endif
+
+#if !TARGET_CPU_68K
+pascal CMError DeleteDeviceProfile(OSType deviceType, SInt32 refNum, CMProfileHandle deleteMe) MAC_IMPORT(DeleteDeviceProfile);
+#endif
+
+#if !TARGET_CPU_68K
+pascal void DrawMatchedPicture(PicHandle myPicture, CMProfileHandle dst, Rect *myRect) MAC_IMPORT(DrawMatchedPicture);
+#endif
+
+#if !TARGET_CPU_68K
+pascal void EnableMatching(Boolean enableIt) MAC_IMPORT(EnableMatching);
+#endif
+
+#if !TARGET_CPU_68K
+pascal void EndMatching(CMMatchRef myRef) MAC_IMPORT(EndMatching);
+#endif
+
+#if !TARGET_CPU_68K
+pascal CMError GetColorSyncFolderSpec(SInt16 vRefNum, Boolean createFolder, SInt16 *foundVRefNum, SInt32 *foundDirID) MAC_IMPORT(GetColorSyncFolderSpec);
+#endif
+
+#if !TARGET_CPU_68K
+pascal CMError GetIndexedProfile(OSType deviceType, SInt32 refNum, CMProfileSearchRecordHandle search, CMProfileHandle *returnProfile, SInt32 *index) MAC_IMPORT(GetIndexedProfile);
+#endif
+
+#if !TARGET_CPU_68K
+pascal CMError GetProfile(OSType deviceType, SInt32 refNum, CMProfileHandle aProfile, CMProfileHandle *returnedProfile) MAC_IMPORT(GetProfile);
+#endif
+
+#if !TARGET_CPU_68K
+pascal SInt32 GetProfileAdditionalDataOffset(CMProfileHandle myProfile) MAC_IMPORT(GetProfileAdditionalDataOffset);
+#endif
+
+#if !TARGET_CPU_68K
+pascal void GetProfileName(CMProfileHandle myProfile, CMIString *IStringResult) MAC_IMPORT(GetProfileName);
+#endif
+
+#if !TARGET_CPU_68K
+pascal CMError SetProfile(OSType deviceType, SInt32 refNum, CMProfileHandle newProfile) MAC_IMPORT(SetProfile);
+#endif
+
+#if !TARGET_CPU_68K
+pascal CMError SetProfileDescription(OSType deviceType, SInt32 refNum, SInt32 deviceData, CMProfileHandle hProfile) MAC_IMPORT(SetProfileDescription);
+#endif
+
+#if !TARGET_CPU_68K
+pascal CMError UseProfile(CMProfileHandle profile) MAC_IMPORT(UseProfile);
+#endif
+
 #ifdef __cplusplus
 }
 #endif

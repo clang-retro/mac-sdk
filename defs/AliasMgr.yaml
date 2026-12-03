@@ -927,3 +927,20 @@
         comment: |
           ResolveAliasFileWithMountFlags: do not show a dialog to mount a
           volume
+
+# ####
+
+# From the Carbon reference on the December 2000 Developer CD. The 68k code comes from the glue data (data/trapinfo-os9.json).
+
+- function:
+    name: FolderManagerRegisterCallNotificationProcs
+    return: OSStatus
+    args:
+    - name: message
+      type: OSType
+    - name: arg
+      type: void*
+    - name: options
+      type: UInt32
+    dispatcher: AliasDispatch
+    selector: 1585
