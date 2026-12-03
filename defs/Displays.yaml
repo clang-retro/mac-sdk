@@ -1015,3 +1015,283 @@
       type: Handle
     dispatcher: DisplayDispatch
     selector: 1341
+
+# ####
+
+# Records and calls from "Display Manager Reference" (Apple, Mac OS X
+# Reference Library). The video driver records (VDSwitchInfoRec,
+# VDResolutionInfoRec, VDTimingInfoRec, VDPowerStateRec and VPBlock) are
+# declared here but not defined, because the reference does not give
+# their fields. Code can pass pointers to them.
+
+- verbatim: |
+    struct VDSwitchInfoRec;
+    struct VDResolutionInfoRec;
+    struct VDTimingInfoRec;
+    struct VDPowerStateRec;
+    struct VPBlock;
+
+# ####
+
+- typedef: {name: VDSwitchInfoPtr, type: struct VDSwitchInfoRec*}
+
+# ####
+
+- typedef: {name: VDResolutionInfoPtr, type: struct VDResolutionInfoRec*}
+
+# ####
+
+- typedef: {name: VDTimingInfoPtr, type: struct VDTimingInfoRec*}
+
+# ####
+
+- typedef: {name: VPBlockPtr, type: struct VPBlock*}
+
+# ####
+
+- typedef: {name: AVPowerStateRec, type: struct VDPowerStateRec}
+
+# ####
+
+- typedef: {name: AVPowerStatePtr, type: struct VDPowerStateRec*}
+
+# ####
+
+- typedef: {name: DMModalFilterUPP, type: void*}
+
+# ####
+
+- struct:
+    name: AVLocationRec
+    members:
+    - {name: locationConstant, type: unsigned long}
+
+# ####
+
+- typedef: {name: AVLocationPtr, type: AVLocationRec*}
+
+# ####
+
+- struct:
+    name: DMComponentListEntryRec
+    members:
+    - {name: itemID, type: DisplayIDType}
+    - {name: itemComponent, type: Component}
+    - {name: itemDescription, type: ComponentDescription}
+    - {name: itemClass, type: ResType}
+    - {name: itemFidelity, type: DMFidelityType}
+    - {name: itemSubClass, type: ResType}
+    - {name: itemSort, type: Point}
+    - {name: itemFlags, type: unsigned long}
+    - {name: itemReserved, type: ResType}
+    - {name: itemFuture1, type: unsigned long}
+    - {name: itemFuture2, type: unsigned long}
+    - {name: itemFuture3, type: unsigned long}
+    - {name: itemFuture4, type: unsigned long}
+
+# ####
+
+- typedef: {name: DMComponentListEntryPtr, type: DMComponentListEntryRec*}
+
+# ####
+
+- struct:
+    name: DMDepthInfoRec
+    members:
+    - {name: depthSwitchInfo, type: VDSwitchInfoPtr}
+    - {name: depthVPBlock, type: VPBlockPtr}
+    - {name: depthFlags, type: UInt32}
+    - {name: depthReserved1, type: UInt32}
+    - {name: depthReserved2, type: UInt32}
+
+# ####
+
+- typedef: {name: DMDepthInfoPtr, type: DMDepthInfoRec*}
+
+# ####
+
+- struct:
+    name: DMDepthInfoBlockRec
+    members:
+    - {name: depthBlockCount, type: unsigned long}
+    - {name: depthVPBlock, type: DMDepthInfoPtr}
+    - {name: depthBlockFlags, type: unsigned long}
+    - {name: depthBlockReserved1, type: unsigned long}
+    - {name: depthBlockReserved2, type: unsigned long}
+
+# ####
+
+- typedef: {name: DMDepthInfoBlockPtr, type: DMDepthInfoBlockRec*}
+
+# ####
+
+- struct:
+    name: DMDisplayTimingInfoRec
+    members:
+    - {name: timingInfoVersion, type: UInt32}
+    - {name: timingInfoAttributes, type: UInt32}
+    - {name: timingInfoRelativeQuality, type: SInt32}
+    - {name: timingInfoRelativeDefault, type: SInt32}
+    - {name: timingInfoReserved, type: 'UInt32[16]'}
+
+# ####
+
+- typedef: {name: DMDisplayTimingInfoPtr, type: DMDisplayTimingInfoRec*}
+
+# ####
+
+- struct:
+    name: DMDisplayModeListEntryRec
+    members:
+    - {name: displayModeFlags, type: UInt32}
+    - {name: displayModeSwitchInfo, type: VDSwitchInfoPtr}
+    - {name: displayModeResolutionInfo, type: VDResolutionInfoPtr}
+    - {name: displayModeTimingInfo, type: VDTimingInfoPtr}
+    - {name: displayModeDepthBlockInfo, type: DMDepthInfoBlockPtr}
+    - {name: displayModeVersion, type: UInt32}
+    - {name: displayModeName, type: StringPtr}
+    - {name: displayModeDisplayInfo, type: DMDisplayTimingInfoPtr}
+
+# ####
+
+- typedef: {name: DMDisplayModeListEntryPtr, type: DMDisplayModeListEntryRec*}
+
+# ####
+
+- funptr:
+    name: DMComponentListIteratorProcPtr
+    return: void
+    args:
+    - {name: userData, type: void*}
+    - {name: itemIndex, type: DMListIndexType}
+    - {name: componentInfo, type: DMComponentListEntryPtr}
+
+# ####
+
+- funptr:
+    name: DMDisplayModeListIteratorProcPtr
+    return: void
+    args:
+    - {name: userData, type: void*}
+    - {name: itemIndex, type: DMListIndexType}
+    - {name: displaymodeInfo, type: DMDisplayModeListEntryPtr}
+
+# ####
+
+- function:
+    name: DMConfirmConfiguration
+    return: OSErr
+    args:
+    - name: filterProc
+      type: DMModalFilterUPP
+    - name: confirmFlags
+      type: UInt32
+    - name: reserved
+      type: UInt32
+    - name: displayState
+      type: Handle
+    dispatcher: DisplayDispatch
+    selector: 2111
+
+# ####
+
+- function:
+    name: DMGetAVPowerState
+    return: OSErr
+    args:
+    - name: theID
+      type: AVIDType
+    - name: getPowerState
+      type: AVPowerStatePtr
+    - name: reserved1
+      type: UInt32
+    dispatcher: DisplayDispatch
+    selector: 2105
+
+# ####
+
+- function:
+    name: DMGetDisplayMode
+    return: OSErr
+    args:
+    - name: theDevice
+      type: GDHandle
+    - name: switchInfo
+      type: VDSwitchInfoPtr
+    dispatcher: DisplayDispatch
+    selector: 1086
+
+# ####
+
+- function:
+    name: DMGetGraphicInfoByAVID
+    return: OSErr
+    args:
+    - name: theID
+      type: AVIDType
+    - name: theAVPcit
+      type: PicHandle*
+    - name: theAVIconSuite
+      type: Handle*
+    - name: theAVLocation
+      type: AVLocationRec*
+    dispatcher: DisplayDispatch
+    selector: 2104
+
+# ####
+
+- function:
+    name: DMGetIndexedComponentFromList
+    return: OSErr
+    args:
+    - name: panelList
+      type: DMListType
+    - name: itemIndex
+      type: DMListIndexType
+    - name: reserved
+      type: UInt32
+    - name: listIterator
+      type: DMComponentListIteratorUPP
+    - name: userData
+      type: void*
+    dispatcher: DisplayDispatch
+    selector: 2603
+
+# ####
+
+- function:
+    name: DMGetIndexedDisplayModeFromList
+    return: OSErr
+    args:
+    - name: panelList
+      type: DMListType
+    - name: itemIndex
+      type: DMListIndexType
+    - name: reserved
+      type: UInt32
+    - name: listIterator
+      type: DMDisplayModeListIteratorUPP
+    - name: userData
+      type: void*
+    dispatcher: DisplayDispatch
+    selector: 2615
+
+# ####
+
+- function:
+    name: DMSetAVPowerState
+    return: OSErr
+    args:
+    - name: theID
+      type: AVIDType
+    - name: setPowerState
+      type: AVPowerStatePtr
+    - name: powerFlags
+      type: UInt32
+    - name: displayState
+      type: Handle
+    dispatcher: DisplayDispatch
+    selector: 2106
+
+# ####
+
