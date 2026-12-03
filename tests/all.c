@@ -2,6 +2,7 @@
 #include <AddressXlation.h>
 #include <OpenTransport.h>
 #include <OpenTransportProtocol.h>
+#include <OpenTransportUNIX.h>
 #include <OpenTransportProviders.h>
 #include <NetworkSetup.h>
 #include <OpenTptInternet.h>
