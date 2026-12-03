@@ -195,6 +195,10 @@ MAC_SINCE_GESTALT(0x0710, "7.1", "'tsmv'") MAC_COLOR_QD pascal ComponentResult H
 
 pascal ComponentResult GetScriptLanguageSupport(ComponentInstance ts, ScriptLanguageSupportHandle *scriptHdl) MAC_IMPORT(GetScriptLanguageSupport);
 
+pascal OSErr NewCServiceWindow(void *wStorage, const Rect *boundsRect, ConstStr255Param title, Boolean visible, SInt16 theProc, WindowRef behind, Boolean goAwayFlag, ComponentInstance ts, WindowRef *window) MAC_IMPORT(NewCServiceWindow) M68K_INLINE(0x701A, 0xAA54);
+
+pascal ComponentResult UCTextServiceEvent(ComponentInstance ts, SInt16 numOfEvents, EventRecord *event, UniChar *unicodeString, UniCharCount unicodeStrLength) MAC_IMPORT(UCTextServiceEvent);
+
 #ifdef __cplusplus
 }
 #endif

@@ -1512,3 +1512,22 @@
         return NGetTrapAddress(0xA000 | (trap & 0xFF), kOSTrapType) !=
                NGetTrapAddress(0xA89F, kToolboxTrapType);
     }
+
+# ####
+
+# From the Carbon reference on the December 2000 Developer CD. The 68k code comes from the glue data (data/trapinfo-os9.json).
+
+- function:
+    name: FlushCodeCacheRange
+    return: OSErr
+    args:
+    - name: address
+      type: void*
+      register: A0
+    - name: count
+      type: UInt32
+      register: A1
+    returnreg: D0
+    m68k-inline:
+    - 28681
+    - 41112

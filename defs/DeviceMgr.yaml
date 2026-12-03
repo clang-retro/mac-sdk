@@ -607,3 +607,45 @@
       register DrvQElPtr _a0 __asm__("a0") = qEl;
       __asm__ __volatile__(".short 0xA04E"
           : "+r"(_d0), "+r"(_a0) : : "d1", "d2", "a1", "cc", "memory");
+
+# ####
+
+# From the Carbon reference on the December 2000 Developer CD. The 68k code comes from the glue data (data/trapinfo-os9.json).
+
+- function:
+    name: DriverInstall
+    return: OSErr
+    args:
+    - name: drvrPtr
+      type: DRVRHeaderPtr
+      register: A0
+    - name: refNum
+      type: SInt16
+      register: D0
+    returnreg: D0
+    trap: 41021
+
+# ####
+
+- function:
+    name: DriverInstallReserveMem
+    return: OSErr
+    args:
+    - name: drvrPtr
+      type: DRVRHeaderPtr
+      register: A0
+    - name: refNum
+      type: SInt16
+      register: D0
+    returnreg: D0
+    trap: 42045
+
+# ####
+
+- function:
+    name: PBWaitIOComplete
+    return: OSErr
+    args:
+    - {name: paramBlock, type: ParmBlkPtr}
+    - {name: timeout, type: Duration}
+

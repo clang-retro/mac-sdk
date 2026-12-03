@@ -3,6 +3,7 @@
 #define __MV_MEMORYMGR__
 
 #include "../ConditionalMacros.h"
+#include "DriverServices.h"
 #include "MacTypes.h"
 
 #pragma options align=mac68k
@@ -1352,6 +1353,87 @@ pascal void ReallocateHandleSys(Handle h, Size byteCount) MAC_IMPORT(ReallocateH
 #if OLDROUTINENAMES
 #define ResrvMem(needed) ReserveMem(needed)
 #define ResrvMemSys(needed) ReserveMemSys(needed)
+#endif
+
+typedef struct VolumeVirtualMemoryInfo VolumeVirtualMemoryInfo;
+struct VolumeVirtualMemoryInfo {
+    PBVersion version;
+    SInt16 volumeRefNum;
+    Boolean inUse;
+    UInt8 _fill;
+    UInt32 vmOptions;
+};
+
+typedef VolumeVirtualMemoryInfo *VolumeVirtualMemoryInfoPtr;
+
+#if TARGET_CPU_68K
+static __inline__ __attribute__((__always_inline__)) OSErr GetVolumeVirtualMemoryInfo(VolumeVirtualMemoryInfoPtr volVMInfo) {
+    register OSErr _ret __asm__("d0");
+    register VolumeVirtualMemoryInfoPtr _volVMInfo __asm__("a0") = volVMInfo;
+    __asm__ __volatile__(".short 0x700F, 0xA05C"
+        : "=r"(_ret), "+r"(_volVMInfo)
+        : 
+        : "d1", "d2", "a1", "cc", "memory");
+    return _ret;
+}
+#else
+pascal OSErr GetVolumeVirtualMemoryInfo(VolumeVirtualMemoryInfoPtr volVMInfo) MAC_IMPORT(GetVolumeVirtualMemoryInfo);
+#endif
+
+enum { _PurgeSpaceContiguous = 0xA062 };
+#if TARGET_CPU_68K
+static __inline__ __attribute__((__always_inline__)) SInt32 PurgeSpaceContiguous(void) {
+    register SInt32 _ret __asm__("d0");
+    __asm__ __volatile__(".short 0xA062"
+        : "=r"(_ret)
+        : 
+        : "d1", "d2", "a0", "a1", "cc", "memory");
+    return _ret;
+}
+#else
+pascal SInt32 PurgeSpaceContiguous(void) MAC_IMPORT(PurgeSpaceContiguous);
+#endif
+
+enum { _PurgeSpaceSysContiguous = 0xA562 };
+#if TARGET_CPU_68K
+static __inline__ __attribute__((__always_inline__)) SInt32 PurgeSpaceSysContiguous(void) {
+    register SInt32 _ret __asm__("d0");
+    __asm__ __volatile__(".short 0xA562"
+        : "=r"(_ret)
+        : 
+        : "d1", "d2", "a0", "a1", "cc", "memory");
+    return _ret;
+}
+#else
+pascal SInt32 PurgeSpaceSysContiguous(void) MAC_IMPORT(PurgeSpaceSysContiguous);
+#endif
+
+enum { _PurgeSpaceSysTotal = 0xA562 };
+#if TARGET_CPU_68K
+static __inline__ __attribute__((__always_inline__)) SInt32 PurgeSpaceSysTotal(void) {
+    register SInt32 _ret __asm__("a0");
+    __asm__ __volatile__(".short 0xA562"
+        : "=r"(_ret)
+        : 
+        : "d0", "d1", "d2", "a1", "cc", "memory");
+    return _ret;
+}
+#else
+pascal SInt32 PurgeSpaceSysTotal(void) MAC_IMPORT(PurgeSpaceSysTotal);
+#endif
+
+enum { _PurgeSpaceTotal = 0xA062 };
+#if TARGET_CPU_68K
+static __inline__ __attribute__((__always_inline__)) SInt32 PurgeSpaceTotal(void) {
+    register SInt32 _ret __asm__("a0");
+    __asm__ __volatile__(".short 0xA062"
+        : "=r"(_ret)
+        : 
+        : "d0", "d1", "d2", "a1", "cc", "memory");
+    return _ret;
+}
+#else
+pascal SInt32 PurgeSpaceTotal(void) MAC_IMPORT(PurgeSpaceTotal);
 #endif
 
 #if TARGET_CPU_68K

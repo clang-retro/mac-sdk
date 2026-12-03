@@ -32,6 +32,7 @@
 #include "mv/QuickTime.h"
 #include "mv/TextCommon.h"
 #include "mv/ATSUnicode.h"
+#include "mv/AVLTree.h"
 #include "mv/MacTCP.h"
 #include "mv/PPC.h"
 #include "mv/ProcessMgr.h"

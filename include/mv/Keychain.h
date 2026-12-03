@@ -5,8 +5,10 @@
 #include "../ConditionalMacros.h"
 #include "AliasMgr.h"
 #include "DriverServices.h"
+#include "EventMgr.h"
 #include "FileMgr.h"
 #include "MacTypes.h"
+#include "ProcessMgr.h"
 
 #pragma options align=mac68k
 /* The headers' own inline code may call newer calls behind a
@@ -284,6 +286,103 @@ pascal OSStatus KCFindNextItem(KCSearchRef search, KCItemRef *item) MAC_IMPORT(K
 
 #if !TARGET_CPU_68K
 pascal OSStatus KCReleaseSearch(KCSearchRef *search) MAC_IMPORT(KCReleaseSearch);
+#endif
+
+typedef UInt16 KCEvent;
+
+typedef UInt16 KCEventMask;
+
+typedef UInt8 AFPServerSignature[16];
+
+typedef struct KCCallbackInfo KCCallbackInfo;
+struct KCCallbackInfo {
+    UInt32 version;
+    KCItemRef item;
+    ProcessSerialNumber processID;
+    EventRecord event;
+    KCRef keychain;
+};
+
+typedef pascal OSStatus (*KCCallbackProcPtr)(KCEvent keychainEvent, KCCallbackInfo *info, void *userContext);
+#if TARGET_RT_MAC_CFM
+typedef UniversalProcPtr KCCallbackUPP;
+enum { uppKCCallbackProcInfo = 0x00000FB0 };
+#define NewKCCallbackUPP(proc) ((KCCallbackUPP)NewRoutineDescriptor((ProcPtr)(proc), uppKCCallbackProcInfo, GetCurrentArchitecture()))
+#define DisposeKCCallbackUPP(upp) DisposeRoutineDescriptor((UniversalProcPtr)(upp))
+#else
+typedef KCCallbackProcPtr KCCallbackUPP;
+#define NewKCCallbackUPP(proc) (proc)
+#define DisposeKCCallbackUPP(upp) ((void)0)
+#endif
+#define NewKCCallbackProc(proc) NewKCCallbackUPP(proc)
+#define DisposeKCCallbackProc(proc) DisposeKCCallbackUPP(proc)
+
+#if !TARGET_CPU_68K
+pascal OSStatus KCAddAppleSharePassword(AFPServerSignature *serverSignature, StringPtr serverAddress, StringPtr serverName, StringPtr volumeName, StringPtr accountName, UInt32 passwordLength, const void *passwordData, KCItemRef *item) MAC_IMPORT(KCAddAppleSharePassword);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus KCAddCallback(KCCallbackUPP callbackProc, KCEventMask eventMask, void *userContext) MAC_IMPORT(KCAddCallback);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus KCAddInternetPasswordWithPath(StringPtr serverName, StringPtr securityDomain, StringPtr accountName, StringPtr path, UInt16 port, OSType protocol, OSType authType, UInt32 passwordLength, const void *passwordData, KCItemRef *item) MAC_IMPORT(KCAddInternetPasswordWithPath);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus KCFindAppleSharePassword(AFPServerSignature *serverSignature, StringPtr serverAddress, StringPtr serverName, StringPtr volumeName, StringPtr accountName, UInt32 maxLength, void *passwordData, UInt32 *actualLength, KCItemRef *item) MAC_IMPORT(KCFindAppleSharePassword);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus KCFindInternetPasswordWithPath(StringPtr serverName, StringPtr securityDomain, StringPtr accountName, StringPtr path, UInt16 port, OSType protocol, OSType authType, UInt32 maxLength, void *passwordData, UInt32 *actualLength, KCItemRef *item) MAC_IMPORT(KCFindInternetPasswordWithPath);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus KCRemoveCallback(KCCallbackUPP callbackProc) MAC_IMPORT(KCRemoveCallback);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus kcaddapplesharepassword(AFPServerSignature *serverSignature, const char *serverAddress, const char *serverName, const char *volumeName, const char *accountName, UInt32 passwordLength, const void *passwordData, KCItemRef *item) MAC_IMPORT(kcaddapplesharepassword);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus kcaddgenericpassword(const char *serviceName, const char *accountName, UInt32 passwordLength, const void *passwordData, KCItemRef *item) MAC_IMPORT(kcaddgenericpassword);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus kcaddinternetpassword(const char *serverName, const char *securityDomain, const char *accountName, UInt16 port, OSType protocol, OSType authType, UInt32 passwordLength, const void *passwordData, KCItemRef *item) MAC_IMPORT(kcaddinternetpassword);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus kcaddinternetpasswordwithpath(const char *serverName, const char *securityDomain, const char *accountName, const char *path, UInt16 port, OSType protocol, OSType authType, UInt32 passwordLength, const void *passwordData, KCItemRef *item) MAC_IMPORT(kcaddinternetpasswordwithpath);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus kccreatekeychain(const char *password, KCRef *keychain) MAC_IMPORT(kccreatekeychain);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus kcfindapplesharepassword(AFPServerSignature *serverSignature, const char *serverAddress, const char *serverName, const char *volumeName, const char *accountName, UInt32 maxLength, void *passwordData, UInt32 *actualLength, KCItemRef *item) MAC_IMPORT(kcfindapplesharepassword);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus kcfindgenericpassword(const char *serviceName, const char *accountName, UInt32 maxLength, void *passwordData, UInt32 *actualLength, KCItemRef *item) MAC_IMPORT(kcfindgenericpassword);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus kcfindinternetpassword(const char *serverName, const char *securityDomain, const char *accountName, UInt16 port, OSType protocol, OSType authType, UInt32 maxLength, void *passwordData, UInt32 *actualLength, KCItemRef *item) MAC_IMPORT(kcfindinternetpassword);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus kcfindinternetpasswordwithpath(const char *serverName, const char *securityDomain, const char *accountName, const char *path, UInt16 port, OSType protocol, OSType authType, UInt32 maxLength, void *passwordData, UInt32 *actualLength, KCItemRef *item) MAC_IMPORT(kcfindinternetpasswordwithpath);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus kcgetkeychainname(KCRef keychain, char *keychainName) MAC_IMPORT(kcgetkeychainname);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus kcunlock(KCRef keychain, const char *password) MAC_IMPORT(kcunlock);
 #endif
 
 #ifdef __cplusplus

@@ -6581,3 +6581,101 @@
     variants:
       - PBSetAltAccessSync
       - PBSetAltAccessAsync
+
+# ####
+
+# From the Carbon reference on the December 2000 Developer CD. The 68k code comes from the glue data (data/trapinfo-os9.json).
+
+- struct:
+    name: XVolumeParam
+    members:
+    - {name: qLink, type: QElemPtr}
+    - {name: qType, type: SInt16}
+    - {name: ioTrap, type: SInt16}
+    - {name: ioCmdAddr, type: Ptr}
+    - {name: ioCompletion, type: IOCompletionUPP}
+    - {name: ioResult, type: OSErr}
+    - {name: ioNamePtr, type: StringPtr}
+    - {name: ioVRefNum, type: SInt16}
+    - {name: ioXVersion, type: UInt32}
+    - {name: ioVolIndex, type: SInt16}
+    - {name: ioVCrDate, type: UInt32}
+    - {name: ioVLsMod, type: UInt32}
+    - {name: ioVAtrb, type: SInt16}
+    - {name: ioVNmFls, type: UInt16}
+    - {name: ioVBitMap, type: UInt16}
+    - {name: ioAllocPtr, type: UInt16}
+    - {name: ioVNmAlBlks, type: UInt16}
+    - {name: ioVAlBlkSiz, type: UInt32}
+    - {name: ioVClpSiz, type: UInt32}
+    - {name: ioAlBlSt, type: UInt16}
+    - {name: ioVNxtCNID, type: UInt32}
+    - {name: ioVFrBlk, type: UInt16}
+    - {name: ioVSigWord, type: UInt16}
+    - {name: ioVDrvInfo, type: SInt16}
+    - {name: ioVDRefNum, type: SInt16}
+    - {name: ioVFSID, type: SInt16}
+    - {name: ioVBkUp, type: UInt32}
+    - {name: ioVSeqNum, type: SInt16}
+    - {name: ioVWrCnt, type: UInt32}
+    - {name: ioVFilCnt, type: UInt32}
+    - {name: ioVDirCnt, type: UInt32}
+    - {name: ioVFndrInfo, type: 'SInt32[8]'}
+    - {name: ioVTotalBytes, type: UInt64}
+    - {name: ioVFreeBytes, type: UInt64}
+
+# ####
+
+- typedef: {name: XVolumeParamPtr, type: XVolumeParam*}
+
+# ####
+
+- function:
+    name: PBHTrashVolumeCachesSync
+    return: OSErr
+    args:
+    - name: paramBlock
+      type: ParmBlkPtr
+      register: A0
+    returnreg: D0
+    trap: 41491
+
+# ####
+
+- function:
+    name: PBUnmountVolImmed
+    return: OSErr
+    args:
+    - name: paramBlock
+      type: ParmBlkPtr
+      register: A0
+    returnreg: D0
+    trap: 41486
+
+# ####
+
+- function:
+    name: PBXGetVolInfoAsync
+    return: OSErr
+    args:
+    - name: paramBlock
+      type: XVolumeParamPtr
+      register: A0
+    returnreg: D0
+    dispatcher: FSDispatch
+    selector: 18
+    trap: 42080
+
+# ####
+
+- function:
+    name: PBXGetVolInfoSync
+    return: OSErr
+    args:
+    - name: paramBlock
+      type: XVolumeParamPtr
+      register: A0
+    returnreg: D0
+    dispatcher: FSDispatch
+    selector: 18
+    trap: 41056

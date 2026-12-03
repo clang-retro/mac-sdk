@@ -2122,3 +2122,280 @@
     args:
     - {name: profLoc, type: const CMProfileLocation*}
     m68k: none
+
+# ####
+
+# From the Carbon reference on the December 2000 Developer CD (ColorSync 1.0 calls and other calls). The record layouts come from the ColorSync Manager reference in the Mac OS X Reference Library. No 68k selectors are given, so the calls are for PowerPC only.
+
+- typedef: {name: CMDisplayIDType, type: AVIDType}
+
+# ####
+
+- struct:
+    name: CMIString
+    members:
+    - {name: theScript, type: ScriptCode}
+    - {name: theString, type: Str63}
+
+# ####
+
+- typedef: {name: IString, type: CMIString}
+
+# ####
+
+- struct:
+    name: CMProfileSearchRecord
+    members:
+    - {name: header, type: CMHeader}
+    - {name: fieldMask, type: UInt32}
+    - {name: reserved, type: 'UInt32[2]'}
+
+# ####
+
+- typedef: {name: CMProfileSearchRecordPtr, type: CMProfileSearchRecord*}
+
+# ####
+
+- typedef: {name: CMProfileSearchRecordHandle, type: CMProfileSearchRecordPtr*}
+
+# ####
+
+- function:
+    name: BeginMatching
+    return: CMError
+    args:
+    - {name: src, type: CMProfileHandle}
+    - {name: dst, type: CMProfileHandle}
+    - {name: myRef, type: 'CMMatchRef*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMCreateProfileIdentifier
+    return: CMError
+    args:
+    - {name: prof, type: CMProfileRef}
+    - {name: ident, type: CMProfileIdentifierPtr}
+    - {name: size, type: 'UInt32*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMGetDefaultProfileByUse
+    return: CMError
+    args:
+    - {name: use, type: OSType}
+    - {name: prof, type: 'CMProfileRef*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMGetGammaByAVID
+    return: CMError
+    args:
+    - {name: theID, type: CMDisplayIDType}
+    - {name: gamma, type: 'CMVideoCardGamma*'}
+    - {name: size, type: 'UInt32*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMGetProfileAdditionalDataOffset
+    return: SInt32
+    args:
+    - {name: myProfile, type: CMProfileHandle}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMGetProfileName
+    return: void
+    args:
+    - {name: myProfile, type: CMProfileHandle}
+    - {name: IStringResult, type: 'CMIString*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMLaunchControlPanel
+    return: CMError
+    args:
+    - {name: flags, type: UInt32}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMSetDefaultProfileByUse
+    return: CMError
+    args:
+    - {name: use, type: OSType}
+    - {name: prof, type: CMProfileRef}
+    m68k: none
+
+# ####
+
+- function:
+    name: CMSetGammaByAVID
+    return: CMError
+    args:
+    - {name: theID, type: CMDisplayIDType}
+    - {name: gamma, type: 'CMVideoCardGamma*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: CWNewColorWorld
+    return: CMError
+    args:
+    - {name: cw, type: 'CMWorldRef*'}
+    - {name: src, type: CMProfileHandle}
+    - {name: dst, type: CMProfileHandle}
+    m68k: none
+
+# ####
+
+- function:
+    name: ConcatenateProfiles
+    return: CMError
+    args:
+    - {name: thru, type: CMProfileHandle}
+    - {name: dst, type: CMProfileHandle}
+    - {name: newDst, type: 'CMProfileHandle*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: DeleteDeviceProfile
+    return: CMError
+    args:
+    - {name: deviceType, type: OSType}
+    - {name: refNum, type: SInt32}
+    - {name: deleteMe, type: CMProfileHandle}
+    m68k: none
+
+# ####
+
+- function:
+    name: DrawMatchedPicture
+    return: void
+    args:
+    - {name: myPicture, type: PicHandle}
+    - {name: dst, type: CMProfileHandle}
+    - {name: myRect, type: 'Rect*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: EnableMatching
+    return: void
+    args:
+    - {name: enableIt, type: Boolean}
+    m68k: none
+
+# ####
+
+- function:
+    name: EndMatching
+    return: void
+    args:
+    - {name: myRef, type: CMMatchRef}
+    m68k: none
+
+# ####
+
+- function:
+    name: GetColorSyncFolderSpec
+    return: CMError
+    args:
+    - {name: vRefNum, type: SInt16}
+    - {name: createFolder, type: Boolean}
+    - {name: foundVRefNum, type: 'SInt16*'}
+    - {name: foundDirID, type: 'SInt32*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: GetIndexedProfile
+    return: CMError
+    args:
+    - {name: deviceType, type: OSType}
+    - {name: refNum, type: SInt32}
+    - {name: search, type: CMProfileSearchRecordHandle}
+    - {name: returnProfile, type: 'CMProfileHandle*'}
+    - {name: index, type: 'SInt32*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: GetProfile
+    return: CMError
+    args:
+    - {name: deviceType, type: OSType}
+    - {name: refNum, type: SInt32}
+    - {name: aProfile, type: CMProfileHandle}
+    - {name: returnedProfile, type: 'CMProfileHandle*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: GetProfileAdditionalDataOffset
+    return: SInt32
+    args:
+    - {name: myProfile, type: CMProfileHandle}
+    m68k: none
+
+# ####
+
+- function:
+    name: GetProfileName
+    return: void
+    args:
+    - {name: myProfile, type: CMProfileHandle}
+    - {name: IStringResult, type: 'CMIString*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: SetProfile
+    return: CMError
+    args:
+    - {name: deviceType, type: OSType}
+    - {name: refNum, type: SInt32}
+    - {name: newProfile, type: CMProfileHandle}
+    m68k: none
+
+# ####
+
+- function:
+    name: SetProfileDescription
+    return: CMError
+    args:
+    - {name: deviceType, type: OSType}
+    - {name: refNum, type: SInt32}
+    - {name: deviceData, type: SInt32}
+    - {name: hProfile, type: CMProfileHandle}
+    m68k: none
+
+# ####
+
+- function:
+    name: UseProfile
+    return: CMError
+    args:
+    - {name: profile, type: CMProfileHandle}
+    m68k: none
+

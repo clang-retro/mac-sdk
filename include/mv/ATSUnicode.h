@@ -946,6 +946,154 @@ pascal OSStatus ATSUUnderwriteAttributes(ATSUStyle iSourceStyle, ATSUStyle iDest
 pascal OSStatus ATSUUnhighlightText(ATSUTextLayout iTextLayout, ATSUTextMeasurement iTextBasePointX, ATSUTextMeasurement iTextBasePointY, UniCharArrayOffset iHighlightStart, UniCharCount iHighlightLength) MAC_IMPORT(ATSUUnhighlightText);
 #endif
 
+typedef UInt16 ATSGlyph;
+
+typedef ATSGlyph GlyphID;
+
+typedef UInt16 ATSCurveType;
+
+typedef struct ATSUCurvePath ATSUCurvePath;
+struct ATSUCurvePath {
+    UInt32 vectors;
+    UInt32 controlBits[1];
+    Float32Point vector[1];
+};
+
+typedef struct ATSUCurvePaths ATSUCurvePaths;
+struct ATSUCurvePaths {
+    UInt32 contours;
+    ATSUCurvePath contour[1];
+};
+
+typedef struct ATSUGlyphInfo ATSUGlyphInfo;
+struct ATSUGlyphInfo {
+    GlyphID glyphID;
+    UInt16 reserved;
+    UInt32 layoutFlags;
+    UniCharArrayOffset charIndex;
+    ATSUStyle style;
+    Float32 deltaY;
+    Float32 idealX;
+    SInt16 screenX;
+    SInt16 caretX;
+};
+
+typedef struct ATSUGlyphInfoArray ATSUGlyphInfoArray;
+struct ATSUGlyphInfoArray {
+    ATSUTextLayout layout;
+    ItemCount numGlyphs;
+    ATSUGlyphInfo glyphs[1];
+};
+
+typedef struct ATSGlyphIdealMetrics ATSGlyphIdealMetrics;
+struct ATSGlyphIdealMetrics {
+    Float32Point advance;
+    Float32Point sideBearing;
+    Float32Point otherSideBearing;
+};
+
+typedef struct ATSGlyphScreenMetrics ATSGlyphScreenMetrics;
+struct ATSGlyphScreenMetrics {
+    Float32Point deviceAdvance;
+    Float32Point topLeft;
+    UInt32 height;
+    UInt32 width;
+    Float32Point sideBearing;
+    Float32Point otherSideBearing;
+};
+
+typedef pascal OSStatus (*ATSCubicMoveToProcPtr)(const Float32Point *pt, void *callBackDataPtr);
+typedef ATSCubicMoveToProcPtr ATSCubicMoveToUPP;
+#define NewATSCubicMoveToUPP(proc) ((ATSCubicMoveToUPP)(proc))
+#define DisposeATSCubicMoveToUPP(upp) ((void)0)
+#define NewATSCubicMoveToProc(proc) NewATSCubicMoveToUPP(proc)
+#define DisposeATSCubicMoveToProc(proc) DisposeATSCubicMoveToUPP(proc)
+
+typedef pascal OSStatus (*ATSCubicLineToProcPtr)(const Float32Point *pt, void *callBackDataPtr);
+typedef ATSCubicLineToProcPtr ATSCubicLineToUPP;
+#define NewATSCubicLineToUPP(proc) ((ATSCubicLineToUPP)(proc))
+#define DisposeATSCubicLineToUPP(upp) ((void)0)
+#define NewATSCubicLineToProc(proc) NewATSCubicLineToUPP(proc)
+#define DisposeATSCubicLineToProc(proc) DisposeATSCubicLineToUPP(proc)
+
+typedef pascal OSStatus (*ATSCubicCurveToProcPtr)(const Float32Point *pt1, const Float32Point *pt2, const Float32Point *pt3, void *callBackDataPtr);
+typedef ATSCubicCurveToProcPtr ATSCubicCurveToUPP;
+#define NewATSCubicCurveToUPP(proc) ((ATSCubicCurveToUPP)(proc))
+#define DisposeATSCubicCurveToUPP(upp) ((void)0)
+#define NewATSCubicCurveToProc(proc) NewATSCubicCurveToUPP(proc)
+#define DisposeATSCubicCurveToProc(proc) DisposeATSCubicCurveToUPP(proc)
+
+typedef pascal OSStatus (*ATSCubicClosePathProcPtr)(void *callBackDataPtr);
+typedef ATSCubicClosePathProcPtr ATSCubicClosePathUPP;
+#define NewATSCubicClosePathUPP(proc) ((ATSCubicClosePathUPP)(proc))
+#define DisposeATSCubicClosePathUPP(upp) ((void)0)
+#define NewATSCubicClosePathProc(proc) NewATSCubicClosePathUPP(proc)
+#define DisposeATSCubicClosePathProc(proc) DisposeATSCubicClosePathUPP(proc)
+
+typedef pascal OSStatus (*ATSQuadraticNewPathProcPtr)(void *callBackDataPtr);
+typedef ATSQuadraticNewPathProcPtr ATSQuadraticNewPathUPP;
+#define NewATSQuadraticNewPathUPP(proc) ((ATSQuadraticNewPathUPP)(proc))
+#define DisposeATSQuadraticNewPathUPP(upp) ((void)0)
+#define NewATSQuadraticNewPathProc(proc) NewATSQuadraticNewPathUPP(proc)
+#define DisposeATSQuadraticNewPathProc(proc) DisposeATSQuadraticNewPathUPP(proc)
+
+typedef pascal OSStatus (*ATSQuadraticLineProcPtr)(const Float32Point *pt1, const Float32Point *pt2, void *callBackDataPtr);
+typedef ATSQuadraticLineProcPtr ATSQuadraticLineUPP;
+#define NewATSQuadraticLineUPP(proc) ((ATSQuadraticLineUPP)(proc))
+#define DisposeATSQuadraticLineUPP(upp) ((void)0)
+#define NewATSQuadraticLineProc(proc) NewATSQuadraticLineUPP(proc)
+#define DisposeATSQuadraticLineProc(proc) DisposeATSQuadraticLineUPP(proc)
+
+typedef pascal OSStatus (*ATSQuadraticCurveProcPtr)(const Float32Point *pt1, const Float32Point *controlPt, const Float32Point *pt2, void *callBackDataPtr);
+typedef ATSQuadraticCurveProcPtr ATSQuadraticCurveUPP;
+#define NewATSQuadraticCurveUPP(proc) ((ATSQuadraticCurveUPP)(proc))
+#define DisposeATSQuadraticCurveUPP(upp) ((void)0)
+#define NewATSQuadraticCurveProc(proc) NewATSQuadraticCurveUPP(proc)
+#define DisposeATSQuadraticCurveProc(proc) DisposeATSQuadraticCurveUPP(proc)
+
+typedef pascal OSStatus (*ATSQuadraticClosePathProcPtr)(void *callBackDataPtr);
+typedef ATSQuadraticClosePathProcPtr ATSQuadraticClosePathUPP;
+#define NewATSQuadraticClosePathUPP(proc) ((ATSQuadraticClosePathUPP)(proc))
+#define DisposeATSQuadraticClosePathUPP(upp) ((void)0)
+#define NewATSQuadraticClosePathProc(proc) NewATSQuadraticClosePathUPP(proc)
+#define DisposeATSQuadraticClosePathProc(proc) DisposeATSQuadraticClosePathUPP(proc)
+
+#if !TARGET_CPU_68K
+pascal OSStatus ATSUClearLineControls(ATSUTextLayout iLayout, UniCharArrayOffset iLineStart, ItemCount iTagCount, ATSUAttributeTag *iTag) MAC_IMPORT(ATSUClearLineControls);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus ATSUDrawGlyphInfo(ATSUGlyphInfoArray *iGlyphInfoArray, Float32Point iLocation) MAC_IMPORT(ATSUDrawGlyphInfo);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus ATSUGetGlyphInfo(ATSUTextLayout iTextLayout, UniCharArrayOffset iLineStart, UniCharCount iLineLength, ByteCount *ioBufferSize, ATSUGlyphInfoArray *oGlyphInfoPtr) MAC_IMPORT(ATSUGetGlyphInfo);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus ATSUGetNativeCurveType(ATSUStyle iATSUStyle, ATSCurveType *oCurveType) MAC_IMPORT(ATSUGetNativeCurveType);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus ATSUGlyphGetCubicPaths(ATSUStyle iATSUStyle, GlyphID iGlyphID, ATSCubicMoveToUPP iMoveToProc, ATSCubicLineToUPP iLineToProc, ATSCubicCurveToUPP iCurveToProc, ATSCubicClosePathUPP iClosePathProc, void *iCallbackDataPtr, OSStatus *oCallbackResult) MAC_IMPORT(ATSUGlyphGetCubicPaths);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus ATSUGlyphGetCurvePaths(ATSUStyle iATSUStyle, GlyphID iGlyphID, ByteCount *ioBufferSize, ATSUCurvePaths *oPaths) MAC_IMPORT(ATSUGlyphGetCurvePaths);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus ATSUGlyphGetIdealMetrics(ATSUStyle iATSUStyle, ItemCount iNumOfGlyphs, GlyphID *iGlyphIDs, ByteOffset iInputOffset, ATSGlyphIdealMetrics *oIdealMetrics) MAC_IMPORT(ATSUGlyphGetIdealMetrics);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus ATSUGlyphGetQuadraticPaths(ATSUStyle iATSUStyle, GlyphID iGlyphID, ATSQuadraticNewPathUPP iNewPathProc, ATSQuadraticLineUPP iLineProc, ATSQuadraticCurveUPP iCurveProc, ATSQuadraticClosePathUPP iClosePathProc, void *iCallbackDataPtr, OSStatus *oCallbackResult) MAC_IMPORT(ATSUGlyphGetQuadraticPaths);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus ATSUGlyphGetScreenMetrics(ATSUStyle iATSUStyle, ItemCount iNumOfGlyphs, GlyphID *iGlyphIDs, ByteOffset iInputOffset, Boolean iForcingAntiAlias, Boolean iAntiAliasSwitch, ATSGlyphScreenMetrics *oScreenMetrics) MAC_IMPORT(ATSUGlyphGetScreenMetrics);
+#endif
+
 #ifdef __cplusplus
 }
 #endif

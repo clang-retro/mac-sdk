@@ -3,6 +3,7 @@
 #define __MV_DEVICEMGR__
 
 #include "../ConditionalMacros.h"
+#include "DriverServices.h"
 #include "FileMgr.h"
 #include "MacTypes.h"
 #include "MemoryMgr.h"
@@ -348,6 +349,40 @@ static __inline__ void AddDrive(INTEGER drvrRefNum, INTEGER drvNum, DrvQElPtr qE
 #else
 pascal void AddDrive(INTEGER drvrRefNum, INTEGER drvNum, DrvQElPtr qEl) MAC_IMPORT(AddDrive);
 #endif
+
+enum { _DriverInstall = 0xA03D };
+#if TARGET_CPU_68K
+static __inline__ __attribute__((__always_inline__)) OSErr DriverInstall(DRVRHeaderPtr drvrPtr, SInt16 refNum) {
+    register OSErr _ret __asm__("d0");
+    register DRVRHeaderPtr _drvrPtr __asm__("a0") = drvrPtr;
+    register SInt16 _refNum __asm__("d0") = refNum;
+    __asm__ __volatile__(".short 0xA03D"
+        : "=r"(_ret), "+r"(_drvrPtr)
+        : "r"(_refNum)
+        : "d1", "d2", "a1", "cc", "memory");
+    return _ret;
+}
+#else
+pascal OSErr DriverInstall(DRVRHeaderPtr drvrPtr, SInt16 refNum) MAC_IMPORT(DriverInstall);
+#endif
+
+enum { _DriverInstallReserveMem = 0xA43D };
+#if TARGET_CPU_68K
+static __inline__ __attribute__((__always_inline__)) OSErr DriverInstallReserveMem(DRVRHeaderPtr drvrPtr, SInt16 refNum) {
+    register OSErr _ret __asm__("d0");
+    register DRVRHeaderPtr _drvrPtr __asm__("a0") = drvrPtr;
+    register SInt16 _refNum __asm__("d0") = refNum;
+    __asm__ __volatile__(".short 0xA43D"
+        : "=r"(_ret), "+r"(_drvrPtr)
+        : "r"(_refNum)
+        : "d1", "d2", "a1", "cc", "memory");
+    return _ret;
+}
+#else
+pascal OSErr DriverInstallReserveMem(DRVRHeaderPtr drvrPtr, SInt16 refNum) MAC_IMPORT(DriverInstallReserveMem);
+#endif
+
+pascal OSErr PBWaitIOComplete(ParmBlkPtr paramBlock, Duration timeout) MAC_IMPORT(PBWaitIOComplete);
 
 #if TARGET_CPU_68K
 static __inline__ OSErr OpenDriver(ConstStringPtr name, INTEGER *rnp) {

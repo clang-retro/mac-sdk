@@ -422,6 +422,24 @@ static __inline__ __attribute__((__always_inline__)) OSErr PBGetXCatInfoAsync(XC
 pascal OSErr PBGetXCatInfoAsync(XCInfoPBPtr pb) MAC_IMPORT(PBGetXCatInfoAsync);
 #endif
 
+pascal OSErr UTAddFCBToSearchList(FCBRecPtr fileCtrlBlockPtr) MAC_IMPORT(UTAddFCBToSearchList) M68K_INLINE(0x7039, 0xA824);
+
+pascal OSErr UTCheckFCB(FCBRecPtr fileCtrlBlockPtr) MAC_IMPORT(UTCheckFCB) M68K_INLINE(0x7037, 0xA824);
+
+pascal OSErr UTCheckForkPermissions(VCBPtr volCtrlBlockPtr, UInt32 fileNum, UInt32 forkID, Boolean fileLocked, SInt8 permissions, Boolean useSearchList, SInt8 *fcbFlags, SInt16 *openForkRefNum) MAC_IMPORT(UTCheckForkPermissions) M68K_INLINE(0x7038, 0xA824);
+
+pascal OSErr UTGetForkControlBlockSize(UInt32 *fcbSize) MAC_IMPORT(UTGetForkControlBlockSize) M68K_INLINE(0x703C, 0xA824);
+
+pascal OSErr UTLocateFCBInSearchList(VCBPtr volCtrlBlockPtr, UInt32 fileNum, SInt16 *fileRefNum, FCBRecPtr *fileCtrlBlockPtr) MAC_IMPORT(UTLocateFCBInSearchList) M68K_INLINE(0x703B, 0xA824);
+
+pascal OSErr UTRemoveFCBFromSearchList(FCBRecPtr fileCtrlBlockPtr) MAC_IMPORT(UTRemoveFCBFromSearchList) M68K_INLINE(0x703A, 0xA824);
+
+pascal OSErr UTResolveFileRefNum(FCBRecPtr fileCtrlBlockPtr, SInt16 *fileRefNum) MAC_IMPORT(UTResolveFileRefNum) M68K_INLINE(0x7036, 0xA824);
+
+pascal OSErr UTVolCacheReadIP(VCBPtr volCtrlBlockPtr, UInt32 blockPosition, Ptr ioBuffer, UInt32 reqCount, UInt32 *actCount, SInt16 cacheOption) MAC_IMPORT(UTVolCacheReadIP) M68K_INLINE(0x7034, 0xA824);
+
+pascal OSErr UTVolCacheWriteIP(VCBPtr volCtrlBlockPtr, UInt32 blockPosition, Ptr ioBuffer, UInt32 reqCount, UInt32 *actCount, SInt16 cacheOption) MAC_IMPORT(UTVolCacheWriteIP) M68K_INLINE(0x7035, 0xA824);
+
 #ifdef __cplusplus
 }
 #endif

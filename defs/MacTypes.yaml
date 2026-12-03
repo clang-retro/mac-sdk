@@ -217,6 +217,22 @@
 
 # ####
 
+- typedef: {name: Float32, type: float, comment: 'IEEE single precision value (Mac OS 8.5 and later headers).'}
+
+# ####
+
+- typedef: {name: Float64, type: double}
+
+# ####
+
+- struct:
+    name: Float32Point
+    members:
+    - {name: x, type: Float32}
+    - {name: y, type: Float32}
+
+# ####
+
 - typedef:
     name: Size
     type: LONGINT

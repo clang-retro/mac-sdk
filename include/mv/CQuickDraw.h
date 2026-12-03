@@ -3,6 +3,7 @@
 #define __MV_CQUICKDRAW__
 
 #include "../ConditionalMacros.h"
+#include "Components.h"
 #include "MacTypes.h"
 #include "QuickDraw.h"
 #include "WindowMgr.h"
@@ -707,6 +708,53 @@ MAC_SINCE(0x0700, "7.0") pascal PicHandle OpenCPicture(OpenCPicParams *newheader
 
 enum { _SetPalette = 0xAA95 };
 MAC_SINCE(0x0500, "5.0") MAC_COLOR_QD pascal void SetPalette(WindowPtr dstWindow, PaletteHandle srcPalette, Boolean cUpdates) MAC_IMPORT(SetPalette) M68K_INLINE(0xAA95);
+
+enum { _CursorComponentDispatch = 0xABE0 };
+
+typedef struct CustomXFerRec CustomXFerRec;
+struct CustomXFerRec {
+    UInt32 version;
+    void *srcPixels;
+    void *destPixels;
+    void *resultPixels;
+    UInt32 refCon;
+    UInt32 pixelSize;
+    UInt32 pixelCount;
+    Point firstPixelHV;
+    Rect destBounds;
+};
+
+typedef CustomXFerRec *CustomXFerRecPtr;
+
+typedef pascal void (*CustomXFerProcPtr)(CustomXFerRecPtr info);
+#if TARGET_RT_MAC_CFM
+typedef UniversalProcPtr CustomXFerUPP;
+enum { uppCustomXFerProcInfo = 0x000000C0 };
+#define NewCustomXFerUPP(proc) ((CustomXFerUPP)NewRoutineDescriptor((ProcPtr)(proc), uppCustomXFerProcInfo, GetCurrentArchitecture()))
+#define DisposeCustomXFerUPP(upp) DisposeRoutineDescriptor((UniversalProcPtr)(upp))
+#else
+typedef CustomXFerProcPtr CustomXFerUPP;
+#define NewCustomXFerUPP(proc) (proc)
+#define DisposeCustomXFerUPP(upp) ((void)0)
+#endif
+#define NewCustomXFerProc(proc) NewCustomXFerUPP(proc)
+#define DisposeCustomXFerProc(proc) DisposeCustomXFerUPP(proc)
+
+pascal OSErr CloseCursorComponent(ComponentInstance ci) MAC_IMPORT(CloseCursorComponent) M68K_INLINE(0x203C, 0x0004, 0x000C, 0xABE0);
+
+pascal OSErr CursorComponentChanged(ComponentInstance ci) MAC_IMPORT(CursorComponentChanged) M68K_INLINE(0x203C, 0x0004, 0x000E, 0xABE0);
+
+pascal OSErr CursorComponentSetData(ComponentInstance ci, SInt32 data) MAC_IMPORT(CursorComponentSetData) M68K_INLINE(0x203C, 0x0008, 0x000F, 0xABE0);
+
+pascal OSErr GetPortCustomXFerProc(CGrafPtr port, CustomXFerProcPtr *proc, UInt32 *flags, UInt32 *refCon) MAC_IMPORT(GetPortCustomXFerProc) M68K_INLINE(0x203C, 0x0010, 0x0019, 0xAB1D);
+
+pascal OSErr OpenCursorComponent(Component c, ComponentInstance *ci) MAC_IMPORT(OpenCursorComponent) M68K_INLINE(0x203C, 0x0008, 0x000B, 0xABE0);
+
+pascal OSErr SetCursorComponent(ComponentInstance ci) MAC_IMPORT(SetCursorComponent) M68K_INLINE(0x203C, 0x0004, 0x000D, 0xABE0);
+
+pascal OSErr SetPortCustomXFerProc(CGrafPtr port, CustomXFerProcPtr proc, UInt32 flags, UInt32 refCon) MAC_IMPORT(SetPortCustomXFerProc) M68K_INLINE(0x203C, 0x0010, 0x001A, 0xAB1D);
+
+pascal SInt32 GetPixRowBytes(PixMapHandle pm) MAC_IMPORT(GetPixRowBytes) M68K_INLINE(0x203C, 0x0004, 0x0018, 0xAB1D);
 
 #if TARGET_CPU_68K
 static __inline__ void ScreenRes(INTEGER *arg0, INTEGER *arg1) {

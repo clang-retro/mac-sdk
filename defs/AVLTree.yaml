@@ -1,0 +1,245 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Copyright (C) clang-retro contributors.
+#
+# Written for clang-retro from the "AVL Tree" part of the Carbon
+# reference on the December 2000 Developer CD (Mac OS 8.5 and later).
+# No Apple header text is reproduced. The 68k code comes from the glue
+# data (data/trapinfo-os9.json).
+
+- dispatcher:
+    name: AVLTreeDispatch
+    trap: 0xAA80
+    selector-location: D0W
+
+# ####
+
+- typedef: {name: AVLVisitStage, type: UInt16}
+
+# ####
+
+- enum:
+    values:
+    - {name: kAVLPreOrder, value: 0}
+    - {name: kAVLInOrder, value: 1}
+    - {name: kAVLPostOrder, value: 2}
+
+# ####
+
+- typedef: {name: AVLOrder, type: UInt16}
+
+# ####
+
+- enum:
+    values:
+    - {name: kLeftToRight, value: 0}
+    - {name: kRightToLeft, value: 1}
+
+# ####
+
+- typedef: {name: AVLNodeType, type: UInt16}
+
+# ####
+
+- enum:
+    values:
+    - {name: kAVLIsTree, value: 0}
+    - {name: kAVLIsLeftBranch, value: 1}
+    - {name: kAVLIsRightBranch, value: 2}
+    - {name: kAVLIsLeaf, value: 3}
+    - {name: kAVLNullNode, value: 4}
+
+# ####
+
+- struct:
+    name: AVLTreeStruct
+    members:
+    - {name: signature, type: OSType}
+    - {name: privateStuff, type: 'UInt32[8]'}
+
+# ####
+
+- typedef: {name: AVLTreePtr, type: AVLTreeStruct*}
+
+# ####
+
+- funptr:
+    name: AVLCompareItemsProcPtr
+    return: SInt32
+    args:
+    - {name: tree, type: AVLTreePtr}
+    - {name: i1, type: 'const void*'}
+    - {name: i2, type: 'const void*'}
+    - {name: nd_typ, type: AVLNodeType}
+
+# ####
+
+- funptr:
+    name: AVLItemSizeProcPtr
+    return: UInt32
+    args:
+    - {name: tree, type: AVLTreePtr}
+    - {name: itemPtr, type: 'const void*'}
+
+# ####
+
+- funptr:
+    name: AVLDisposeItemProcPtr
+    return: void
+    args:
+    - {name: tree, type: AVLTreePtr}
+    - {name: dataP, type: 'const void*'}
+
+# ####
+
+- funptr:
+    name: AVLWalkProcPtr
+    return: OSErr
+    args:
+    - {name: tree, type: AVLTreePtr}
+    - {name: dataP, type: 'const void*'}
+    - {name: visitStage, type: AVLVisitStage}
+    - {name: node, type: AVLNodeType}
+    - {name: level, type: UInt32}
+    - {name: balance, type: SInt32}
+    - {name: refCon, type: void*}
+
+# ####
+
+- function:
+    name: AVLCount
+    return: OSErr
+    args:
+    - name: tree
+      type: AVLTreePtr
+    - name: count
+      type: UInt32*
+    dispatcher: AVLTreeDispatch
+    selector: 2052
+
+# ####
+
+- function:
+    name: AVLDispose
+    return: OSErr
+    args:
+    - name: tree
+      type: AVLTreePtr*
+    - name: order
+      type: AVLOrder
+    dispatcher: AVLTreeDispatch
+    selector: 770
+
+# ####
+
+- function:
+    name: AVLFind
+    return: OSErr
+    args:
+    - name: tree
+      type: AVLTreePtr
+    - name: key
+      type: const void*
+    - name: dataPtr
+      type: void*
+    - name: itemSize
+      type: UInt32*
+    dispatcher: AVLTreeDispatch
+    selector: 2056
+
+# ####
+
+- function:
+    name: AVLGetIndItem
+    return: OSErr
+    args:
+    - name: tree
+      type: AVLTreePtr
+    - name: index
+      type: UInt32
+    - name: dataPtr
+      type: void*
+    - name: itemSize
+      type: UInt32*
+    dispatcher: AVLTreeDispatch
+    selector: 2053
+
+# ####
+
+- function:
+    name: AVLGetRefcon
+    return: OSErr
+    args:
+    - name: tree
+      type: AVLTreePtr
+    - name: refCon
+      type: void**
+    dispatcher: AVLTreeDispatch
+    selector: 1033
+
+# ####
+
+- function:
+    name: AVLInit
+    return: OSErr
+    args:
+    - name: flags
+      type: UInt32
+    - name: compareItemsProc
+      type: AVLCompareItemsUPP
+    - name: sizeItemProc
+      type: AVLItemSizeUPP
+    - name: disposeItemProc
+      type: AVLDisposeItemUPP
+    - name: refCon
+      type: void*
+    - name: tree
+      type: AVLTreePtr*
+    dispatcher: AVLTreeDispatch
+    selector: 3073
+
+# ####
+
+- function:
+    name: AVLInsert
+    return: OSErr
+    args:
+    - name: tree
+      type: AVLTreePtr
+    - name: data
+      type: const void*
+    dispatcher: AVLTreeDispatch
+    selector: 1030
+
+# ####
+
+- function:
+    name: AVLRemove
+    return: OSErr
+    args:
+    - name: tree
+      type: AVLTreePtr
+    - name: key
+      type: const void*
+    - name: dataPtr
+      type: void*
+    - name: itemSize
+      type: UInt32*
+    dispatcher: AVLTreeDispatch
+    selector: 2055
+
+# ####
+
+- function:
+    name: AVLWalk
+    return: OSErr
+    args:
+    - name: tree
+      type: AVLTreePtr
+    - name: walkProc
+      type: AVLWalkUPP
+    - name: order
+      type: AVLOrder
+    - name: walkRefCon
+      type: void*
+    dispatcher: AVLTreeDispatch
+    selector: 1795

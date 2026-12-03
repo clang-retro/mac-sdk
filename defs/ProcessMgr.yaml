@@ -371,3 +371,16 @@
     args:
     - name: inProcess
       type: const ProcessSerialNumber*
+
+# ####
+
+# From the Carbon reference on the December 2000 Developer CD. The 68k code comes from the glue data (data/trapinfo-os9.json).
+
+- function:
+    name: LaunchControlPanel
+    return: OSErr
+    args:
+    - name: pFileSpec
+      type: const FSSpec*
+    dispatcher: OSDispatch
+    selector: 123

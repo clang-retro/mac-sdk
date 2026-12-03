@@ -708,3 +708,291 @@
     - name: search
       type: KCSearchRef*
     m68k: none
+
+# ####
+
+# From the Carbon reference on the December 2000 Developer CD (callback, AppleShare and path calls, and the C string calls). No 68k selectors are given, so the calls are for PowerPC only.
+
+- typedef: {name: KCEvent, type: UInt16}
+
+# ####
+
+- typedef: {name: KCEventMask, type: UInt16}
+
+# ####
+
+- typedef: {name: AFPServerSignature, type: 'UInt8[16]'}
+
+# ####
+
+- struct:
+    name: KCCallbackInfo
+    members:
+    - {name: version, type: UInt32}
+    - {name: item, type: KCItemRef}
+    - {name: processID, type: ProcessSerialNumber}
+    - {name: event, type: EventRecord}
+    - {name: keychain, type: KCRef}
+
+# ####
+
+- funptr:
+    name: KCCallbackProcPtr
+    return: OSStatus
+    args:
+    - {name: keychainEvent, type: KCEvent}
+    - {name: info, type: KCCallbackInfo*}
+    - {name: userContext, type: void*}
+
+# ####
+
+- function:
+    name: KCAddAppleSharePassword
+    return: OSStatus
+    args:
+    - {name: serverSignature, type: 'AFPServerSignature*'}
+    - {name: serverAddress, type: StringPtr}
+    - {name: serverName, type: StringPtr}
+    - {name: volumeName, type: StringPtr}
+    - {name: accountName, type: StringPtr}
+    - {name: passwordLength, type: UInt32}
+    - {name: passwordData, type: 'const void*'}
+    - {name: item, type: 'KCItemRef*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: KCAddCallback
+    return: OSStatus
+    args:
+    - {name: callbackProc, type: KCCallbackUPP}
+    - {name: eventMask, type: KCEventMask}
+    - {name: userContext, type: 'void*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: KCAddInternetPasswordWithPath
+    return: OSStatus
+    args:
+    - {name: serverName, type: StringPtr}
+    - {name: securityDomain, type: StringPtr}
+    - {name: accountName, type: StringPtr}
+    - {name: path, type: StringPtr}
+    - {name: port, type: UInt16}
+    - {name: protocol, type: OSType}
+    - {name: authType, type: OSType}
+    - {name: passwordLength, type: UInt32}
+    - {name: passwordData, type: 'const void*'}
+    - {name: item, type: 'KCItemRef*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: KCFindAppleSharePassword
+    return: OSStatus
+    args:
+    - {name: serverSignature, type: 'AFPServerSignature*'}
+    - {name: serverAddress, type: StringPtr}
+    - {name: serverName, type: StringPtr}
+    - {name: volumeName, type: StringPtr}
+    - {name: accountName, type: StringPtr}
+    - {name: maxLength, type: UInt32}
+    - {name: passwordData, type: 'void*'}
+    - {name: actualLength, type: 'UInt32*'}
+    - {name: item, type: 'KCItemRef*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: KCFindInternetPasswordWithPath
+    return: OSStatus
+    args:
+    - {name: serverName, type: StringPtr}
+    - {name: securityDomain, type: StringPtr}
+    - {name: accountName, type: StringPtr}
+    - {name: path, type: StringPtr}
+    - {name: port, type: UInt16}
+    - {name: protocol, type: OSType}
+    - {name: authType, type: OSType}
+    - {name: maxLength, type: UInt32}
+    - {name: passwordData, type: 'void*'}
+    - {name: actualLength, type: 'UInt32*'}
+    - {name: item, type: 'KCItemRef*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: KCRemoveCallback
+    return: OSStatus
+    args:
+    - {name: callbackProc, type: KCCallbackUPP}
+    m68k: none
+
+# ####
+
+- function:
+    name: kcaddapplesharepassword
+    return: OSStatus
+    args:
+    - {name: serverSignature, type: 'AFPServerSignature*'}
+    - {name: serverAddress, type: 'const char*'}
+    - {name: serverName, type: 'const char*'}
+    - {name: volumeName, type: 'const char*'}
+    - {name: accountName, type: 'const char*'}
+    - {name: passwordLength, type: UInt32}
+    - {name: passwordData, type: 'const void*'}
+    - {name: item, type: 'KCItemRef*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: kcaddgenericpassword
+    return: OSStatus
+    args:
+    - {name: serviceName, type: 'const char*'}
+    - {name: accountName, type: 'const char*'}
+    - {name: passwordLength, type: UInt32}
+    - {name: passwordData, type: 'const void*'}
+    - {name: item, type: 'KCItemRef*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: kcaddinternetpassword
+    return: OSStatus
+    args:
+    - {name: serverName, type: 'const char*'}
+    - {name: securityDomain, type: 'const char*'}
+    - {name: accountName, type: 'const char*'}
+    - {name: port, type: UInt16}
+    - {name: protocol, type: OSType}
+    - {name: authType, type: OSType}
+    - {name: passwordLength, type: UInt32}
+    - {name: passwordData, type: 'const void*'}
+    - {name: item, type: 'KCItemRef*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: kcaddinternetpasswordwithpath
+    return: OSStatus
+    args:
+    - {name: serverName, type: 'const char*'}
+    - {name: securityDomain, type: 'const char*'}
+    - {name: accountName, type: 'const char*'}
+    - {name: path, type: 'const char*'}
+    - {name: port, type: UInt16}
+    - {name: protocol, type: OSType}
+    - {name: authType, type: OSType}
+    - {name: passwordLength, type: UInt32}
+    - {name: passwordData, type: 'const void*'}
+    - {name: item, type: 'KCItemRef*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: kccreatekeychain
+    return: OSStatus
+    args:
+    - {name: password, type: 'const char*'}
+    - {name: keychain, type: 'KCRef*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: kcfindapplesharepassword
+    return: OSStatus
+    args:
+    - {name: serverSignature, type: 'AFPServerSignature*'}
+    - {name: serverAddress, type: 'const char*'}
+    - {name: serverName, type: 'const char*'}
+    - {name: volumeName, type: 'const char*'}
+    - {name: accountName, type: 'const char*'}
+    - {name: maxLength, type: UInt32}
+    - {name: passwordData, type: 'void*'}
+    - {name: actualLength, type: 'UInt32*'}
+    - {name: item, type: 'KCItemRef*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: kcfindgenericpassword
+    return: OSStatus
+    args:
+    - {name: serviceName, type: 'const char*'}
+    - {name: accountName, type: 'const char*'}
+    - {name: maxLength, type: UInt32}
+    - {name: passwordData, type: 'void*'}
+    - {name: actualLength, type: 'UInt32*'}
+    - {name: item, type: 'KCItemRef*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: kcfindinternetpassword
+    return: OSStatus
+    args:
+    - {name: serverName, type: 'const char*'}
+    - {name: securityDomain, type: 'const char*'}
+    - {name: accountName, type: 'const char*'}
+    - {name: port, type: UInt16}
+    - {name: protocol, type: OSType}
+    - {name: authType, type: OSType}
+    - {name: maxLength, type: UInt32}
+    - {name: passwordData, type: 'void*'}
+    - {name: actualLength, type: 'UInt32*'}
+    - {name: item, type: 'KCItemRef*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: kcfindinternetpasswordwithpath
+    return: OSStatus
+    args:
+    - {name: serverName, type: 'const char*'}
+    - {name: securityDomain, type: 'const char*'}
+    - {name: accountName, type: 'const char*'}
+    - {name: path, type: 'const char*'}
+    - {name: port, type: UInt16}
+    - {name: protocol, type: OSType}
+    - {name: authType, type: OSType}
+    - {name: maxLength, type: UInt32}
+    - {name: passwordData, type: 'void*'}
+    - {name: actualLength, type: 'UInt32*'}
+    - {name: item, type: 'KCItemRef*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: kcgetkeychainname
+    return: OSStatus
+    args:
+    - {name: keychain, type: KCRef}
+    - {name: keychainName, type: 'char*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: kcunlock
+    return: OSStatus
+    args:
+    - {name: keychain, type: KCRef}
+    - {name: password, type: 'const char*'}
+    m68k: none
+

@@ -4520,6 +4520,104 @@ MAC_SINCE(0x0070, "0.7") static __inline__ __attribute__((__always_inline__)) OS
 MAC_SINCE(0x0070, "0.7") pascal OSErr PBSetAltAccessAsync(HParmBlkPtr paramBlock) MAC_IMPORT(PBSetAltAccessAsync);
 #endif
 
+typedef struct XVolumeParam XVolumeParam;
+struct XVolumeParam {
+    QElemPtr qLink;
+    SInt16 qType;
+    SInt16 ioTrap;
+    Ptr ioCmdAddr;
+    IOCompletionUPP ioCompletion;
+    OSErr ioResult;
+    StringPtr ioNamePtr;
+    SInt16 ioVRefNum;
+    UInt32 ioXVersion;
+    SInt16 ioVolIndex;
+    UInt32 ioVCrDate;
+    UInt32 ioVLsMod;
+    SInt16 ioVAtrb;
+    UInt16 ioVNmFls;
+    UInt16 ioVBitMap;
+    UInt16 ioAllocPtr;
+    UInt16 ioVNmAlBlks;
+    UInt32 ioVAlBlkSiz;
+    UInt32 ioVClpSiz;
+    UInt16 ioAlBlSt;
+    UInt32 ioVNxtCNID;
+    UInt16 ioVFrBlk;
+    UInt16 ioVSigWord;
+    SInt16 ioVDrvInfo;
+    SInt16 ioVDRefNum;
+    SInt16 ioVFSID;
+    UInt32 ioVBkUp;
+    SInt16 ioVSeqNum;
+    UInt32 ioVWrCnt;
+    UInt32 ioVFilCnt;
+    UInt32 ioVDirCnt;
+    SInt32 ioVFndrInfo[8];
+    UInt64 ioVTotalBytes;
+    UInt64 ioVFreeBytes;
+};
+
+typedef XVolumeParam *XVolumeParamPtr;
+
+enum { _PBHTrashVolumeCachesSync = 0xA213 };
+#if TARGET_CPU_68K
+static __inline__ __attribute__((__always_inline__)) OSErr PBHTrashVolumeCachesSync(ParmBlkPtr paramBlock) {
+    register OSErr _ret __asm__("d0");
+    register ParmBlkPtr _paramBlock __asm__("a0") = paramBlock;
+    __asm__ __volatile__(".short 0xA213"
+        : "=r"(_ret), "+r"(_paramBlock)
+        : 
+        : "d1", "d2", "a1", "cc", "memory");
+    return _ret;
+}
+#else
+pascal OSErr PBHTrashVolumeCachesSync(ParmBlkPtr paramBlock) MAC_IMPORT(PBHTrashVolumeCachesSync);
+#endif
+
+enum { _PBUnmountVolImmed = 0xA20E };
+#if TARGET_CPU_68K
+static __inline__ __attribute__((__always_inline__)) OSErr PBUnmountVolImmed(ParmBlkPtr paramBlock) {
+    register OSErr _ret __asm__("d0");
+    register ParmBlkPtr _paramBlock __asm__("a0") = paramBlock;
+    __asm__ __volatile__(".short 0xA20E"
+        : "=r"(_ret), "+r"(_paramBlock)
+        : 
+        : "d1", "d2", "a1", "cc", "memory");
+    return _ret;
+}
+#else
+pascal OSErr PBUnmountVolImmed(ParmBlkPtr paramBlock) MAC_IMPORT(PBUnmountVolImmed);
+#endif
+
+#if TARGET_CPU_68K
+static __inline__ __attribute__((__always_inline__)) OSErr PBXGetVolInfoAsync(XVolumeParamPtr paramBlock) {
+    register OSErr _ret __asm__("d0");
+    register XVolumeParamPtr _paramBlock __asm__("a0") = paramBlock;
+    __asm__ __volatile__(".short 0x7012, 0xA460"
+        : "=r"(_ret), "+r"(_paramBlock)
+        : 
+        : "d1", "d2", "a1", "cc", "memory");
+    return _ret;
+}
+#else
+pascal OSErr PBXGetVolInfoAsync(XVolumeParamPtr paramBlock) MAC_IMPORT(PBXGetVolInfoAsync);
+#endif
+
+#if TARGET_CPU_68K
+static __inline__ __attribute__((__always_inline__)) OSErr PBXGetVolInfoSync(XVolumeParamPtr paramBlock) {
+    register OSErr _ret __asm__("d0");
+    register XVolumeParamPtr _paramBlock __asm__("a0") = paramBlock;
+    __asm__ __volatile__(".short 0x7012, 0xA060"
+        : "=r"(_ret), "+r"(_paramBlock)
+        : 
+        : "d1", "d2", "a1", "cc", "memory");
+    return _ret;
+}
+#else
+pascal OSErr PBXGetVolInfoSync(XVolumeParamPtr paramBlock) MAC_IMPORT(PBXGetVolInfoSync);
+#endif
+
 #if TARGET_CPU_68K
 static __inline__ OSErr FSOpen(ConstStringPtr filen, INTEGER vrn, INTEGER *rn) {
     ParamBlockRec pb;
