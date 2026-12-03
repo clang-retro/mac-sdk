@@ -32,6 +32,7 @@ nav:
   - "POSIX functions": posix.md
   - "Networking and pipes": network.md
   - "Open Transport and MacTCP": opentransport.md
+  - "PC Card": pccard.md
   - "Shared Library Manager (ASLM)": aslm.md
   - "OpenGL": opengl.md
   - "Soft float on the 68000": softfloat.md

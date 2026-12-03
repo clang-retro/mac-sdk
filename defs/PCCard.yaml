@@ -1,0 +1,464 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Copyright (C) clang-retro contributors.
+#
+# Written for clang-retro from "Mac OS PC Card Family 3.0" (draft of
+# January 8, 1997), section 7.1, "PCCard Family Programming Interface".
+# The draft is on the July 2001 Developer CD (SDK 1) and in the CardBus
+# DDK. This file declares only the calls whose shape in the draft is the
+# same as the shape in the shipped PCCard library. The draft does not give
+# the sizes of the PCCard types. The sizes here were checked against the
+# shipped library interface by a local check. The draft does not give
+# values for the constants in its appendix C, so this file does not
+# declare them. docs/pccard.md lists each decision. The calls are in the
+# PCCard shared library, use the C calling convention and are for PowerPC
+# only (m68k: none). No Apple header text is reproduced.
+
+- typedef: {name: PCCardEvent, type: UInt32}
+
+# ####
+
+- typedef: {name: PCCardEventMask, type: UInt32}
+
+# ####
+
+- typedef: {name: PCCardClientID, type: UInt32}
+
+# ####
+
+- typedef: {name: PCCardTimerID, type: UInt32}
+
+# ####
+
+- typedef: {name: PCCardSocket, type: UInt32}
+
+# ####
+
+- typedef: {name: PCCardWindowID, type: UInt32}
+
+# ####
+
+- typedef: {name: PCCardWindowOffset, type: UInt32}
+
+# ####
+
+- typedef: {name: PCCardAccessSpeed, type: UInt32}
+
+# ####
+
+# Voltage in tenths of a volt.
+- typedef: {name: PCCardVoltage, type: UInt32}
+
+# ####
+
+- typedef: {name: PCCardWindowAttributes, type: OptionBits}
+
+# ####
+
+- typedef: {name: PCCardInterfaceType, type: UInt32}
+
+# ####
+
+- typedef: {name: PCCardCustomInterfaceID, type: UInt32}
+
+# ####
+
+- typedef: {name: PCCardConfigOptions, type: OptionBits}
+
+# ####
+
+- typedef: {name: PCCardConfigPresentMask, type: UInt32}
+
+# ####
+
+- typedef: {name: PCCardConfigRegisterIndex, type: UInt32}
+
+# ####
+
+- typedef: {name: PCCardConfigRegisterOffset, type: UInt32}
+
+# ####
+
+- typedef: {name: PCCardPowerOptions, type: OptionBits}
+
+# ####
+
+- typedef: {name: PCCardDevType, type: UInt32}
+
+# ####
+
+- typedef: {name: PCCardSubType, type: UInt32}
+
+# ####
+
+# A CIS tuple code.
+- typedef: {name: PCCardTupleKind, type: UInt8}
+
+# ####
+
+- typedef: {name: PCCardTupleIterator, type: struct OpaquePCCardTupleIterator*}
+
+# ####
+
+# The function configuration registers of a 16-bit PC Card, one byte
+# each, in the order of the PC Card Standard (offsets 0x00 to 0x12).
+- struct:
+    name: PCCardFunctionConfigReg
+    members:
+    - {name: configOptionReg, type: Byte}
+    - {name: configStatusReg, type: Byte}
+    - {name: pinReplaceReg, type: Byte}
+    - {name: socketCopyReg, type: Byte}
+    - {name: extendedStatusReg, type: Byte}
+    - {name: ioBase0, type: Byte}
+    - {name: ioBase1, type: Byte}
+    - {name: ioBase2, type: Byte}
+    - {name: ioBase3, type: Byte}
+    - {name: ioLimit, type: Byte}
+
+# ####
+
+- funptr:
+    name: PCCardEventHandler
+    return: OSStatus
+    args:
+    - {name: theEvent, type: PCCardEvent}
+    - {name: vSocket, type: PCCardSocket}
+    - {name: device, type: UInt32}
+    - {name: info, type: UInt32}
+    - {name: MTDRequest, type: UInt32}
+    - {name: buffer, type: UInt32*}
+    - {name: misc, type: UInt32}
+    - {name: status, type: UInt32}
+    - {name: clientParam, type: void*}
+    callconv: C
+
+# ####
+
+- function:
+    name: PCCardGetCardServicesInfo
+    return: OSStatus
+    args:
+    - {name: socketCount, type: ItemCount*}
+    - {name: complianceLevel, type: UInt32*}
+    - {name: version, type: UInt32*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: PCCardRegisterClient
+    return: OSStatus
+    args:
+    - {name: deviceID, type: const RegEntryID*}
+    - {name: interestingEvents, type: PCCardEventMask}
+    - {name: clientCallback, type: PCCardEventHandler}
+    - {name: clientParam, type: void*}
+    - {name: clientID, type: PCCardClientID*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: PCCardDeRegisterClient
+    return: OSStatus
+    args:
+    - {name: clientID, type: PCCardClientID}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: PCCardSetEventMask
+    return: OSStatus
+    args:
+    - {name: clientID, type: PCCardClientID}
+    - {name: interestingEvents, type: PCCardEventMask}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: PCCardGetEventMask
+    return: OSStatus
+    args:
+    - {name: clientID, type: PCCardClientID}
+    - {name: interestingEvents, type: PCCardEventMask*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: PCCardRegisterTimer
+    return: OSStatus
+    args:
+    - {name: registeredClientID, type: PCCardClientID}
+    - {name: lpNewTimerID, type: PCCardTimerID*}
+    - {name: delay, type: long}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: PCCardGetStatus
+    return: OSStatus
+    args:
+    - {name: deviceID, type: const RegEntryID*}
+    - {name: currentState, type: UInt32*}
+    - {name: changedState, type: UInt32*}
+    - {name: Vcc, type: PCCardVoltage*}
+    - {name: Vpp, type: PCCardVoltage*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: PCCardRequestWindow
+    return: OSStatus
+    args:
+    - {name: deviceID, type: const RegEntryID*}
+    - {name: windowAttributes, type: PCCardWindowAttributes}
+    - {name: windowBase, type: LogicalAddress*}
+    - {name: windowSize, type: ByteCount*}
+    - {name: windowSpeed, type: PCCardAccessSpeed*}
+    - {name: windowOffset, type: PCCardWindowOffset*}
+    - {name: windowID, type: PCCardWindowID*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: PCCardReleaseWindow
+    return: OSStatus
+    args:
+    - {name: windowID, type: PCCardWindowID}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: PCCardModifyWindow
+    return: OSStatus
+    args:
+    - {name: windowID, type: PCCardWindowID}
+    - {name: windowAttributes, type: PCCardWindowAttributes}
+    - {name: windowSpeed, type: PCCardAccessSpeed}
+    - {name: windowOffset, type: PCCardWindowOffset}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: PCCardRequestConfiguration
+    return: OSStatus
+    args:
+    - {name: deviceID, type: const RegEntryID*}
+    - {name: configOptions, type: PCCardConfigOptions}
+    - {name: ifType, type: PCCardInterfaceType}
+    - {name: ifCustomType, type: PCCardCustomInterfaceID}
+    - {name: vcc, type: PCCardVoltage}
+    - {name: vpp, type: PCCardVoltage}
+    - {name: configRegistersBase, type: LogicalAddress}
+    - {name: configRegistersPresent, type: PCCardConfigPresentMask}
+    - {name: configRegisterValues, type: PCCardFunctionConfigReg*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: PCCardReleaseConfiguration
+    return: OSStatus
+    args:
+    - {name: deviceID, type: const RegEntryID*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: PCCardModifyConfiguration
+    return: OSStatus
+    args:
+    - {name: deviceID, type: const RegEntryID*}
+    - {name: configOptions, type: PCCardConfigOptions}
+    - {name: vpp, type: PCCardVoltage}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: PCCardResetFunction
+    return: OSStatus
+    args:
+    - {name: deviceID, type: const RegEntryID*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: PCCardGetFirstTuple
+    return: OSStatus
+    args:
+    - {name: deviceID, type: const RegEntryID*}
+    - {name: desiredTuple, type: PCCardTupleKind}
+    - {name: tupleIterator, type: PCCardTupleIterator}
+    - {name: dataBuffer, type: void*}
+    - {name: dataBufferSize, type: UInt32*}
+    - {name: foundTuple, type: PCCardTupleKind*}
+    - {name: foundTupleSize, type: UInt32*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: PCCardGetNextTuple
+    return: OSStatus
+    args:
+    - {name: deviceID, type: const RegEntryID*}
+    - {name: desiredTuple, type: PCCardTupleKind}
+    - {name: tupleIterator, type: PCCardTupleIterator}
+    - {name: dataBuffer, type: void*}
+    - {name: dataBufferSize, type: UInt32*}
+    - {name: foundTuple, type: PCCardTupleKind*}
+    - {name: foundTupleSize, type: UInt32*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: PCCardReadConfigurationRegister
+    return: OSStatus
+    args:
+    - {name: deviceID, type: const RegEntryID*}
+    - {name: whichRegister, type: PCCardConfigRegisterIndex}
+    - {name: offset, type: PCCardConfigRegisterOffset}
+    - {name: value, type: UInt8*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: PCCardGetCardInfo
+    return: OSStatus
+    args:
+    - {name: cardRef, type: const RegEntryID*}
+    - {name: cardType, type: PCCardDevType*}
+    - {name: cardSubType, type: PCCardSubType*}
+    - {name: cardName, type: StringPtr}
+    - {name: vendorName, type: StringPtr}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: PCCardEject
+    return: OSStatus
+    args:
+    - {name: deviceID, type: const RegEntryID*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: PCCardSetRingIndicate
+    return: OSStatus
+    args:
+    - {name: deviceRef, type: const RegEntryID*}
+    - {name: setRingIndicate, type: Boolean}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: PCCardEnableModemSound
+    return: OSStatus
+    args:
+    - {name: cardRef, type: const RegEntryID*}
+    - {name: enableSound, type: Boolean}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: PCCardEnableZoomedVideoSound
+    return: OSStatus
+    args:
+    - {name: cardRef, type: const RegEntryID*}
+    - {name: enableSound, type: Boolean}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: PCCardSetPowerLevel
+    return: OSStatus
+    args:
+    - {name: cardRef, type: const RegEntryID*}
+    - {name: powerLevel, type: PCCardPowerOptions}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: PCCardGetCardRefFromDeviceRef
+    return: OSStatus
+    args:
+    - {name: deviceRef, type: const RegEntryID*}
+    - {name: cardRef, type: RegEntryID*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: PCCardGetSocketAndDeviceFromDeviceRef
+    return: OSStatus
+    args:
+    - {name: deviceRef, type: const RegEntryID*}
+    - {name: vSocket, type: PCCardSocket*}
+    - {name: device, type: UInt32*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: PCCardGetCardRef
+    return: OSStatus
+    args:
+    - {name: vSocket, type: PCCardSocket}
+    - {name: cardRef, type: RegEntryID*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: PCCardGetSocketRef
+    return: OSStatus
+    args:
+    - {name: vSocket, type: PCCardSocket}
+    - {name: socketRef, type: RegEntryID*}
+    callconv: C
+    m68k: none
