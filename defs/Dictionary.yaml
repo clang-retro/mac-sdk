@@ -196,3 +196,626 @@
       type: DictionaryInformation*
     dispatcher: DictionaryDispatch
     selector: 1031
+
+# ####
+
+# The Dictionary Manager of Mac OS 8.5 and later (DCM calls). Written
+# for clang-retro from "Dictionary Manager" (Apple Technical
+# Publications, 16 November 1998) and "Using Apple Japanese Analysis
+# Engine and Access Method" (same date). No Apple header text is
+# reproduced. The calls are in a shared library and are for PowerPC
+# only (m68k: none). The documents do not give the types of the IDs,
+# references and iterators, so this header makes them opaque pointers.
+# The documents also do not give the values of the find methods, the
+# field attribute masks, the property values or the result codes, so
+# this header does not define them.
+
+- typedef: {name: DCMObjectID, type: struct OpaqueDCMObjectID*}
+
+# ####
+
+- typedef: {name: DCMAccessMethodID, type: DCMObjectID}
+
+# ####
+
+- typedef: {name: DCMDictionaryID, type: DCMObjectID}
+
+# ####
+
+- typedef: {name: DCMObjectRef, type: struct OpaqueDCMObjectRef*}
+
+# ####
+
+- typedef: {name: DCMDictionaryRef, type: DCMObjectRef}
+
+# ####
+
+- typedef: {name: DCMObjectIterator, type: struct OpaqueDCMObjectIterator*}
+
+# ####
+
+- typedef: {name: DCMDictionaryIterator, type: DCMObjectIterator}
+
+# ####
+
+- typedef: {name: DCMFoundRecordIterator, type: struct OpaqueDCMFoundRecordIterator*}
+
+# ####
+
+- typedef: {name: DCMUniqueID, type: UInt32}
+
+# ####
+
+- typedef: {name: DCMFieldTag, type: DescType}
+
+# ####
+
+- typedef: {name: DCMFieldType, type: DescType}
+
+# ####
+
+- typedef: {name: DCMFindMethod, type: OSType}
+
+# ####
+
+- typedef: {name: DCMFieldAttributes, type: OptionBits}
+
+# ####
+
+# The progress callback is "not currently supported" and the document
+# does not give its parameters, so the UPP is a plain routine pointer.
+- typedef: {name: DCMProgressFilterUPP, type: UniversalProcPtr}
+
+# ####
+
+- struct:
+    name: DCMDictionaryHeader
+    members:
+    - {name: headerSignature, type: FourCharCode}
+    - {name: headerVersion, type: UInt32}
+    - {name: headerSize, type: ByteCount}
+    - {name: accessMethod, type: Str63}
+
+# ####
+
+# Dictionary property tags. The "Dictionary Structure" figure gives the
+# tags of the permission, listing and copyright properties.
+- enum:
+    values:
+    - {name: pDCMPermission, value: "'perm'"}
+    - {name: pDCMListing, value: "'list'"}
+    - {name: pDCMCopyright, value: "'info'"}
+
+# ####
+
+# The part of speech field of the Apple Japanese dictionaries.
+- enum:
+    values:
+    - {name: kDCMJapaneseHinshiTag, value: "'hins'"}
+
+# ####
+
+- verbatim: |
+    /* The documents give these as pascal functions. Classic code calls
+       them to test for the library before it uses the other calls. */
+    #if TARGET_CPU_68K
+    #define DCMDictionaryManagerAvailable() (false)
+    #else
+    #define DCMDictionaryManagerAvailable() \
+        ((void *)DCMLibraryVersion != (void *)kUnresolvedCFragSymbolAddress)
+    #endif
+
+# ####
+
+- function:
+    name: DCMLibraryVersion
+    return: UInt32
+    m68k: none
+
+# ####
+
+- function:
+    name: DCMRegisterDictionaryFile
+    return: OSStatus
+    args:
+    - {name: dictionaryFile, type: 'const FSSpec*'}
+    - {name: dictionaryID, type: 'DCMDictionaryID*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: DCMUnregisterDictionary
+    return: OSStatus
+    args:
+    - {name: dictionaryID, type: DCMDictionaryID}
+    m68k: none
+
+# ####
+
+- function:
+    name: DCMOpenDictionary
+    return: OSStatus
+    args:
+    - {name: dictionaryID, type: DCMDictionaryID}
+    - {name: protectKeySize, type: ByteCount}
+    - {name: protectKey, type: LogicalAddress}
+    - {name: dictionaryRef, type: 'DCMDictionaryRef*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: DCMCloseDictionary
+    return: OSStatus
+    args:
+    - {name: dictionaryRef, type: DCMDictionaryRef}
+    m68k: none
+
+# ####
+
+- function:
+    name: DCMFindRecords
+    return: OSStatus
+    args:
+    - {name: dictionaryRef, type: DCMDictionaryRef}
+    - {name: keyFieldTag, type: DCMFieldTag}
+    - {name: keySize, type: ByteCount}
+    - {name: keyData, type: ConstLogicalAddress}
+    - {name: findMethod, type: DCMFindMethod}
+    - {name: preFetchedDataNum, type: ItemCount}
+    - {name: preFetchedData, type: 'DCMFieldTag*'}
+    - {name: skipCount, type: ItemCount}
+    - {name: maxRecordCount, type: ItemCount}
+    - {name: recordIterator, type: 'DCMFoundRecordIterator*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: DCMCountRecordIterator
+    return: ItemCount
+    args:
+    - {name: recordIterator, type: DCMFoundRecordIterator}
+    m68k: none
+
+# ####
+
+- function:
+    name: DCMIterateFoundRecord
+    return: OSStatus
+    args:
+    - {name: recordIterator, type: DCMFoundRecordIterator}
+    - {name: maxKeySize, type: ByteCount}
+    - {name: actualKeySize, type: 'ByteCount*'}
+    - {name: keyData, type: LogicalAddress}
+    - {name: uniqueID, type: 'DCMUniqueID*'}
+    - {name: dataList, type: 'AEDesc*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: DCMDisposeRecordIterator
+    return: OSStatus
+    args:
+    - {name: recordIterator, type: DCMFoundRecordIterator}
+    m68k: none
+
+# ####
+
+- function:
+    name: DCMGetNextRecord
+    return: OSStatus
+    args:
+    - {name: dictionaryRef, type: DCMDictionaryRef}
+    - {name: keyFieldTag, type: DCMFieldTag}
+    - {name: keySize, type: ByteCount}
+    - {name: keyData, type: ConstLogicalAddress}
+    - {name: uniqueID, type: DCMUniqueID}
+    - {name: maxKeySize, type: ByteCount}
+    - {name: nextKeySize, type: 'ByteCount*'}
+    - {name: nextKeyData, type: LogicalAddress}
+    - {name: nextUniqueID, type: 'DCMUniqueID*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: DCMGetPrevRecord
+    return: OSStatus
+    args:
+    - {name: dictionaryRef, type: DCMDictionaryRef}
+    - {name: keyFieldTag, type: DCMFieldTag}
+    - {name: keySize, type: ByteCount}
+    - {name: keyData, type: ConstLogicalAddress}
+    - {name: uniqueID, type: DCMUniqueID}
+    - {name: maxKeySize, type: ByteCount}
+    - {name: prevKeySize, type: 'ByteCount*'}
+    - {name: prevKeyData, type: LogicalAddress}
+    - {name: prevUniqueID, type: 'DCMUniqueID*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: DCMGetRecordSequenceNumber
+    return: OSStatus
+    args:
+    - {name: dictionaryRef, type: DCMDictionaryRef}
+    - {name: keyFieldTag, type: DCMFieldTag}
+    - {name: keySize, type: ByteCount}
+    - {name: keyData, type: ConstLogicalAddress}
+    - {name: uniqueID, type: DCMUniqueID}
+    - {name: sequenceNum, type: 'ItemCount*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: DCMGetNthRecord
+    return: OSStatus
+    args:
+    - {name: dictionaryRef, type: DCMDictionaryRef}
+    - {name: keyFieldTag, type: DCMFieldTag}
+    - {name: serialNum, type: ItemCount}
+    - {name: maxKeySize, type: ByteCount}
+    - {name: keySize, type: 'ByteCount*'}
+    - {name: keyData, type: LogicalAddress}
+    - {name: uniqueID, type: 'DCMUniqueID*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: DCMGetFieldData
+    return: OSStatus
+    args:
+    - {name: dictionaryRef, type: DCMDictionaryRef}
+    - {name: keyFieldTag, type: DCMFieldTag}
+    - {name: keySize, type: ByteCount}
+    - {name: keyData, type: ConstLogicalAddress}
+    - {name: uniqueID, type: DCMUniqueID}
+    - {name: numOfData, type: ItemCount}
+    - {name: dataTag, type: 'const DCMFieldTag*'}
+    - {name: dataList, type: 'AEDesc*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: DCMSetFieldData
+    return: OSStatus
+    args:
+    - {name: dictionaryRef, type: DCMDictionaryRef}
+    - {name: keyFieldTag, type: DCMFieldTag}
+    - {name: keySize, type: ByteCount}
+    - {name: keyData, type: ConstLogicalAddress}
+    - {name: uniqueID, type: DCMUniqueID}
+    - {name: dataList, type: 'const AEDesc*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: DCMGetDictionaryWriteAccess
+    return: OSStatus
+    args:
+    - {name: dictionaryRef, type: DCMDictionaryRef}
+    - {name: timeOutDuration, type: UInt32}
+    m68k: none
+
+# ####
+
+- function:
+    name: DCMReleaseDictionaryWriteAccess
+    return: OSStatus
+    args:
+    - {name: dictionaryRef, type: DCMDictionaryRef}
+    - {name: commitTransaction, type: Boolean}
+    m68k: none
+
+# ####
+
+- function:
+    name: DCMAddRecord
+    return: OSStatus
+    args:
+    - {name: dictionaryRef, type: DCMDictionaryRef}
+    - {name: keyFieldTag, type: DCMFieldTag}
+    - {name: keySize, type: ByteCount}
+    - {name: keyData, type: ConstLogicalAddress}
+    - {name: checkOnly, type: Boolean}
+    - {name: dataList, type: 'const AEDesc*'}
+    - {name: newUniqueID, type: 'DCMUniqueID*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: DCMDeleteRecord
+    return: OSStatus
+    args:
+    - {name: dictionaryRef, type: DCMDictionaryRef}
+    - {name: keyFieldTag, type: DCMFieldTag}
+    - {name: keySize, type: ByteCount}
+    - {name: keyData, type: ConstLogicalAddress}
+    - {name: uniqueID, type: DCMUniqueID}
+    m68k: none
+
+# ####
+
+- function:
+    name: DCMCountRecord
+    return: OSStatus
+    args:
+    - {name: dictionaryID, type: DCMDictionaryID}
+    - {name: count, type: 'ItemCount*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: DCMGetFileFromDictionaryID
+    return: OSStatus
+    args:
+    - {name: dictionaryID, type: DCMDictionaryID}
+    - {name: fileRef, type: 'FSSpec*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: DCMGetDictionaryIDFromFile
+    return: OSStatus
+    args:
+    - {name: fileRef, type: 'const FSSpec*'}
+    - {name: dictionaryID, type: 'DCMDictionaryID*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: DCMGetDictionaryIDFromRef
+    return: DCMDictionaryID
+    args:
+    - {name: dictionaryRef, type: DCMDictionaryRef}
+    m68k: none
+
+# ####
+
+- function:
+    name: DCMGetDictionaryPropertyList
+    return: OSStatus
+    args:
+    - {name: dictionaryID, type: DCMDictionaryID}
+    - {name: maxPropertyNum, type: ItemCount}
+    - {name: numProperties, type: 'ItemCount*'}
+    - {name: propertyTag, type: 'DCMFieldTag*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: DCMGetDictionaryProperty
+    return: OSStatus
+    args:
+    - {name: dictionaryID, type: DCMDictionaryID}
+    - {name: propertyTag, type: DCMFieldTag}
+    - {name: maxPropertySize, type: ByteCount}
+    - {name: actualSize, type: 'ByteCount*'}
+    - {name: propertyValue, type: LogicalAddress}
+    m68k: none
+
+# ####
+
+- function:
+    name: DCMSetDictionaryProperty
+    return: OSStatus
+    args:
+    - {name: dictionaryID, type: DCMDictionaryID}
+    - {name: propertyTag, type: DCMFieldTag}
+    - {name: propertySize, type: ByteCount}
+    - {name: propertyValue, type: ConstLogicalAddress}
+    m68k: none
+
+# ####
+
+- function:
+    name: DCMCreateDictionaryIterator
+    return: OSStatus
+    args:
+    - {name: dictionaryIterator, type: 'DCMDictionaryIterator*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: DCMCountObjectIterator
+    return: ItemCount
+    args:
+    - {name: iterator, type: DCMObjectIterator}
+    m68k: none
+
+# ####
+
+- function:
+    name: DCMIterateObject
+    return: OSStatus
+    args:
+    - {name: iterator, type: DCMObjectIterator}
+    - {name: objectID, type: 'DCMObjectID*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: DCMResetObjectIterator
+    return: OSStatus
+    args:
+    - {name: iterator, type: DCMObjectIterator}
+    m68k: none
+
+# ####
+
+- function:
+    name: DCMDisposeObjectIterator
+    return: OSStatus
+    args:
+    - {name: iterator, type: DCMObjectIterator}
+    m68k: none
+
+# ####
+
+- function:
+    name: DCMGetDictionaryFieldInfo
+    return: OSStatus
+    args:
+    - {name: dictionaryID, type: DCMDictionaryID}
+    - {name: fieldTag, type: DCMFieldTag}
+    - {name: fieldInfoRecord, type: 'AEDesc*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: DCMGetFieldTagAndType
+    return: OSStatus
+    args:
+    - {name: fieldInfoRecord, type: 'const AEDesc*'}
+    - {name: fieldTag, type: 'DescType*'}
+    - {name: fieldType, type: 'DescType*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: DCMGetFieldMaxRecordSize
+    return: OSStatus
+    args:
+    - {name: fieldInfoRecord, type: 'const AEDesc*'}
+    - {name: maxRecordSize, type: 'ByteCount*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: DCMGetFieldAttributes
+    return: OSStatus
+    args:
+    - {name: fieldInfoRecord, type: 'const AEDesc*'}
+    - {name: attributes, type: 'DCMFieldAttributes*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: DCMGetFieldDefaultData
+    return: OSStatus
+    args:
+    - {name: fieldInfoRecord, type: 'const AEDesc*'}
+    - {name: desiredType, type: DescType}
+    - {name: fieldDefaultData, type: 'AEDesc*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: DCMGetFieldFindMethods
+    return: OSStatus
+    args:
+    - {name: fieldInfoRecord, type: 'const AEDesc*'}
+    - {name: findMethodsArrayMaxSize, type: ItemCount}
+    - {name: findMethods, type: 'DCMFindMethod*'}
+    - {name: actualNumberOfFindMethods, type: 'ItemCount*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: DCMCreateFieldInfoRecord
+    return: OSStatus
+    args:
+    - {name: fieldTag, type: DescType}
+    - {name: fieldType, type: DescType}
+    - {name: maxRecordSize, type: ByteCount}
+    - {name: fieldAttributes, type: DCMFieldAttributes}
+    - {name: fieldDefaultData, type: 'AEDesc*'}
+    - {name: numberOfFindMethods, type: ItemCount}
+    - {name: findMethods, type: 'DCMFindMethod*'}
+    - {name: fieldInfoRecord, type: 'AEDesc*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: DCMNewDictionary
+    return: OSStatus
+    args:
+    - {name: accessMethodID, type: DCMAccessMethodID}
+    - {name: newDictionaryFile, type: 'const FSSpec*'}
+    - {name: scriptTag, type: ScriptCode}
+    - {name: listOfFieldInfoRecords, type: 'const AEDesc*'}
+    - {name: invisible, type: Boolean}
+    - {name: recordCapacity, type: ItemCount}
+    - {name: newDictionary, type: 'DCMDictionaryID*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: DCMDeriveNewDictionary
+    return: OSStatus
+    args:
+    - {name: srcDictionary, type: DCMDictionaryID}
+    - {name: newDictionaryFile, type: 'const FSSpec*'}
+    - {name: scriptTag, type: ScriptCode}
+    - {name: invisible, type: Boolean}
+    - {name: recordCapacity, type: ItemCount}
+    - {name: newDictionary, type: 'DCMDictionaryID*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: DCMDeleteDictionary
+    return: OSStatus
+    args:
+    - {name: dictionaryID, type: DCMDictionaryID}
+    m68k: none
+
+# ####
+
+- function:
+    name: DCMReorganizeDictionary
+    return: OSStatus
+    args:
+    - {name: dictionaryID, type: DCMDictionaryID}
+    - {name: extraCapacity, type: ItemCount}
+    - {name: progressProcPtr, type: DCMProgressFilterUPP}
+    - {name: userData, type: UInt32}
+    m68k: none
+
+# ####
+
+- function:
+    name: DCMCompactDictionary
+    return: OSStatus
+    args:
+    - {name: dictionaryID, type: DCMDictionaryID}
+    - {name: progressProcPtr, type: DCMProgressFilterUPP}
+    - {name: userData, type: UInt32}
+    m68k: none
+
+# ####
+
+- function:
+    name: DCMGetAccessMethodIDFromName
+    return: OSStatus
+    args:
+    - {name: accessMethodName, type: ConstStr63Param}
+    - {name: accessMethodID, type: 'DCMAccessMethodID*'}
+    m68k: none
+
+# ####
+

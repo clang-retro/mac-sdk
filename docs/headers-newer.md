@@ -766,3 +766,35 @@ System Manager", version 1.2 (Apple, 1995).
 - The utility routines of later File System Manager versions
   (`UTCheckFCB`, `UTAddFCBToSearchList`, ...) are not in the guide, so
   they are not declared.
+
+## Dictionary Manager and Language Analysis Manager
+
+`<Dictionary.h>` declares the Dictionary Manager of Mac OS 8.5 and later
+(the `DCM` calls), in addition to the older Dictionary Manager.
+`<LanguageAnalysis.h>` declares the Language Analysis Manager (the `LA`
+calls) and the parts of speech of the Apple Japanese analysis engine.
+The sources are "Dictionary Manager", "Language Analysis Manager" and
+"Using Apple Japanese Analysis Engine and Access Method" (Apple, 16
+November 1998).
+
+- The calls are in shared libraries and are for PowerPC only.
+- `DCMDictionaryManagerAvailable()` and `LALanguageAnalysisAvailable()`
+  are macros. They compare the address of the library version call with
+  `kUnresolvedCFragSymbolAddress`. On 68k they are `false`.
+- The documents do not give the types of the dictionary IDs,
+  references and iterators. The header makes them opaque pointers.
+- The progress callback is "not currently supported", and the document
+  does not give its parameters. `DCMProgressFilterUPP` is a
+  `UniversalProcPtr`.
+- The documents do not give the values of the find methods, the field
+  attribute masks, the property values (`kDCMReadOnlyDictionary`, ...),
+  `kLAMorphemesArrayVersion`, `kLAEndOfSourceTextMask`, the edge values
+  (`kLAFreeEdge`, ...), the morpheme keys (`keyAEMorphemeTextRange`,
+  ...) or the result codes (`dcmParamErr`, `laEngineNotFoundErr`, ...).
+  The headers do not define them.
+- The document gives `morphemes[]` as the last field of
+  `LAMorphemesArray`. The header uses one element, so that C++ code can
+  also use the record. Use the `bufferSize` parameter for the size of
+  the output buffer, not `sizeof`.
+- A local check found the same record sizes, call types and constant
+  values as in the documents.

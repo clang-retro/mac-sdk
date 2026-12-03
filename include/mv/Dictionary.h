@@ -3,6 +3,8 @@
 #define __MV_DICTIONARY__
 
 #include "../ConditionalMacros.h"
+#include "AppleEvents.h"
+#include "DriverServices.h"
 #include "FileMgr.h"
 #include "MacTypes.h"
 
@@ -66,6 +68,237 @@ struct DictionaryInformation {
 MAC_SINCE_GESTALT(0x0710, "7.1", "'dict'") MAC_COLOR_QD pascal OSErr InitializeDictionary(const FSSpec *theFsspecPtr, SInt16 maximumKeyLength, SInt8 keyAttributes, ScriptCode script) MAC_IMPORT(InitializeDictionary) M68K_INLINE(0x303C, 0x0500, 0xAA53);
 
 MAC_SINCE_GESTALT(0x0710, "7.1", "'dict'") MAC_COLOR_QD pascal OSErr GetDictionaryInformation(SInt32 dictionaryReference, DictionaryInformation *theDictionaryInformation) MAC_IMPORT(GetDictionaryInformation) M68K_INLINE(0x303C, 0x0407, 0xAA53);
+
+typedef struct OpaqueDCMObjectID *DCMObjectID;
+
+typedef DCMObjectID DCMAccessMethodID;
+
+typedef DCMObjectID DCMDictionaryID;
+
+typedef struct OpaqueDCMObjectRef *DCMObjectRef;
+
+typedef DCMObjectRef DCMDictionaryRef;
+
+typedef struct OpaqueDCMObjectIterator *DCMObjectIterator;
+
+typedef DCMObjectIterator DCMDictionaryIterator;
+
+typedef struct OpaqueDCMFoundRecordIterator *DCMFoundRecordIterator;
+
+typedef UInt32 DCMUniqueID;
+
+typedef DescType DCMFieldTag;
+
+typedef DescType DCMFieldType;
+
+typedef OSType DCMFindMethod;
+
+typedef OptionBits DCMFieldAttributes;
+
+typedef UniversalProcPtr DCMProgressFilterUPP;
+
+typedef struct DCMDictionaryHeader DCMDictionaryHeader;
+struct DCMDictionaryHeader {
+    FourCharCode headerSignature;
+    UInt32 headerVersion;
+    ByteCount headerSize;
+    Str63 accessMethod;
+};
+
+enum {
+    pDCMPermission = 'perm',
+    pDCMListing = 'list',
+    pDCMCopyright = 'info',
+};
+
+enum {
+    kDCMJapaneseHinshiTag = 'hins',
+};
+
+/* The documents give these as pascal functions. Classic code calls
+   them to test for the library before it uses the other calls. */
+#if TARGET_CPU_68K
+#define DCMDictionaryManagerAvailable() (false)
+#else
+#define DCMDictionaryManagerAvailable() \
+    ((void *)DCMLibraryVersion != (void *)kUnresolvedCFragSymbolAddress)
+#endif
+
+#if !TARGET_CPU_68K
+pascal UInt32 DCMLibraryVersion(void) MAC_IMPORT(DCMLibraryVersion);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus DCMRegisterDictionaryFile(const FSSpec *dictionaryFile, DCMDictionaryID *dictionaryID) MAC_IMPORT(DCMRegisterDictionaryFile);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus DCMUnregisterDictionary(DCMDictionaryID dictionaryID) MAC_IMPORT(DCMUnregisterDictionary);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus DCMOpenDictionary(DCMDictionaryID dictionaryID, ByteCount protectKeySize, LogicalAddress protectKey, DCMDictionaryRef *dictionaryRef) MAC_IMPORT(DCMOpenDictionary);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus DCMCloseDictionary(DCMDictionaryRef dictionaryRef) MAC_IMPORT(DCMCloseDictionary);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus DCMFindRecords(DCMDictionaryRef dictionaryRef, DCMFieldTag keyFieldTag, ByteCount keySize, ConstLogicalAddress keyData, DCMFindMethod findMethod, ItemCount preFetchedDataNum, DCMFieldTag *preFetchedData, ItemCount skipCount, ItemCount maxRecordCount, DCMFoundRecordIterator *recordIterator) MAC_IMPORT(DCMFindRecords);
+#endif
+
+#if !TARGET_CPU_68K
+pascal ItemCount DCMCountRecordIterator(DCMFoundRecordIterator recordIterator) MAC_IMPORT(DCMCountRecordIterator);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus DCMIterateFoundRecord(DCMFoundRecordIterator recordIterator, ByteCount maxKeySize, ByteCount *actualKeySize, LogicalAddress keyData, DCMUniqueID *uniqueID, AEDesc *dataList) MAC_IMPORT(DCMIterateFoundRecord);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus DCMDisposeRecordIterator(DCMFoundRecordIterator recordIterator) MAC_IMPORT(DCMDisposeRecordIterator);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus DCMGetNextRecord(DCMDictionaryRef dictionaryRef, DCMFieldTag keyFieldTag, ByteCount keySize, ConstLogicalAddress keyData, DCMUniqueID uniqueID, ByteCount maxKeySize, ByteCount *nextKeySize, LogicalAddress nextKeyData, DCMUniqueID *nextUniqueID) MAC_IMPORT(DCMGetNextRecord);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus DCMGetPrevRecord(DCMDictionaryRef dictionaryRef, DCMFieldTag keyFieldTag, ByteCount keySize, ConstLogicalAddress keyData, DCMUniqueID uniqueID, ByteCount maxKeySize, ByteCount *prevKeySize, LogicalAddress prevKeyData, DCMUniqueID *prevUniqueID) MAC_IMPORT(DCMGetPrevRecord);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus DCMGetRecordSequenceNumber(DCMDictionaryRef dictionaryRef, DCMFieldTag keyFieldTag, ByteCount keySize, ConstLogicalAddress keyData, DCMUniqueID uniqueID, ItemCount *sequenceNum) MAC_IMPORT(DCMGetRecordSequenceNumber);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus DCMGetNthRecord(DCMDictionaryRef dictionaryRef, DCMFieldTag keyFieldTag, ItemCount serialNum, ByteCount maxKeySize, ByteCount *keySize, LogicalAddress keyData, DCMUniqueID *uniqueID) MAC_IMPORT(DCMGetNthRecord);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus DCMGetFieldData(DCMDictionaryRef dictionaryRef, DCMFieldTag keyFieldTag, ByteCount keySize, ConstLogicalAddress keyData, DCMUniqueID uniqueID, ItemCount numOfData, const DCMFieldTag *dataTag, AEDesc *dataList) MAC_IMPORT(DCMGetFieldData);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus DCMSetFieldData(DCMDictionaryRef dictionaryRef, DCMFieldTag keyFieldTag, ByteCount keySize, ConstLogicalAddress keyData, DCMUniqueID uniqueID, const AEDesc *dataList) MAC_IMPORT(DCMSetFieldData);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus DCMGetDictionaryWriteAccess(DCMDictionaryRef dictionaryRef, UInt32 timeOutDuration) MAC_IMPORT(DCMGetDictionaryWriteAccess);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus DCMReleaseDictionaryWriteAccess(DCMDictionaryRef dictionaryRef, Boolean commitTransaction) MAC_IMPORT(DCMReleaseDictionaryWriteAccess);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus DCMAddRecord(DCMDictionaryRef dictionaryRef, DCMFieldTag keyFieldTag, ByteCount keySize, ConstLogicalAddress keyData, Boolean checkOnly, const AEDesc *dataList, DCMUniqueID *newUniqueID) MAC_IMPORT(DCMAddRecord);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus DCMDeleteRecord(DCMDictionaryRef dictionaryRef, DCMFieldTag keyFieldTag, ByteCount keySize, ConstLogicalAddress keyData, DCMUniqueID uniqueID) MAC_IMPORT(DCMDeleteRecord);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus DCMCountRecord(DCMDictionaryID dictionaryID, ItemCount *count) MAC_IMPORT(DCMCountRecord);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus DCMGetFileFromDictionaryID(DCMDictionaryID dictionaryID, FSSpec *fileRef) MAC_IMPORT(DCMGetFileFromDictionaryID);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus DCMGetDictionaryIDFromFile(const FSSpec *fileRef, DCMDictionaryID *dictionaryID) MAC_IMPORT(DCMGetDictionaryIDFromFile);
+#endif
+
+#if !TARGET_CPU_68K
+pascal DCMDictionaryID DCMGetDictionaryIDFromRef(DCMDictionaryRef dictionaryRef) MAC_IMPORT(DCMGetDictionaryIDFromRef);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus DCMGetDictionaryPropertyList(DCMDictionaryID dictionaryID, ItemCount maxPropertyNum, ItemCount *numProperties, DCMFieldTag *propertyTag) MAC_IMPORT(DCMGetDictionaryPropertyList);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus DCMGetDictionaryProperty(DCMDictionaryID dictionaryID, DCMFieldTag propertyTag, ByteCount maxPropertySize, ByteCount *actualSize, LogicalAddress propertyValue) MAC_IMPORT(DCMGetDictionaryProperty);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus DCMSetDictionaryProperty(DCMDictionaryID dictionaryID, DCMFieldTag propertyTag, ByteCount propertySize, ConstLogicalAddress propertyValue) MAC_IMPORT(DCMSetDictionaryProperty);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus DCMCreateDictionaryIterator(DCMDictionaryIterator *dictionaryIterator) MAC_IMPORT(DCMCreateDictionaryIterator);
+#endif
+
+#if !TARGET_CPU_68K
+pascal ItemCount DCMCountObjectIterator(DCMObjectIterator iterator) MAC_IMPORT(DCMCountObjectIterator);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus DCMIterateObject(DCMObjectIterator iterator, DCMObjectID *objectID) MAC_IMPORT(DCMIterateObject);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus DCMResetObjectIterator(DCMObjectIterator iterator) MAC_IMPORT(DCMResetObjectIterator);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus DCMDisposeObjectIterator(DCMObjectIterator iterator) MAC_IMPORT(DCMDisposeObjectIterator);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus DCMGetDictionaryFieldInfo(DCMDictionaryID dictionaryID, DCMFieldTag fieldTag, AEDesc *fieldInfoRecord) MAC_IMPORT(DCMGetDictionaryFieldInfo);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus DCMGetFieldTagAndType(const AEDesc *fieldInfoRecord, DescType *fieldTag, DescType *fieldType) MAC_IMPORT(DCMGetFieldTagAndType);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus DCMGetFieldMaxRecordSize(const AEDesc *fieldInfoRecord, ByteCount *maxRecordSize) MAC_IMPORT(DCMGetFieldMaxRecordSize);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus DCMGetFieldAttributes(const AEDesc *fieldInfoRecord, DCMFieldAttributes *attributes) MAC_IMPORT(DCMGetFieldAttributes);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus DCMGetFieldDefaultData(const AEDesc *fieldInfoRecord, DescType desiredType, AEDesc *fieldDefaultData) MAC_IMPORT(DCMGetFieldDefaultData);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus DCMGetFieldFindMethods(const AEDesc *fieldInfoRecord, ItemCount findMethodsArrayMaxSize, DCMFindMethod *findMethods, ItemCount *actualNumberOfFindMethods) MAC_IMPORT(DCMGetFieldFindMethods);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus DCMCreateFieldInfoRecord(DescType fieldTag, DescType fieldType, ByteCount maxRecordSize, DCMFieldAttributes fieldAttributes, AEDesc *fieldDefaultData, ItemCount numberOfFindMethods, DCMFindMethod *findMethods, AEDesc *fieldInfoRecord) MAC_IMPORT(DCMCreateFieldInfoRecord);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus DCMNewDictionary(DCMAccessMethodID accessMethodID, const FSSpec *newDictionaryFile, ScriptCode scriptTag, const AEDesc *listOfFieldInfoRecords, Boolean invisible, ItemCount recordCapacity, DCMDictionaryID *newDictionary) MAC_IMPORT(DCMNewDictionary);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus DCMDeriveNewDictionary(DCMDictionaryID srcDictionary, const FSSpec *newDictionaryFile, ScriptCode scriptTag, Boolean invisible, ItemCount recordCapacity, DCMDictionaryID *newDictionary) MAC_IMPORT(DCMDeriveNewDictionary);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus DCMDeleteDictionary(DCMDictionaryID dictionaryID) MAC_IMPORT(DCMDeleteDictionary);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus DCMReorganizeDictionary(DCMDictionaryID dictionaryID, ItemCount extraCapacity, DCMProgressFilterUPP progressProcPtr, UInt32 userData) MAC_IMPORT(DCMReorganizeDictionary);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus DCMCompactDictionary(DCMDictionaryID dictionaryID, DCMProgressFilterUPP progressProcPtr, UInt32 userData) MAC_IMPORT(DCMCompactDictionary);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus DCMGetAccessMethodIDFromName(ConstStr63Param accessMethodName, DCMAccessMethodID *accessMethodID) MAC_IMPORT(DCMGetAccessMethodIDFromName);
+#endif
 
 #ifdef __cplusplus
 }

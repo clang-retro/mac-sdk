@@ -32,6 +32,8 @@ typedef UInt32 ItemCount;
 
 typedef void *LogicalAddress;
 
+typedef const void *ConstLogicalAddress;
+
 typedef void *PhysicalAddress;
 
 typedef struct OpaqueRef OpaqueRef;
