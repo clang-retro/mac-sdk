@@ -201,14 +201,15 @@
 
 # The Dictionary Manager of Mac OS 8.5 and later (DCM calls). Written
 # for clang-retro from "Dictionary Manager" (Apple Technical
-# Publications, 16 November 1998) and "Using Apple Japanese Analysis
-# Engine and Access Method" (same date). No Apple header text is
-# reproduced. The calls are in a shared library and are for PowerPC
-# only (m68k: none). The documents do not give the types of the IDs,
-# references and iterators, so this header makes them opaque pointers.
-# The documents also do not give the values of the find methods, the
-# field attribute masks, the property values or the result codes, so
-# this header does not define them.
+# Publications, 16 November 1998), "Using Apple Japanese Analysis
+# Engine and Access Method" (same date) and "Dictionary Manager
+# Reference" (Apple, Mac OS X Reference Library, 2010), which gives the
+# types and constant values. The result codes come from the Carbon
+# error reference on the December 2000 Developer CD. No Apple header
+# text is reproduced. The calls are in a shared library and are for
+# PowerPC only (m68k: none). The Apple Event constants that the
+# reference uses (kAEEquals, pClass, typeUnicodeText, ...) are given
+# here as their four-character codes.
 
 - typedef: {name: DCMObjectID, type: struct OpaqueDCMObjectID*}
 
@@ -238,6 +239,14 @@
 
 # ####
 
+- typedef: {name: DCMAccessMethodIterator, type: DCMObjectIterator}
+
+# ####
+
+- typedef: {name: DCMAccessMethodFeature, type: OptionBits}
+
+# ####
+
 - typedef: {name: DCMFoundRecordIterator, type: struct OpaqueDCMFoundRecordIterator*}
 
 # ####
@@ -262,9 +271,13 @@
 
 # ####
 
-# The progress callback is "not currently supported" and the document
-# does not give its parameters, so the UPP is a plain routine pointer.
-- typedef: {name: DCMProgressFilterUPP, type: UniversalProcPtr}
+- funptr:
+    name: DCMProgressFilterProcPtr
+    return: Boolean
+    args:
+    - {name: determinateProcess, type: Boolean}
+    - {name: percentageComplete, type: UInt16}
+    - {name: callbackUD, type: UInt32}
 
 # ####
 
@@ -278,20 +291,166 @@
 
 # ####
 
-# Dictionary property tags. The "Dictionary Structure" figure gives the
-# tags of the permission, listing and copyright properties.
 - enum:
     values:
+    - {name: kDictionaryFileType, value: "'dict'"}
+    - {name: kDCMDictionaryHeaderSignature, value: "'dict'"}
+    - {name: kDCMDictionaryHeaderVersion, value: 2}
+
+# ####
+
+- enum:
+    values:
+    - {name: kDCMAnyFieldTag, value: "'****'"}
+    - {name: kDCMAnyFieldType, value: "'****'"}
+
+# ####
+
+- enum:
+    values:
+    - {name: keyDCMFieldTag, value: "'ftag'"}
+    - {name: keyDCMFieldType, value: "'ftyp'"}
+    - {name: keyDCMMaxRecordSize, value: "'mrsz'"}
+    - {name: keyDCMFieldAttributes, value: "'fatr'"}
+    - {name: keyDCMFieldDefaultData, value: "'fdef'"}
+    - {name: keyDCMFieldName, value: "'fnam'"}
+    - {name: keyDCMFieldFindMethods, value: "'ffnd'"}
+
+# ####
+
+- enum:
+    values:
+    - {name: typeDCMFieldAttributes, value: "'fatr'"}
+    - {name: typeDCMFindMethod, value: "'fmth'"}
+
+# ####
+
+# Field attributes (DCMFieldAttributes).
+- enum:
+    values:
+    - {name: kDCMIndexedFieldMask, value: 0x00000001}
+    - {name: kDCMRequiredFieldMask, value: 0x00000002}
+    - {name: kDCMIdentifyFieldMask, value: 0x00000004}
+    - {name: kDCMFixedSizeFieldMask, value: 0x00000008}
+    - {name: kDCMHiddenFieldMask, value: 0x80000000}
+
+# ####
+
+# Dictionary properties. pDCMClass is the Apple Event pClass ('pcls').
+- enum:
+    values:
+    - {name: pDCMAccessMethod, value: "'amtd'"}
     - {name: pDCMPermission, value: "'perm'"}
     - {name: pDCMListing, value: "'list'"}
+    - {name: pDCMMaintenance, value: "'mtnc'"}
+    - {name: pDCMLocale, value: "'locl'"}
+    - {name: pDCMClass, value: "'pcls'"}
     - {name: pDCMCopyright, value: "'info'"}
 
 # ####
 
-# The part of speech field of the Apple Japanese dictionaries.
 - enum:
     values:
+    - {name: kDCMReadOnlyDictionary, value: 0}
+    - {name: kDCMReadWriteDictionary, value: 1}
+
+# ####
+
+- enum:
+    values:
+    - {name: kDCMAllowListing, value: 0}
+    - {name: kDCMProhibitListing, value: 1}
+
+# ####
+
+- enum:
+    values:
+    - {name: kDCMUserDictionaryClass, value: 0}
+    - {name: kDCMSpecificDictionaryClass, value: 1}
+    - {name: kDCMBasicDictionaryClass, value: 2}
+
+# ####
+
+# Find methods. The first four are the Apple Event comparison operators
+# kAEEquals, kAEBeginsWith, kAEContains and kAEEndsWith.
+- enum:
+    values:
+    - {name: kDCMFindMethodExactMatch, value: "'=   '"}
+    - {name: kDCMFindMethodBeginningMatch, value: "'bgwt'"}
+    - {name: kDCMFindMethodContainsMatch, value: "'cont'"}
+    - {name: kDCMFindMethodEndingMatch, value: "'ends'"}
+    - {name: kDCMFindMethodForwardTrie, value: "'ftri'"}
+    - {name: kDCMFindMethodBackwardTrie, value: "'btri'"}
+
+# ####
+
+# Access method features (DCMAccessMethodFeature).
+- enum:
+    values:
+    - {name: kDCMCanUseFileDictionaryMask, value: 0x00000001}
+    - {name: kDCMCanUseMemoryDictionaryMask, value: 0x00000002}
+    - {name: kDCMCanStreamDictionaryMask, value: 0x00000004}
+    - {name: kDCMCanHaveMultipleIndexMask, value: 0x00000008}
+    - {name: kDCMCanModifyDictionaryMask, value: 0x00000010}
+    - {name: kDCMCanCreateDictionaryMask, value: 0x00000020}
+    - {name: kDCMCanAddDictionaryFieldMask, value: 0x00000040}
+    - {name: kDCMCanUseTransactionMask, value: 0x00000080}
+
+# ####
+
+# Fields of the Apple Japanese dictionaries. typeUnicodeText is 'utxt'
+# and typeShortInteger is 'shor'.
+- enum:
+    values:
+    - {name: kDCMJapaneseYomiTag, value: "'yomi'"}
+    - {name: kDCMJapaneseHyokiTag, value: "'hyok'"}
     - {name: kDCMJapaneseHinshiTag, value: "'hins'"}
+    - {name: kDCMJapaneseWeightTag, value: "'hind'"}
+    - {name: kDCMJapanesePhoneticTag, value: "'hton'"}
+    - {name: kDCMJapaneseAccentTag, value: "'acnt'"}
+    - {name: kDCMJapaneseOnKunReadingTag, value: "'OnKn'"}
+    - {name: kDCMJapaneseFukugouInfoTag, value: "'fuku'"}
+
+# ####
+
+- enum:
+    values:
+    - {name: kDCMJapaneseYomiType, value: "'utxt'"}
+    - {name: kDCMJapaneseHyokiType, value: "'utxt'"}
+    - {name: kDCMJapaneseHinshiType, value: "'hins'"}
+    - {name: kDCMJapaneseWeightType, value: "'shor'"}
+    - {name: kDCMJapanesePhoneticType, value: "'utxt'"}
+    - {name: kDCMJapaneseAccentType, value: "'byte'"}
+    - {name: kDCMJapaneseOnKunReadingType, value: "'utxt'"}
+    - {name: kDCMJapaneseFukugouInfoType, value: "'fuku'"}
+
+# ####
+
+- enum:
+    values:
+    - {name: dcmParamErr, value: -7100}
+    - {name: dcmNotDictionaryErr, value: -7101}
+    - {name: dcmBadDictionaryErr, value: -7102}
+    - {name: dcmPermissionErr, value: -7103}
+    - {name: dcmDictionaryNotOpenErr, value: -7104}
+    - {name: dcmDictionaryBusyErr, value: -7105}
+    - {name: dcmBlockFullErr, value: -7107}
+    - {name: dcmNoRecordErr, value: -7108}
+    - {name: dcmDupRecordErr, value: -7109}
+    - {name: dcmNecessaryFieldErr, value: -7110}
+    - {name: dcmBadFieldInfoErr, value: -7111}
+    - {name: dcmBadFieldTypeErr, value: -7112}
+    - {name: dcmNoFieldErr, value: -7113}
+    - {name: dcmBadKeyErr, value: -7115}
+    - {name: dcmTooManyKeyErr, value: -7116}
+    - {name: dcmBadDataSizeErr, value: -7117}
+    - {name: dcmBadFindMethodErr, value: -7118}
+    - {name: dcmBadPropertyErr, value: -7119}
+    - {name: dcmProtectedErr, value: -7121}
+    - {name: dcmNoAccessMethodErr, value: -7122}
+    - {name: dcmBadFeatureErr, value: -7124}
+    - {name: dcmIterationCompleteErr, value: -7126}
+    - {name: dcmBufferOverflowErr, value: -7127}
 
 # ####
 
@@ -626,6 +785,15 @@
     return: OSStatus
     args:
     - {name: dictionaryIterator, type: 'DCMDictionaryIterator*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: DCMCreateAccessMethodIterator
+    return: OSStatus
+    args:
+    - {name: accessMethodIterator, type: 'DCMAccessMethodIterator*'}
     m68k: none
 
 # ####
