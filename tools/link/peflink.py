@@ -25,6 +25,12 @@ of the copies of a weak function only the one in use stays. Compile with
 that is the difference of two symbols (R_POS and R_NEG at the same
 address, as in the traceback tables and the exception tables) is
 computed here, since it needs no loader fixup.
+
+The TOC holds each address only once: the linker merges the TOC entries
+of all objects that hold the same word. The TOC can be up to 64 KiB.
+When it is larger than 32 KiB, r2 (the TOC anchor, which the function
+descriptors give) points 32 KiB into it, because the 16-bit TOC offsets
+are signed.
 """
 import argparse
 import json
@@ -73,6 +79,7 @@ class Csect:
         self.out = None           # 'code' | 'data' | 'bss'
         self.pos = None           # offset in that PEF section
         self.live = False
+        self.alias = None         # the TOC entry that replaces this one
 
     def data(self):
         """Give the contents of the csect (zeros for BSS and common symbols)."""
@@ -410,10 +417,6 @@ def link(objs, imports, entry="main", gc=True):
         pos += c.size
     pos = align_up(pos, 4)
     toc_base = pos
-    toc.sort(key=lambda c: c.smclas != XMC_TC0)
-    for c in toc:
-        c.out, c.pos = "data", pos
-        pos += c.size
 
     # Work out imports: which functions need glue, which TOC slots.
     def resolve(o, symndx):
@@ -438,6 +441,43 @@ def link(objs, imports, entry="main", gc=True):
             raise LinkError(f"{o.path}: undefined symbol {name}")
         return ("import", idx, name.startswith("."))
 
+    def toc_word(c):
+        """Give a key for the word that TOC entry c holds, or None when c
+        is not a plain one-word entry that can be merged."""
+        if c.smclas != XMC_TC or c.size != 4 or len(c.relocs) != 1:
+            return None
+        vaddr, symndx, rsize, rtype = c.relocs[0]
+        if rtype != R_POS or (rsize & 0x3F) + 1 != 32 or vaddr != c.addr:
+            return None
+        r = resolve(c.obj, symndx)
+        old = struct.unpack(">I", c.data())[0]
+        addend = (old - c.obj.symbols[symndx].value) & 0xFFFFFFFF
+        if r[0] == "csect":
+            return ("csect", id(r[1]), r[2], addend)
+        return r + (addend,)
+
+    # Each object has its own TOC entry for each symbol that it uses.
+    # Entries that hold the same word are merged into one, as the AIX
+    # linker does: the TOC holds each address only once.
+    first_of = {}
+    merged = []
+    for c in toc:
+        key = toc_word(c)
+        first = first_of.setdefault(key, c) if key is not None else c
+        if first is c:
+            merged.append(c)
+        else:
+            c.alias = first
+    toc = merged
+    toc.sort(key=lambda c: c.smclas != XMC_TC0)
+    for c in toc:
+        c.out, c.pos = "data", pos
+        pos += c.size
+    for o in objs:
+        for c in o.csects:
+            if c.alias is not None:
+                c.out, c.pos = "data", c.alias.pos
+
     glue_of = {}       # import index -> code offset of its glue
     glue_slot = {}     # import index -> data offset of the TOC slot
     for o in objs:
@@ -453,8 +493,14 @@ def link(objs, imports, entry="main", gc=True):
     for n, idx in enumerate(sorted(glue_of)):
         glue_of[idx] = glue_base + 24 * n
     code_size = glue_base + 24 * len(glue_of)
-    if pos - toc_base > 0x7FFF:
-        raise LinkError("TOC is larger than 32 KiB")
+    # r2 points to the TOC anchor. The 16-bit TOC offsets are signed: when
+    # the TOC is larger than 32 KiB, the anchor goes 32 KiB into it, so
+    # that the offsets from -32 KiB to +32 KiB reach 64 KiB of TOC.
+    toc_bias = 0x8000 if pos - toc_base > 0x8000 else 0
+    if pos - toc_base > 0x10000:
+        raise LinkError(f"TOC is larger than 64 KiB "
+                        f"({pos - toc_base} bytes)")
+    toc_base += toc_bias
 
     data_init = pos
     for c in bss:
@@ -501,7 +547,7 @@ def link(objs, imports, entry="main", gc=True):
 
     for o in objs:
         for c in o.csects:
-            if c.out not in ("code", "data"):
+            if c.out not in ("code", "data") or c.alias is not None:
                 continue
             img = code_img if c.out == "code" else data_img
             # Words that are a difference of two symbols: an R_POS and
@@ -526,6 +572,10 @@ def link(objs, imports, entry="main", gc=True):
                     if pk != nk:
                         raise LinkError(f"{o.path}: difference of symbols "
                                         f"in two sections in {c.name}")
+                    # (an offset from the TOC anchor, as in the traceback
+                    # table's exception information: from r2)
+                    if n[1].smclas == XMC_TC0:
+                        na += toc_bias
                     old = struct.unpack_from(">I", img, at)[0]
                     addend = old - (orig_sym.value - nsym.value)
                     struct.pack_into(">I", img, at,
@@ -560,6 +610,10 @@ def link(objs, imports, entry="main", gc=True):
                             kind, target = "D", cs.pos + soff
                         else:
                             kind, target = sect_addr(cs, soff)
+                        # (a function descriptor's TOC word: the anchor,
+                        # which r2 holds)
+                        if cs.smclas == XMC_TC0:
+                            target += toc_bias
                         # The stored word is S + A with S the symbol's
                         # value in this object's symbol table (also for a
                         # symbol it only refers to); keep A.
