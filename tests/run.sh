@@ -299,6 +299,18 @@ if [ -n "$LLVM_SRC" ] && [ -n "$PICOLIBC_SRC" ] && [ -n "$GCC_SRC" ]; then
       fi
     done
     echo "c++: ok"
+    # A TOC larger than 32 KiB (tests/bigtoc.py): peflink.py moves the
+    # TOC anchor into the TOC, and the exception still finds its handler.
+    python3 tests/bigtoc.py >"$APPS/bigtoc.c"
+    CLANG="$CLANG" python3 tools/macapp.py --cpu ppc --lib "$APPS/lib" \
+      -o "$APPS/bigtoc-ppc.bin" -- -Wall -Werror -O1 "$APPS/bigtoc.c" \
+      tests/bigtoc.cpp >/dev/null
+    python3 tools/simppc.py --files "$APPS/bigtoc-ppc.bin" >"$APPS/sim.txt" || {
+      cat "$APPS/sim.txt"; exit 1; }
+    if grep -q FAILED "$APPS/sim.txt" || ! grep -q "^all ok" "$APPS/sim.txt"; then
+      echo "bigtoc on PowerPC:"; cat "$APPS/sim.txt"; exit 1
+    fi
+    echo "big TOC: ok"
   else
     echo "c++: linked (install unicorn to run it)"
   fi
