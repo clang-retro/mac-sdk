@@ -21,6 +21,7 @@ extra:
 
 nav:
   - "Home": index.md
+  - "Installing": install.md
   - "The Toolbox headers": headers.md
   - "Mac OS 8, 9 and QuickTime": headers-newer.md
   - "Which System has which call": availability.md
