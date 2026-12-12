@@ -13,17 +13,27 @@ tools that make applications. You can redistribute all of its files.
 
 ## Quick start
 
-Get the sysroot from the nightly release of clang-retro/dos-sdk
-(`get-toolchain.sh -s macos-classic`), or build it with
-`build-sysroot.sh`. Then compile a file:
+Install the compiler and the classic Mac OS sysroot with one command
+(Linux x86_64):
 
 ```sh
-clang --target=m68k-apple-macos     -O2 -Iinclude -c hello.c   # 68k
-clang --target=powerpc-apple-macos9 -O2 -Iinclude -c hello.c   # PowerPC
+curl -fsSL https://clang-retro.github.io/install.sh | sh -s -- macos
+export PATH="$HOME/.local/opt/clang-retro/bin:$PATH"
+python3 ~/.local/opt/clang-retro/sysroots/macos-classic/tools/macapp.py -o Hello.bin hello.c
 ```
+
+Or use the Docker image (any host that runs Docker):
+
+```sh
+docker run --rm -v "$PWD:/src" ghcr.io/clang-retro/macos python3 /opt/clang-retro/sysroots/macos-classic/tools/macapp.py -o Hello.bin hello.c
+```
+
+Refer to [Installing](docs/install.md) for all of the options, and to
+[Building](docs/sysroot.md) to build the sysroot yourself.
 
 ## Documentation
 
+- [Installing](docs/install.md)
 - [The sysroot](docs/sysroot.md)
 - [Building applications](docs/building.md)
 - [The Toolbox headers](docs/headers.md)
