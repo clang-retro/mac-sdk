@@ -32,10 +32,10 @@ jobs:
   check:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - run: pip install pyyaml unicorn meson ninja
@@ -64,7 +64,7 @@ jobs:
           git diff --exit-code
           test -z "$(git status --porcelain)"
       - name: Get compiler-rt's builtins
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: clang-retro/llvm
           ref: ${{ env.LLVM_SHA }}
@@ -74,13 +74,13 @@ jobs:
             libunwind
           persist-credentials: false
       - name: Get picolibc
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: clang-retro/picolibc
           path: picolibc
           persist-credentials: false
       - name: Cache GCC's source
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: gcc-15.2.0.tar.xz
           key: gcc-15.2.0
@@ -93,7 +93,7 @@ jobs:
           tar -xJf gcc-15.2.0.tar.xz -C "$RUNNER_TEMP/gcc"
           echo "GCC_SRC=$RUNNER_TEMP/gcc/gcc-15.2.0" >> "$GITHUB_ENV"
       - name: Get Quesa (the last commit with the classic Mac OS build)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: jwwalker/Quesa
           ref: 883c9a0d218bd18c17f2f62024c0e57f2d5d4a07
