@@ -27,9 +27,12 @@ GLSL shaders, which Apple OpenGL for Mac OS 9 does not have.
 
 ## Requirements
 
-- The C library and the C++ library in `LIB`: run `runtime/build.sh`,
-  `runtime/build-libc.sh` and `runtime/build-libstdcxx.sh` first.
-  Quesa is C++ code.
+- The C library and a C++ library in `LIB`: run `runtime/build.sh`,
+  `runtime/build-libc.sh` and `runtime/build-libcxx.sh` (or
+  `runtime/build-libstdcxx.sh`) first. Quesa is C++ code. `build.sh`
+  uses the C++ library that `tools/macapp.py` uses: libc++ when it is in
+  `LIB`, else libstdc++. Set `STDLIB=libstdc++` to select libstdc++.
+  Link the program with the same library (`macapp.py --stdlib`).
 - clang-retro's clang. `CLANG` names it (default: `clang`). `llvm-ar`
   must be in the same directory.
 - A Quesa checkout at commit `883c9a0d218bd18c17f2f62024c0e57f2d5d4a07`.
@@ -91,7 +94,7 @@ Apple's Universal Interfaces gave:
 
 | File | Gives |
 | --- | --- |
-| `quesa-classic.h` | The settings of Quesa's prefix file (`QUESA_OS_MACINTOSH`, `Q3_DEBUG 0`, `Q3_EXPORT_SYMBOLS 1`), `<limits.h>`, `<CarbonAccessors.h>`, and `kGeneralFailureErr`. The script includes it before each source file. |
+| `quesa-classic.h` | The settings of Quesa's prefix file (`QUESA_OS_MACINTOSH`, `Q3_DEBUG 0`, `Q3_EXPORT_SYMBOLS 1`), `<limits.h>`, `<CarbonAccessors.h>`, `<algorithm>` (libstdc++'s other headers include it, libc++'s do not), and `kGeneralFailureErr`. The script includes it before each source file. |
 | `CFBundle.h`, `CFURL.h`, `CFString.h` | The Core Foundation type names that Quesa's prototypes use. The classic build does not call Core Foundation. |
 
 ## Things that the library does not do
@@ -112,6 +115,6 @@ Apple's Universal Interfaces gave:
 view, and renders it with the interactive renderer into a 16 x 8
 pixmap. Then it checks that the pixmap has the clear colour. `tests/run.sh`
 builds Quesa and runs this test in `tools/simppc.py` when `QUESA_SRC`
-names the checkout (with `LLVM_SRC`, `PICOLIBC_SRC` and `GCC_SRC`). The
+names the checkout (with `LLVM_SRC` and `PICOLIBC_SRC`). The
 fake OpenGL of `tools/fakegl.py` does the clear. The GitHub workflow
 gets Quesa and runs the test.

@@ -103,7 +103,7 @@ enum {
 };
 
 enum {
-    FI2X = FI_OPERAND | Fx2X_OPCODE,
+    FI2X = (int)FI_OPERAND | Fx2X_OPCODE,
 };
 
 enum { _Pack4 = 0xA9EB };

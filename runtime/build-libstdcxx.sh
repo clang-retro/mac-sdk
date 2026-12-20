@@ -8,7 +8,8 @@
 #   CLANG     clang-retro's clang (default: clang on the PATH); clang++,
 #             llvm-ar, llvm-ranlib and llvm-nm are taken from the same
 #             directory
-#   LLVM_SRC  a clang-retro/llvm checkout (only libunwind is read)
+#   LLVM_SRC  a clang-retro/llvm checkout (only libunwind is read, by
+#             runtime/build-libunwind.sh)
 #   GCC_SRC   an unpacked GCC release (gcc-15.2.0); only libstdc++-v3,
 #             libgcc, libiberty, include, config, contrib/relpath.sh and
 #             the top-level files are read
@@ -53,6 +54,10 @@ WORK=$(cd "$WORK" && pwd)
 VERSION=$(cat "$GCC_SRC/gcc/BASE-VER")
 jobs=$(nproc 2>/dev/null || echo 2)
 
+# The unwinder, which runtime/build-libcxx.sh also uses.
+CLANG=$clang LLVM_SRC=$LLVM_SRC CPUS=$CPUS WORK=$WORK \
+  sh "$here/build-libunwind.sh" "$out"
+
 # The copy of the GCC sources, with the changes.
 src=$WORK/gcc
 rm -rf "$src"
@@ -87,34 +92,6 @@ for cpu in $CPUS; do
   # leave out what a program does not use.
   flags="$flags -ffunction-sections -fdata-sections"
   mkdir -p "$out/$cpu"
-
-  # libunwind: DWARF call frame information on 68k, the traceback tables
-  # at the end of each function on PowerPC. No threads, and on 68k the
-  # .eh_frame between __eh_frame_start and __eh_frame_end of codelink.py.
-  uw=$WORK/unwind-$cpu
-  rm -rf "$uw"
-  mkdir -p "$uw"
-  uwflags="--target=$target $flags -O2 -isystem $out/include
-    -I$LLVM_SRC/libunwind/include -D_LIBUNWIND_HAS_NO_THREADS
-    -D_LIBUNWIND_IS_NATIVE_ONLY -DNDEBUG -funwind-tables"
-  [ $cpu = m68k ] && uwflags="$uwflags -D_LIBUNWIND_IS_BAREMETAL"
-  for f in libunwind.cpp UnwindLevel1.c UnwindLevel1-gcc-ext.c \
-           Unwind_AIXExtras.cpp UnwindRegistersSave.S UnwindRegistersRestore.S; do
-    case $f in
-    *.cpp) cc="$bindir/clang++ -std=c++17 -fno-exceptions -fno-rtti -nostdinc++" ;;
-    *.c) cc="$bindir/clang -std=c99" ;;
-    # clang's assembler does not take the XCOFF directives of these files;
-    # runtime/unwind/xcoff-ppc.c has their two functions.
-    *.S) [ $cpu = ppc ] && continue; cc="$bindir/clang" ;;
-    esac
-    $cc $uwflags -c "$LLVM_SRC/libunwind/src/$f" -o "$uw/${f%.*}.o"
-  done
-  if [ $cpu = ppc ]; then
-    "$bindir/clang" $uwflags -Wall -Wextra -Werror \
-      -c "$here/unwind/xcoff-ppc.c" -o "$uw/xcoff-ppc.o"
-  fi
-  rm -f "$out/$cpu/libunwind.a"
-  "$bindir/llvm-ar" rcs "$out/$cpu/libunwind.a" "$uw"/*.o
 
   # The compiler commands. libstdc++'s configure reads the thread model
   # from "$CXX -v"; the wrapper says posix: the C library's pthread.h

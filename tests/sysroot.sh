@@ -22,7 +22,7 @@ trap 'rm -rf "$work"' EXIT
 # The sources go to a directory of their own, so that nothing in this
 # source tree can be found by mistake.
 cp "$tests/libc.c" "$tests/thread.c" "$tests/net.c" "$tests/ot.c" \
-  "$tests/cxx.cpp" "$tests/cxxthread.cpp" "$work/"
+  "$tests/cxx.cpp" "$tests/cxxthread.cpp" "$tests/cxx26.cpp" "$work/"
 cd "$work"
 macapp="python3 $root/tools/macapp.py"
 
@@ -39,8 +39,14 @@ for ex in "$root"/examples/*.c; do
 done
 echo "examples: linked"
 
+# The C++ tests use the default C++ library: libc++, else libstdc++.
+# cxx26.cpp needs libc++.
 progs="libc thread net ot"
-[ -f "$root/lib/m68k/libstdc++.a" ] && progs="$progs cxx cxxthread"
+if [ -f "$root/lib/m68k/libc++.a" ]; then
+  progs="$progs cxx cxxthread cxx26"
+elif [ -f "$root/lib/m68k/libstdc++.a" ]; then
+  progs="$progs cxx cxxthread"
+fi
 for t in $progs; do
   src=$t.c
   [ -f "$src" ] || src=$t.cpp

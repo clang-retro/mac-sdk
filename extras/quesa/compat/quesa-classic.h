@@ -17,6 +17,11 @@
 /* Quesa uses ULONG_MAX and others without <limits.h>; CodeWarrior's
  * prefix gave them. */
 #include <limits.h>
+/* QOShadowMarker.cpp calls std::fill without <algorithm>; libstdc++'s
+ * other headers include it, and libc++'s do not. */
+#ifdef __cplusplus
+#include <algorithm>
+#endif
 /* Quesa uses the Carbon accessor functions also in its classic build. */
 #include <CarbonAccessors.h>
 #endif

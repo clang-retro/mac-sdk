@@ -29,6 +29,8 @@ nav:
   - "The sysroot": sysroot.md
   - "Building applications": building.md
   - "C++": cxx.md
+  - "The C++ libraries": cxx-libraries.md
+  - "The C++ run-time": cxx-runtime.md
   - "Threads": threads.md
   - "POSIX functions": posix.md
   - "Networking and pipes": network.md
