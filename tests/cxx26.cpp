@@ -1,8 +1,8 @@
 // Checks C++26 with LLVM's C++ library (runtime/build-libcxx.sh): the
 // ranges and views of C++20 to C++26, std::format and std::print,
 // coroutines, std::expected, std::flat_map, std::mdspan, the saturation
-// arithmetic, std::text_encoding, std::inplace_vector when the library
-// has it, std::filesystem (over runtime/libc/at.c), and the C++26
+// arithmetic, std::text_encoding, std::generator, views::chunk,
+// views::slide and std::inplace_vector when the library has them, std::filesystem (over runtime/libc/at.c), and the C++26
 // language: pack indexing, "= delete" with a
 // reason, the placeholder variable "_", structured bindings as a
 // condition and static_assert with a computed message. tests/run.sh runs
@@ -33,6 +33,9 @@
 #include <version>
 #if __cpp_lib_inplace_vector
 #include <inplace_vector>
+#endif
+#if __cpp_lib_generator
+#include <generator>
 #endif
 
 #if __cplusplus <= 202302L
@@ -136,6 +139,22 @@ static Generator<int> throws_after_one() {
   throw 7;
 }
 
+#if __cpp_lib_generator
+// Yields the numbers from first up to last, with std::generator.
+static std::generator<int> count(int first, int last) {
+  for (int i = first; i <= last; ++i)
+    co_yield i;
+}
+
+// Yields the nodes of a tree of the given depth: each generator yields the
+// elements of the next one, as deep as the tree.
+static std::generator<int> tree(int depth) {
+  co_yield depth;
+  if (depth > 0)
+    co_yield std::ranges::elements_of(tree(depth - 1));
+}
+#endif
+
 // Gives the last of a pack (C++26 pack indexing).
 template <class... Ts> constexpr auto last(Ts... ts) {
   return ts...[sizeof...(Ts) - 1];
@@ -210,6 +229,18 @@ int main() {
                              std::vector{0, 4, 8}));
     check("views::cartesian_product",
           std::ranges::distance(rv::cartesian_product(a, b)) == 9);
+#if __cpp_lib_ranges_chunk
+    std::string chunks;
+    for (auto c : rv::iota(1, 8) | rv::chunk(3))
+      chunks += std::format("{} ", c);
+    check("views::chunk", chunks == "[1, 2, 3] [4, 5, 6] [7] ");
+#endif
+#if __cpp_lib_ranges_slide
+    int windows = 0;
+    for (auto w : rv::iota(1, 6) | rv::slide(3))
+      windows += std::ranges::fold_left(w, 0, std::plus{});
+    check("views::slide", windows == 6 + 9 + 12);
+#endif
   }
   {
     // C++26 views: concat and indices.
@@ -254,6 +285,15 @@ int main() {
     }
     check("exception out of a coroutine", got == 1 && thrown == 7);
   }
+#if __cpp_lib_generator
+  {
+    // std::generator, with a nested generator.
+    check("std::generator",
+          std::ranges::fold_left(count(1, 10), 0, std::plus{}) == 55);
+    check("std::generator, ranges::elements_of",
+          std::ranges::equal(tree(4), std::vector{4, 3, 2, 1, 0}));
+  }
+#endif
   {
     // std::expected and its monadic functions.
     auto twice = parse("21").transform([](int n) { return n * 2; });

@@ -72,13 +72,15 @@ With libc++, these parts of C++26 work on 68k and PowerPC.
 `tests/cxx26.cpp` checks each of them:
 
 - The ranges and views of C++20 and C++23 (`views::zip`,
-  `views::enumerate`, `views::chunk_by`, `views::join_with`,
-  `ranges::to`, `ranges::fold_left`), and of C++26 (`views::concat`,
+  `views::enumerate`, `views::chunk_by`, `views::chunk`,
+  `views::slide`, `views::join_with`, `ranges::to`,
+  `ranges::fold_left`), and of C++26 (`views::concat`,
   `views::indices`).
 - `std::format`, `std::format_to` and `std::print`, also for ranges
   and tuples.
 - Coroutines (`<coroutine>`), also when an exception goes out of the
-  coroutine body.
+  coroutine body, and `std::generator`, also with
+  `ranges::elements_of`.
 - `std::expected`, `std::flat_map`, `std::mdspan` and `std::span::at`.
 - The saturation arithmetic (`std::saturating_add` and the other
   functions) and `std::text_encoding`.
@@ -87,8 +89,9 @@ With libc++, these parts of C++26 work on 68k and PowerPC.
   variable `_`, a structured binding as a condition, and
   `static_assert` with a computed message.
 
-libc++ does not have `std::generator`, `views::chunk` or
-`views::slide` yet.
+Upstream libc++ does not have `std::generator`, `views::chunk` and
+`views::slide`. The clang-retro/llvm libc++ adds them. With an older
+`LLVM_SRC`, `tests/cxx26.cpp` does not do these checks.
 
 C++26 makes arithmetic between two different enumeration types, and
 between an enumeration and a floating-point value, an error. Old Mac
@@ -108,9 +111,15 @@ the code sizes of small programs:
 
 | Program | libc++ 68k | libc++ PowerPC | libstdc++ 68k | libstdc++ PowerPC |
 | --- | --- | --- | --- | --- |
-| `throw` and `catch` of `std::runtime_error`, `printf` | 97 KB | 80 KB | 53 KB | 52 KB |
-| `std::cout << "Hello" << std::endl` | 308 KB | 328 KB | 376 KB | 394 KB |
-| `std::format` of an integer and a `double`, `puts` | 524 KB | 538 KB | - | - |
+| `throw` and `catch` of `std::runtime_error`, `printf` | 60 KB | 58 KB | 61 KB | 61 KB |
+| `std::cout << "Hello" << std::endl` | 279 KB | 320 KB | 399 KB | 426 KB |
+| `std::format` of an integer and a `double`, `puts` | 490 KB | 518 KB | - | - |
+
+Of the 60 KB of `throw` and `catch`, the unwinder (`libunwind.a`) is
+about 27 KB. The C library and the Mac layer put each function in its
+own section, so the linkers keep only the functions that a program
+uses. libc++abi writes its abort message without `vfprintf`, so a
+program that does not use floating-point `printf` does not get it.
 
 iostreams and `std::format` bring in the locale support of the library.
 If the program must be small, use `<cstdio>` instead. Give a program
