@@ -227,10 +227,12 @@ both too, typing a line into it.
 ## C++
 
 The SDK compiles and links C++ for 68k and PowerPC: exceptions, RTTI,
-static constructors and destructors, and GCC's libstdc++ 15.2 built on
-the C library. `runtime/build-libstdcxx.sh` builds the library, and
-`tools/macapp.py` links it when a source is C++. See
-[docs/cxx.md](cxx.md).
+static constructors and destructors, and a C++ library built on the C
+library. The default library is LLVM's libc++, and C++ sources compile
+as C++26. GCC's libstdc++ 15.2 is also available (`--stdlib
+libstdc++`). `runtime/build-libcxx.sh` and `runtime/build-libstdcxx.sh`
+build the libraries, and `tools/macapp.py` links one when a source is
+C++. See [docs/cxx.md](cxx.md).
 
 ## Testing
 

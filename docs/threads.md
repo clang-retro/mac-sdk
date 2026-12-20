@@ -100,9 +100,9 @@ cannot compile thread-local variables.
   System 6). See [Clocks](posix.md#clocks).
 - There are no preemptive threads, no thread priorities and no read-write
   locks. A thread cannot be cancelled: `pthread_cancel` gives `ENOTSUP`.
-- The C++ library uses these threads (thread model `posix`). Thus
-  every C++ program contains the thread functions; they call the
-  Thread Manager only when the program makes a thread.
+- The C++ libraries (libc++ and libstdc++) use these threads (thread
+  model `posix`). Thus every C++ program contains the thread functions;
+  they call the Thread Manager only when the program makes a thread.
 - The atomic operations that the CPU cannot do (all of them on the
   68000, 8-byte ones on PowerPC) are functions in the runtime library
   (`runtime/atomic.c`). They are atomic between threads, but not with

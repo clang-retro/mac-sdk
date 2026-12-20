@@ -17,6 +17,7 @@ int unlink(const char *path) {
     errno = __mac_errno(err);
     return -1;
   }
+  __mac_dir_changes++;
   return 0;
 }
 
@@ -67,7 +68,7 @@ static int fail(OSErr err) {
 /* Within a folder this is the File Manager's Rename. Into another folder
    it is Rename and CatMove (HFS volumes; EXDEV across volumes). As in
    POSIX, a file already at the new path is replaced. */
-int rename(const char *from, const char *to) {
+static int move_name(const char *from, const char *to) {
   Str255 a, b, mid;
   OSErr err;
   long dir;
@@ -123,4 +124,11 @@ int rename(const char *from, const char *to) {
     return fail(err);
   }
   return 0;
+}
+
+/* Gives the file or folder at from the path to. readdir finds out that
+   the items of the folder moved. */
+int rename(const char *from, const char *to) {
+  __mac_dir_changes++;
+  return move_name(from, to);
 }

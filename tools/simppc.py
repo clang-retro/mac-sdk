@@ -437,6 +437,7 @@ def main():
         "PBHSetFLockSync": lambda: ret(os_.call("file", 0xA241, arg(0))[1]),
         "PBHRstFLockSync": lambda: ret(os_.call("file", 0xA242, arg(0))[1]),
         "PBHSetVolSync": lambda: ret(os_.call("file", 0xA215, arg(0))[1]),
+        "PBHGetVInfoSync": lambda: ret(os_.call("file", 0xA207, arg(0))[1]),
         "PBGetCatInfoSync": lambda: ret(os_.call("hfs", 0xA260, arg(0),
                                                  9)[1]),
         "PBCatMoveSync": lambda: ret(os_.call("hfs", 0xA260, arg(0), 5)[1]),

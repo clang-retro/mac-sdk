@@ -5,13 +5,18 @@
         [--creator ????] [--type APPL] [--size KB] [--background-only]
         [--code-resource TYPE,ID] [--carbon] [--no-runtime] [--no-libc]
         [--lib DIR] [--large] [--console file|window]
+        [--stdlib libc++|libstdc++]
         [-- clang flags] hello.c ...
 
-C++ sources (.cpp, .cc, .cxx) compile against GCC's C++ library when
-runtime/build-libstdcxx.sh has made it (lib/include/c++ and
-lib/*/libstdc++.a), and the program links with it and with libunwind.a,
-which throws exceptions. Every source is compiled with -ffunction-sections
-and -fdata-sections, so that the linkers leave out what is not used.
+C++ sources (.cpp, .cc, .cxx) compile against LLVM's C++ library, libc++,
+when runtime/build-libcxx.sh has made it (lib/include/c++/v1 and
+lib/*/libc++.a), as C++26 (-std=gnu++26) unless a -std flag is given.
+Without libc++, or with --stdlib libstdc++, they compile against GCC's
+C++ library that runtime/build-libstdcxx.sh makes (lib/include/c++/VERSION
+and lib/*/libstdc++.a). The program links with the library and with
+libunwind.a, which throws exceptions. Every source is compiled with
+-ffunction-sections and -fdata-sections, so that the linkers leave out
+what is not used.
 
 It compiles each source with clang (the CLANG environment variable, or
 clang on the PATH) for m68k-apple-macos and powerpc-apple-macos9 with
@@ -61,24 +66,93 @@ def is_cxx(src):
     return src.endswith(CXX_SUFFIXES)
 
 
-def cxx_include(lib, target):
-    """Return the include flags of GCC's C++ library for a target, or None.
+class CxxLibrary:
+    """A C++ library in lib/: its headers, its archives and its defaults.
+
+    A subclass gives the headers of the library for a target (include),
+    the archives to link before the C library (LIBS) and the language
+    standard that C++ sources get when no -std flag is given (STD).
+    """
+    NAME = ""
+    LIBS = ()
+    STD = None
+
+    def __init__(self, lib):
+        """Keep the directory where the libraries are."""
+        self.lib = lib
+        self.base = os.path.join(lib, "include", "c++")
+
+    def include(self, target):
+        """Return the include flags for a target, or None if not built."""
+        raise NotImplementedError
+
+    def flags(self, target, cflags):
+        """Return the compile flags of a C++ source for a target."""
+        std = [] if self.STD is None or any(
+            f.startswith(("-std=", "--std")) for f in cflags) else \
+            ["-std=" + self.STD]
+        return std + self.include(target)
+
+
+class LibCxx(CxxLibrary):
+    """LLVM's libc++ and libc++abi (runtime/build-libcxx.sh).
+
+    The headers are in lib/include/c++/v1, and each target's
+    __config_site in a directory named after the target.
+    """
+    NAME = "libc++"
+    LIBS = ("libc++.a", "libc++abi.a", "libunwind.a")
+    STD = "gnu++26"
+
+    def include(self, target):
+        """Return the include flags of libc++ for a target, or None."""
+        top = os.path.join(self.base, "v1")
+        if not os.path.isfile(os.path.join(top, target, "__config_site")):
+            return None
+        return ["-nostdinc++", "-isystem", os.path.join(top, target),
+                "-isystem", top]
+
+
+class LibStdCxx(CxxLibrary):
+    """GCC's libstdc++ (runtime/build-libstdcxx.sh).
 
     The headers are in lib/include/c++/VERSION, with the target's own in
     a directory named after the target; the newest version is used.
     """
-    base = os.path.join(lib, "include", "c++")
-    if not os.path.isdir(base):
-        return None
-    versions = sorted((v for v in os.listdir(base)
-                       if os.path.isdir(os.path.join(base, v, target))),
-                      key=lambda v: [int(x) if x.isdigit() else 0
-                                     for x in v.split(".")])
-    if not versions:
-        return None
-    top = os.path.join(base, versions[-1])
-    return ["-nostdinc++", "-isystem", os.path.join(top, target),
-            "-isystem", top]
+    NAME = "libstdc++"
+    LIBS = ("libstdc++.a", "libunwind.a")
+
+    def include(self, target):
+        """Return the include flags of libstdc++ for a target, or None."""
+        if not os.path.isdir(self.base):
+            return None
+        versions = sorted(
+            (v for v in os.listdir(self.base)
+             if os.path.isdir(os.path.join(self.base, v, target))),
+            key=lambda v: [int(x) if x.isdigit() else 0
+                           for x in v.split(".")])
+        if not versions:
+            return None
+        top = os.path.join(self.base, versions[-1])
+        return ["-nostdinc++", "-isystem", os.path.join(top, target),
+                "-isystem", top]
+
+
+# The C++ libraries, the default first.
+CXX_LIBRARIES = {c.NAME: c for c in (LibCxx, LibStdCxx)}
+
+
+def cxx_library(lib, target, name=None):
+    """Return the C++ library to use for a target, or None if none is built.
+
+    With a name, only that library; else the first one in CXX_LIBRARIES
+    that is in lib.
+    """
+    for c in ([CXX_LIBRARIES[name]] if name else CXX_LIBRARIES.values()):
+        library = c(lib)
+        if library.include(target) is not None:
+            return library
+    return None
 
 
 def run(cmd):
@@ -111,10 +185,12 @@ def build(cpu, a, clang, tmp, large=False):
     # C++: the C++ library's headers come before the C library's, since
     # they include them with #include_next.
     cxx = any(is_cxx(src) for src in a.sources)
-    cxxinc = cxx_include(a.lib, target) if cxx and libc else None
-    if cxx and libc and cxxinc is None:
-        sys.exit("macapp: no C++ library in " + a.lib + "; run "
-                 "runtime/build-libstdcxx.sh")
+    cxxlib = cxx_library(a.lib, target, a.stdlib) if cxx and libc else None
+    if cxx and libc and cxxlib is None:
+        sys.exit("macapp: no C++ library (" + (a.stdlib or "libc++ or "
+                 "libstdc++") + ") in " + a.lib + "; run "
+                 "runtime/build-libcxx.sh or runtime/build-libstdcxx.sh")
+    cxxflags = cxxlib.flags(target, a.cflags) if cxxlib else []
     objs = []
     if cpu == "68k":
         start = os.path.join(tmp, "start.o")
@@ -128,14 +204,14 @@ def build(cpu, a, clang, tmp, large=False):
             continue
         obj = os.path.join(tmp, f"{cpu}-{i}-{os.path.basename(src)}.o")
         model = ["-mcmodel=large"] if large else []
-        lang = (cxxinc or []) if is_cxx(src) else []
+        lang = cxxflags if is_cxx(src) else []
         run(clang + [f"--target={target}", "-O2", "-ffunction-sections",
                      "-fdata-sections"] + model + lang + inc + a.cflags +
             ["-c", src, "-o", obj])
         objs.append(obj)
     libs = ["libmacos.a", "libc.a"] if libc else []
-    if cxxinc:
-        libs = ["libstdc++.a", "libunwind.a"] + libs
+    if cxxlib:
+        libs = list(cxxlib.LIBS) + libs
     if libc and a.console == "window":
         libs.insert(0, "libmacconsole.a")
     if a.runtime:
@@ -205,6 +281,9 @@ def main():
     ap.add_argument("--code-resource", metavar="TYPE,ID",
                     help="68k: make one code resource of this type and ID "
                     "instead of an application (see start-coderes.S)")
+    ap.add_argument("--stdlib", choices=sorted(CXX_LIBRARIES),
+                    help="the C++ library (default: libc++ when "
+                    "runtime/build-libcxx.sh has made it, else libstdc++)")
     ap.add_argument("--large", action="store_true",
                     help="68k: compile with -mcmodel=large from the start")
     ap.add_argument("--carbon", action="store_true",

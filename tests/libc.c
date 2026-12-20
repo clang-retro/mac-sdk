@@ -3,7 +3,8 @@
  * stat, fstat, ftruncate, utime, mkdir, rmdir, opendir, getcwd, the
  * POSIX additions (dup, fcntl, pread, pwrite, fsync, access, chmod,
  * futimens, chdir, realpath, mmap, shm_open, poll, ioctl, uname, dlopen
- * and the functions that fail), malloc, realloc and the aligned allocations, setjmp, qsort, strtod,
+ * and the functions that fail), the folder descriptors (openat,
+ * fdopendir, unlinkat, fchmodat) and truncate, utimes and statvfs, malloc, realloc and the aligned allocations, setjmp, qsort, strtod,
  * printf's conversions, the time zone, the fine clock (CLOCK_MONOTONIC
  * and usleep), getentropy and arc4random, and static constructors. It is
  * over 32 KB of 68k code, so tools/macapp.py builds it with
@@ -33,6 +34,8 @@
 #include <sys/wait.h>
 #include <utime.h>
 #include <sys/stat.h>
+#include <sys/statvfs.h>
+#include <sys/time.h>
 #include <sys/timeb.h>
 #include <OSUtils.h>
 
@@ -169,6 +172,53 @@ static void check_posix(void) {
   }
 }
 
+/* Checks the folder descriptors and the calls of runtime/libc/at.c. */
+static void check_at(void) {
+  struct stat st;
+  struct statvfs vfs;
+  struct timeval tv[2] = {{1000000000, 0}, {1000000000, 0}};
+  struct dirent *e;
+  DIR *d;
+  int dfd, fd, n = 0;
+  check("at: mkdir", mkdir("atdir", 0755) == 0);
+  dfd = open("atdir", O_RDONLY | O_DIRECTORY);
+  check("open folder", dfd >= 3 && fstat(dfd, &st) == 0 && S_ISDIR(st.st_mode) &&
+                           read(dfd, &n, 1) < 0 && errno == EISDIR);
+  check("open folder for writing", open("atdir", O_WRONLY) < 0 && errno == EISDIR);
+  fd = openat(dfd, "f.txt", O_WRONLY | O_CREAT, 0644);
+  check("openat", fd >= 3 && write(fd, "abcdef", 6) == 6 && close(fd) == 0 &&
+                      stat("atdir/f.txt", &st) == 0 && st.st_size == 6);
+  check("openat O_DIRECTORY of a file",
+        openat(dfd, "f.txt", O_RDONLY | O_DIRECTORY) < 0 && errno == ENOTDIR);
+  fd = open("atdir/f.txt", O_RDONLY);
+  check("openat of a file descriptor", openat(fd, "x", O_RDONLY) < 0 && errno == ENOTDIR &&
+                                           close(fd) == 0 && openat(99, "x", O_RDONLY) < 0 &&
+                                           errno == EBADF);
+  check("fchmodat", fchmodat(dfd, "f.txt", 0444, 0) == 0 && access("atdir/f.txt", W_OK) != 0 &&
+                        fchmodat(AT_FDCWD, "atdir/f.txt", 0644, 0) == 0);
+  check("truncate", truncate("atdir/f.txt", 2) == 0 && stat("atdir/f.txt", &st) == 0 &&
+                        st.st_size == 2);
+  check("utimes", utimes("atdir/f.txt", tv) == 0 && stat("atdir/f.txt", &st) == 0 &&
+                      st.st_mtime == 1000000000 && utimes("atdir/f.txt", NULL) == 0);
+  check("statvfs", statvfs("atdir", &vfs) == 0 && vfs.f_bsize > 0 &&
+                       vfs.f_blocks >= vfs.f_bfree && statvfs("none", &vfs) != 0);
+  check("link and symlink fail", link("atdir/f.txt", "l") < 0 && errno == ENOTSUP &&
+                                     symlink("atdir/f.txt", "l") < 0 && errno == ENOTSUP);
+  /* fdopendir lists the folder of the descriptor, and closedir closes
+     the descriptor. */
+  fd = dup(dfd);
+  d = fdopendir(fd);
+  n = 0;
+  check("fdopendir", d != NULL);
+  while (d && (e = readdir(d)) != NULL)
+    n += strcmp(e->d_name, "f.txt") == 0;
+  check("fdopendir readdir", n == 1);
+  check("closedir closes the descriptor", d && closedir(d) == 0 && fcntl(fd, F_GETFL) < 0);
+  check("unlinkat", unlinkat(dfd, "f.txt", 0) == 0 && stat("atdir/f.txt", &st) != 0);
+  check("unlinkat AT_REMOVEDIR", unlinkat(AT_FDCWD, "atdir", AT_REMOVEDIR) == 0 &&
+                                     stat("atdir", &st) != 0 && close(dfd) == 0);
+}
+
 /* Compares two ints, for qsort. */
 static int cmp(const void *a, const void *b) {
   return *(const int *)a - *(const int *)b;
@@ -269,6 +319,7 @@ int main(int argc, char **argv) {
     printf("cwd %s\n", buf);
   }
   check_posix();
+  check_at();
   /* tests/run.sh gives the program the input "typed\nline\n". */
   check("stdin", fgets(buf, sizeof buf, stdin) && strcmp(buf, "typed\n") == 0 &&
                      fgets(buf, sizeof buf, stdin) && strcmp(buf, "line\n") == 0 &&

@@ -7,19 +7,21 @@
 #
 #   CLANG         clang-retro's clang (default: clang on the PATH); llvm-ar
 #                 and the other LLVM tools are taken from the same directory
-#   LLVM_SRC      a clang-retro/llvm checkout (compiler-rt's builtins and
-#                 libunwind are read)
+#   LLVM_SRC      a clang-retro/llvm checkout (compiler-rt's builtins,
+#                 libunwind, and for libc++ runtimes, libcxx, libcxxabi,
+#                 libc, cmake, llvm/cmake and third-party are read)
 #   PICOLIBC_SRC  a clang-retro/picolibc checkout
 #   GCC_SRC       an unpacked GCC 15.2.0 release (optional). Without it,
-#                 the sysroot has no C++ library (libstdc++ and libunwind).
+#                 the sysroot has libc++ only, not libstdc++.
 #   OUT           the sysroot directory. The script removes it first.
 #
 # OUT has:
 #   include/            the Toolbox headers
-#   lib/include/        picolibc's headers, and libstdc++'s in c++/
+#   lib/include/        picolibc's headers, and in c++/ libc++'s (v1/) and
+#                       libstdc++'s (15.2.0/)
 #   lib/m68k/ lib/ppc/  libmacrt.a (the builtins), libc.a, libmacos.a,
-#                       libmacconsole.a, and libstdc++.a, libsupc++.a and
-#                       libunwind.a
+#                       libmacconsole.a, libc++.a, libc++abi.a,
+#                       libunwind.a, and libstdc++.a and libsupc++.a
 #   tools/macapp.py     the compiler and linker driver
 #   tools/link/         the linkers (codelink.py, peflink.py, fatlink.py),
 #                       start.S and the import index
@@ -30,7 +32,8 @@
 #
 # Every file in OUT is free software: the SDK is Apache-2.0 WITH LLVM-exception, the
 # headers made from Multiversal Interfaces are MIT, picolibc is BSD,
-# compiler-rt and libunwind are Apache-2.0 with the LLVM exception, and
+# compiler-rt, libunwind, libc++ and libc++abi are Apache-2.0 with the
+# LLVM exception, and
 # libstdc++ is GPL-3.0 with the GCC Runtime Library Exception. No file
 # from Apple is in OUT. docs/sysroot.md tells more.
 set -e
@@ -46,14 +49,16 @@ mkdir -p "$out/lib"
 out=$(cd "$out" && pwd)
 
 # The libraries: the builtins first, because the C library calls them,
-# then the C library, then the C++ library, which is built over it.
+# then the C library, then the C++ libraries, which are built over it.
+# libc++ is the default C++ library of macapp.py.
 sh "$here/runtime/build.sh" "$out/lib"
 sh "$here/runtime/build-libc.sh" "$out/lib"
+sh "$here/runtime/build-libcxx.sh" "$out/lib"
 if [ -n "${GCC_SRC:-}" ]; then
   export GCC_SRC
   sh "$here/runtime/build-libstdcxx.sh" "$out/lib"
 else
-  echo "GCC_SRC is not set: the sysroot has no C++ library" >&2
+  echo "GCC_SRC is not set: the sysroot has no libstdc++" >&2
 fi
 
 # The headers, the driver, the linkers and the emulators. macapp.py finds
@@ -76,7 +81,7 @@ cp "$here/defs/COPYING.multiversal" "$lic/mac-sdk/COPYING.multiversal"
 cp "$PICOLIBC_SRC/COPYING.picolibc" "$lic/picolibc/"
 # A sparse checkout of LLVM can lack some of these files; each part of
 # LLVM has the same license, so one of them is enough.
-for p in compiler-rt libunwind llvm; do
+for p in compiler-rt libunwind libcxx libcxxabi llvm; do
   if [ -f "$LLVM_SRC/$p/LICENSE.TXT" ]; then
     cp "$LLVM_SRC/$p/LICENSE.TXT" "$lic/llvm/$p-LICENSE.TXT"
   fi

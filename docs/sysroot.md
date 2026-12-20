@@ -50,8 +50,8 @@ Then link the objects with `$S/tools/macapp.py --cpu 68k` or
 | Path | Contents |
 | --- | --- |
 | `include/` | The Toolbox headers (`Multiverse.h`, `Quickdraw.h`, ...), with MacTCP, Open Transport, the Shared Library Manager, QuickTime, OpenGL and Carbon accessors |
-| `lib/include/` | The headers of picolibc (the C library) and of libstdc++ (`c++/`) |
-| `lib/m68k/`, `lib/ppc/` | `libmacrt.a` (the compiler-rt builtins and soft float), `libc.a` (picolibc), `libmacos.a` (the Mac layer: files, sockets, threads, Open Transport, the Shared Library Manager client), `libmacconsole.a` (the console window), `libstdc++.a`, `libsupc++.a`, `libunwind.a` |
+| `lib/include/` | The headers of picolibc (the C library), of libc++ (`c++/v1/`) and of libstdc++ (`c++/15.2.0/`) |
+| `lib/m68k/`, `lib/ppc/` | `libmacrt.a` (the compiler-rt builtins and soft float), `libc.a` (picolibc), `libmacos.a` (the Mac layer: files, sockets, threads, Open Transport, the Shared Library Manager client), `libmacconsole.a` (the console window), `libc++.a`, `libc++abi.a`, `libunwind.a`, `libstdc++.a`, `libsupc++.a` |
 | `tools/macapp.py` | The compiler and linker driver |
 | `tools/link/` | The linkers (`codelink.py` for 68k, `peflink.py` for PowerPC, `fatlink.py`), the start code, and the index of the shared library imports |
 | `tools/sim68k.py`, `tools/simppc.py` | CPU emulators that run small programs (they need the `unicorn` Python package) |
@@ -69,8 +69,9 @@ CLANG=path/to/clang LLVM_SRC=path/to/llvm PICOLIBC_SRC=path/to/picolibc \
 CLANG=path/to/clang sh tests/sysroot.sh out/macos-classic
 ```
 
-`GCC_SRC` is optional. If you do not set it, the sysroot has no C++
-library. It needs meson, ninja and make. `tests/sysroot.sh` builds
+`GCC_SRC` is optional. If you do not set it, the sysroot has libc++
+but not libstdc++. The build needs meson, ninja, make and CMake 3.31 or
+later. `tests/sysroot.sh` builds
 programs with the sysroot only, and runs them in the CPU emulators.
 
 ## Licenses
@@ -81,7 +82,7 @@ in the sysroot.
 - The SDK (headers, Mac layer, linkers, tools): Apache-2.0 WITH LLVM-exception. The
   headers made from Multiversal Interfaces are also MIT.
 - picolibc: BSD-style licenses.
-- compiler-rt builtins and libunwind: Apache-2.0 with the LLVM
-  exception.
+- compiler-rt builtins, libunwind, libc++ and libc++abi: Apache-2.0
+  with the LLVM exception.
 - libstdc++ and libsupc++: GPL-3.0 with the GCC Runtime Library
   Exception.

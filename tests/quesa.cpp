@@ -71,7 +71,7 @@ static TQ3ViewObject make_view() {
   cd.cameraData.viewPort.width = 2.0f;
   cd.cameraData.viewPort.height = 2.0f;
   cd.fov = 1.0f;
-  cd.aspectRatioXToY = (float)kW / kH;
+  cd.aspectRatioXToY = (float)kW / (float)kH;
   TQ3CameraObject cam = Q3ViewAngleAspectCamera_New(&cd);
   check(cam != NULL, "Q3ViewAngleAspectCamera_New");
   if (cam) {

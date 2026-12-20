@@ -7,8 +7,10 @@
 # QUESA_SRC is a checkout of https://github.com/jwwalker/Quesa at commit
 # 883c9a0d218bd18c17f2f62024c0e57f2d5d4a07 (July 2007), the last commit
 # that builds for the classic Mac OS. LIB is the directory where
-# runtime/build.sh, runtime/build-libc.sh and runtime/build-libstdcxx.sh
-# put the libraries. CLANG names the compiler (default: clang).
+# runtime/build.sh, runtime/build-libc.sh and runtime/build-libcxx.sh (or
+# runtime/build-libstdcxx.sh) put the libraries. CLANG names the compiler
+# (default: clang). STDLIB selects the C++ library (libc++ or libstdc++),
+# as macapp.py --stdlib does; the default is the default of macapp.py.
 #
 # The script copies the sources to a temporary directory, applies
 # quesa.patch, compiles the files in files.txt as C++ (as CodeWarrior did
@@ -35,9 +37,19 @@ if [ -d "$SRC/.git" ] || [ -f "$SRC/.git" ]; then
     exit 1
   fi
 fi
-CXXTOP=$(ls -d "$LIB"/include/c++/*/powerpc-apple-macos9 2>/dev/null | sort | tail -1)
-if [ -z "$CXXTOP" ]; then
-  echo "build.sh: no C++ library in $LIB; run runtime/build-libstdcxx.sh" >&2
+# The headers of the C++ library that tools/macapp.py selects (libc++ when
+# it is in LIB, else libstdc++; STDLIB names one), so that the library and
+# the program agree.
+CXXINC=$(python3 - "$SDK/tools" "$LIB" "${STDLIB:-}" <<'PY'
+import sys
+sys.path.insert(0, sys.argv[1])
+from macapp import cxx_library
+library = cxx_library(sys.argv[2], "powerpc-apple-macos9", sys.argv[3] or None)
+print(" ".join(library.include("powerpc-apple-macos9")) if library else "")
+PY
+)
+if [ -z "$CXXINC" ]; then
+  echo "build.sh: no C++ library in $LIB; run runtime/build-libcxx.sh" >&2
   exit 1
 fi
 
@@ -58,7 +70,7 @@ done
 INC="$INC -I$WORK/src/SDK/Includes/Quesa -I$HERE/compat"
 
 FLAGS="--target=powerpc-apple-macos9 -Os -ffunction-sections -fdata-sections
-  -x c++ -std=gnu++98 -nostdinc++ -isystem $CXXTOP -isystem $(dirname "$CXXTOP")
+  -x c++ -std=gnu++98 $CXXINC
   -isystem $LIB/include -I$SDK/include -include $HERE/compat/quesa-classic.h
   $INC -w"
 

@@ -229,7 +229,10 @@ int rmdir(const char *path) {
     errno = ENOTEMPTY;
     return -1;
   }
-  return err == noErr ? 0 : fail(err);
+  if (err != noErr)
+    return fail(err);
+  __mac_dir_changes++;
+  return 0;
 }
 
 /* Sets the modification date of a file or folder: to times->modtime,

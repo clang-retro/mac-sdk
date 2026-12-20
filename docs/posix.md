@@ -10,7 +10,12 @@ have the function. A program can find the failure and continue.
 | Functions | Behavior |
 | --- | --- |
 | `dup`, `dup2`, `fcntl` | Two descriptors share one open file and its mark. The file closes when its last descriptor closes. `fcntl` does `F_DUPFD`, `F_GETFD`, `F_SETFD`, `F_GETFL` and `F_SETFL` (`O_APPEND`, `O_NONBLOCK`). |
-| `open` | A path that ends in `/..namedfork/rsrc` opens the resource fork of the file, as on Mac OS X. `/..namedfork/data` opens the data fork. |
+| `open` | A path that ends in `/..namedfork/rsrc` opens the resource fork of the file, as on Mac OS X. `/..namedfork/data` opens the data fork. A folder gives a folder descriptor (`O_RDONLY` only, else `EISDIR`). `O_DIRECTORY` opens only a folder (`ENOTDIR` for a file). |
+| `openat`, `unlinkat`, `fchmodat` | See [Folder descriptors](#folder-descriptors). |
+| `fdopendir` | It lists the folder of a folder descriptor. `closedir` closes the descriptor. |
+| `truncate` | It sets the length of a file (`open`, then `ftruncate`). |
+| `utimes` | It sets the modification date, in seconds. The Mac keeps no access date. |
+| `statvfs` | It gives the size and the free space of the volume (`PBHGetVInfo`). The block size is the allocation block size of the volume. |
 | `pread`, `pwrite` | They read and write at an offset. The mark does not change. |
 | `fsync` | It writes the buffers of the file to the disk (`PBFlushFile`). |
 | `access` | It tells if the item exists. `W_OK` fails with `EACCES` for a locked file. |
@@ -19,6 +24,7 @@ have the function. A program can find the failure and continue.
 | `chdir` | It sets the current folder (`PBHSetVol`). |
 | `realpath` | It gives the absolute POSIX path, without `.` and `..`. The item must exist. |
 | `readlink` | There are no symbolic links: it fails with `EINVAL`. |
+| `link`, `symlink` | There are no hard links and no symbolic links: they fail with `ENOTSUP`. An alias is a file for the Finder, not a link of the File Manager. |
 | `mmap`, `munmap`, `msync`, `mprotect` | See [Memory mappings](#memory-mappings). |
 | `shm_open`, `shm_unlink` | A shared memory object is a file in the Temporary Items folder (in the current folder before System 7). |
 | `poll`, `select` | Files and the console are always ready. Pipes and sockets are ready when they have data or space. When no descriptor is ready, it waits for the time-out. Other threads and other programs run while it waits. |
@@ -53,6 +59,27 @@ have the function. A program can find the failure and continue.
 `cfmakeraw` and the `cfget*speed` and `cfset*speed` functions change
 only the `struct termios`.
 
+## Folder descriptors
+
+`open` of a folder gives a folder descriptor. The descriptor keeps the
+full POSIX path of the folder (`/Volume/Folder`). Thus it stays correct
+after `chdir`.
+
+- `openat`, `unlinkat` and `fchmodat` put the path of the folder before
+  a relative name. Then they do the same as `open`, `unlink` (or `rmdir`
+  with `AT_REMOVEDIR`) and `chmod`.
+- `AT_FDCWD` is the current folder. A name that starts with `/` is a full
+  path, and the descriptor is not used.
+- A descriptor of a file, a pipe or a socket gives `ENOTDIR`.
+- `read` and `write` of a folder descriptor fail with `EISDIR`.
+
+The File Manager lists a folder by index. When a program removes or
+renames an item, the next item gets its index. Thus after `unlink`,
+`rmdir` or `rename`, `readdir` first makes sure that the item that it
+gave last is still there. If it is not, `readdir` reads the same index
+again. A program can remove each item while it lists the folder, as
+`std::filesystem::remove_all` does.
+
 ## Clocks
 
 The C library has a fine clock. It uses the first of these that the
@@ -83,7 +110,8 @@ without the library.
 ## Random bytes
 
 `getentropy` fills a buffer with random bytes. picolibc's `arc4random`
-and libstdc++'s `std::random_device` use it.
+and libstdc++'s `std::random_device` use it. libc++'s
+`std::random_device` uses `arc4random`.
 
 The classic Mac OS has no random device. Thus `getentropy` collects
 samples and mixes them into a pool of 32 bytes with SHA-256:

@@ -5,8 +5,8 @@
 # applications. CLANG defaults to clang on the PATH. With LLVM_SRC set to
 # a clang-retro/llvm checkout, also build and check the runtime library,
 # and with PICOLIBC_SRC set to a clang-retro/picolibc checkout too, the C
-# library, and with GCC_SRC set to an unpacked GCC 15.2.0 release too, the
-# C++ library.
+# library and libc++, and with GCC_SRC set to an unpacked GCC 15.2.0
+# release too, libstdc++.
 set -e
 cd "$(dirname "$0")/.."
 CLANG=${CLANG:-clang}
@@ -34,6 +34,8 @@ for t in m68k-apple-macos powerpc-apple-macos9; do
   $CLANG --target=$t -fsyntax-only -Iinclude tests/sizes.c
   $CLANG --target=$t -fsyntax-only -Iinclude -x c "$SIZES"
   $CLANG --target=$t -x c++ -std=c++17 -fsyntax-only -Werror -Iinclude tests/all.c
+  # C++26 makes arithmetic between two enumeration types an error.
+  $CLANG --target=$t -x c++ -std=c++26 -fsyntax-only -Werror -Iinclude tests/all.c
   for ex in examples/*.c; do
     $CLANG --target=$t -O2 -Wall -Werror -Iinclude -c "$ex" -o /dev/null
   done
@@ -267,38 +269,59 @@ if [ -n "$LLVM_SRC" ] && [ -n "$PICOLIBC_SRC" ]; then
     echo "softfloat: linked (install unicorn to run it)"
   fi
 fi
-# The C++ library, when GCC_SRC names an unpacked GCC 15.2.0 release too:
-# build libstdc++ and libunwind, link tests/cxx.cpp and tests/cxxthread.cpp
-# for both CPUs, and run the 68k builds as a 68000 and a 68020 and the
-# PowerPC builds in the simulators, checking the console output that each
-# leaves.
-if [ -n "$LLVM_SRC" ] && [ -n "$PICOLIBC_SRC" ] && [ -n "$GCC_SRC" ]; then
-  CLANG="$CLANG" LLVM_SRC="$LLVM_SRC" GCC_SRC="$GCC_SRC" \
-    runtime/build-libstdcxx.sh "$APPS/lib" >"$APPS/cxxbuild.txt" 2>&1 || {
+# The C++ libraries: libc++ (runtime/build-libcxx.sh, which needs cmake and
+# ninja), and libstdc++ too when GCC_SRC names an unpacked GCC 15.2.0
+# release. Link tests/cxx.cpp and tests/cxxthread.cpp with each library,
+# and tests/cxx26.cpp with libc++, for both CPUs, and run the 68k builds as
+# a 68000 and a 68020 and the PowerPC builds in the simulators, checking
+# the console output that each leaves. The other C++ tests use the
+# default library, libc++.
+if [ -n "$LLVM_SRC" ] && [ -n "$PICOLIBC_SRC" ]; then
+  CLANG="$CLANG" LLVM_SRC="$LLVM_SRC" \
+    runtime/build-libcxx.sh "$APPS/lib" >"$APPS/cxxbuild.txt" 2>&1 || {
     tail -50 "$APPS/cxxbuild.txt"; exit 1; }
-  for t in cxx cxxthread; do
-    for cpu in 68k ppc; do
-      CLANG="$CLANG" python3 tools/macapp.py --cpu $cpu --lib "$APPS/lib" \
-        -o "$APPS/$t-$cpu.bin" -- -Wall -Werror tests/$t.cpp >/dev/null
+  stdlibs=libc++
+  if [ -n "$GCC_SRC" ]; then
+    CLANG="$CLANG" LLVM_SRC="$LLVM_SRC" GCC_SRC="$GCC_SRC" \
+      runtime/build-libstdcxx.sh "$APPS/lib" >"$APPS/cxxbuild.txt" 2>&1 || {
+      tail -50 "$APPS/cxxbuild.txt"; exit 1; }
+    stdlibs="libc++ libstdc++"
+  fi
+  # cxxtests STDLIB: the tests for one C++ library.
+  cxxtests() {
+    case $1 in
+    libc++) echo cxx cxxthread cxx26 ;;
+    *) echo cxx cxxthread ;;
+    esac
+  }
+  for stdlib in $stdlibs; do
+    for t in $(cxxtests $stdlib); do
+      for cpu in 68k ppc; do
+        CLANG="$CLANG" python3 tools/macapp.py --cpu $cpu --lib "$APPS/lib" \
+          --stdlib $stdlib -o "$APPS/$t-$stdlib-$cpu.bin" -- -Wall -Werror \
+          tests/$t.cpp >/dev/null
+      done
     done
   done
   if python3 -c "import unicorn" 2>/dev/null; then
-    for t in cxx cxxthread; do
-      for c in 68000 68020; do
-        # More than the default 2 million steps: the C++ test is long.
-        python3 tools/sim68k.py --cpu $c --os --files --exit-anywhere --steps 10000000 \
-          "$APPS/$t-68k.bin" >"$APPS/sim.txt" || { cat "$APPS/sim.txt"; exit 1; }
+    for stdlib in $stdlibs; do
+      for t in $(cxxtests $stdlib); do
+        for c in 68000 68020; do
+          # More than the default 2 million steps: the C++ tests are long.
+          python3 tools/sim68k.py --cpu $c --os --files --exit-anywhere --steps 10000000 \
+            "$APPS/$t-$stdlib-68k.bin" >"$APPS/sim.txt" || { cat "$APPS/sim.txt"; exit 1; }
+          if grep -q FAILED "$APPS/sim.txt" || ! grep -q "^all ok" "$APPS/sim.txt"; then
+            echo "$t ($stdlib) on a $c:"; cat "$APPS/sim.txt"; exit 1
+          fi
+        done
+        python3 tools/simppc.py --files "$APPS/$t-$stdlib-ppc.bin" >"$APPS/sim.txt" || {
+          cat "$APPS/sim.txt"; exit 1; }
         if grep -q FAILED "$APPS/sim.txt" || ! grep -q "^all ok" "$APPS/sim.txt"; then
-          echo "$t on a $c:"; cat "$APPS/sim.txt"; exit 1
+          echo "$t ($stdlib) on PowerPC:"; cat "$APPS/sim.txt"; exit 1
         fi
       done
-      python3 tools/simppc.py --files "$APPS/$t-ppc.bin" >"$APPS/sim.txt" || {
-        cat "$APPS/sim.txt"; exit 1; }
-      if grep -q FAILED "$APPS/sim.txt" || ! grep -q "^all ok" "$APPS/sim.txt"; then
-        echo "$t on PowerPC:"; cat "$APPS/sim.txt"; exit 1
-      fi
+      echo "c++ ($stdlib): ok"
     done
-    echo "c++: ok"
     # A TOC larger than 32 KiB (tests/bigtoc.py): peflink.py moves the
     # TOC anchor into the TOC, and the exception still finds its handler.
     python3 tests/bigtoc.py >"$APPS/bigtoc.c"
@@ -319,8 +342,7 @@ fi
 # jwwalker/Quesa at the commit that extras/quesa/build.sh names, too:
 # build it for PowerPC, link tests/quesa.cpp, and run it in the PowerPC
 # simulator over the fake OpenGL.
-if [ -n "$LLVM_SRC" ] && [ -n "$PICOLIBC_SRC" ] && [ -n "$GCC_SRC" ] &&
-   [ -n "$QUESA_SRC" ]; then
+if [ -n "$LLVM_SRC" ] && [ -n "$PICOLIBC_SRC" ] && [ -n "$QUESA_SRC" ]; then
   CLANG="$CLANG" extras/quesa/build.sh "$QUESA_SRC" "$APPS/lib" >/dev/null
   CLANG="$CLANG" python3 tools/macapp.py --cpu ppc --lib "$APPS/lib" \
     -o "$APPS/quesa-ppc.bin" -- -Wall -Werror -Wno-pragma-pack \
