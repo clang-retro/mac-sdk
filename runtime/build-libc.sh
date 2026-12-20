@@ -78,10 +78,12 @@ EOF
     cp -R "$here"/libc/include/. "$out/include/"
   fi
 
-  # The Mac layer, one archive member per file.
+  # The Mac layer, one archive member per file. Each function and each
+  # variable has its own section, so the linkers keep only the ones that
+  # a program uses.
   mkdir -p "$work/macos-$cpu"
   for f in "$here"/libc/*.c; do
-    "$CLANG" --target=$target $mflags -O2 -ffreestanding -Wall -Wextra -Werror \
+    "$CLANG" --target=$target $mflags -O2 -ffreestanding -ffunction-sections -fdata-sections -Wall -Wextra -Werror \
       -isystem "$out/include" -I "$sdk/include" \
       -c "$f" -o "$work/macos-$cpu/$(basename "$f" .c).o"
   done
@@ -92,7 +94,7 @@ EOF
   # before libmacos.a in place of its console file.
   mkdir -p "$work/window-$cpu"
   for f in "$here"/libc/window/*.c; do
-    "$CLANG" --target=$target $mflags -O2 -ffreestanding -Wall -Wextra -Werror \
+    "$CLANG" --target=$target $mflags -O2 -ffreestanding -ffunction-sections -fdata-sections -Wall -Wextra -Werror \
       -isystem "$out/include" -I "$sdk/include" \
       -c "$f" -o "$work/window-$cpu/$(basename "$f" .c).o"
   done

@@ -73,8 +73,12 @@ for cpu in m68k ppc; do
   for n in $need; do
     [ -f "$work/$cpu/$n.o" ] || { echo "$cpu: $n.c did not compile" >&2; exit 1; }
   done
-  $cc -Wall -Wextra -Werror -c "$here/string.c" -o "$work/$cpu/string.o"
-  $cc -Wall -Wextra -Werror -c "$here/atomic.c" -o "$work/$cpu/atomic-mac.o"
+  # One section for each function, so that the linkers keep only the
+  # functions that a program uses.
+  for n in string atomic; do
+    $cc -ffunction-sections -fdata-sections -Wall -Wextra -Werror \
+      -c "$here/$n.c" -o "$work/$cpu/$n-mac.o"
+  done
   rm -f "$out/$cpu/libmacrt.a"
   "$AR" --format=gnu rcs "$out/$cpu/libmacrt.a" "$work/$cpu"/*.o
   echo "$cpu: $(ls "$work/$cpu" | wc -l) objects in $out/$cpu/libmacrt.a"
