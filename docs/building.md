@@ -260,6 +260,12 @@ the C library. `runtime/build-libstdcxx.sh` builds the library, and
   `tools/fakegl.py`). A program that calls
   any other import stops there. `tests/run.sh` runs the runtime, glue,
   C library, thread, socket, OpenGL and Quesa tests in it.
+- Mac OS has no exit status. The C library's `_exit` writes the status
+  to `ApplScratch` (`0x0A78`) before it calls `ExitToShell`. Mac OS
+  ignores this value. With `--exit-status`, `sim68k.py` and `simppc.py`
+  exit with this status (the low 8 bits), as a process on Unix does. A
+  failed `assert` gives 134. Test harnesses use this option, for example
+  the libc++ test suite in clang-retro/llvm.
 - `tools/mame/` boots Apple's System disks in MAME (Systems 0.1 to 7.1)
   with an application in place of the Finder: `mkroms.py` makes ROM sets
   from dumps you own, `matrix.py App.bin OUTDIR` boots every System and

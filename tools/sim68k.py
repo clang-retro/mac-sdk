@@ -1184,6 +1184,16 @@ class FakeOS:
         return True
 
 
+# ApplScratch (0x0A78): the C library's _exit writes the exit status here.
+EXIT_STATUS_AT = 0x0A78
+
+
+def exit_status(uc):
+    """Give the status that the program gave to _exit, as a process does
+    (the low 8 bits)."""
+    return struct.unpack(">i", bytes(uc.mem_read(EXIT_STATUS_AT, 4)))[0] & 0xFF
+
+
 def main():
     global MEM_SIZE, STACK_TOP, IRQ_RETURN, THREAD_END, HEAP_AT, HEAP_END
     ap = argparse.ArgumentParser()
@@ -1210,6 +1220,9 @@ def main():
     ap.add_argument("--mem", type=int, default=4, metavar="MB",
                     help="the Mac's memory (default 4 MB); the heap is "
                     "what the code and the stack leave")
+    ap.add_argument("--exit-status", action="store_true",
+                    help="exit with the status that the program gave to "
+                    "_exit (the C library writes it to ApplScratch)")
     ap.add_argument("--steps", type=int, default=2_000_000,
                     help="the most instructions to run (default 2000000)")
     a = ap.parse_args()
@@ -1552,7 +1565,9 @@ def main():
         sys.exit(1)
     balance = state["sp"] - STACK_TOP
     print(f"sim68k: reached ExitToShell; stack {'balanced' if balance == 0 else f'off by {balance}'}")
-    sys.exit(0 if balance == 0 or a.exit_anywhere else 1)
+    if balance != 0 and not a.exit_anywhere:
+        sys.exit(1)
+    sys.exit(exit_status(uc) if a.exit_status else 0)
 
 
 if __name__ == "__main__":

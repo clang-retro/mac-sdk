@@ -34,7 +34,7 @@ from unicorn import ppc_const
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sim68k import FakeNet, FakeOS, FakeScreen, FakeThreads, GMT_DELTA, GESTALT, \
-    THREAD_STACK, key_events  # noqa: E402
+    exit_status, THREAD_STACK, key_events  # noqa: E402
 from fakegl import FakeGL  # noqa: E402
 
 MEM_SIZE = 32 << 20
@@ -198,6 +198,9 @@ def main():
     ap.add_argument("--nubus", action="store_true",
                     help="no DriverServicesLib (a NuBus Power Mac before "
                     "Mac OS 7.5.2): no UpTime")
+    ap.add_argument("--exit-status", action="store_true",
+                    help="exit with the status that the program gave to "
+                    "_exit (the C library writes it to ApplScratch)")
     ap.add_argument("--steps", type=int, default=20_000_000,
                     help="the most instructions to run (default 20000000)")
     a = ap.parse_args()
@@ -649,6 +652,8 @@ def main():
     if not screen.summary():
         sys.exit(1)
     print("simppc: the program ended")
+    if a.exit_status:
+        sys.exit(exit_status(uc))
 
 
 if __name__ == "__main__":
