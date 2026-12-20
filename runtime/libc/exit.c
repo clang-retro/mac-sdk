@@ -4,6 +4,12 @@
  * atexit functions run. _exit closes the console file and quits to the
  * Finder.
  *
+ * Mac OS has no exit status. _exit writes the status to ApplScratch
+ * (0x0A78, 12 bytes that belong to the application) before it quits, so
+ * that the CPU emulators (tools/simppc.py and tools/sim68k.py with
+ * --exit-status) can give it to the test that ran the program. Mac OS
+ * ignores the value.
+ *
  * Copyright (C) clang-retro contributors.
  * SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception */
 #include <stdlib.h>
@@ -27,8 +33,11 @@ void __crt_main(void) {
   exit(main(1, argv));
 }
 
+/* The first long of ApplScratch: the exit status for the emulators. */
+#define EXIT_STATUS_AT ((volatile long *)0x0A78)
+
 void _exit(int status) {
-  (void)status;
+  *EXIT_STATUS_AT = status;
   __mac_console_close();
   ExitToShell();
   for (;;)
