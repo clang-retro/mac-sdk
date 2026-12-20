@@ -1,7 +1,7 @@
 /* File descriptors over the File Manager: open, close, read, write,
  * lseek, pread, pwrite, dup, dup2, fcntl and fsync. Descriptors 0, 1 and 2 are the console (stdin reads from
  * input.c, stdout and stderr write to console.c); the others are open
- * data forks, pipes or sockets (see __mac_fd_new).
+ * data forks, folders, pipes or sockets (see __mac_fd_new).
  *
  * Copyright (C) clang-retro contributors.
  * SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception */
@@ -64,7 +64,8 @@ static size_t fork_suffix(const char *path, int *rsrc) {
 }
 
 /* Opens the data fork of a file, and makes it if O_CREAT is set. A path
-   that ends in "/..namedfork/rsrc" opens the resource fork. */
+   that ends in "/..namedfork/rsrc" opens the resource fork. A folder
+   gives a folder descriptor (at.c); O_DIRECTORY opens only a folder. */
 int open(const char *path, int flags, ...) {
   Str255 name;
   ParamBlockRec pb;
@@ -85,12 +86,20 @@ int open(const char *path, int flags, ...) {
   if (__mac_path(path, name) < 0)
     return -1;
   {
-    /* A named pipe (mkfifo) is a file of type 'fifo' (unix.c). */
+    /* A named pipe (mkfifo) is a file of type 'fifo' (unix.c). A folder
+       gives a folder descriptor (at.c). */
     CInfoPBRec ci;
     Str255 ciname;
-    if (__mac_cat_info(path, &ci, ciname) == noErr && !(ci.hFileInfo.ioFlAttrib & 0x10) &&
-        ci.hFileInfo.ioFlFndrInfo.fdType == 'fifo')
-      return __mac_fifo_open(path, flags);
+    if (__mac_cat_info(path, &ci, ciname) == noErr) {
+      if (ci.hFileInfo.ioFlAttrib & 0x10)
+        return __mac_dir_open(path, flags);
+      if (flags & O_DIRECTORY) {
+        errno = ENOTDIR;
+        return -1;
+      }
+      if (ci.hFileInfo.ioFlFndrInfo.fdType == 'fifo')
+        return __mac_fifo_open(path, flags);
+    }
   }
   for (fd = 3; fd < NFD && fds[fd].used; fd++)
     ;

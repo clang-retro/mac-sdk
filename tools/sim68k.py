@@ -142,9 +142,9 @@ def key_events(text):
 
 GMT_DELTA = -8 * 3600     # the Mac's time zone, seconds east of UTC
 HEAP_AT, HEAP_END = 0x200000, 0x3E0000
-# Open, Close, Read, Write, Create, Delete, Rename, GetFileInfo,
+# Open, Close, Read, Write, GetVolInfo, Create, Delete, Rename, GetFileInfo,
 # SetFileInfo, GetEOF, SetEOF, FlushVol, GetFPos, SetFPos.
-FILE_TRAPS = {0xA000, 0xA001, 0xA002, 0xA003, 0xA008, 0xA009, 0xA00A, 0xA00B,
+FILE_TRAPS = {0xA000, 0xA001, 0xA002, 0xA003, 0xA007, 0xA008, 0xA009, 0xA00A, 0xA00B,
               0xA00C, 0xA00D, 0xA011, 0xA012, 0xA013, 0xA015, 0xA018,
               0xA041, 0xA042, 0xA044, 0xA045}
 
@@ -742,8 +742,15 @@ class FakeOS:
         return struct.unpack(">I", self.rd(a, 4))[0]
 
     def name(self, ptr):
+        """Gives the file name at ptr (a Pascal string) relative to the
+        volume's root: without a leading ":" (a partial path), or without
+        "Sim:" (a full path on the only volume, "Sim")."""
         n = self.rd(ptr, 1)[0]
-        return self.rd(ptr + 1, n).decode("mac_roman").lstrip(":")
+        name = self.rd(ptr + 1, n).decode("mac_roman")
+        vol, colon, rest = name.partition(":")
+        if colon and vol.lower() == "sim":
+            return rest
+        return name.lstrip(":")
 
     # Temporary memory (TempNewHandle): a region of its own, outside the
     # heap, as the Process Manager's free memory is outside the
@@ -1051,6 +1058,37 @@ class FakeOS:
         return self.forks[f[0]] if f[2] else self.files[f[0]]
 
     # File Manager: parameter block in A0, result in D0 and ioResult.
+    # The one volume, "Sim": 512-byte allocation blocks, 16 MB in all.
+    VOL_BLOCKS = 32768
+
+    def vol_info(self, pb):
+        """Fills the volume parameter block pb for GetVolInfo and HGetVInfo:
+        the volume by its name (ioVolIndex -1), by index 1, or by reference
+        number (-1, or 0 for the current volume). Gives the result code."""
+        index = struct.unpack(">h", self.rd(pb + 28, 2))[0]
+        ptr = self.r32(pb + 18)
+        if index < 0:
+            raw = self.rd(ptr + 1, self.rd(ptr, 1)[0]) if ptr else b""
+            if raw.decode("mac_roman").rstrip(":").lower() != "sim":
+                return -35                      # nsvErr
+        elif index > 1 or (index == 0 and
+                           struct.unpack(">h", self.rd(pb + 22, 2))[0] not in (0, -1)):
+            return -35
+        used = sum((len(f) + 511) // 512 for f in self.files.values())
+        if ptr and index >= 0:
+            self.uc.mem_write(ptr, b"\3Sim")
+        self.w16(pb + 22, 0xFFFF)               # ioVRefNum -1
+        self.uc.mem_write(pb + 30, bytes(60))
+        self.w16(pb + 40, len(self.files))      # ioVNmFls
+        self.w16(pb + 46, self.VOL_BLOCKS - 1)  # ioVNmAlBlks
+        self.w32(pb + 48, 512)                  # ioVAlBlkSiz
+        self.w32(pb + 52, 512)                  # ioVClpSiz
+        self.w16(pb + 62, max(0, self.VOL_BLOCKS - 1 - used))  # ioVFrBlk
+        self.w16(pb + 64, 0x4244)               # ioVSigWord: HFS
+        self.w32(pb + 82, len(self.files))      # ioVFilCnt
+        self.w32(pb + 86, len([d for d in self.dirs if d]))  # ioVDirCnt
+        return 0
+
     def file(self, word):
         uc = self.uc
         pb = self.a0()
@@ -1063,6 +1101,8 @@ class FakeOS:
         if op in (0xA001, 0xA002, 0xA003, 0xA011, 0xA012, 0xA018,
                   0xA044, 0xA045) and f is None:
             err = -51                           # rfNumErr
+        elif op == 0xA007:                      # GetVolInfo, HGetVInfo
+            err = self.vol_info(pb)
         elif op == 0xA008:                      # Create
             n = self.name(self.r32(pb + 18))
             if n in self.files:

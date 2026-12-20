@@ -8,6 +8,7 @@
 #define MACOS_LIBC_H
 
 #include <stddef.h>
+#include <dirent.h>
 #include <Files.h>
 
 /* errno for a File Manager or Memory Manager result. */
@@ -86,6 +87,20 @@ const struct __mac_fd_ops *__mac_fd_ops(int fd);
 
 /* Opens a named pipe (unix.c). */
 int __mac_fifo_open(const char *path, int flags);
+
+/* Gives a descriptor for the folder at path (at.c), for openat and the
+   other calls that take a folder descriptor. flags must be O_RDONLY
+   (EISDIR otherwise). Gives -1 with errno set: ENOTDIR when path is not
+   a folder. */
+int __mac_dir_open(const char *path, int flags);
+
+/* Makes closedir of d close the folder descriptor fd (dir.c), for
+   fdopendir. */
+void __mac_dir_set_fd(DIR *d, int fd);
+
+/* Counts the removals and the renames (unlink, rmdir, rename), so that
+   readdir can find out that the items of a folder moved (dir.c). */
+extern unsigned long __mac_dir_changes;
 
 /* Lets the other threads and the other programs run for a moment: the
    way to wait for a pipe, a socket or a driver. */
