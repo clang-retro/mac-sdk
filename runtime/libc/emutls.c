@@ -6,7 +6,10 @@
  * gives the address of the current thread's copy. A copy is made at the
  * first access in each thread, from the variable's initial value. The
  * copies of a thread are released when it ends (thread.c runs the key
- * destructors).
+ * destructors). Other key destructors can use thread_local variables,
+ * for example libc++abi's, which calls the destructors of the
+ * thread_local objects. So the copies are released only in the last
+ * round of key destructors.
  *
  * Copyright (C) clang-retro contributors.
  * SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception */
@@ -31,6 +34,7 @@ struct __emutls_control {
    index i + 1. */
 struct copies {
   uintptr_t count;
+  unsigned rounds;  /* the rounds of key destructors that keep the copies */
   void *slots[];
 };
 
@@ -38,10 +42,16 @@ static pthread_key_t key;
 static pthread_once_t key_once = PTHREAD_ONCE_INIT;
 static uintptr_t next_index;
 
-/* Releases the copies of a thread that ends. */
+/* Releases the copies of a thread that ends, in the last round of key
+   destructors. In an earlier round, the copies stay for the next round. */
 static void release_copies(void *p) {
   struct copies *c = p;
   uintptr_t i;
+  if (c->rounds > 0) {
+    c->rounds--;
+    pthread_setspecific(key, c);
+    return;
+  }
   for (i = 0; i < c->count; i++)
     free(c->slots[i]);
   free(c);
@@ -71,6 +81,8 @@ void *__emutls_get_address(struct __emutls_control *control) {
       return NULL;
     memset(bigger->slots + (c ? bigger->count : 0), 0,
            (n - (c ? bigger->count : 0)) * sizeof bigger->slots[0]);
+    if (c == NULL)
+      bigger->rounds = PTHREAD_DESTRUCTOR_ITERATIONS - 1;
     bigger->count = n;
     c = bigger;
     pthread_setspecific(key, c);

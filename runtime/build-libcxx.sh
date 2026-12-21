@@ -65,6 +65,8 @@ for cpu in $CPUS; do
   # /dev/urandom, which classic Mac OS does not have. The sources do not
   # need the compiler's macro Macintosh, a name in <text_encoding>.
   srcflags="-D_POSIX_TIMERS=1 -UMacintosh -D_LIBCPP_USING_ARC4_RANDOM"
+  # The C library has no __cxa_thread_atexit_impl, so libc++abi keeps its
+  # own list of thread_local destructors for each thread.
   build=$WORK/libcxx-$cpu
   stage=$WORK/stage-$cpu
   rm -rf "$build" "$stage"
@@ -97,6 +99,7 @@ for cpu in $CPUS; do
     -DLIBCXXABI_ENABLE_SHARED=OFF -DLIBCXXABI_ENABLE_STATIC=ON \
     -DLIBCXXABI_ENABLE_EXCEPTIONS=ON -DLIBCXXABI_ENABLE_THREADS=ON \
     -DLIBCXXABI_HAS_PTHREAD_API=ON \
+    -DLIBCXXABI_HAS_CXA_THREAD_ATEXIT_IMPL=OFF \
     -DLIBCXXABI_NON_DEMANGLING_TERMINATE=ON \
     -DLIBCXXABI_USE_LLVM_UNWINDER=OFF -DLIBCXXABI_USE_COMPILER_RT=OFF \
     -DLIBCXXABI_INCLUDE_TESTS=OFF \

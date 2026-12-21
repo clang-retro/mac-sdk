@@ -2,7 +2,8 @@
 // (docs/threads.md): std::thread, std::mutex, std::lock_guard,
 // std::condition_variable, std::call_once, std::this_thread::yield and
 // sleep_for, std::async, static locals that two threads start together,
-// and thread_local variables with a constructor. tests/run.sh runs it in the simulators and checks the
+// and thread_local variables with a constructor and a destructor. The
+// destructor needs __cxa_thread_atexit. tests/run.sh runs it in the simulators and checks the
 // console output: one "ok" line per check, then "all ok".
 //
 // Copyright (C) clang-retro contributors.
@@ -43,12 +44,14 @@ static int slow_value() {
   return s.value;
 }
 
-static int tls_made;
+static int tls_made, tls_gone;
 
-// A type that counts its constructions, for thread_local.
+// A type that counts its constructions and destructions, for
+// thread_local.
 struct Counted {
   int value;
   Counted() : value(7) { tls_made++; }
+  ~Counted() { tls_gone++; }
 };
 
 static thread_local Counted per_thread;
@@ -135,6 +138,8 @@ int main() {
   g.join();
   check("thread_local", t1 == 8 && t2 == 9 && per_thread.value == 7 &&
                             tls_made == 3);
+  // Each thread destroys its copy when it stops.
+  check("thread_local destructor", tls_gone == 2);
 
   std::printf(failures ? "FAILED\n" : "all ok\n");
   return 0;
