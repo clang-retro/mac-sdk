@@ -7,9 +7,16 @@ use it. You do not need to build the libraries.
 
 ## Get the sysroot
 
-The nightly release of clang-retro/dos-sdk has the sysroot as
-`clang-retro-sysroot-macos-classic.tar.xz`. To get it, use
-`get-toolchain.sh` from dos-sdk:
+The easy way is the install script. It installs the compiler and the
+sysroot:
+
+```sh
+curl -fsSL https://clang-retro.github.io/install.sh | sh -s -- macos
+```
+
+The nightly release of this repository has the sysroot alone, as
+`clang-retro-sysroot-macos-classic.tar.xz`. To get only the sysroot, use
+`get-toolchain.sh` from clang-retro/toolchain:
 
 ```sh
 packaging/get-toolchain.sh -s macos-classic ~/retro    # gives ~/retro/macos-classic
