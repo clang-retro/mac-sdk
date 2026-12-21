@@ -82,3 +82,12 @@ On 68k, clang puts the constructors in `.init_array`. On PowerPC, clang
 makes a `__sinit` function for each source file, as on AIX. The C
 library's startup code (`__crt_main`) calls them before `main`. The
 destructors of global objects run at `exit`, through `__cxa_atexit`.
+
+The destructor of a `thread_local` object runs when its thread stops,
+through `__cxa_thread_atexit`. libc++abi has this function. The C
+library does not have `__cxa_thread_atexit_impl`, so
+`runtime/build-libcxx.sh` builds libc++abi with its own list of
+destructors for each thread (`LIBCXXABI_HAS_CXA_THREAD_ATEXIT_IMPL=OFF`).
+These destructors use `thread_local` variables, so the C library
+releases the `thread_local` copies of a thread only in the last round of
+key destructors (`runtime/libc/emutls.c`).
