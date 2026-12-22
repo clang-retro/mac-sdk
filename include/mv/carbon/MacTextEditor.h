@@ -13,7 +13,6 @@
 #include "../MacTextEditor.h"
 #include "../MacTypes.h"
 #include "../MenuMgr.h"
-#include "../WindowMgr.h"
 
 #pragma options align=mac68k
 /* The headers' own inline code may call newer calls behind a
@@ -236,8 +235,6 @@ pascal OSStatus TXNRecalcTextLayout(TXNObject iTXNObject) MAC_IMPORT(TXNRecalcTe
 pascal OSStatus TXNGetRectBounds(TXNObject iTXNObject, Rect *oViewRect, TXNLongRect *oDestinationRect, TXNLongRect *oTextRect) MAC_IMPORT(TXNGetRectBounds);
 
 pascal void TXNSetRectBounds(TXNObject iTXNObject, const Rect *iViewRect, const TXNLongRect *iDestinationRect, Boolean iUpdate) MAC_IMPORT(TXNSetRectBounds);
-
-pascal OSStatus TXNIsObjectAttachedToSpecificWindow(TXNObject iTXNObject, WindowRef iWindow, Boolean *oAttached) MAC_IMPORT(TXNIsObjectAttachedToSpecificWindow);
 
 pascal OSStatus TXNDrawCFStringTextBox(CFStringRef iText, Rect *ioBox, ATSUStyle iStyle, const TXNTextBoxOptionsData *iOptions) MAC_IMPORT(TXNDrawCFStringTextBox);
 

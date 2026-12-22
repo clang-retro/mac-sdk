@@ -1009,3 +1009,21 @@ These calls are not declared: `KCChooseCertificate`,
 Foundation types, which classic programs do not have.
 `TXNIsObjectAttachedToSpecificWindow` and `PrLoadDriver` have no
 prototype in the reference.
+
+## Carbon-era calls for classic programs
+
+Some calls that the Carbon interfaces declare are also in the Mac OS 9
+libraries. The classic headers now declare these calls too:
+
+- `<ASDebugging.h>` declares the 16 AppleScript debugger calls
+  (`OSADebuggerCreateSession`, `OSADebuggerSessionStep`, ...). On
+  Mac OS 9, AppleScriptLib exports them.
+- `<IsochronousDataHandler.h>` and `<DeviceControl.h>` declare the
+  FireWire video components of QuickTime (`IDHGetDeviceList`,
+  `IDHOpenDevice`, `IDHRead`, `DeviceControlDoAVCTransaction`, ...).
+  See [Carbon](carbon.md).
+- `<MacTextEditor.h>` declares `TXNIsObjectAttachedToSpecificWindow`.
+
+The declarations are the same as for Carbon programs. A local check
+found the same call types and record sizes as in the shipped interface.
+The calls are for PowerPC only.

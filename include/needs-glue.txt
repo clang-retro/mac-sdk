@@ -20,6 +20,9 @@ CheckpointIO
 PBWaitIOComplete
 ATEvent
 ATPreFlightEvent
+OSAGetStorageType
+OSAAddStorageType
+OSARemoveStorageType
 OpenResolver
 CloseResolver
 StrToAddr
@@ -186,9 +189,6 @@ OTInetMailExchange
 OTInetQuery
 OTInitInetAddress
 OTInitDNSAddress
-OSAGetStorageType
-OSAAddStorageType
-OSARemoveStorageType
 ExpMgrConfigReadByte
 ExpMgrConfigReadWord
 ExpMgrConfigReadLong

@@ -1,7 +1,9 @@
 /*
  * clang-retro mac-sdk copied this file from clang-retro macosx-sdk
- * (frameworks/DVComponentGlue.framework/Headers/IsochronousDataHandler.h) for CarbonLib on the classic Mac OS (tools/import-frameworks.py).
- * The calls that CarbonLib does not export are unavailable.
+ * (frameworks/DVComponentGlue.framework/Headers/IsochronousDataHandler.h) for CarbonLib and for classic PowerPC programs on the classic
+ * Mac OS (tools/import-frameworks.py). The calls that the library of the
+ * program (CarbonLib, or the Mac OS 9 libraries) does not export are
+ * unavailable.
  */
 /*
  * IsochronousDataHandler.h: the Isochronous Data Handler (IDH)
@@ -19,7 +21,19 @@
 #include <Multiverse.h>
 #include <Multiverse.h>
 
+#if TARGET_API_MAC_CARBON || TARGET_RT_MAC_CFM
+#ifndef __MV_FRAMEWORK_EXPORTS__
+#define __MV_FRAMEWORK_EXPORTS__
 #if TARGET_API_MAC_CARBON
+#define __MV_CARBON_ONLY
+#define __MV_CLASSIC_ONLY __attribute__((__unavailable__("CarbonLib does not export it")))
+#else
+#define __MV_CARBON_ONLY __attribute__((__unavailable__("Only CarbonLib exports it")))
+#define __MV_CLASSIC_ONLY
+#endif
+#define __MV_NOT_EXPORTED __attribute__((__unavailable__("No library exports it")))
+#endif
+
 
 #ifdef __cplusplus
 extern "C" {
@@ -148,8 +162,6 @@ struct IDHDeviceStatus {
 	PsuedoID localNodeID;
 	SInt16 inputStandard;
 	Boolean deviceActive;
-	UInt8 inputFormat;
-	UInt32 outputFormats;
 };
 typedef struct IDHDeviceStatus IDHDeviceStatus;
 
@@ -275,18 +287,18 @@ extern ComponentResult IDHGetDeviceControl(ComponentInstance idh, ComponentInsta
 /* Makes the device list again and gets it. */
 extern ComponentResult IDHUpdateDeviceList(ComponentInstance idh, QTAtomContainer *deviceList);
 /* Gets the time of the device. */
-extern ComponentResult IDHGetDeviceTime(ComponentInstance idh, TimeRecord *deviceTime) __attribute__((__unavailable__("CarbonLib does not export it")));
+extern ComponentResult IDHGetDeviceTime(ComponentInstance idh, TimeRecord *deviceTime) __MV_NOT_EXPORTED;
 /* Sets the DV format (kIDHDV_...). */
-extern ComponentResult IDHSetFormat(ComponentInstance idh, UInt32 format) __attribute__((__unavailable__("CarbonLib does not export it")));
+extern ComponentResult IDHSetFormat(ComponentInstance idh, UInt32 format) __MV_NOT_EXPORTED;
 /* Gets the DV format (kIDHDV_...). */
-extern ComponentResult IDHGetFormat(ComponentInstance idh, UInt32 *format) __attribute__((__unavailable__("CarbonLib does not export it")));
+extern ComponentResult IDHGetFormat(ComponentInstance idh, UInt32 *format) __MV_NOT_EXPORTED;
 
 /* Makes a notification function. On Mac OS X it is the function pointer. */
-extern IDHNotificationUPP NewIDHNotificationUPP(IDHNotificationProcPtr userRoutine) __attribute__((__unavailable__("CarbonLib does not export it")));
+extern IDHNotificationUPP NewIDHNotificationUPP(IDHNotificationProcPtr userRoutine) __MV_NOT_EXPORTED;
 /* Disposes of a notification function. */
-extern void DisposeIDHNotificationUPP(IDHNotificationUPP userUPP) __attribute__((__unavailable__("CarbonLib does not export it")));
+extern void DisposeIDHNotificationUPP(IDHNotificationUPP userUPP) __MV_NOT_EXPORTED;
 /* Calls a notification function. */
-extern OSStatus InvokeIDHNotificationUPP(IDHGenericEvent *event, void *userData, IDHNotificationUPP userUPP) __attribute__((__unavailable__("CarbonLib does not export it")));
+extern OSStatus InvokeIDHNotificationUPP(IDHGenericEvent *event, void *userData, IDHNotificationUPP userUPP) __MV_NOT_EXPORTED;
 
 /* The selectors of the component calls. */
 enum {
@@ -318,5 +330,5 @@ enum {
 }
 #endif
 
-#endif /* TARGET_API_MAC_CARBON */
+#endif /* TARGET_API_MAC_CARBON || TARGET_RT_MAC_CFM */
 #endif /* __ISOCHRONOUSDATAHANDLER__ */

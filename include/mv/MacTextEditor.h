@@ -755,6 +755,10 @@ pascal OSStatus TXNGetActionChangeCount(TXNObject iTXNObject, TXNCountOptions iO
 pascal OSStatus TXNClearActionChangeCount(TXNObject iTXNObject, TXNCountOptions iOptions) MAC_IMPORT(TXNClearActionChangeCount);
 #endif
 
+#if !TARGET_CPU_68K
+pascal OSStatus TXNIsObjectAttachedToSpecificWindow(TXNObject iTXNObject, WindowRef iWindow, Boolean *oAttached) MAC_IMPORT(TXNIsObjectAttachedToSpecificWindow);
+#endif
+
 #ifdef __cplusplus
 }
 #endif
