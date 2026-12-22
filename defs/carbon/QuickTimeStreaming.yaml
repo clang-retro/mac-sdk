@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/QuickTime/QuickTimeStreaming.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- enum:
+    values:
+    - {name: kQTSStreamMediaType, value: '''strm'''}
+    - {name: kQTSSourcerType, value: '''srcr'''}
+    - {name: kRTPMediaPacketizerType, value: '''rtpm'''}
+    - {name: kRTPPacketBuilderType, value: '''rtpb'''}
+    - {name: kRTPReassemblerType, value: '''rtpr'''}
+- typedef: {name: QTSPanelFilterParams, type: struct QTSPanelFilterParams}
+- typedef: {name: QTSInstantOnPref, type: struct QTSInstantOnPref}
+- function:
+    name: RTPMPGetSettings
+    return: ComponentResult
+    args:
+    - {name: rtpm, type: RTPMediaPacketizer}
+    - {name: outSettings, type: QTAtomContainer *}
+    - {name: inFlags, type: SInt32}
+- function:
+    name: RTPMPSetSettings
+    return: ComponentResult
+    args:
+    - {name: rtpm, type: RTPMediaPacketizer}
+    - {name: inSettings, type: QTAtomSpecPtr}
+    - {name: inFlags, type: SInt32}

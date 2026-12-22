@@ -1,0 +1,245 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/CarbonCore/Math64.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- function:
+    name: S64Max
+    return: SInt64
+    args: []
+- function:
+    name: S64Min
+    return: SInt64
+    args: []
+- function:
+    name: S64Add
+    return: SInt64
+    args:
+    - {name: left, type: SInt64}
+    - {name: right, type: SInt64}
+- function:
+    name: S64Subtract
+    return: SInt64
+    args:
+    - {name: left, type: SInt64}
+    - {name: right, type: SInt64}
+- function:
+    name: S64Negate
+    return: SInt64
+    args:
+    - {name: value, type: SInt64}
+- function:
+    name: S64Absolute
+    return: SInt64
+    args:
+    - {name: value, type: SInt64}
+- function:
+    name: S64Multiply
+    return: SInt64
+    args:
+    - {name: left, type: SInt64}
+    - {name: right, type: SInt64}
+- function:
+    name: S64Divide
+    return: SInt64
+    args:
+    - {name: dividend, type: SInt64}
+    - {name: divisor, type: SInt64}
+    - {name: remainder, type: SInt64 *}
+- function:
+    name: S64Set
+    return: SInt64
+    args:
+    - {name: value, type: SInt32}
+- function:
+    name: S64SetU
+    return: SInt64
+    args:
+    - {name: value, type: UInt32}
+- function:
+    name: S32Set
+    return: SInt32
+    args:
+    - {name: value, type: SInt64}
+- function:
+    name: S64Compare
+    return: int
+    args:
+    - {name: left, type: SInt64}
+    - {name: right, type: SInt64}
+- function:
+    name: S64And
+    return: Boolean
+    args:
+    - {name: left, type: SInt64}
+    - {name: right, type: SInt64}
+- function:
+    name: S64Or
+    return: Boolean
+    args:
+    - {name: left, type: SInt64}
+    - {name: right, type: SInt64}
+- function:
+    name: S64Eor
+    return: Boolean
+    args:
+    - {name: left, type: SInt64}
+    - {name: right, type: SInt64}
+- function:
+    name: S64Not
+    return: Boolean
+    args:
+    - {name: value, type: SInt64}
+- function:
+    name: S64BitwiseAnd
+    return: SInt64
+    args:
+    - {name: left, type: SInt64}
+    - {name: right, type: SInt64}
+- function:
+    name: S64BitwiseOr
+    return: SInt64
+    args:
+    - {name: left, type: SInt64}
+    - {name: right, type: SInt64}
+- function:
+    name: S64BitwiseEor
+    return: SInt64
+    args:
+    - {name: left, type: SInt64}
+    - {name: right, type: SInt64}
+- function:
+    name: S64BitwiseNot
+    return: SInt64
+    args:
+    - {name: value, type: SInt64}
+- function:
+    name: S64ShiftRight
+    return: SInt64
+    args:
+    - {name: value, type: SInt64}
+    - {name: shift, type: UInt32}
+- function:
+    name: S64ShiftLeft
+    return: SInt64
+    args:
+    - {name: value, type: SInt64}
+    - {name: shift, type: UInt32}
+- function:
+    name: U64Max
+    return: UInt64
+    args: []
+- function:
+    name: U64Add
+    return: UInt64
+    args:
+    - {name: left, type: UInt64}
+    - {name: right, type: UInt64}
+- function:
+    name: U64Subtract
+    return: UInt64
+    args:
+    - {name: left, type: UInt64}
+    - {name: right, type: UInt64}
+- function:
+    name: U64Multiply
+    return: UInt64
+    args:
+    - {name: left, type: UInt64}
+    - {name: right, type: UInt64}
+- function:
+    name: U64Divide
+    return: UInt64
+    args:
+    - {name: dividend, type: UInt64}
+    - {name: divisor, type: UInt64}
+    - {name: remainder, type: UInt64 *}
+- function:
+    name: U64Set
+    return: UInt64
+    args:
+    - {name: value, type: SInt32}
+- function:
+    name: U64SetU
+    return: UInt64
+    args:
+    - {name: value, type: UInt32}
+- function:
+    name: U32SetU
+    return: UInt32
+    args:
+    - {name: value, type: UInt64}
+- function:
+    name: U64Compare
+    return: int
+    args:
+    - {name: left, type: UInt64}
+    - {name: right, type: UInt64}
+- function:
+    name: U64And
+    return: Boolean
+    args:
+    - {name: left, type: UInt64}
+    - {name: right, type: UInt64}
+- function:
+    name: U64Or
+    return: Boolean
+    args:
+    - {name: left, type: UInt64}
+    - {name: right, type: UInt64}
+- function:
+    name: U64Eor
+    return: Boolean
+    args:
+    - {name: left, type: UInt64}
+    - {name: right, type: UInt64}
+- function:
+    name: U64Not
+    return: Boolean
+    args:
+    - {name: value, type: UInt64}
+- function:
+    name: U64BitwiseAnd
+    return: UInt64
+    args:
+    - {name: left, type: UInt64}
+    - {name: right, type: UInt64}
+- function:
+    name: U64BitwiseOr
+    return: UInt64
+    args:
+    - {name: left, type: UInt64}
+    - {name: right, type: UInt64}
+- function:
+    name: U64BitwiseEor
+    return: UInt64
+    args:
+    - {name: left, type: UInt64}
+    - {name: right, type: UInt64}
+- function:
+    name: U64BitwiseNot
+    return: UInt64
+    args:
+    - {name: value, type: UInt64}
+- function:
+    name: U64ShiftRight
+    return: UInt64
+    args:
+    - {name: value, type: UInt64}
+    - {name: shift, type: UInt32}
+- function:
+    name: U64ShiftLeft
+    return: UInt64
+    args:
+    - {name: value, type: UInt64}
+    - {name: shift, type: UInt32}
+- function:
+    name: UInt64ToSInt64
+    return: SInt64
+    args:
+    - {name: value, type: UInt64}
+- function:
+    name: SInt64ToUInt64
+    return: UInt64
+    args:
+    - {name: value, type: SInt64}

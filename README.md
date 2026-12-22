@@ -5,13 +5,15 @@
 
 Completeness: 95% ([how we measure](docs/completeness.md))
 
-Carbon completeness: 69% ([how we measure](docs/carbon-completeness.md))
+Carbon completeness: 94% ([how we measure](docs/carbon-completeness.md))
 
 The classic Mac OS SDK lets you make applications for System 0.1 to
 Mac OS 9, on 68k and PowerPC, with clang from
 [clang-retro/llvm](https://github.com/clang-retro/llvm). It has Toolbox
 headers in the Universal Interfaces style, C and C++ libraries, and
-tools that make applications. You can redistribute all of its files.
+tools that make applications. It also makes Carbon applications, with
+Carbon Events and Core Foundation, that run on Mac OS 9 and natively on
+Mac OS X. You can redistribute all of its files.
 
 ## Quick start
 

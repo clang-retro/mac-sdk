@@ -1,0 +1,272 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/QuickTime/ImageCompression.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- enum:
+    values:
+    - {name: kRawCodecType, value: '''raw '''}
+    - {name: kCinepakCodecType, value: '''cvid'''}
+    - {name: kGraphicsCodecType, value: '''smc '''}
+    - {name: kAnimationCodecType, value: '''rle '''}
+    - {name: kVideoCodecType, value: '''rpza'''}
+    - {name: kComponentVideoCodecType, value: '''yuv2'''}
+    - {name: kJPEGCodecType, value: '''jpeg'''}
+    - {name: kMotionJPEGACodecType, value: '''mjpa'''}
+    - {name: kMotionJPEGBCodecType, value: '''mjpb'''}
+    - {name: kSGICodecType, value: '''.SGI'''}
+    - {name: kPlanarRGBCodecType, value: '''8BPS'''}
+    - {name: kMacPaintCodecType, value: '''PNTG'''}
+    - {name: kGIFCodecType, value: '''gif '''}
+    - {name: kPhotoCDCodecType, value: '''kpcd'''}
+    - {name: kQuickDrawGXCodecType, value: '''qdgx'''}
+    - {name: kAVRJPEGCodecType, value: '''avr '''}
+    - {name: kOpenDMLJPEGCodecType, value: '''dmb1'''}
+    - {name: kBMPCodecType, value: '''WRLE'''}
+    - {name: kWindowsRawCodecType, value: '''WRAW'''}
+    - {name: kVectorCodecType, value: '''path'''}
+    - {name: kQuickDrawCodecType, value: '''qdrw'''}
+    - {name: kWaterRippleCodecType, value: '''ripl'''}
+    - {name: kFireCodecType, value: '''fire'''}
+    - {name: kCloudCodecType, value: '''clou'''}
+    - {name: kH261CodecType, value: '''h261'''}
+    - {name: kH263CodecType, value: '''h263'''}
+    - {name: kDVCNTSCCodecType, value: '''dvc '''}
+    - {name: kDVCPALCodecType, value: '''dvcp'''}
+    - {name: kDVCProPALCodecType, value: '''dvpp'''}
+    - {name: kDVCPro50NTSCCodecType, value: '''dv5n'''}
+    - {name: kDVCPro50PALCodecType, value: '''dv5p'''}
+    - {name: kBaseCodecType, value: '''base'''}
+    - {name: kFLCCodecType, value: '''flic'''}
+    - {name: kTargaCodecType, value: '''tga '''}
+    - {name: kPNGCodecType, value: '''png '''}
+    - {name: kTIFFCodecType, value: '''tiff'''}
+    - {name: kComponentVideoSigned, value: '''yuvu'''}
+    - {name: kComponentVideoUnsigned, value: '''yuvs'''}
+    - {name: kCMYKCodecType, value: '''cmyk'''}
+    - {name: kMicrosoftVideo1CodecType, value: '''msvc'''}
+    - {name: kSorensonCodecType, value: '''SVQ1'''}
+    - {name: kSorenson3CodecType, value: '''SVQ3'''}
+    - {name: kIndeo4CodecType, value: '''IV41'''}
+    - {name: kMPEG4VisualCodecType, value: '''mp4v'''}
+    - {name: k64ARGBCodecType, value: '''b64a'''}
+    - {name: k48RGBCodecType, value: '''b48r'''}
+    - {name: k32AlphaGrayCodecType, value: '''b32a'''}
+    - {name: k16GrayCodecType, value: '''b16g'''}
+    - {name: kMpegYUV420CodecType, value: '''myuv'''}
+    - {name: kYUV420CodecType, value: '''y420'''}
+    - {name: kSorensonYUV9CodecType, value: '''syv9'''}
+    - {name: k422YpCbCr8CodecType, value: '''2vuy'''}
+    - {name: k444YpCbCr8CodecType, value: '''v308'''}
+    - {name: k4444YpCbCrA8CodecType, value: '''v408'''}
+    - {name: k422YpCbCr16CodecType, value: '''v216'''}
+    - {name: k422YpCbCr10CodecType, value: '''v210'''}
+    - {name: k444YpCbCr10CodecType, value: '''v410'''}
+    - {name: k4444YpCbCrA8RCodecType, value: '''r408'''}
+    - {name: kJPEG2000CodecType, value: '''mjp2'''}
+    - {name: kPixletCodecType, value: '''pxlt'''}
+    - {name: kH264CodecType, value: '''avc1'''}
+- define: {name: anyCodec, value: ((CodecComponent)0)}
+- define: {name: bestSpeedCodec, value: ((CodecComponent)-1)}
+- define: {name: bestFidelityCodec, value: ((CodecComponent)-2)}
+- define: {name: bestCompressionCodec, value: ((CodecComponent)-3)}
+- typedef: {name: ComponentPropertyClass, type: OSType}
+- typedef: {name: ComponentPropertyID, type: OSType}
+- typedef: {name: ComponentValueType, type: OSType}
+- typedef: {name: ComponentValuePtr, type: void*}
+- typedef: {name: ConstComponentValuePtr, type: const void*}
+- typedef: {name: QTComponentPropertyListenersRef, type: struct OpaqueQTComponentPropertyListenerCollection*}
+- funptr:
+    name: QTComponentPropertyListenerProcPtr
+    return: void
+    args:
+    - {name: inComponent, type: ComponentInstance}
+    - {name: inPropClass, type: ComponentPropertyClass}
+    - {name: inPropID, type: ComponentPropertyID}
+    - {name: inUserData, type: void *}
+- funptr:
+    name: QTComponentPropertyListenerFilterProcPtr
+    return: Boolean
+    args:
+    - {name: inCollection, type: QTComponentPropertyListenersRef}
+    - {name: inFilterProcRefCon, type: const void *}
+    - {name: inNotifier, type: ComponentInstance}
+    - {name: inPropClass, type: ComponentPropertyClass}
+    - {name: inPropID, type: ComponentPropertyID}
+    - {name: inListenerCallbackProc, type: QTComponentPropertyListenerUPP}
+    - {name: inListenerProcRefCon, type: const void *}
+- typedef: {name: MediaSampleFlags, type: UInt32}
+- typedef: {name: QTVisualContextRef, type: struct OpaqueQTVisualContext*}
+- typedef: {name: ICMCompressionSessionRef, type: struct OpaqueICMCompressionSession*}
+- typedef: {name: ICMCompressionSessionOptionsRef, type: struct OpaqueICMCompressionSessionOptions*}
+- typedef: {name: ICMCompressionFrameOptionsRef, type: struct OpaqueICMCompressionFrameOptions*}
+- typedef: {name: ICMEncodedFrameRef, type: const struct OpaqueICMEncodedFrame*}
+- typedef: {name: ICMMutableEncodedFrameRef, type: struct OpaqueICMEncodedFrame*}
+- typedef: {name: ICMDecompressionSessionRef, type: struct OpaqueICMDecompressionSession*}
+- typedef: {name: ICMDecompressionSessionOptionsRef, type: struct OpaqueICMDecompressionSessionOptions*}
+- typedef: {name: ICMDecompressionFrameOptionsRef, type: struct OpaqueICMDecompressionFrameOptions*}
+- typedef: {name: ICMMultiPassStorageRef, type: struct OpaqueICMMultiPassStorage*}
+- typedef: {name: ICMCompressorSessionRef, type: struct OpaqueICMCompressorSession*}
+- typedef: {name: ICMCompressorSourceFrameRef, type: struct OpaqueICMCompressorSourceFrame*}
+- typedef: {name: ICMFrameType, type: UInt16}
+- typedef: {name: ICMValidTimeFlags, type: UInt32}
+- typedef: {name: ICMCompressionPassModeFlags, type: UInt32}
+- typedef: {name: ICMDecompressionTrackingFlags, type: UInt32}
+- typedef: {name: ICMSourceTrackingFlags, type: UInt32}
+- typedef: {name: ICMMultiPassStorageStep, type: UInt32}
+- typedef: {name: ICMMultiPassStorageCreationFlags, type: UInt32}
+- enum:
+    values:
+    - {name: kICMFrameType_I, value: '''I'''}
+    - {name: kICMFrameType_P, value: '''P'''}
+    - {name: kICMFrameType_B, value: '''B'''}
+    - {name: kICMFrameType_Unknown, value: '0'}
+- enum:
+    values:
+    - {name: kICMValidTime_DisplayTimeStampIsValid, value: 1 << 0}
+    - {name: kICMValidTime_DisplayDurationIsValid, value: 1 << 1}
+    - {name: kICMValidTime_DecodeTimeStampIsValid, value: 1 << 2}
+    - {name: kICMValidTime_DecodeDurationIsValid, value: 1 << 3}
+    - {name: kICMValidTime_DisplayOffsetIsValid, value: 1 << 4}
+- enum:
+    values:
+    - {name: kICMCompressionPassMode_OutputEncodedFrames, value: 1 << 0}
+    - {name: kICMCompressionPassMode_WriteToMultiPassStorage, value: 1 << 1}
+    - {name: kICMCompressionPassMode_ReadFromMultiPassStorage, value: 1 << 2}
+- enum:
+    values:
+    - {name: kICMDecompressionTracking_LastCall, value: 1 << 0}
+    - {name: kICMDecompressionTracking_ReleaseSourceData, value: 1 << 1}
+    - {name: kICMDecompressionTracking_EmittingFrame, value: 1 << 2}
+    - {name: kICMDecompressionTracking_FrameDecoded, value: 1 << 3}
+    - {name: kICMDecompressionTracking_FrameDropped, value: 1 << 4}
+    - {name: kICMDecompressionTracking_FrameNeedsRequeueing, value: 1 << 5}
+- enum:
+    values:
+    - {name: kICMSourceTracking_LastCall, value: 1 << 0}
+    - {name: kICMSourceTracking_ReleasedPixelBuffer, value: 1 << 1}
+    - {name: kICMSourceTracking_FrameWasEncoded, value: 1 << 2}
+    - {name: kICMSourceTracking_FrameWasDropped, value: 1 << 3}
+    - {name: kICMSourceTracking_FrameWasMerged, value: 1 << 4}
+    - {name: kICMSourceTracking_FrameTimeWasChanged, value: 1 << 5}
+    - {name: kICMSourceTracking_CopiedPixelBuffer, value: 1 << 6}
+- enum:
+    values:
+    - {name: kICMMultiPassStorage_GetFirstTimeStamp, value: '1'}
+    - {name: kICMMultiPassStorage_GetPreviousTimeStamp, value: '2'}
+    - {name: kICMMultiPassStorage_GetNextTimeStamp, value: '3'}
+    - {name: kICMMultiPassStorage_GetFirstTimeStampAfter, value: '4'}
+    - {name: kICMMultiPassStorage_GetLastTimeStampBefore, value: '5'}
+- enum:
+    values:
+    - {name: kICMMultiPassStorage_DoNotDeleteWhenDone, value: 1 << 0}
+- funptr:
+    name: ICMEncodedFrameOutputCallback
+    return: OSStatus
+    args:
+    - {name: encodedFrameOutputRefCon, type: void *}
+    - {name: session, type: ICMCompressionSessionRef}
+    - {name: err, type: OSStatus}
+    - {name: encodedFrame, type: ICMEncodedFrameRef}
+    - {name: reserved, type: void *}
+    callconv: C
+- funptr:
+    name: ICMSourceTrackingCallback
+    return: void
+    args:
+    - {name: sourceTrackingRefCon, type: void *}
+    - {name: sourceTrackingFlags, type: ICMSourceTrackingFlags}
+    - {name: sourceFrameRefCon, type: void *}
+    - {name: reserved, type: void *}
+    callconv: C
+- funptr:
+    name: ICMMultiPassSetDataAtTimeStampCallback
+    return: OSStatus
+    args:
+    - {name: storageRefCon, type: void *}
+    - {name: timeStamp, type: TimeValue64}
+    - {name: index, type: long}
+    - {name: data, type: CFDataRef}
+    callconv: C
+- funptr:
+    name: ICMMultiPassGetTimeStampCallback
+    return: OSStatus
+    args:
+    - {name: storageRefCon, type: void *}
+    - {name: fromTimeStamp, type: TimeValue64}
+    - {name: step, type: ICMMultiPassStorageStep}
+    - {name: timeStampOut, type: TimeValue64 *}
+    callconv: C
+- funptr:
+    name: ICMMultiPassCopyDataAtTimeStampCallback
+    return: OSStatus
+    args:
+    - {name: storageRefCon, type: void *}
+    - {name: timeStamp, type: TimeValue64}
+    - {name: index, type: long}
+    - {name: dataOut, type: CFMutableDataRef *}
+    callconv: C
+- funptr:
+    name: ICMMultiPassReleaseCallback
+    return: void
+    args:
+    - {name: storageRefCon, type: void *}
+    callconv: C
+- struct:
+    name: ICMEncodedFrameOutputRecord
+    members:
+    - {name: encodedFrameOutputCallback, type: ICMEncodedFrameOutputCallback}
+    - {name: encodedFrameOutputRefCon, type: void*}
+    - {name: frameDataAllocator, type: CFAllocatorRef}
+- struct:
+    name: ICMSourceTrackingCallbackRecord
+    members:
+    - {name: sourceTrackingCallback, type: ICMSourceTrackingCallback}
+    - {name: sourceTrackingRefCon, type: void*}
+- struct:
+    name: ICMMultiPassStorageCallbacks
+    members:
+    - {name: version, type: UInt32}
+    - {name: storageRefCon, type: void*}
+    - {name: setDataAtTimeStampCallback, type: ICMMultiPassSetDataAtTimeStampCallback}
+    - {name: getTimeStampCallback, type: ICMMultiPassGetTimeStampCallback}
+    - {name: copyDataAtTimeStampCallback, type: ICMMultiPassCopyDataAtTimeStampCallback}
+    - {name: releaseCallback, type: ICMMultiPassReleaseCallback}
+- funptr:
+    name: ICMAlignmentProcPtr
+    return: void
+    args:
+    - {name: rp, type: Rect *}
+    - {name: refcon, type: long}
+- funptr:
+    name: ICMCursorShieldedProcPtr
+    return: void
+    args:
+    - {name: r, type: const Rect *}
+    - {name: refcon, type: void *}
+    - {name: flags, type: long}
+- funptr:
+    name: QDPixProcPtr
+    return: OSErr
+    args:
+    - {name: src, type: PixMap *}
+    - {name: srcRect, type: Rect *}
+    - {name: matrix, type: MatrixRecord *}
+    - {name: mode, type: short}
+    - {name: mask, type: RgnHandle}
+    - {name: matte, type: PixMap *}
+    - {name: matteRect, type: Rect *}
+    - {name: flags, type: short}
+- typedef: {name: ICMAlignmentProcRecord, type: AlignmentProcRecord}
+- typedef: {name: ICMAlignmentProcRecordPtr, type: AlignmentProcRecord*}
+- struct:
+    name: ICMPixelFormatInfo
+    members:
+    - {name: size, type: long}
+    - {name: formatFlags, type: unsigned long}
+    - {name: bitsPerPixel, type: 'short[14]'}
+    - {name: defaultGammaLevel, type: Fixed}
+    - {name: horizontalSubsampling, type: 'short[14]'}
+    - {name: verticalSubsampling, type: 'short[14]'}
+    - {name: cmpCount, type: long}
+    - {name: cmpSize, type: long}

@@ -1,0 +1,139 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/HIToolbox/TextEdit.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- funptr:
+    name: TEClickLoopProcPtr
+    return: Boolean
+    args:
+    - {name: pTE, type: TEPtr}
+- funptr:
+    name: TEDoTextProcPtr
+    return: short
+    args:
+    - {name: pTE, type: TEPtr}
+    - {name: firstChar, type: unsigned short}
+    - {name: lastChar, type: unsigned short}
+    - {name: selector, type: short}
+- funptr:
+    name: TERecalcProcPtr
+    return: Boolean
+    args:
+    - {name: pTE, type: TEPtr}
+    - {name: changeLength, type: unsigned short}
+    - {name: lineStart, type: unsigned short *}
+    - {name: firstChar, type: unsigned short *}
+    - {name: lastChar, type: unsigned short *}
+- funptr:
+    name: TEFindWordProcPtr
+    return: void
+    args:
+    - {name: pTE, type: TEPtr}
+    - {name: currentPos, type: unsigned short}
+    - {name: caller, type: short}
+    - {name: wordStart, type: unsigned short *}
+    - {name: wordEnd, type: unsigned short *}
+- funptr:
+    name: HighHookProcPtr
+    return: void
+    args:
+    - {name: r, type: const Rect *}
+    - {name: pTE, type: TEPtr}
+- funptr:
+    name: EOLHookProcPtr
+    return: Boolean
+    args:
+    - {name: theChar, type: char}
+    - {name: pTE, type: TEPtr}
+- funptr:
+    name: CaretHookProcPtr
+    return: void
+    args:
+    - {name: r, type: const Rect *}
+    - {name: pTE, type: TEPtr}
+- funptr:
+    name: WidthHookProcPtr
+    return: unsigned short
+    args:
+    - {name: textLen, type: unsigned short}
+    - {name: textOffset, type: unsigned short}
+    - {name: textBufferPtr, type: void *}
+    - {name: pTE, type: TEPtr}
+- funptr:
+    name: TextWidthHookProcPtr
+    return: unsigned short
+    args:
+    - {name: textLen, type: unsigned short}
+    - {name: textOffset, type: unsigned short}
+    - {name: textBufferPtr, type: void *}
+    - {name: pTE, type: TEPtr}
+- funptr:
+    name: NWidthHookProcPtr
+    return: unsigned short
+    args:
+    - {name: styleRunLen, type: unsigned short}
+    - {name: styleRunOffset, type: unsigned short}
+    - {name: slop, type: short}
+    - {name: direction, type: short}
+    - {name: textBufferPtr, type: void *}
+    - {name: lineStart, type: short *}
+    - {name: pTE, type: TEPtr}
+- funptr:
+    name: DrawHookProcPtr
+    return: void
+    args:
+    - {name: textOffset, type: unsigned short}
+    - {name: drawLen, type: unsigned short}
+    - {name: textBufferPtr, type: void *}
+    - {name: pTE, type: TEPtr}
+    - {name: hTE, type: TEHandle}
+- funptr:
+    name: HitTestHookProcPtr
+    return: Boolean
+    args:
+    - {name: styleRunLen, type: unsigned short}
+    - {name: styleRunOffset, type: unsigned short}
+    - {name: slop, type: unsigned short}
+    - {name: textBufferPtr, type: void *}
+    - {name: pTE, type: TEPtr}
+    - {name: hTE, type: TEHandle}
+    - {name: pixelWidth, type: unsigned short *}
+    - {name: charOffset, type: unsigned short *}
+    - {name: pixelInChar, type: Boolean *}
+- function:
+    name: TEGetScrapHandle
+    return: Handle
+    args: []
+- function:
+    name: TESetScrapHandle
+    return: void
+    args:
+    - {name: value, type: Handle}
+- function:
+    name: TEGetDoTextHook
+    return: TEDoTextUPP
+    args: []
+- function:
+    name: TESetDoTextHook
+    return: void
+    args:
+    - {name: value, type: TEDoTextUPP}
+- function:
+    name: TEGetRecalcHook
+    return: TERecalcUPP
+    args: []
+- function:
+    name: TESetRecalcHook
+    return: void
+    args:
+    - {name: value, type: TERecalcUPP}
+- function:
+    name: TEGetFindWordHook
+    return: TEFindWordUPP
+    args: []
+- function:
+    name: TESetFindWordHook
+    return: void
+    args:
+    - {name: value, type: TEFindWordUPP}

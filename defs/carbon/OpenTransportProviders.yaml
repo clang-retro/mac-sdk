@@ -1,0 +1,47 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/OSServices/OpenTransportProviders.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- define: {name: 'OTOpenInternetServices(cfig, oflags, err)', value: 'OTOpenInternetServicesInContext(cfig,
+      oflags, err, NULL)'}
+- define: {name: 'OTAsyncOpenInternetServices(cfig, oflags, proc, contextPtr)', value: 'OTAsyncOpenInternetServicesInContext(cfig,
+      oflags, proc, contextPtr, NULL)'}
+- define: {name: 'OTOpenAppleTalkServices(cfig, oflags, err)', value: 'OTOpenAppleTalkServicesInContext(cfig,
+      oflags, err, NULL)'}
+- define: {name: 'OTAsyncOpenAppleTalkServices(cfig, oflags, proc, contextPtr)', value: 'OTAsyncOpenAppleTalkServicesInContext(cfig,
+      oflags, proc, contextPtr, NULL)'}
+- function:
+    name: OTOpenInternetServicesInContext
+    return: InetSvcRef
+    args:
+    - {name: cfig, type: OTConfigurationRef}
+    - {name: oflag, type: OTOpenFlags}
+    - {name: err, type: OSStatus *}
+    - {name: clientContext, type: OTClientContextPtr}
+- function:
+    name: OTAsyncOpenInternetServicesInContext
+    return: OSStatus
+    args:
+    - {name: cfig, type: OTConfigurationRef}
+    - {name: oflag, type: OTOpenFlags}
+    - {name: upp, type: OTNotifyUPP}
+    - {name: contextPtr, type: void *}
+    - {name: clientContext, type: OTClientContextPtr}
+- function:
+    name: OTAsyncOpenAppleTalkServicesInContext
+    return: OSStatus
+    args:
+    - {name: cfig, type: OTConfigurationRef}
+    - {name: flags, type: OTOpenFlags}
+    - {name: proc, type: OTNotifyUPP}
+    - {name: contextPtr, type: void *}
+    - {name: clientContext, type: OTClientContextPtr}
+- function:
+    name: OTOpenAppleTalkServicesInContext
+    return: ATSvcRef
+    args:
+    - {name: cfig, type: OTConfigurationRef}
+    - {name: flags, type: OTOpenFlags}
+    - {name: err, type: OSStatus *}
+    - {name: clientContext, type: OTClientContextPtr}

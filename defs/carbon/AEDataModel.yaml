@@ -1,0 +1,102 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/AE/AEDataModel.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- enum:
+    values:
+    - {name: typeSMInt, value: typeSInt16}
+    - {name: typeShortInteger, value: typeSInt16}
+    - {name: typeInteger, value: typeSInt32}
+    - {name: typeLongInteger, value: typeSInt32}
+    - {name: typeMagnitude, value: typeUInt32}
+    - {name: typeComp, value: typeSInt64}
+    - {name: typeSMFloat, value: typeIEEE32BitFloatingPoint}
+    - {name: typeShortFloat, value: typeIEEE32BitFloatingPoint}
+    - {name: typeFloat, value: typeIEEE64BitFloatingPoint}
+    - {name: typeLongFloat, value: typeIEEE64BitFloatingPoint}
+    - {name: typeExtended, value: '''exte'''}
+- enum:
+    values:
+    - {name: typeEventRecord, value: '''evrc'''}
+    - {name: typeAppParameters, value: '''appa'''}
+    - {name: typeProperty, value: '''prop'''}
+    - {name: typeFSRef, value: '''fsrf'''}
+    - {name: typeFileURL, value: '''furl'''}
+    - {name: typeKeyword, value: '''keyw'''}
+    - {name: typeQDRectangle, value: '''qdrt'''}
+    - {name: typeFixed, value: '''fixd'''}
+    - {name: typeApplicationURL, value: '''aprl'''}
+    - {name: typeSessionID, value: '''ssid'''}
+    - {name: typeTargetID, value: '''targ'''}
+    - {name: typeDispatcherID, value: '''dspt'''}
+    - {name: typeKernelProcessID, value: '''kpid'''}
+    - {name: typeMachPort, value: '''port'''}
+    - {name: typeApplicationBundleID, value: '''bund'''}
+- enum:
+    values:
+    - {name: keyAcceptTimeoutAttr, value: '''actm'''}
+    - {name: keyReplyRequestedAttr, value: '''repq'''}
+- enum:
+    values:
+    - {name: kAEDescListFactorNone, value: 0}
+    - {name: kAEDescListFactorType, value: 4}
+    - {name: kAEDescListFactorTypeAndSize, value: 8}
+- funptr:
+    name: AEDisposeExternalProcPtr
+    return: void
+    args:
+    - {name: dataPtr, type: const void *}
+    - {name: dataLength, type: Size}
+    - {name: refcon, type: long}
+- typedef: {name: AEReturnID, type: SInt16}
+- typedef: {name: AETransactionID, type: SInt32}
+- function:
+    name: AEInitializeDesc
+    return: void
+    args:
+    - {name: desc, type: AEDesc *}
+- function:
+    name: AECheckIsRecord
+    return: Boolean
+    args:
+    - {name: theDesc, type: const AEDesc *}
+- function:
+    name: AEReplaceDescData
+    return: OSErr
+    args:
+    - {name: typeCode, type: DescType}
+    - {name: dataPtr, type: const void *}
+    - {name: dataSize, type: Size}
+    - {name: theAEDesc, type: AEDesc *}
+- function:
+    name: AEGetDescDataSize
+    return: Size
+    args:
+    - {name: theAEDesc, type: const AEDesc *}
+- function:
+    name: AEGetDescData
+    return: OSErr
+    args:
+    - {name: theAEDesc, type: const AEDesc *}
+    - {name: dataPtr, type: void *}
+    - {name: maximumSize, type: Size}
+- function:
+    name: AESizeOfFlattenedDesc
+    return: Size
+    args:
+    - {name: theAEDesc, type: const AEDesc *}
+- function:
+    name: AEFlattenDesc
+    return: OSStatus
+    args:
+    - {name: theAEDesc, type: const AEDesc *}
+    - {name: buffer, type: Ptr}
+    - {name: bufferSize, type: Size}
+    - {name: actualSize, type: Size *}
+- function:
+    name: AEUnflattenDesc
+    return: OSStatus
+    args:
+    - {name: buffer, type: Ptr}
+    - {name: result, type: AEDesc *}

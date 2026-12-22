@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/CarbonCore/LowMem.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- function:
+    name: LMGetDiskFormatingHFSDefaults
+    return: Ptr
+    args: []
+- function:
+    name: LMSetDiskFormatingHFSDefaults
+    return: void
+    args:
+    - {name: value, type: Ptr}

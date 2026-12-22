@@ -1,0 +1,104 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/QuickTime/QuickTimeComponents.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- funptr:
+    name: MovieExportStageReachedCallbackProcPtr
+    return: OSErr
+    args:
+    - {name: inStage, type: OSType}
+    - {name: inMovie, type: Movie}
+    - {name: inDataHandler, type: ComponentInstance}
+    - {name: inDataRef, type: Handle}
+    - {name: inDataRefType, type: OSType}
+    - {name: refCon, type: void *}
+- typedef: {name: TextDisplayDataPtr, type: TextDisplayData*}
+- funptr:
+    name: CDataHandlerProcPtr
+    return: ComponentResult
+    args:
+    - {name: cdata, type: const char *}
+    - {name: refcon, type: long}
+- funptr:
+    name: SGGrabBottleProcPtr
+    return: ComponentResult
+    args:
+    - {name: c, type: SGChannel}
+    - {name: bufferNum, type: short}
+    - {name: refCon, type: long}
+- funptr:
+    name: SGGrabCompleteBottleProcPtr
+    return: ComponentResult
+    args:
+    - {name: c, type: SGChannel}
+    - {name: bufferNum, type: short}
+    - {name: done, type: Boolean *}
+    - {name: refCon, type: long}
+- funptr:
+    name: SGDisplayBottleProcPtr
+    return: ComponentResult
+    args:
+    - {name: c, type: SGChannel}
+    - {name: bufferNum, type: short}
+    - {name: mp, type: MatrixRecord *}
+    - {name: clipRgn, type: RgnHandle}
+    - {name: refCon, type: long}
+- funptr:
+    name: SGCompressBottleProcPtr
+    return: ComponentResult
+    args:
+    - {name: c, type: SGChannel}
+    - {name: bufferNum, type: short}
+    - {name: refCon, type: long}
+- funptr:
+    name: SGCompressCompleteBottleProcPtr
+    return: ComponentResult
+    args:
+    - {name: c, type: SGChannel}
+    - {name: bufferNum, type: short}
+    - {name: done, type: Boolean *}
+    - {name: ci, type: SGCompressInfo *}
+    - {name: refCon, type: long}
+- funptr:
+    name: SGAddFrameBottleProcPtr
+    return: ComponentResult
+    args:
+    - {name: c, type: SGChannel}
+    - {name: bufferNum, type: short}
+    - {name: atTime, type: TimeValue}
+    - {name: scale, type: TimeScale}
+    - {name: ci, type: const SGCompressInfo *}
+    - {name: refCon, type: long}
+- funptr:
+    name: SGTransferFrameBottleProcPtr
+    return: ComponentResult
+    args:
+    - {name: c, type: SGChannel}
+    - {name: bufferNum, type: short}
+    - {name: mp, type: MatrixRecord *}
+    - {name: clipRgn, type: RgnHandle}
+    - {name: refCon, type: long}
+- funptr:
+    name: SGGrabCompressCompleteBottleProcPtr
+    return: ComponentResult
+    args:
+    - {name: c, type: SGChannel}
+    - {name: queuedFrameCount, type: UInt8 *}
+    - {name: ci, type: SGCompressInfo *}
+    - {name: t, type: TimeRecord *}
+    - {name: refCon, type: long}
+- funptr:
+    name: SGDisplayCompressBottleProcPtr
+    return: ComponentResult
+    args:
+    - {name: c, type: SGChannel}
+    - {name: dataPtr, type: Ptr}
+    - {name: desc, type: ImageDescriptionHandle}
+    - {name: mp, type: MatrixRecord *}
+    - {name: clipRgn, type: RgnHandle}
+    - {name: refCon, type: long}
+- enum:
+    values:
+    - {name: kDataCodecType, value: '''dcod'''}
+- typedef: {name: TimeCode64Counter, type: SInt64}

@@ -138,7 +138,13 @@ pascal OSErr UpdateTranslationProgress(TranslationRefNum refNum, short percentDo
 typedef FileTranslationSpec *FileTranslationSpecArrayPtr;
 
 typedef pascal OSErr (*GetScrapDataProcPtr)(ScrapType requestedFormat, Handle dataH, void *srcDataGetterRefCon);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr GetScrapDataUPP;
+enum { uppGetScrapDataProcInfo = 0x00000FE0 };
+pascal GetScrapDataUPP NewGetScrapDataUPP(GetScrapDataProcPtr userRoutine) MAC_IMPORT(NewGetScrapDataUPP);
+pascal void DisposeGetScrapDataUPP(GetScrapDataUPP userUPP) MAC_IMPORT(DisposeGetScrapDataUPP);
+pascal OSErr InvokeGetScrapDataUPP(ScrapType requestedFormat, Handle dataH, void *srcDataGetterRefCon, GetScrapDataUPP userUPP) MAC_IMPORT(InvokeGetScrapDataUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr GetScrapDataUPP;
 enum { uppGetScrapDataProcInfo = 0x00000FE0 };
 #define NewGetScrapDataUPP(proc) ((GetScrapDataUPP)NewRoutineDescriptor((ProcPtr)(proc), uppGetScrapDataProcInfo, GetCurrentArchitecture()))

@@ -1,0 +1,251 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/QD/Quickdraw.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- typedef: {name: QDRegionParseDirection, type: SInt32}
+- enum:
+    values:
+    - {name: kQDParseRegionFromTop, value: 1 << 0}
+    - {name: kQDParseRegionFromBottom, value: 1 << 1}
+    - {name: kQDParseRegionFromLeft, value: 1 << 2}
+    - {name: kQDParseRegionFromRight, value: 1 << 3}
+    - {name: kQDParseRegionFromTopLeft, value: kQDParseRegionFromTop | kQDParseRegionFromLeft}
+    - {name: kQDParseRegionFromBottomRight, value: kQDParseRegionFromBottom | kQDParseRegionFromRight}
+- enum:
+    values:
+    - {name: kQDRegionToRectsMsgInit, value: 1}
+    - {name: kQDRegionToRectsMsgParse, value: 2}
+    - {name: kQDRegionToRectsMsgTerminate, value: 3}
+- funptr:
+    name: RegionToRectsProcPtr
+    return: OSStatus
+    args:
+    - {name: message, type: UInt16}
+    - {name: rgn, type: RgnHandle}
+    - {name: rect, type: const Rect *}
+    - {name: refCon, type: void *}
+- funptr:
+    name: InitPickMethodProcPtr
+    return: OSErr
+    args:
+    - {name: colorsRequested, type: SInt16}
+    - {name: dataRef, type: UInt32 *}
+    - {name: colorBankType, type: SInt16 *}
+- funptr:
+    name: RecordColorsProcPtr
+    return: OSErr
+    args:
+    - {name: dataRef, type: UInt32}
+    - {name: colorsArray, type: RGBColor *}
+    - {name: colorCount, type: SInt32}
+    - {name: uniqueColors, type: SInt32 *}
+- funptr:
+    name: CalcColorTableProcPtr
+    return: OSErr
+    args:
+    - {name: dataRef, type: UInt32}
+    - {name: colorsRequested, type: SInt16}
+    - {name: colorBankPtr, type: void *}
+    - {name: resultPtr, type: ColorSpec *}
+- funptr:
+    name: DisposeColorPickMethodProcPtr
+    return: OSErr
+    args:
+    - {name: dataRef, type: UInt32}
+- funptr:
+    name: QDOpcodeProcPtr
+    return: void
+    args:
+    - {name: fromRect, type: const Rect *}
+    - {name: toRect, type: const Rect *}
+    - {name: opcode, type: UInt16}
+    - {name: version, type: SInt16}
+- funptr:
+    name: QDStdGlyphsProcPtr
+    return: OSStatus
+    args:
+    - {name: dataStream, type: void *}
+    - {name: size, type: ByteCount}
+- typedef: {name: PrinterStatusOpcode, type: SInt32}
+- enum:
+    values:
+    - {name: kPrinterFontStatus, value: 0}
+    - {name: kPrinterScalingStatus, value: 1}
+- funptr:
+    name: DragGrayRgnProcPtr
+    return: void
+    args: []
+- funptr:
+    name: ColorSearchProcPtr
+    return: Boolean
+    args:
+    - {name: rgb, type: RGBColor *}
+    - {name: position, type: long *}
+- funptr:
+    name: ColorComplementProcPtr
+    return: Boolean
+    args:
+    - {name: rgb, type: RGBColor *}
+- enum:
+    values:
+    - {name: kQDUseDefaultTextRendering, value: 0}
+    - {name: kQDUseTrueTypeScalerGlyphs, value: (1 << 0)}
+    - {name: kQDUseCGTextRendering, value: (1 << 1)}
+    - {name: kQDUseCGTextMetrics, value: (1 << 2)}
+    - {name: kQDSupportedFlags, value: kQDUseTrueTypeScalerGlyphs | kQDUseCGTextRendering | kQDUseCGTextMetrics}
+    - {name: kQDDontChangeFlags, value: 4294967295}
+- funptr:
+    name: QDJShieldCursorProcPtr
+    return: void
+    args:
+    - {name: left, type: short}
+    - {name: top, type: short}
+    - {name: right, type: short}
+    - {name: bottom, type: short}
+- function:
+    name: GetPixBounds
+    return: Rect *
+    args:
+    - {name: pixMap, type: PixMapHandle}
+    - {name: bounds, type: Rect *}
+- function:
+    name: GetPixDepth
+    return: short
+    args:
+    - {name: pixMap, type: PixMapHandle}
+- function:
+    name: GetQDGlobalsRandomSeed
+    return: long
+    args: []
+- function:
+    name: GetQDGlobalsArrow
+    return: Cursor *
+    args:
+    - {name: arrow, type: Cursor *}
+- function:
+    name: GetQDGlobalsDarkGray
+    return: Pattern *
+    args:
+    - {name: dkGray, type: Pattern *}
+- function:
+    name: GetQDGlobalsLightGray
+    return: Pattern *
+    args:
+    - {name: ltGray, type: Pattern *}
+- function:
+    name: GetQDGlobalsGray
+    return: Pattern *
+    args:
+    - {name: gray, type: Pattern *}
+- function:
+    name: GetQDGlobalsBlack
+    return: Pattern *
+    args:
+    - {name: black, type: Pattern *}
+- function:
+    name: GetQDGlobalsWhite
+    return: Pattern *
+    args:
+    - {name: white, type: Pattern *}
+- function:
+    name: SetQDGlobalsRandomSeed
+    return: void
+    args:
+    - {name: randomSeed, type: long}
+- function:
+    name: SetQDGlobalsArrow
+    return: void
+    args:
+    - {name: arrow, type: const Cursor *}
+- function:
+    name: IsRegionRectangular
+    return: Boolean
+    args:
+    - {name: region, type: RgnHandle}
+- function:
+    name: SetQDError
+    return: void
+    args:
+    - {name: err, type: OSErr}
+- function:
+    name: LockPortBits
+    return: OSErr
+    args:
+    - {name: port, type: GrafPtr}
+- function:
+    name: UnlockPortBits
+    return: OSErr
+    args:
+    - {name: port, type: GrafPtr}
+- function:
+    name: NewGWorldFromPtr
+    return: QDErr
+    args:
+    - {name: offscreenGWorld, type: GWorldPtr *}
+    - {name: PixelFormat, type: UInt32}
+    - {name: boundsRect, type: const Rect *}
+    - {name: cTable, type: CTabHandle}
+    - {name: aGDevice, type: GDHandle}
+    - {name: flags, type: GWorldFlags}
+    - {name: newBuffer, type: Ptr}
+    - {name: rowBytes, type: SInt32}
+- function:
+    name: QDRegionToRects
+    return: OSStatus
+    args:
+    - {name: rgn, type: RgnHandle}
+    - {name: dir, type: QDRegionParseDirection}
+    - {name: proc, type: RegionToRectsUPP}
+    - {name: userData, type: void *}
+- function:
+    name: HandleToRgn
+    return: void
+    args:
+    - {name: oldRegion, type: Handle}
+    - {name: region, type: RgnHandle}
+- function:
+    name: RgnToHandle
+    return: void
+    args:
+    - {name: region, type: RgnHandle}
+    - {name: flattenedRgnDataHdl, type: Handle}
+- function:
+    name: StdOpcode
+    return: void
+    args:
+    - {name: fromRect, type: const Rect *}
+    - {name: toRect, type: const Rect *}
+    - {name: opcode, type: UInt16}
+    - {name: version, type: SInt16}
+- function:
+    name: QDSaveRegionBits
+    return: Handle
+    args:
+    - {name: region, type: RgnHandle}
+- function:
+    name: QDRestoreRegionBits
+    return: OSStatus
+    args:
+    - {name: region, type: RgnHandle}
+    - {name: regionBits, type: Handle}
+- function:
+    name: QDDisposeRegionBits
+    return: OSStatus
+    args:
+    - {name: regionBits, type: Handle}
+- function:
+    name: QDSetPatternOrigin
+    return: void
+    args:
+    - {name: origin, type: Point}
+- function:
+    name: QDGetPatternOrigin
+    return: void
+    args:
+    - {name: origin, type: Point *}
+- function:
+    name: QDDisplayWaitCursor
+    return: void
+    args:
+    - {name: forceWaitCursor, type: Boolean}

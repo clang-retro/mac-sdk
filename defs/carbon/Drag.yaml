@@ -1,0 +1,45 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/HIToolbox/Drag.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- typedef: {name: DragActions, type: UInt32}
+- enum:
+    values:
+    - {name: kDragActionNothing, value: 0}
+    - {name: kDragActionCopy, value: 1}
+    - {name: kDragActionAlias, value: 1 << 1}
+    - {name: kDragActionGeneric, value: 1 << 2}
+    - {name: kDragActionPrivate, value: 1 << 3}
+    - {name: kDragActionMove, value: 1 << 4}
+    - {name: kDragActionDelete, value: 1 << 5}
+- typedef: {name: StandardDropLocation, type: OSType}
+- enum:
+    values:
+    - {name: kDragStandardDropLocationTrash, value: '''trsh'''}
+    - {name: kDragStandardDropLocationUnknown, value: '''unkn'''}
+- function:
+    name: GetDragAllowableActions
+    return: OSStatus
+    args:
+    - {name: theDrag, type: DragRef}
+    - {name: outActions, type: DragActions *}
+- function:
+    name: SetDragAllowableActions
+    return: OSStatus
+    args:
+    - {name: theDrag, type: DragRef}
+    - {name: inActions, type: DragActions}
+    - {name: isLocal, type: Boolean}
+- function:
+    name: GetDragDropAction
+    return: OSStatus
+    args:
+    - {name: theDrag, type: DragRef}
+    - {name: outAction, type: DragActions *}
+- function:
+    name: SetDragDropAction
+    return: OSStatus
+    args:
+    - {name: theDrag, type: DragRef}
+    - {name: inAction, type: DragActions}

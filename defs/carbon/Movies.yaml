@@ -1,0 +1,316 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/QuickTime/Movies.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- typedef: {name: QTPropertyClass, type: OSType}
+- typedef: {name: QTPropertyID, type: OSType}
+- typedef: {name: QTPropertyValueType, type: OSType}
+- typedef: {name: QTPropertyValuePtr, type: void*}
+- typedef: {name: ConstQTPropertyValuePtr, type: const void*}
+- typedef: {name: QTAudioContextRef, type: struct OpaqueQTAudioContext*}
+- typedef: {name: MovieAudioExtractionRef, type: struct MovieAudioExtractionRefRecord*}
+- typedef: {name: QTRestrictionSet, type: struct QTRestrictionSetRecord*}
+- typedef: {name: IdleManager, type: struct IdleManagerRecord*}
+- typedef: {name: QTMetaDataRef, type: struct OpaqueQTMetaDataRef*}
+- typedef: {name: QTMetaDataItem, type: UInt64}
+- typedef: {name: QTMetaDataStorageFormat, type: OSType}
+- typedef: {name: QTMetaDataKeyFormat, type: OSType}
+- typedef: {name: QTMetaDataPropertyClass, type: OSType}
+- typedef: {name: QTSampleDescriptionID, type: UInt32}
+- typedef: {name: QTMutableSampleTableRef, type: struct OpaqueQTSampleTable*}
+- typedef: {name: QTSampleTableRef, type: const struct OpaqueQTSampleTable*}
+- typedef: {name: SpriteWorldFlags, type: UInt32}
+- typedef: {name: SpriteHitTestFlags, type: UInt32}
+- typedef: {name: SpriteImageIndex, type: SInt16}
+- typedef: {name: SpritePropertyID, type: UInt32}
+- typedef: {name: QTFloatDouble, type: Float64}
+- struct:
+    name: QTUUID
+    members:
+    - {name: data1, type: UInt32}
+    - {name: data2, type: UInt16}
+    - {name: data3, type: UInt16}
+    - {name: data4, type: 'UInt8[8]'}
+    size: 16
+- typedef: {name: QTMediaContextID, type: QTUUID}
+- struct:
+    name: QTNewMoviePropertyElement
+    members:
+    - {name: propClass, type: QTPropertyClass}
+    - {name: propID, type: QTPropertyID}
+    - {name: propValueSize, type: ByteCount}
+    - {name: propValueAddress, type: QTPropertyValuePtr}
+    - {name: propStatus, type: OSStatus}
+    size: 20
+- struct:
+    name: ModifierTrackGraphicsModeRecord
+    members:
+    - {name: graphicsMode, type: long}
+    - {name: opColor, type: RGBColor}
+    size: 10
+- struct:
+    name: QTErrorReplacementRecord
+    members:
+    - {name: numEntries, type: long}
+    - {name: replacementString, type: 'StringPtr[1]'}
+    size: 8
+- typedef: {name: QTErrorReplacementPtr, type: QTErrorReplacementRecord*}
+- struct:
+    name: QTBandwidthUsageRecord
+    members:
+    - {name: reserved, type: long}
+- struct:
+    name: QTScheduledBandwidthUsageRecord
+    members:
+    - {name: reserved, type: long}
+- funptr:
+    name: MoviesErrorProcPtr
+    return: void
+    args:
+    - {name: theErr, type: OSErr}
+    - {name: refcon, type: long}
+- funptr:
+    name: MCActionNotificationProcPtr
+    return: Boolean
+    args:
+    - {name: mc, type: MovieController}
+    - {name: action, type: short}
+    - {name: params, type: void *}
+    - {name: inFlags, type: UInt32}
+    - {name: outFlags, type: UInt32 *}
+    - {name: refCon, type: void *}
+- funptr:
+    name: QTSyncTaskProcPtr
+    return: void
+    args:
+    - {name: task, type: void *}
+- funptr:
+    name: QTEffectListFilterProcPtr
+    return: Boolean
+    args:
+    - {name: effect, type: Component}
+    - {name: effectMinSource, type: long}
+    - {name: effectMaxSource, type: long}
+    - {name: majorClass, type: OSType}
+    - {name: minorClass, type: OSType}
+    - {name: refcon, type: void *}
+- funptr:
+    name: QTNextTaskNeededSoonerCallbackProcPtr
+    return: void
+    args:
+    - {name: duration, type: TimeValue}
+    - {name: flags, type: unsigned long}
+    - {name: refcon, type: void *}
+- funptr:
+    name: QTMoviePropertyListenerProcPtr
+    return: void
+    args:
+    - {name: inMovie, type: Movie}
+    - {name: inPropClass, type: QTPropertyClass}
+    - {name: inPropID, type: QTPropertyID}
+    - {name: inUserData, type: void *}
+- funptr:
+    name: QTTrackPropertyListenerProcPtr
+    return: void
+    args:
+    - {name: inTrack, type: Track}
+    - {name: inPropClass, type: QTPropertyClass}
+    - {name: inPropID, type: QTPropertyID}
+    - {name: inUserData, type: void *}
+- funptr:
+    name: QTProcessPropertyListenerProcPtr
+    return: void
+    args:
+    - {name: inPropClass, type: QTPropertyClass}
+    - {name: inPropID, type: QTPropertyID}
+    - {name: inUserData, type: void *}
+- funptr:
+    name: QTMissingSoftwareCallbackProcPtr
+    return: OSErr
+    args:
+    - {name: err, type: OSErr}
+    - {name: flags, type: long}
+    - {name: refCon, type: void *}
+- funptr:
+    name: QTMessageDispatchProcPtr
+    return: void
+    args:
+    - {name: message, type: QTAtomContainer}
+    - {name: refcon, type: void *}
+- funptr:
+    name: UseThisTrackForTimeTableProcPtr
+    return: OSErr
+    args:
+    - {name: theMovie, type: Movie}
+    - {name: candidateTrack, type: Track}
+    - {name: mediaType, type: OSType *}
+    - {name: refcon, type: void *}
+    - {name: useThisTrack, type: Boolean *}
+- funptr:
+    name: QTFlattenCallBackProcPtr
+    return: OSErr
+    args:
+    - {name: flags, type: long}
+    - {name: refcon, type: void *}
+- typedef: {name: QTPathStyle, type: UInt32}
+- enum:
+    values:
+    - {name: kQTNativeDefaultPathStyle, value: '-1'}
+    - {name: kQTPOSIXPathStyle, value: '0'}
+    - {name: kQTHFSPathStyle, value: '1'}
+    - {name: kQTWindowsPathStyle, value: '2'}
+- enum:
+    values:
+    - {name: kParentAtomIsContainer, value: '0'}
+- enum:
+    values:
+    - {name: kQTPropertyClass_Movie, value: '''mvie'''}
+    - {name: kQTPropertyClass_MovieInstantiation, value: '''mins'''}
+    - {name: kQTPropertyClass_DataLocation, value: '''dloc'''}
+    - {name: kQTPropertyClass_Context, value: '''ctxt'''}
+    - {name: kQTPropertyClass_Track, value: '''trak'''}
+    - {name: kQTPropertyClass_Audio, value: '''audi'''}
+    - {name: kQTPropertyClass_Visual, value: '''visu'''}
+    - {name: kQTPropertyClass_NewMovieProperty, value: '''mprp'''}
+    - {name: kQTPropertyClass_MovieAudioExtraction_Audio, value: '''xaud'''}
+    - {name: kQTPropertyClass_MovieAudioExtraction_Movie, value: '''xmov'''}
+- enum:
+    values:
+    - {name: kQTMoviePropertyID_TimeScale, value: '''time'''}
+    - {name: kQTMoviePropertyID_Duration, value: '''dura'''}
+    - {name: kQTTrackPropertyID_MediaType, value: '''mtyp'''}
+- enum:
+    values:
+    - {name: kQTDataLocationPropertyID_DataReference, value: '''dref'''}
+    - {name: kQTDataLocationPropertyID_CFStringNativePath, value: '''cfnp'''}
+    - {name: kQTDataLocationPropertyID_CFStringPosixPath, value: '''cfpp'''}
+    - {name: kQTDataLocationPropertyID_CFStringHFSPath, value: '''cfhp'''}
+    - {name: kQTDataLocationPropertyID_CFStringWindowsPath, value: '''cfwp'''}
+    - {name: kQTDataLocationPropertyID_CFURL, value: '''cfur'''}
+    - {name: kQTDataLocationPropertyID_QTDataHandler, value: '''qtdh'''}
+    - {name: kQTDataLocationPropertyID_Scrap, value: '''scrp'''}
+    - {name: kQTDataLocationPropertyID_LegacyMovieResourceHandle, value: '''rezh'''}
+    - {name: kQTDataLocationPropertyID_MovieUserProc, value: '''uspr'''}
+    - {name: kQTDataLocationPropertyID_ResourceFork, value: '''rfrk'''}
+    - {name: kQTDataLocationPropertyID_DataFork, value: '''dfrk'''}
+- enum:
+    values:
+    - {name: kQTMovieInstantiationPropertyID_DontResolveDataRefs, value: '''rdrn'''}
+    - {name: kQTMovieInstantiationPropertyID_DontAskUnresolvedDataRefs, value: '''aurn'''}
+    - {name: kQTMovieInstantiationPropertyID_DontAutoAlternates, value: '''aaln'''}
+    - {name: kQTMovieInstantiationPropertyID_DontUpdateForeBackPointers, value: '''fbpn'''}
+    - {name: kQTMovieInstantiationPropertyID_AsyncOK, value: '''asok'''}
+    - {name: kQTMovieInstantiationPropertyID_IdleImportOK, value: '''imok'''}
+    - {name: kQTMovieInstantiationPropertyID_DontAutoUpdateClock, value: '''aucl'''}
+    - {name: kQTMovieInstantiationPropertyID_ResultDataLocationChanged, value: '''dlch'''}
+- enum:
+    values:
+    - {name: kQTNewMoviePropertyID_DefaultDataRef, value: '''ddrf'''}
+    - {name: kQTNewMoviePropertyID_Active, value: '''actv'''}
+    - {name: kQTNewMoviePropertyID_DontInteractWithUser, value: '''intn'''}
+- enum:
+    values:
+    - {name: kQTContextPropertyID_AudioContext, value: '''audi'''}
+    - {name: kQTContextPropertyID_VisualContext, value: '''visu'''}
+- enum:
+    values:
+    - {name: kQTAudioPropertyID_Gain, value: '''gain'''}
+    - {name: kQTAudioPropertyID_Mute, value: '''mute'''}
+    - {name: kQTAudioPropertyID_Balance, value: '''bala'''}
+- enum:
+    values:
+    - {name: kQTMetaDataItemUninitialized, value: 0}
+- enum:
+    values:
+    - {name: kQTMetaDataStorageFormatWildcard, value: 0}
+    - {name: kQTMetaDataStorageFormatQuickTime, value: '''mdta'''}
+    - {name: kQTMetaDataStorageFormatiTunes, value: '''itms'''}
+- enum:
+    values:
+    - {name: kQTMetaDataKeyFormatWildcard, value: 0}
+    - {name: kQTMetaDataKeyFormatQuickTime, value: '''mdta'''}
+    - {name: kQTMetaDataKeyFormatiTunesLongForm, value: '''itlk'''}
+    - {name: kQTMetaDataKeyFormatiTunesShortForm, value: '''itsk'''}
+    - {name: kQTMetaDataKeyFormatCommon, value: '''comn'''}
+- enum:
+    values:
+    - {name: kQTMetaDataCommonKeyAuthor, value: '''auth'''}
+    - {name: kQTMetaDataCommonKeyComment, value: '''cmmt'''}
+    - {name: kQTMetaDataCommonKeyCopyright, value: '''cprt'''}
+    - {name: kQTMetaDataCommonKeyDisplayName, value: '''name'''}
+    - {name: kQTMetaDataCommonKeyInformation, value: '''info'''}
+    - {name: kQTMetaDataCommonKeyKeywords, value: '''keyw'''}
+    - {name: kQTMetaDataCommonKeyDescription, value: '''desc'''}
+    - {name: kQTMetaDataCommonKeyFormat, value: '''frmt'''}
+    - {name: kQTMetaDataCommonKeyContentIdentifier, value: '''cnid'''}
+    - {name: kQTMetaDataCommonKeyAlbum, value: '''albm'''}
+    - {name: kQTMetaDataCommonKeyArtist, value: '''arts'''}
+    - {name: kQTMetaDataCommonKeyArtwork, value: '''artw'''}
+    - {name: kQTMetaDataCommonKeyChapterName, value: '''chap'''}
+    - {name: kQTMetaDataCommonKeyComposer, value: '''comp'''}
+    - {name: kQTMetaDataCommonKeyDirector, value: '''dtor'''}
+    - {name: kQTMetaDataCommonKeyProducer, value: '''prod'''}
+    - {name: kQTMetaDataCommonKeyPublisher, value: '''publ'''}
+    - {name: kQTMetaDataCommonKeySoftware, value: '''soft'''}
+- enum:
+    values:
+    - {name: kQTMetaDataTypeBinary, value: 0}
+    - {name: kQTMetaDataTypeUTF8, value: 1}
+    - {name: kQTMetaDataTypeUTF16BE, value: 2}
+    - {name: kQTMetaDataTypeMacEncodedText, value: 3}
+    - {name: kQTMetaDataTypeSignedIntegerBE, value: 21}
+    - {name: kQTMetaDataTypeUnsignedIntegerBE, value: 22}
+    - {name: kQTMetaDataTypeFloat32BE, value: 23}
+    - {name: kQTMetaDataTypeFloat64BE, value: 24}
+- enum:
+    values:
+    - {name: kPropertyClass_MetaData, value: '''meta'''}
+    - {name: kQTMetaDataPropertyID_StorageFormats, value: '''fmts'''}
+    - {name: kQTMetaDataPropertyID_OwnerType, value: '''ownt'''}
+    - {name: kQTMetaDataPropertyID_Owner, value: '''ownr'''}
+- enum:
+    values:
+    - {name: kPropertyClass_MetaDataItem, value: '''mdit'''}
+    - {name: kQTMetaDataItemPropertyID_Value, value: '''valu'''}
+    - {name: kQTMetaDataItemPropertyID_DataType, value: '''dtyp'''}
+    - {name: kQTMetaDataItemPropertyID_StorageFormat, value: '''sfmt'''}
+    - {name: kQTMetaDataItemPropertyID_Key, value: '''key '''}
+    - {name: kQTMetaDataItemPropertyID_KeyFormat, value: '''keyf'''}
+    - {name: kQTMetaDataItemPropertyID_Locale, value: '''loc '''}
+- typedef: {name: QTSoundDescriptionKind, type: FourCharCode}
+- enum:
+    values:
+    - {name: kQTSoundDescriptionKind_Movie_Version1, value: '''mvv1'''}
+    - {name: kQTSoundDescriptionKind_Movie_Version2, value: '''mvv2'''}
+    - {name: kQTSoundDescriptionKind_Movie_LowestPossibleVersion, value: '''mvlo'''}
+    - {name: kQTSoundDescriptionKind_Movie_AnyVersion, value: '''mvny'''}
+- typedef: {name: QTSampleTableAttribute, type: UInt32}
+- typedef: {name: QTMLMutex, type: struct OpaqueQTMLMutex*}
+- struct:
+    name: QTRuntimeSpriteDescStruct
+    members:
+    - {name: version, type: long}
+    - {name: spriteID, type: QTAtomID}
+    - {name: imageIndex, type: short}
+    - {name: matrix, type: MatrixRecord}
+    - {name: visible, type: short}
+    - {name: layer, type: short}
+    - {name: graphicsMode, type: ModifierTrackGraphicsModeRecord}
+    - {name: actionHandlingSpriteID, type: QTAtomID}
+- funptr:
+    name: AudioContextInsertResetCallback
+    return: OSStatus
+    args:
+    - {name: inUserData, type: void *}
+    - {name: inSampleRate, type: Float64}
+    - {name: inMaxFramesPerSlice, type: UInt32}
+    - {name: outLatency, type: Float64 *}
+    - {name: outTailTime, type: Float64 *}
+    callconv: C
+- funptr:
+    name: AudioContextInsertFinalizeCallback
+    return: OSStatus
+    args:
+    - {name: inUserData, type: void *}
+    callconv: C

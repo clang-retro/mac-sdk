@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/CommonPanels/ColorPicker.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- enum:
+    values:
+    - {name: kMaximumSmallFract, value: 65535}
+- funptr:
+    name: CalibrateEventProcPtr
+    return: void
+    args:
+    - {name: event, type: EventRecord *}
+- struct:
+    name: CalibratorInfo
+    members:
+    - {name: dataSize, type: UInt32}
+    - {name: displayID, type: CMDisplayIDType}
+    - {name: profileLocationSize, type: UInt32}
+    - {name: profileLocationPtr, type: CMProfileLocation *}
+    - {name: eventProc, type: CalibrateEventUPP}
+    - {name: isGood, type: Boolean}
+- funptr:
+    name: CanCalibrateProcPtr
+    return: Boolean
+    args:
+    - {name: displayID, type: CMDisplayIDType}
+    - {name: errMessage, type: Str255}
+- funptr:
+    name: CalibrateProcPtr
+    return: OSErr
+    args:
+    - {name: theInfo, type: CalibratorInfo *}
+- enum:
+    values:
+    - {name: kCalibratorNamePrefix, value: '''cali'''}

@@ -215,7 +215,13 @@ enum {
 };
 
 typedef pascal OSErr (*SelectorFunctionProcPtr)(OSType, LONGINT*);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr SelectorFunctionUPP;
+enum { uppSelectorFunctionProcInfo = 0x000003E0 };
+pascal SelectorFunctionUPP NewSelectorFunctionUPP(SelectorFunctionProcPtr userRoutine) MAC_IMPORT(NewSelectorFunctionUPP);
+pascal void DisposeSelectorFunctionUPP(SelectorFunctionUPP userUPP) MAC_IMPORT(DisposeSelectorFunctionUPP);
+pascal OSErr InvokeSelectorFunctionUPP(OSType arg0, LONGINT *arg1, SelectorFunctionUPP userUPP) MAC_IMPORT(InvokeSelectorFunctionUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr SelectorFunctionUPP;
 enum { uppSelectorFunctionProcInfo = 0x000003E0 };
 #define NewSelectorFunctionUPP(proc) ((SelectorFunctionUPP)NewRoutineDescriptor((ProcPtr)(proc), uppSelectorFunctionProcInfo, GetCurrentArchitecture()))

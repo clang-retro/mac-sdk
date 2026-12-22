@@ -131,7 +131,13 @@ struct NSLPluginAsyncInfo {
 typedef NSLPluginAsyncInfo *NSLPluginAsyncInfoPtr;
 
 typedef pascal void (*NSLClientNotifyProcPtr)(NSLClientAsyncInfo *theClientAsyncInfo);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr NSLClientNotifyUPP;
+enum { uppNSLClientNotifyProcInfo = 0x000000C0 };
+pascal NSLClientNotifyUPP NewNSLClientNotifyUPP(NSLClientNotifyProcPtr userRoutine) MAC_IMPORT(NewNSLClientNotifyUPP);
+pascal void DisposeNSLClientNotifyUPP(NSLClientNotifyUPP userUPP) MAC_IMPORT(DisposeNSLClientNotifyUPP);
+pascal void InvokeNSLClientNotifyUPP(NSLClientAsyncInfo *theClientAsyncInfo, NSLClientNotifyUPP userUPP) MAC_IMPORT(InvokeNSLClientNotifyUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr NSLClientNotifyUPP;
 enum { uppNSLClientNotifyProcInfo = 0x000000C0 };
 #define NewNSLClientNotifyUPP(proc) ((NSLClientNotifyUPP)NewRoutineDescriptor((ProcPtr)(proc), uppNSLClientNotifyProcInfo, GetCurrentArchitecture()))
@@ -162,7 +168,13 @@ struct NSLDialogOptions {
 };
 
 typedef pascal Boolean (*NSLURLFilterProcPtr)(char *url, Str255 displayString);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr NSLURLFilterUPP;
+enum { uppNSLURLFilterProcInfo = 0x000003D0 };
+pascal NSLURLFilterUPP NewNSLURLFilterUPP(NSLURLFilterProcPtr userRoutine) MAC_IMPORT(NewNSLURLFilterUPP);
+pascal void DisposeNSLURLFilterUPP(NSLURLFilterUPP userUPP) MAC_IMPORT(DisposeNSLURLFilterUPP);
+pascal Boolean InvokeNSLURLFilterUPP(char *url, Str255 displayString, NSLURLFilterUPP userUPP) MAC_IMPORT(InvokeNSLURLFilterUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr NSLURLFilterUPP;
 enum { uppNSLURLFilterProcInfo = 0x000003D0 };
 #define NewNSLURLFilterUPP(proc) ((NSLURLFilterUPP)NewRoutineDescriptor((ProcPtr)(proc), uppNSLURLFilterProcInfo, GetCurrentArchitecture()))
@@ -176,7 +188,13 @@ typedef NSLURLFilterProcPtr NSLURLFilterUPP;
 #define DisposeNSLURLFilterProc(proc) DisposeNSLURLFilterUPP(proc)
 
 typedef pascal void (*NSLEventProcPtr)(EventRecord *newEvent, void *userContext);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr NSLEventUPP;
+enum { uppNSLEventProcInfo = 0x000003C0 };
+pascal NSLEventUPP NewNSLEventUPP(NSLEventProcPtr userRoutine) MAC_IMPORT(NewNSLEventUPP);
+pascal void DisposeNSLEventUPP(NSLEventUPP userUPP) MAC_IMPORT(DisposeNSLEventUPP);
+pascal void InvokeNSLEventUPP(EventRecord *newEvent, void *userContext, NSLEventUPP userUPP) MAC_IMPORT(InvokeNSLEventUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr NSLEventUPP;
 enum { uppNSLEventProcInfo = 0x000003C0 };
 #define NewNSLEventUPP(proc) ((NSLEventUPP)NewRoutineDescriptor((ProcPtr)(proc), uppNSLEventProcInfo, GetCurrentArchitecture()))

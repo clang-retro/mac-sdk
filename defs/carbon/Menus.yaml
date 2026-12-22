@@ -1,0 +1,646 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/HIToolbox/Menus.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- typedef: {name: MenuItemIndex, type: UInt16}
+- typedef: {name: MenuID, type: SInt16}
+- typedef: {name: MenuItemID, type: UInt32}
+- typedef: {name: MenuAttributes, type: UInt32}
+- typedef: {name: MenuItemAttributes, type: UInt32}
+- typedef: {name: MenuTrackingMode, type: UInt32}
+- typedef: {name: MenuEventOptions, type: UInt32}
+- typedef: {name: MenuDefType, type: UInt32}
+- typedef: {name: MenuItemDataFlags, type: UInt64}
+- typedef: {name: MenuBarHandle, type: Handle}
+- enum:
+    values:
+    - {name: kMenuAttrExcludesMarkColumn, value: 1 << 0}
+    - {name: kMenuAttrAutoDisable, value: 1 << 2}
+    - {name: kMenuAttrUsePencilGlyph, value: 1 << 3}
+    - {name: kMenuAttrHidden, value: 1 << 4}
+    - {name: kMenuAttrCondenseSeparators, value: 1 << 5}
+    - {name: kMenuAttrDoNotCacheImage, value: 1 << 6}
+    - {name: kMenuAttrDoNotUseUserCommandKeys, value: 1 << 7}
+- enum:
+    values:
+    - {name: kMenuItemAttrDisabled, value: 1 << 0}
+    - {name: kMenuItemAttrIconDisabled, value: 1 << 1}
+    - {name: kMenuItemAttrSubmenuParentChoosable, value: 1 << 2}
+    - {name: kMenuItemAttrDynamic, value: 1 << 3}
+    - {name: kMenuItemAttrNotPreviousAlternate, value: 1 << 4}
+    - {name: kMenuItemAttrHidden, value: 1 << 5}
+    - {name: kMenuItemAttrSeparator, value: 1 << 6}
+    - {name: kMenuItemAttrSectionHeader, value: 1 << 7}
+    - {name: kMenuItemAttrIgnoreMeta, value: 1 << 8}
+    - {name: kMenuItemAttrAutoRepeat, value: 1 << 9}
+    - {name: kMenuItemAttrUseVirtualKey, value: 1 << 10}
+    - {name: kMenuItemAttrCustomDraw, value: 1 << 11}
+    - {name: kMenuItemAttrIncludeInCmdKeyMatching, value: 1 << 12}
+    - {name: kMenuItemAttrAutoDisable, value: 1 << 13}
+    - {name: kMenuItemAttrUpdateSingleItem, value: 1 << 14}
+- enum:
+    values:
+    - {name: kMenuTrackingModeMouse, value: 1}
+    - {name: kMenuTrackingModeKeyboard, value: 2}
+- enum:
+    values:
+    - {name: kMenuEventIncludeDisabledItems, value: 1}
+    - {name: kMenuEventQueryOnly, value: 2}
+    - {name: kMenuEventDontCheckSubmenus, value: 4}
+- enum:
+    values:
+    - {name: kMenuDefProcPtr, value: 0}
+    - {name: kMenuDefClassID, value: 1}
+- enum:
+    values:
+    - {name: kHierarchicalFontMenuOption, value: 1}
+- enum:
+    values:
+    - {name: kMenuDismissedBySelection, value: '''sltn'''}
+    - {name: kMenuDismissedByUserCancel, value: '''uscl'''}
+    - {name: kMenuDismissedByMouseDown, value: '''mdwn'''}
+    - {name: kMenuDismissedByMouseUp, value: '''mupp'''}
+    - {name: kMenuDismissedByKeyEvent, value: '''kevt'''}
+    - {name: kMenuDismissedByAppSwitch, value: '''swch'''}
+    - {name: kMenuDismissedByTimeout, value: '''time'''}
+    - {name: kMenuDismissedByCancelMenuTracking, value: '''canc'''}
+    - {name: kMenuDismissedByActivationChange, value: '''actv'''}
+    - {name: kMenuDismissedByFocusChange, value: '''focs'''}
+- enum:
+    values:
+    - {name: kMenuItemDataText, value: 1 << 0}
+    - {name: kMenuItemDataMark, value: 1 << 1}
+    - {name: kMenuItemDataCmdKey, value: 1 << 2}
+    - {name: kMenuItemDataCmdKeyGlyph, value: 1 << 3}
+    - {name: kMenuItemDataCmdKeyModifiers, value: 1 << 4}
+    - {name: kMenuItemDataStyle, value: 1 << 5}
+    - {name: kMenuItemDataEnabled, value: 1 << 6}
+    - {name: kMenuItemDataIconEnabled, value: 1 << 7}
+    - {name: kMenuItemDataIconID, value: 1 << 8}
+    - {name: kMenuItemDataIconHandle, value: 1 << 9}
+    - {name: kMenuItemDataCommandID, value: 1 << 10}
+    - {name: kMenuItemDataTextEncoding, value: 1 << 11}
+    - {name: kMenuItemDataSubmenuID, value: 1 << 12}
+    - {name: kMenuItemDataSubmenuHandle, value: 1 << 13}
+    - {name: kMenuItemDataFontID, value: 1 << 14}
+    - {name: kMenuItemDataRefcon, value: 1 << 15}
+    - {name: kMenuItemDataAttributes, value: 1 << 16}
+    - {name: kMenuItemDataCFString, value: 1 << 17}
+    - {name: kMenuItemDataProperties, value: 1 << 18}
+    - {name: kMenuItemDataIndent, value: 1 << 19}
+    - {name: kMenuItemDataCmdVirtualKey, value: 1 << 20}
+    - {name: kMenuItemDataAllDataVersionOne, value: 1048575}
+    - {name: kMenuItemDataAllDataVersionTwo, value: 2097151}
+- struct:
+    name: MenuTrackingData
+    members:
+    - {name: menu, type: MenuRef}
+    - {name: itemSelected, type: MenuItemIndex}
+    - {name: itemUnderMouse, type: MenuItemIndex}
+    - {name: itemRect, type: Rect}
+    - {name: virtualMenuTop, type: SInt32}
+    - {name: virtualMenuBottom, type: SInt32}
+- typedef: {name: MenuTrackingDataPtr, type: MenuTrackingData *}
+- struct:
+    name: MenuItemDataRec
+    members:
+    - {name: whichData, type: MenuItemDataFlags}
+    - {name: text, type: StringPtr}
+    - {name: mark, type: UniChar}
+    - {name: cmdKey, type: UniChar}
+    - {name: cmdKeyGlyph, type: UInt32}
+    - {name: cmdKeyModifiers, type: UInt32}
+    - {name: style, type: Style}
+    - {name: enabled, type: Boolean}
+    - {name: iconEnabled, type: Boolean}
+    - {name: filler1, type: UInt8}
+    - {name: iconID, type: SInt32}
+    - {name: iconType, type: UInt32}
+    - {name: iconHandle, type: Handle}
+    - {name: cmdID, type: MenuCommand}
+    - {name: encoding, type: TextEncoding}
+    - {name: submenuID, type: MenuID}
+    - {name: submenuHandle, type: MenuRef}
+    - {name: fontID, type: SInt32}
+    - {name: refcon, type: UInt32}
+    - {name: attr, type: OptionBits}
+    - {name: cfText, type: CFStringRef}
+    - {name: properties, type: Collection}
+    - {name: indent, type: UInt32}
+    - {name: cmdVirtualKey, type: UInt16}
+- typedef: {name: MenuItemDataPtr, type: MenuItemDataRec *}
+- struct:
+    name: MenuDefSpec
+    members:
+    - {name: defType, type: MenuDefType}
+    - name: u
+      union:
+      - {name: defProc, type: MenuDefUPP}
+      - name: view
+        struct:
+        - {name: classID, type: CFStringRef}
+        - {name: initEvent, type: EventRef}
+- typedef: {name: MenuDefSpecPtr, type: MenuDefSpec *}
+- function:
+    name: CreateNewMenu
+    return: OSStatus
+    args:
+    - {name: inMenuID, type: MenuID}
+    - {name: inMenuAttributes, type: MenuAttributes}
+    - {name: outMenuRef, type: MenuRef *}
+- function:
+    name: CreateCustomMenu
+    return: OSStatus
+    args:
+    - {name: inDefSpec, type: const MenuDefSpec *}
+    - {name: inMenuID, type: MenuID}
+    - {name: inMenuAttributes, type: MenuAttributes}
+    - {name: outMenuRef, type: MenuRef *}
+- function:
+    name: IsValidMenu
+    return: Boolean
+    args:
+    - {name: inMenu, type: MenuRef}
+- function:
+    name: GetMenuRetainCount
+    return: ItemCount
+    args:
+    - {name: inMenu, type: MenuRef}
+- function:
+    name: RetainMenu
+    return: OSStatus
+    args:
+    - {name: inMenu, type: MenuRef}
+- function:
+    name: ReleaseMenu
+    return: OSStatus
+    args:
+    - {name: inMenu, type: MenuRef}
+- function:
+    name: DuplicateMenu
+    return: OSStatus
+    args:
+    - {name: inSourceMenu, type: MenuRef}
+    - {name: outMenu, type: MenuRef *}
+- function:
+    name: CopyMenuTitleAsCFString
+    return: OSStatus
+    args:
+    - {name: inMenu, type: MenuRef}
+    - {name: outString, type: CFStringRef *}
+- function:
+    name: SetMenuTitleWithCFString
+    return: OSStatus
+    args:
+    - {name: inMenu, type: MenuRef}
+    - {name: inString, type: CFStringRef}
+- function:
+    name: SetMenuTitleIcon
+    return: OSStatus
+    args:
+    - {name: inMenu, type: MenuRef}
+    - {name: inType, type: UInt32}
+    - {name: inIcon, type: void *}
+- function:
+    name: GetMenuTitleIcon
+    return: OSStatus
+    args:
+    - {name: inMenu, type: MenuRef}
+    - {name: outType, type: UInt32 *}
+    - {name: outIcon, type: void **}
+- function:
+    name: InvalidateMenuSize
+    return: OSStatus
+    args:
+    - {name: inMenu, type: MenuRef}
+- function:
+    name: IsMenuSizeInvalid
+    return: Boolean
+    args:
+    - {name: inMenu, type: MenuRef}
+- function:
+    name: AppendMenuItemTextWithCFString
+    return: OSStatus
+    args:
+    - {name: inMenu, type: MenuRef}
+    - {name: inString, type: CFStringRef}
+    - {name: inAttributes, type: MenuItemAttributes}
+    - {name: inCommandID, type: MenuCommand}
+    - {name: outNewItem, type: MenuItemIndex *}
+- function:
+    name: InsertMenuItemTextWithCFString
+    return: OSStatus
+    args:
+    - {name: inMenu, type: MenuRef}
+    - {name: inString, type: CFStringRef}
+    - {name: inAfterItem, type: MenuItemIndex}
+    - {name: inAttributes, type: MenuItemAttributes}
+    - {name: inCommandID, type: MenuCommand}
+- function:
+    name: CountMenuItems
+    return: UInt16
+    args:
+    - {name: theMenu, type: MenuRef}
+- function:
+    name: DeleteMenuItems
+    return: OSStatus
+    args:
+    - {name: inMenu, type: MenuRef}
+    - {name: inFirstItem, type: MenuItemIndex}
+    - {name: inNumItems, type: ItemCount}
+- function:
+    name: CopyMenuItems
+    return: OSStatus
+    args:
+    - {name: inSourceMenu, type: MenuRef}
+    - {name: inFirstItem, type: MenuItemIndex}
+    - {name: inNumItems, type: ItemCount}
+    - {name: inDestMenu, type: MenuRef}
+    - {name: inInsertAfter, type: MenuItemIndex}
+- function:
+    name: SetMenuItemTextWithCFString
+    return: OSStatus
+    args:
+    - {name: inMenu, type: MenuRef}
+    - {name: inItem, type: MenuItemIndex}
+    - {name: inString, type: CFStringRef}
+- function:
+    name: CopyMenuItemTextAsCFString
+    return: OSStatus
+    args:
+    - {name: inMenu, type: MenuRef}
+    - {name: inItem, type: MenuItemIndex}
+    - {name: outString, type: CFStringRef *}
+- function:
+    name: SetMenuItemCommandKey
+    return: OSErr
+    args:
+    - {name: inMenu, type: MenuRef}
+    - {name: inItem, type: MenuItemIndex}
+    - {name: inSetVirtualKey, type: Boolean}
+    - {name: inKey, type: UInt16}
+- function:
+    name: GetMenuItemCommandKey
+    return: OSErr
+    args:
+    - {name: inMenu, type: MenuRef}
+    - {name: inItem, type: MenuItemIndex}
+    - {name: inGetVirtualKey, type: Boolean}
+    - {name: outKey, type: UInt16 *}
+- function:
+    name: SetMenuItemHierarchicalMenu
+    return: OSStatus
+    args:
+    - {name: inMenu, type: MenuRef}
+    - {name: inItem, type: MenuItemIndex}
+    - {name: inHierMenu, type: MenuRef}
+- function:
+    name: GetMenuItemHierarchicalMenu
+    return: OSStatus
+    args:
+    - {name: inMenu, type: MenuRef}
+    - {name: inItem, type: MenuItemIndex}
+    - {name: outHierMenu, type: MenuRef *}
+- function:
+    name: SetMenuItemIndent
+    return: OSStatus
+    args:
+    - {name: inMenu, type: MenuRef}
+    - {name: inItem, type: MenuItemIndex}
+    - {name: inIndent, type: UInt32}
+- function:
+    name: GetMenuItemIndent
+    return: OSStatus
+    args:
+    - {name: inMenu, type: MenuRef}
+    - {name: inItem, type: MenuItemIndex}
+    - {name: outIndent, type: UInt32 *}
+- function:
+    name: GetMenuAttributes
+    return: OSStatus
+    args:
+    - {name: menu, type: MenuRef}
+    - {name: outAttributes, type: MenuAttributes *}
+- function:
+    name: ChangeMenuAttributes
+    return: OSStatus
+    args:
+    - {name: menu, type: MenuRef}
+    - {name: setTheseAttributes, type: MenuAttributes}
+    - {name: clearTheseAttributes, type: MenuAttributes}
+- function:
+    name: GetMenuItemAttributes
+    return: OSStatus
+    args:
+    - {name: menu, type: MenuRef}
+    - {name: item, type: MenuItemIndex}
+    - {name: outAttributes, type: MenuItemAttributes *}
+- function:
+    name: ChangeMenuItemAttributes
+    return: OSStatus
+    args:
+    - {name: menu, type: MenuRef}
+    - {name: item, type: MenuItemIndex}
+    - {name: setTheseAttributes, type: MenuItemAttributes}
+    - {name: clearTheseAttributes, type: MenuItemAttributes}
+- function:
+    name: DisableAllMenuItems
+    return: void
+    args:
+    - {name: theMenu, type: MenuRef}
+- function:
+    name: EnableAllMenuItems
+    return: void
+    args:
+    - {name: theMenu, type: MenuRef}
+- function:
+    name: MenuHasEnabledItems
+    return: Boolean
+    args:
+    - {name: theMenu, type: MenuRef}
+- function:
+    name: GetMenuType
+    return: OSStatus
+    args:
+    - {name: theMenu, type: MenuRef}
+    - {name: outType, type: UInt16 *}
+- function:
+    name: CountMenuItemsWithCommandID
+    return: ItemCount
+    args:
+    - {name: inMenu, type: MenuRef}
+    - {name: inCommandID, type: MenuCommand}
+- function:
+    name: GetIndMenuItemWithCommandID
+    return: OSStatus
+    args:
+    - {name: inMenu, type: MenuRef}
+    - {name: inCommandID, type: MenuCommand}
+    - {name: inItemIndex, type: UInt32}
+    - {name: outMenu, type: MenuRef *}
+    - {name: outIndex, type: MenuItemIndex *}
+- function:
+    name: EnableMenuCommand
+    return: void
+    args:
+    - {name: inMenu, type: MenuRef}
+    - {name: inCommandID, type: MenuCommand}
+- function:
+    name: DisableMenuCommand
+    return: void
+    args:
+    - {name: inMenu, type: MenuRef}
+    - {name: inCommandID, type: MenuCommand}
+- function:
+    name: IsMenuCommandEnabled
+    return: Boolean
+    args:
+    - {name: inMenu, type: MenuRef}
+    - {name: inCommandID, type: MenuCommand}
+- function:
+    name: SetMenuCommandMark
+    return: OSStatus
+    args:
+    - {name: inMenu, type: MenuRef}
+    - {name: inCommandID, type: MenuCommand}
+    - {name: inMark, type: UniChar}
+- function:
+    name: GetMenuCommandMark
+    return: OSStatus
+    args:
+    - {name: inMenu, type: MenuRef}
+    - {name: inCommandID, type: MenuCommand}
+    - {name: outMark, type: UniChar *}
+- function:
+    name: GetMenuCommandProperty
+    return: OSStatus
+    args:
+    - {name: inMenu, type: MenuRef}
+    - {name: inCommandID, type: MenuCommand}
+    - {name: inPropertyCreator, type: OSType}
+    - {name: inPropertyTag, type: OSType}
+    - {name: inBufferSize, type: ByteCount}
+    - {name: outActualSize, type: ByteCount *}
+    - {name: inPropertyBuffer, type: void *}
+- function:
+    name: GetMenuCommandPropertySize
+    return: OSStatus
+    args:
+    - {name: inMenu, type: MenuRef}
+    - {name: inCommandID, type: MenuCommand}
+    - {name: inPropertyCreator, type: OSType}
+    - {name: inPropertyTag, type: OSType}
+    - {name: outSize, type: ByteCount *}
+- function:
+    name: SetMenuCommandProperty
+    return: OSStatus
+    args:
+    - {name: inMenu, type: MenuRef}
+    - {name: inCommandID, type: MenuCommand}
+    - {name: inPropertyCreator, type: OSType}
+    - {name: inPropertyTag, type: OSType}
+    - {name: inPropertySize, type: ByteCount}
+    - {name: inPropertyData, type: const void *}
+- function:
+    name: RemoveMenuCommandProperty
+    return: OSStatus
+    args:
+    - {name: inMenu, type: MenuRef}
+    - {name: inCommandID, type: MenuCommand}
+    - {name: inPropertyCreator, type: OSType}
+    - {name: inPropertyTag, type: OSType}
+- function:
+    name: GetMenuItemPropertyAttributes
+    return: OSStatus
+    args:
+    - {name: menu, type: MenuRef}
+    - {name: item, type: MenuItemIndex}
+    - {name: propertyCreator, type: OSType}
+    - {name: propertyTag, type: OSType}
+    - {name: attributes, type: UInt32 *}
+- function:
+    name: ChangeMenuItemPropertyAttributes
+    return: OSStatus
+    args:
+    - {name: menu, type: MenuRef}
+    - {name: item, type: MenuItemIndex}
+    - {name: propertyCreator, type: OSType}
+    - {name: propertyTag, type: OSType}
+    - {name: attributesToSet, type: UInt32}
+    - {name: attributesToClear, type: UInt32}
+- function:
+    name: CopyMenuItemData
+    return: OSStatus
+    args:
+    - {name: inMenu, type: MenuRef}
+    - {name: inItem, type: MenuItemID}
+    - {name: inIsCommandID, type: Boolean}
+    - {name: ioData, type: MenuItemDataPtr}
+- function:
+    name: SetMenuItemData
+    return: OSStatus
+    args:
+    - {name: inMenu, type: MenuRef}
+    - {name: inItem, type: MenuItemID}
+    - {name: inIsCommandID, type: Boolean}
+    - {name: inData, type: const MenuItemDataRec *}
+- function:
+    name: InvalidateMenuItems
+    return: OSStatus
+    args:
+    - {name: inMenu, type: MenuRef}
+    - {name: inFirstItem, type: MenuItemIndex}
+    - {name: inNumItems, type: ItemCount}
+- function:
+    name: IsMenuItemInvalid
+    return: Boolean
+    args:
+    - {name: inMenu, type: MenuRef}
+    - {name: inItem, type: MenuItemIndex}
+- function:
+    name: UpdateInvalidMenuItems
+    return: OSStatus
+    args:
+    - {name: inMenu, type: MenuRef}
+- function:
+    name: InvalidateMenuEnabling
+    return: OSStatus
+    args:
+    - {name: inMenu, type: MenuRef}
+- function:
+    name: IsMenuBarInvalid
+    return: Boolean
+    args:
+    - {name: rootMenu, type: MenuRef}
+- function:
+    name: GetMenuTrackingData
+    return: OSStatus
+    args:
+    - {name: theMenu, type: MenuRef}
+    - {name: outData, type: MenuTrackingData *}
+- function:
+    name: IsMenuKeyEvent
+    return: Boolean
+    args:
+    - {name: inStartMenu, type: MenuRef}
+    - {name: inEvent, type: EventRef}
+    - {name: inOptions, type: MenuEventOptions}
+    - {name: outMenu, type: MenuRef *}
+    - {name: outMenuItem, type: MenuItemIndex *}
+- function:
+    name: IsShowContextualMenuEvent
+    return: Boolean
+    args:
+    - {name: inEvent, type: EventRef}
+- function:
+    name: SetRootMenu
+    return: OSStatus
+    args:
+    - {name: inMenu, type: MenuRef}
+- function:
+    name: AcquireRootMenu
+    return: MenuRef
+    args: []
+- function:
+    name: GetMenuID
+    return: MenuID
+    args:
+    - {name: menu, type: MenuRef}
+- function:
+    name: SetMenuID
+    return: void
+    args:
+    - {name: menu, type: MenuRef}
+    - {name: menuID, type: MenuID}
+- function:
+    name: GetMenuWidth
+    return: SInt16
+    args:
+    - {name: menu, type: MenuRef}
+- function:
+    name: SetMenuWidth
+    return: void
+    args:
+    - {name: menu, type: MenuRef}
+    - {name: width, type: SInt16}
+- function:
+    name: GetMenuHeight
+    return: SInt16
+    args:
+    - {name: menu, type: MenuRef}
+- function:
+    name: SetMenuHeight
+    return: void
+    args:
+    - {name: menu, type: MenuRef}
+    - {name: height, type: SInt16}
+- function:
+    name: GetMenuTitle
+    return: StringPtr
+    args:
+    - {name: menu, type: MenuRef}
+    - {name: title, type: Str255}
+- function:
+    name: SetMenuTitle
+    return: OSStatus
+    args:
+    - {name: menu, type: MenuRef}
+    - {name: title, type: ConstStr255Param}
+- function:
+    name: GetMenuDefinition
+    return: OSStatus
+    args:
+    - {name: menu, type: MenuRef}
+    - {name: outDefSpec, type: MenuDefSpecPtr}
+- function:
+    name: SetMenuDefinition
+    return: OSStatus
+    args:
+    - {name: menu, type: MenuRef}
+    - {name: defSpec, type: const MenuDefSpec *}
+- function:
+    name: RegisterMenuDefinition
+    return: OSStatus
+    args:
+    - {name: inResID, type: SInt16}
+    - {name: inDefSpec, type: MenuDefSpecPtr}
+- function:
+    name: DisposeMenuBar
+    return: OSStatus
+    args:
+    - {name: inMbar, type: MenuBarHandle}
+- function:
+    name: DuplicateMenuBar
+    return: OSStatus
+    args:
+    - {name: inMbar, type: MenuBarHandle}
+    - {name: outMbar, type: MenuBarHandle *}
+- function:
+    name: SetMenuFlashCount
+    return: void
+    args:
+    - {name: count, type: short}
+- function:
+    name: CreateStandardFontMenu
+    return: OSStatus
+    args:
+    - {name: menu, type: MenuRef}
+    - {name: afterItem, type: MenuItemIndex}
+    - {name: firstHierMenuID, type: MenuID}
+    - {name: options, type: OptionBits}
+    - {name: outHierMenuCount, type: ItemCount *}
+- function:
+    name: UpdateStandardFontMenu
+    return: OSStatus
+    args:
+    - {name: menu, type: MenuRef}
+    - {name: outHierMenuCount, type: ItemCount *}
+- function:
+    name: GetFontFamilyFromMenuSelection
+    return: OSStatus
+    args:
+    - {name: menu, type: MenuRef}
+    - {name: item, type: MenuItemIndex}
+    - {name: outFontFamily, type: FMFontFamily *}
+    - {name: outStyle, type: FMFontStyle *}

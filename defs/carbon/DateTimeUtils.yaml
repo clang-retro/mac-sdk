@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/CarbonCore/DateTimeUtils.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- function:
+    name: DateString
+    return: void
+    args:
+    - {name: dateTime, type: long}
+    - {name: longFlag, type: DateForm}
+    - {name: result, type: Str255}
+    - {name: intlHandle, type: Handle}
+- function:
+    name: TimeString
+    return: void
+    args:
+    - {name: dateTime, type: long}
+    - {name: wantSeconds, type: Boolean}
+    - {name: result, type: Str255}
+    - {name: intlHandle, type: Handle}
+- function:
+    name: LongDateString
+    return: void
+    args:
+    - {name: dateTime, type: const LongDateTime *}
+    - {name: longFlag, type: DateForm}
+    - {name: result, type: Str255}
+    - {name: intlHandle, type: Handle}
+- function:
+    name: LongTimeString
+    return: void
+    args:
+    - {name: dateTime, type: const LongDateTime *}
+    - {name: wantSeconds, type: Boolean}
+    - {name: result, type: Str255}
+    - {name: intlHandle, type: Handle}

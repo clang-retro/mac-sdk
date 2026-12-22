@@ -136,7 +136,13 @@ struct CMPtrLocation {
 };
 
 typedef pascal OSErr (*CMProfileAccessProcPtr)(long arg0, long arg1, long *arg2, void *arg3, void *arg4);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr CMProfileAccessUPP;
+enum { uppCMProfileAccessProcInfo = 0x0000FFE0 };
+pascal CMProfileAccessUPP NewCMProfileAccessUPP(CMProfileAccessProcPtr userRoutine) MAC_IMPORT(NewCMProfileAccessUPP);
+pascal void DisposeCMProfileAccessUPP(CMProfileAccessUPP userUPP) MAC_IMPORT(DisposeCMProfileAccessUPP);
+pascal OSErr InvokeCMProfileAccessUPP(long arg0, long arg1, long *arg2, void *arg3, void *arg4, CMProfileAccessUPP userUPP) MAC_IMPORT(InvokeCMProfileAccessUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr CMProfileAccessUPP;
 enum { uppCMProfileAccessProcInfo = 0x0000FFE0 };
 #define NewCMProfileAccessUPP(proc) ((CMProfileAccessUPP)NewRoutineDescriptor((ProcPtr)(proc), uppCMProfileAccessProcInfo, GetCurrentArchitecture()))
@@ -196,7 +202,13 @@ struct CMProfileIterateData {
 };
 
 typedef pascal OSErr (*CMProfileIterateProcPtr)(CMProfileIterateData *arg0, void *arg1);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr CMProfileIterateUPP;
+enum { uppCMProfileIterateProcInfo = 0x000003E0 };
+pascal CMProfileIterateUPP NewCMProfileIterateUPP(CMProfileIterateProcPtr userRoutine) MAC_IMPORT(NewCMProfileIterateUPP);
+pascal void DisposeCMProfileIterateUPP(CMProfileIterateUPP userUPP) MAC_IMPORT(DisposeCMProfileIterateUPP);
+pascal OSErr InvokeCMProfileIterateUPP(CMProfileIterateData *arg0, void *arg1, CMProfileIterateUPP userUPP) MAC_IMPORT(InvokeCMProfileIterateUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr CMProfileIterateUPP;
 enum { uppCMProfileIterateProcInfo = 0x000003E0 };
 #define NewCMProfileIterateUPP(proc) ((CMProfileIterateUPP)NewRoutineDescriptor((ProcPtr)(proc), uppCMProfileIterateProcInfo, GetCurrentArchitecture()))
@@ -210,7 +222,13 @@ typedef CMProfileIterateProcPtr CMProfileIterateUPP;
 #define DisposeCMProfileIterateProc(proc) DisposeCMProfileIterateUPP(proc)
 
 typedef pascal OSErr (*CMFlattenProcPtr)(long arg0, long *arg1, void *arg2, void *arg3);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr CMFlattenUPP;
+enum { uppCMFlattenProcInfo = 0x00003FE0 };
+pascal CMFlattenUPP NewCMFlattenUPP(CMFlattenProcPtr userRoutine) MAC_IMPORT(NewCMFlattenUPP);
+pascal void DisposeCMFlattenUPP(CMFlattenUPP userUPP) MAC_IMPORT(DisposeCMFlattenUPP);
+pascal OSErr InvokeCMFlattenUPP(long arg0, long *arg1, void *arg2, void *arg3, CMFlattenUPP userUPP) MAC_IMPORT(InvokeCMFlattenUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr CMFlattenUPP;
 enum { uppCMFlattenProcInfo = 0x00003FE0 };
 #define NewCMFlattenUPP(proc) ((CMFlattenUPP)NewRoutineDescriptor((ProcPtr)(proc), uppCMFlattenProcInfo, GetCurrentArchitecture()))
@@ -224,7 +242,13 @@ typedef CMFlattenProcPtr CMFlattenUPP;
 #define DisposeCMFlattenProc(proc) DisposeCMFlattenUPP(proc)
 
 typedef pascal Boolean (*CMBitmapCallBackProcPtr)(long arg0, void *arg1);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr CMBitmapCallBackUPP;
+enum { uppCMBitmapCallBackProcInfo = 0x000003D0 };
+pascal CMBitmapCallBackUPP NewCMBitmapCallBackUPP(CMBitmapCallBackProcPtr userRoutine) MAC_IMPORT(NewCMBitmapCallBackUPP);
+pascal void DisposeCMBitmapCallBackUPP(CMBitmapCallBackUPP userUPP) MAC_IMPORT(DisposeCMBitmapCallBackUPP);
+pascal Boolean InvokeCMBitmapCallBackUPP(long arg0, void *arg1, CMBitmapCallBackUPP userUPP) MAC_IMPORT(InvokeCMBitmapCallBackUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr CMBitmapCallBackUPP;
 enum { uppCMBitmapCallBackProcInfo = 0x000003D0 };
 #define NewCMBitmapCallBackUPP(proc) ((CMBitmapCallBackUPP)NewRoutineDescriptor((ProcPtr)(proc), uppCMBitmapCallBackProcInfo, GetCurrentArchitecture()))
@@ -238,7 +262,13 @@ typedef CMBitmapCallBackProcPtr CMBitmapCallBackUPP;
 #define DisposeCMBitmapCallBackProc(proc) DisposeCMBitmapCallBackUPP(proc)
 
 typedef pascal Boolean (*CMProfileFilterProcPtr)(CMProfileRef arg0, void *arg1);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr CMProfileFilterUPP;
+enum { uppCMProfileFilterProcInfo = 0x000003D0 };
+pascal CMProfileFilterUPP NewCMProfileFilterUPP(CMProfileFilterProcPtr userRoutine) MAC_IMPORT(NewCMProfileFilterUPP);
+pascal void DisposeCMProfileFilterUPP(CMProfileFilterUPP userUPP) MAC_IMPORT(DisposeCMProfileFilterUPP);
+pascal Boolean InvokeCMProfileFilterUPP(CMProfileRef arg0, void *arg1, CMProfileFilterUPP userUPP) MAC_IMPORT(InvokeCMProfileFilterUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr CMProfileFilterUPP;
 enum { uppCMProfileFilterProcInfo = 0x000003D0 };
 #define NewCMProfileFilterUPP(proc) ((CMProfileFilterUPP)NewRoutineDescriptor((ProcPtr)(proc), uppCMProfileFilterProcInfo, GetCurrentArchitecture()))
@@ -1089,7 +1119,13 @@ enum {
 };
 
 typedef pascal Boolean (*CMConcatCallBackProcPtr)(long progress, void *refCon);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr CMConcatCallBackUPP;
+enum { uppCMConcatCallBackProcInfo = 0x000003D0 };
+pascal CMConcatCallBackUPP NewCMConcatCallBackUPP(CMConcatCallBackProcPtr userRoutine) MAC_IMPORT(NewCMConcatCallBackUPP);
+pascal void DisposeCMConcatCallBackUPP(CMConcatCallBackUPP userUPP) MAC_IMPORT(DisposeCMConcatCallBackUPP);
+pascal Boolean InvokeCMConcatCallBackUPP(long progress, void *refCon, CMConcatCallBackUPP userUPP) MAC_IMPORT(InvokeCMConcatCallBackUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr CMConcatCallBackUPP;
 enum { uppCMConcatCallBackProcInfo = 0x000003D0 };
 #define NewCMConcatCallBackUPP(proc) ((CMConcatCallBackUPP)NewRoutineDescriptor((ProcPtr)(proc), uppCMConcatCallBackProcInfo, GetCurrentArchitecture()))
@@ -1117,7 +1153,13 @@ struct CMMInfo {
 };
 
 typedef pascal OSErr (*CMMIterateProcPtr)(CMMInfo *iterateData, void *refCon);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr CMMIterateUPP;
+enum { uppCMMIterateProcInfo = 0x000003E0 };
+pascal CMMIterateUPP NewCMMIterateUPP(CMMIterateProcPtr userRoutine) MAC_IMPORT(NewCMMIterateUPP);
+pascal void DisposeCMMIterateUPP(CMMIterateUPP userUPP) MAC_IMPORT(DisposeCMMIterateUPP);
+pascal OSErr InvokeCMMIterateUPP(CMMInfo *iterateData, void *refCon, CMMIterateUPP userUPP) MAC_IMPORT(InvokeCMMIterateUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr CMMIterateUPP;
 enum { uppCMMIterateProcInfo = 0x000003E0 };
 #define NewCMMIterateUPP(proc) ((CMMIterateUPP)NewRoutineDescriptor((ProcPtr)(proc), uppCMMIterateProcInfo, GetCurrentArchitecture()))

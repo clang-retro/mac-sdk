@@ -1,0 +1,185 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/CarbonCore/MachineExceptions.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- struct:
+    name: MachineInformationPowerPC
+    align: power
+    members:
+    - {name: CTR, type: UnsignedWide}
+    - {name: LR, type: UnsignedWide}
+    - {name: PC, type: UnsignedWide}
+    - {name: CRRegister, type: unsigned long}
+    - {name: XER, type: unsigned long}
+    - {name: MSR, type: unsigned long}
+    - {name: MQ, type: unsigned long}
+    - {name: ExceptKind, type: unsigned long}
+    - {name: DSISR, type: unsigned long}
+    - {name: DAR, type: UnsignedWide}
+    - {name: Reserved, type: UnsignedWide}
+    size: 64
+- struct:
+    name: RegisterInformationPowerPC
+    align: power
+    members:
+    - {name: R0, type: UnsignedWide}
+    - {name: R1, type: UnsignedWide}
+    - {name: R2, type: UnsignedWide}
+    - {name: R3, type: UnsignedWide}
+    - {name: R4, type: UnsignedWide}
+    - {name: R5, type: UnsignedWide}
+    - {name: R6, type: UnsignedWide}
+    - {name: R7, type: UnsignedWide}
+    - {name: R8, type: UnsignedWide}
+    - {name: R9, type: UnsignedWide}
+    - {name: R10, type: UnsignedWide}
+    - {name: R11, type: UnsignedWide}
+    - {name: R12, type: UnsignedWide}
+    - {name: R13, type: UnsignedWide}
+    - {name: R14, type: UnsignedWide}
+    - {name: R15, type: UnsignedWide}
+    - {name: R16, type: UnsignedWide}
+    - {name: R17, type: UnsignedWide}
+    - {name: R18, type: UnsignedWide}
+    - {name: R19, type: UnsignedWide}
+    - {name: R20, type: UnsignedWide}
+    - {name: R21, type: UnsignedWide}
+    - {name: R22, type: UnsignedWide}
+    - {name: R23, type: UnsignedWide}
+    - {name: R24, type: UnsignedWide}
+    - {name: R25, type: UnsignedWide}
+    - {name: R26, type: UnsignedWide}
+    - {name: R27, type: UnsignedWide}
+    - {name: R28, type: UnsignedWide}
+    - {name: R29, type: UnsignedWide}
+    - {name: R30, type: UnsignedWide}
+    - {name: R31, type: UnsignedWide}
+    size: 256
+- struct:
+    name: FPUInformationPowerPC
+    align: power
+    members:
+    - {name: Registers, type: 'UnsignedWide[32]'}
+    - {name: FPSCR, type: unsigned long}
+    - {name: Reserved, type: unsigned long}
+    size: 264
+- struct:
+    name: MachineInformationIntel
+    align: power
+    members:
+    - {name: CS, type: unsigned long}
+    - {name: DS, type: unsigned long}
+    - {name: SS, type: unsigned long}
+    - {name: ES, type: unsigned long}
+    - {name: FS, type: unsigned long}
+    - {name: GS, type: unsigned long}
+    - {name: EFLAGS, type: unsigned long}
+    - {name: EIP, type: unsigned long}
+    - {name: ExceptTrap, type: unsigned long}
+    - {name: ExceptErr, type: unsigned long}
+    - {name: ExceptAddr, type: unsigned long}
+    size: 44
+- struct:
+    name: RegisterInformationIntel
+    align: power
+    members:
+    - {name: EAX, type: unsigned long}
+    - {name: EBX, type: unsigned long}
+    - {name: ECX, type: unsigned long}
+    - {name: EDX, type: unsigned long}
+    - {name: ESI, type: unsigned long}
+    - {name: EDI, type: unsigned long}
+    - {name: EBP, type: unsigned long}
+    - {name: ESP, type: unsigned long}
+    size: 32
+- typedef: {name: FPRegIntel, type: 'unsigned char[10]'}
+- struct:
+    name: FPUInformationIntel
+    align: power
+    members:
+    - {name: Registers, type: 'FPRegIntel[8]'}
+    - {name: Control, type: unsigned short}
+    - {name: Status, type: unsigned short}
+    - {name: Tag, type: unsigned short}
+    - {name: Opcode, type: unsigned short}
+    - {name: EIP, type: unsigned int}
+    - {name: CS, type: unsigned short}
+    - {name: Reserved1, type: unsigned short}
+    - {name: DataOffset, type: unsigned int}
+    - {name: DS, type: unsigned short}
+    - {name: Reserved2, type: unsigned short}
+    size: 104
+- union:
+    name: Vector128Intel
+    align: power
+    members:
+    - {name: f, type: 'float[4]'}
+    - {name: l, type: 'unsigned long[4]'}
+    - {name: c, type: 'unsigned char[16]'}
+- struct:
+    name: VectorInformationIntel
+    align: power
+    members:
+    - {name: Registers, type: 'Vector128Intel[8]'}
+- typedef: {name: MemoryReferenceKind, type: unsigned long}
+- enum:
+    values:
+    - {name: kWriteReference, value: 0}
+    - {name: kReadReference, value: 1}
+    - {name: kFetchReference, value: 2}
+    - {name: writeReference, value: kWriteReference}
+    - {name: readReference, value: kReadReference}
+    - {name: fetchReference, value: kFetchReference}
+- struct:
+    name: MemoryExceptionInformation
+    align: power
+    members:
+    - {name: theArea, type: AreaID}
+    - {name: theAddress, type: LogicalAddress}
+    - {name: theError, type: OSStatus}
+    - {name: theReference, type: MemoryReferenceKind}
+- typedef: {name: ExceptionKind, type: unsigned long}
+- enum:
+    values:
+    - {name: kUnknownException, value: 0}
+    - {name: kIllegalInstructionException, value: 1}
+    - {name: kTrapException, value: 2}
+    - {name: kAccessException, value: 3}
+    - {name: kUnmappedMemoryException, value: 4}
+    - {name: kExcludedMemoryException, value: 5}
+    - {name: kReadOnlyMemoryException, value: 6}
+    - {name: kUnresolvablePageFaultException, value: 7}
+    - {name: kPrivilegeViolationException, value: 8}
+    - {name: kTraceException, value: 9}
+    - {name: kInstructionBreakpointException, value: 10}
+    - {name: kDataBreakpointException, value: 11}
+    - {name: kIntegerException, value: 12}
+    - {name: kFloatingPointException, value: 13}
+    - {name: kStackOverflowException, value: 14}
+    - {name: kTaskTerminationException, value: 15}
+    - {name: kTaskCreationException, value: 16}
+    - {name: kDataAlignmentException, value: 17}
+- union:
+    name: ExceptionInfo
+    align: power
+    members:
+    - {name: memoryInfo, type: MemoryExceptionInformation*}
+- struct:
+    name: ExceptionInformationIntel
+    align: power
+    members:
+    - {name: theKind, type: ExceptionKind}
+    - {name: machineState, type: MachineInformationIntel*}
+    - {name: registerImage, type: RegisterInformationIntel*}
+    - {name: FPUImage, type: FPUInformationIntel*}
+    - {name: info, type: ExceptionInfo}
+    - {name: vectorImage, type: VectorInformationIntel*}
+- typedef: {name: MachineInformation, type: MachineInformationPowerPC}
+- typedef: {name: RegisterInformation, type: RegisterInformationPowerPC}
+- typedef: {name: FPUInformation, type: FPUInformationPowerPC}
+- funptr:
+    name: ExceptionHandlerProcPtr
+    return: OSStatus
+    args:
+    - {name: theException, type: ExceptionInformation *}

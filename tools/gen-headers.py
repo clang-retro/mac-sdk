@@ -37,7 +37,7 @@ FILTER = "cincludes"
 BUILTIN = {"uint8_t", "uint16_t", "uint32_t", "uint64_t", "int8_t",
            "int16_t", "int32_t", "int64_t", "char", "ProcPtr", "void",
            "const", "bool", "sizeof", "double", "float", "long", "short",
-           "int", "unsigned", "signed", "struct", "union", "enum"}
+           "int", "unsigned", "signed", "struct", "union", "enum", "volatile"}
 TYPE_SIZE = {"uint8_t": 1, "uint16_t": 2, "uint32_t": 4, "uint64_t": 8,
              "int8_t": 1, "int16_t": 2, "int32_t": 4, "int64_t": 8,
              "char": 1, "Point": 4, "ProcPtr": 4, "void": 0, "double": 8}
@@ -76,6 +76,10 @@ STANDALONE = {
     "vectorOps": ["vectorOps"],
     "vfp": ["vfp"],
 }
+
+# The umbrella headers of the Carbon SDK. Each one includes the whole set.
+CARBON_UMBRELLAS = {"Carbon", "CarbonCore", "HIToolbox", "ApplicationServices",
+                    "CoreServices"}
 
 # Headers from Apple's Universal Interfaces that programs include. Each
 # one includes the whole set.
@@ -146,8 +150,16 @@ def comment(text, out):
 
 
 class Header:
-    def __init__(self, path):
+    def __init__(self, path, carbon=False):
+        """Read the definition file path.
+
+        carbon: true for a file of defs/carbon/. Its header is
+        mv/carbon/NAME.h, and it declares its items only for Carbon
+        programs."""
+        self.carbon = carbon
         self.name = os.path.splitext(os.path.basename(path))[0]
+        if carbon:
+            self.name = "carbon/" + self.name
         with open(path, encoding="utf-8") as f:
             text = f.read()
         data = yaml.safe_load(text) or []
@@ -155,6 +167,10 @@ class Header:
         # the licence of the definitions and of the header made from them.
         m = re.search(r"^# SPDX-License-Identifier: (.+)$", text, re.M)
         self.spdx = m.group(1).strip() if m else None
+        # An imported file (defs/carbon/ and the files with this line)
+        # gives way to the other definition files.
+        self.yields = carbon or bool(re.search(r"^# Gives way to the other definition files\.$",
+                                               text, re.M))
         self.items = []
         for item in data:
             only = [x.lower() for x in listify(item.get("only-for"))]
@@ -162,6 +178,10 @@ class Header:
             if (only and FILTER not in only) or FILTER in not_:
                 continue
             self.items.append(item)
+        self.scan()
+
+    def scan(self):
+        """Find the names that the items declare and the names they need."""
         self.declared, self.required = set(), set()
         for item in self.items:
             key, v = main_elem(item)
@@ -177,14 +197,18 @@ class Header:
                 continue
             if v.get("name"):
                 self.declared.add(v["name"])
-            if key == "enum":
+            if key == "lowmem":
+                self.declared.update(["LMGet" + v["name"], "LMSet" + v["name"]])
+            elif key == "enum":
                 for val in v["values"]:
                     self.declared.add(val["name"])
                     self.need(val.get("value"))
-            elif key == "typedef":
+            elif key in ("typedef", "variable"):
                 self.need(v["type"])
             elif key == "define":
-                self.need(v.get("value"))
+                # The arguments of a macro are not names to declare.
+                params = re.findall(r"\w+", v["name"].partition("(")[2])
+                self.need(v.get("value"), params)
             elif key in ("struct", "union"):
                 self.need_members(v.get("members") or [])
             elif key in ("function", "funptr"):
@@ -200,14 +224,38 @@ class Header:
         self.required -= self.declared
         self.includes = set()
 
-    def need(self, text):
+    def carbon_names(self):
+        """Give the names that the header declares for Carbon programs:
+        all of them but the names of the items marked api: classic."""
+        classic = {v.get("name") for item in self.items
+                   for _, v in [main_elem(item)]
+                   if str(item.get("api", "")).lower() == "classic" and isinstance(v, dict)}
+        return self.declared - classic
+
+    def drop(self, names):
+        """Remove the items that declare one of NAMES (and those enum values).
+
+        A Carbon definition gives way to a classic one with the same name."""
+        items = []
+        for item in self.items:
+            key, v = main_elem(item)
+            if key == "enum":
+                values = [x for x in v["values"] if x["name"] not in names]
+                if values:
+                    items.append(dict(item, enum=dict(v, values=values)))
+            elif not (isinstance(v, dict) and v.get("name") in names):
+                items.append(item)
+        self.items = items
+        self.scan()
+
+    def need(self, text, params=()):
         if text is None:
             return
         t = re.sub(r"'[^']+'", "", str(text))
         t = re.sub(r'"(?:[^"\\]|\\.)*"', "", t)
         t = re.sub(r"\b(struct|union|enum)\s+\w+", "", t)  # tags need nothing
         for w in re.findall(r"[A-Za-z_][A-Za-z0-9_]*", t):
-            if w not in BUILTIN:
+            if w not in BUILTIN and w not in params:
                 self.required.add(w)
 
     def need_members(self, members):
@@ -361,8 +409,10 @@ class Generator:
             return
         regs = any(a.get("register") for a in args)
         info = 42 if regs else self.procinfo(v.get("return"), args)
+        carbon = self.carbon_upp(name, ret, args, info)
+        out += carbon
         out += [
-            "#if TARGET_RT_MAC_CFM",
+            "#elif TARGET_RT_MAC_CFM" if carbon else "#if TARGET_RT_MAC_CFM",
             f"typedef UniversalProcPtr {name}UPP;",
             f"enum {{ upp{name}ProcInfo = {hexlit(info, 32)} }};",
             f"#define New{name}UPP(proc) (({name}UPP)NewRoutineDescriptor("
@@ -377,6 +427,42 @@ class Generator:
             f"#define New{name}Proc(proc) New{name}UPP(proc)",
             f"#define Dispose{name}Proc(proc) Dispose{name}UPP(proc)",
         ]
+
+    def carbon_upp(self, name, ret, args, info):
+        """Give the Carbon form of the UPP calls of the callback NAME.
+
+        name: the callback name without ProcPtr or UPP.
+        ret: the C return type of the callback.
+        args: the arguments of the callback.
+        info: the procedure information of the callback (for Mixed Mode).
+
+        CarbonLib does not export NewRoutineDescriptor. It exports
+        NewXUPP, DisposeXUPP and InvokeXUPP for each callback instead.
+        Return the lines that start an #if block that declares them, or
+        an empty list if CarbonLib exports none of them."""
+        calls = [f"{verb}{name}UPP" for verb in ("New", "Dispose", "Invoke")]
+        if not any(c in CARBON_EXPORTS for c in calls):
+            return []
+        params = [decl(a["type"], a.get("name") or f"arg{i}") for i, a in enumerate(args)]
+        upp = f"{name}UPP"
+        protos = [f"pascal {upp} New{upp}({name}ProcPtr userRoutine)",
+                  f"pascal void Dispose{upp}({upp} userUPP)",
+                  f"pascal {ret} Invoke{upp}({', '.join(params + [upp + ' userUPP'])})"]
+        out = ["#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM",
+               f"typedef UniversalProcPtr {upp};",
+               f"enum {{ upp{name}ProcInfo = {hexlit(info, 32)} }};"]
+        for call, proto in zip(calls, protos):
+            # A call that CarbonLib does not export stays undeclared, so
+            # that the compiler (not the linker) reports its use.
+            if call in CARBON_EXPORTS:
+                out.append(f"{proto} MAC_IMPORT({call});")
+        return out
+
+    def add_glue(self, name):
+        """Note that the 68k function NAME has no trap. A Carbon-only call
+        has no 68k form, so it needs no glue."""
+        if not self.carbon:
+            self.glue.append(name)
 
     # -- functions -----------------------------------------------------
 
@@ -583,13 +669,13 @@ class Generator:
             out.append("#if TARGET_CPU_68K")
             if not self.inline_trap(fun, name, args, words, ret, out):
                 out.append(proto + ";")
-                self.glue.append(name)
+                self.add_glue(name)
             out += ["#else", proto + ";", "#endif"]
         elif words:
             out.append(f"{proto} M68K_INLINE({', '.join(hexlit(w) for w in words)});")
         else:
             out.append(proto + ";")
-            self.glue.append(name)
+            self.add_glue(name)
         for old in listify(fun.get("old_name")):
             names = ", ".join(a["name"] for a in args)
             out += ["#if OLDROUTINENAMES",
@@ -599,18 +685,26 @@ class Generator:
     # -- files ---------------------------------------------------------
 
     def header(self, h):
+        self.carbon = h.carbon
         out = [f"/* {h.name}.h: generated by tools/gen-headers.py from "
                f"defs/{h.name}.yaml. Do not edit. */"]
         if h.spdx:
             out[0] = out[0][:-3]
             out += ["", f"   SPDX-License-Identifier: {h.spdx}",
                     f"   See defs/{h.name}.yaml for the licences of its parts. */"]
-        out += [
-               f"#ifndef __MV_{h.name.upper()}__",
-               f"#define __MV_{h.name.upper()}__", "",
-               '#include "../ConditionalMacros.h"']
+        guard = "__MV_" + re.sub(r"\W", "_", h.name.upper()) + "__"
+        # The include paths are relative to mv/ or to mv/carbon/.
+        up = "../../" if h.carbon else "../"
+        out += [f"#ifndef {guard}", f"#define {guard}", "",
+                f'#include "{up}ConditionalMacros.h"']
+        if h.carbon:
+            # A Carbon header is empty for other programs: it includes
+            # nothing else for them either. The Carbon calls use the
+            # Core Foundation types.
+            out += ["#if TARGET_API_MAC_CARBON",
+                    "#include <CoreFoundation/CoreFoundation.h>"]
         for inc in sorted(h.includes):
-            out.append(f'#include "{inc}.h"')
+            out.append(f'#include "{os.path.relpath(inc, os.path.dirname(h.name) or '.')}.h"')
         out += ["", "#pragma options align=mac68k",
                 "/* The headers' own inline code may call newer calls behind a",
                 "   check; the MAC_MIN_SYSTEM warnings are for the program's calls. */",
@@ -646,6 +740,8 @@ class Generator:
                 self.funptr(v, out)
             elif key == "define":
                 out.append(f"#define {v['name']} {v['value']}")
+            elif key == "variable":
+                out.append(f"extern {decl(v['type'], v['name'])};")
             elif key == "verbatim":
                 out.append(str(v).strip())
             if api in ("carbon", "classic"):
@@ -660,7 +756,10 @@ class Generator:
                     (["#endif"] if cond else []) + [""]
             out += ["#endif", ""]
         out += ["#ifdef __cplusplus", "}", "#endif", "",
-                "#pragma clang diagnostic pop", "#pragma options align=reset", "", "#endif", ""]
+                "#pragma clang diagnostic pop", "#pragma options align=reset", ""]
+        if h.carbon:
+            out += ["#endif /* TARGET_API_MAC_CARBON */", ""]
+        out += ["#endif", ""]
         return "\n".join(out)
 
 
@@ -705,6 +804,20 @@ def load_carbon_exports():
     libs = json.load(open(path, encoding="utf-8"))
     return {n for lib in ("CarbonLib", "Apple;Carbon;Multimedia", "Apple;Carbon;Networking")
             for kind in ("func", "data") for n in libs.get(lib, {}).get(kind, [])}
+
+
+def load_cf_names(include):
+    """Give the words of the Core Foundation headers in include/CoreFoundation.
+
+    The Carbon definitions use the Core Foundation types. Each word of
+    those headers counts as declared, for the report of the names that
+    nothing declares."""
+    words = set()
+    path = os.path.join(include, "CoreFoundation")
+    for f in os.listdir(path) if os.path.isdir(path) else []:
+        text = open(os.path.join(path, f), encoding="latin-1").read()
+        words.update(re.findall(r"\w+", text))
+    return words
 
 
 def topsort(headers):
@@ -814,24 +927,38 @@ def main():
         if f.endswith(".yaml"):
             h = Header(os.path.join(a.defs, f))
             headers[h.name] = h
+    carbon_dir = os.path.join(a.defs, "carbon")
+    for f in sorted(os.listdir(carbon_dir)) if os.path.isdir(carbon_dir) else []:
+        if f.endswith(".yaml"):
+            h = Header(os.path.join(carbon_dir, f), carbon=True)
+            headers[h.name] = h
+    # An imported file gives way to the files that we keep by hand: a
+    # definition added to them after the import replaces the imported one.
+    # The Carbon imports come last, after the classic imports.
+    taken = set().union(*(h.carbon_names() for h in headers.values() if not h.yields))
+    for h in sorted((h for h in headers.values() if h.yields), key=lambda h: (h.carbon, h.name)):
+        if h.declared & taken:
+            h.drop(taken)
+        taken |= h.carbon_names()
     where = {}
     for h in headers.values():
         for n in h.declared:
             where.setdefault(n, h.name)
+    cf = load_cf_names(a.out)
     missing = set()
     for h in headers.values():
         for n in h.required:
             if n in where:
                 if where[n] != h.name:
                     h.includes.add(where[n])
-            else:
+            elif not (h.carbon and n in cf):
                 missing.add(n)
     if missing:
         print("not declared anywhere: " + " ".join(sorted(missing)),
               file=sys.stderr)
 
     gen = Generator(headers)
-    os.makedirs(os.path.join(a.out, "mv"), exist_ok=True)
+    os.makedirs(os.path.join(a.out, "mv", "carbon"), exist_ok=True)
     order = topsort(headers)
     for n in order:
         if n == "MPW":      # MPW's own extras, not Universal Interfaces
@@ -847,14 +974,23 @@ def main():
         for n in order:
             if n != "MPW" and n not in STANDALONE:
                 f.write(f'#include "mv/{n}.h"\n')
+        # The Core Foundation headers, for Carbon programs.
+        f.write("#if TARGET_API_MAC_CARBON\n#include <CoreFoundation/CoreFoundation.h>\n#endif\n")
         f.write('\n#ifdef __cplusplus\nextern "C" QDGlobals qd;\n#else\n'
                 'extern QDGlobals qd;\n#endif\n#endif\n')
-    for n in APPLE_NAMES:
+    # The Carbon headers have Apple's names too, and Carbon.h (also as
+    # <Carbon/Carbon.h>) includes them all.
+    carbon_names = [h.name.split("/")[1] for h in headers.values() if h.carbon]
+    for n in sorted(set(APPLE_NAMES) | set(carbon_names) | CARBON_UMBRELLAS):
         if n == "ConditionalMacros":
             continue
         with open(os.path.join(a.out, n + ".h"), "w") as f:
             f.write(f"/* {n}.h: generated by tools/gen-headers.py. */\n"
                     '#include "Multiverse.h"\n')
+    os.makedirs(os.path.join(a.out, "Carbon"), exist_ok=True)
+    with open(os.path.join(a.out, "Carbon", "Carbon.h"), "w") as f:
+        f.write("/* Carbon/Carbon.h: generated by tools/gen-headers.py. */\n"
+                '#include "../Multiverse.h"\n')
     for n, names in STANDALONE.items():
         if n not in headers:
             continue

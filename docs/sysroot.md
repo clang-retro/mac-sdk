@@ -56,7 +56,7 @@ Then link the objects with `$S/tools/macapp.py --cpu 68k` or
 
 | Path | Contents |
 | --- | --- |
-| `include/` | The Toolbox headers (`Multiverse.h`, `Quickdraw.h`, ...), with MacTCP, Open Transport, the Shared Library Manager, QuickTime, OpenGL and Carbon accessors |
+| `include/` | The Toolbox headers (`Multiverse.h`, `Quickdraw.h`, ...), with MacTCP, Open Transport, the Shared Library Manager, QuickTime, OpenGL, Carbon accessors, the Carbon-only interfaces (`mv/carbon/`) and Core Foundation (`CoreFoundation/`) |
 | `lib/include/` | The headers of picolibc (the C library), of libc++ (`c++/v1/`) and of libstdc++ (`c++/15.2.0/`) |
 | `lib/m68k/`, `lib/ppc/` | `libmacrt.a` (the compiler-rt builtins and soft float), `libc.a` (picolibc), `libmacos.a` (the Mac layer: files, sockets, threads, Open Transport, the Shared Library Manager client), `libmacconsole.a` (the console window), `libc++.a`, `libc++abi.a`, `libunwind.a`, `libstdc++.a`, `libsupc++.a` |
 | `lib/ppc-carbon/` | `libmacos.a` and `libmacconsole.a` for Carbon applications (`macapp.py --carbon`), built with `TARGET_API_MAC_CARBON=1` |
@@ -84,11 +84,14 @@ programs with the sysroot only, and runs them in the CPU emulators.
 
 ## Licenses
 
-All the files in the sysroot are free software. No file from Apple is
-in the sysroot.
+All the files in the sysroot are free software. No file from an Apple
+SDK or from Apple system software is in the sysroot. Only the Core
+Foundation headers come from Apple: from its open source release.
 
 - The SDK (headers, Mac layer, linkers, tools): Apache-2.0 WITH LLVM-exception. The
   headers made from Multiversal Interfaces are also MIT.
+- The Core Foundation headers (`include/CoreFoundation/`) and the result
+  codes of `MacErrors.h`: Apple Public Source License 2.0.
 - picolibc: BSD-style licenses.
 - compiler-rt builtins, libunwind, libc++ and libc++abi: Apache-2.0
   with the LLVM exception.

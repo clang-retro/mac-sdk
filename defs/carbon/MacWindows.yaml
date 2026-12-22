@@ -1,0 +1,703 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/HIToolbox/MacWindows.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- typedef: {name: WindowPartCode, type: SInt16}
+- typedef: {name: WindowGroupRef, type: struct OpaqueWindowGroupRef *}
+- typedef: {name: WindowGroupAttributes, type: UInt32}
+- typedef: {name: WindowGroupContentOptions, type: UInt32}
+- typedef: {name: WindowGroupLevelType, type: UInt32}
+- typedef: {name: WindowModality, type: UInt32}
+- typedef: {name: WindowActivationScope, type: UInt32}
+- typedef: {name: WindowLatentVisibility, type: UInt32}
+- typedef: {name: WindowConstrainOptions, type: UInt32}
+- typedef: {name: WindowDrawerState, type: UInt32}
+- typedef: {name: WindowDefType, type: UInt32}
+- typedef: {name: HIWindowAvailability, type: OptionBits}
+- typedef: {name: HIWindowScaleMode, type: UInt32}
+- enum:
+    values:
+    - {name: kHelpWindowClass, value: 10}
+    - {name: kSheetWindowClass, value: 11}
+    - {name: kToolbarWindowClass, value: 12}
+    - {name: kPlainWindowClass, value: 13}
+    - {name: kOverlayWindowClass, value: 14}
+    - {name: kSheetAlertWindowClass, value: 15}
+    - {name: kAltPlainWindowClass, value: 16}
+    - {name: kSimpleWindowClass, value: 18}
+    - {name: kDrawerWindowClass, value: 20}
+    - {name: kUtilityWindowClass, value: 8}
+- enum:
+    values:
+    - {name: kWindowToolbarButtonAttribute, value: 1 << 6}
+    - {name: kWindowUnifiedTitleAndToolbarAttribute, value: 1 << 7}
+    - {name: kWindowMetalAttribute, value: 1 << 8}
+    - {name: kWindowNoTitleBarAttribute, value: 1 << 9}
+    - {name: kWindowTexturedSquareCornersAttribute, value: 1 << 10}
+    - {name: kWindowMetalNoContentSeparatorAttribute, value: 1 << 11}
+    - {name: kWindowDoesNotCycleAttribute, value: 1 << 15}
+    - {name: kWindowOpaqueForEventsAttribute, value: 1 << 18}
+    - {name: kWindowCompositingAttribute, value: 1 << 19}
+    - {name: kWindowFrameworkScaledAttribute, value: 1 << 20}
+    - {name: kWindowNoShadowAttribute, value: 1 << 21}
+    - {name: kWindowCanBeVisibleWithoutLoginAttribute, value: 1 << 22}
+    - {name: kWindowAsyncDragAttribute, value: 1 << 23}
+    - {name: kWindowHideOnSuspendAttribute, value: 1 << 24}
+    - {name: kWindowStandardHandlerAttribute, value: 1 << 25}
+    - {name: kWindowHideOnFullScreenAttribute, value: 1 << 26}
+    - {name: kWindowInWindowMenuAttribute, value: 1 << 27}
+    - {name: kWindowLiveResizeAttribute, value: 1 << 28}
+    - {name: kWindowIgnoreClicksAttribute, value: 1 << 29}
+- define: {name: kWindowNoConstrainAttribute, value: ((WindowAttributes)1 << 31)}
+- enum:
+    values:
+    - {name: kWindowModalityNone, value: 0}
+    - {name: kWindowModalitySystemModal, value: 1}
+    - {name: kWindowModalityAppModal, value: 2}
+    - {name: kWindowModalityWindowModal, value: 3}
+- enum:
+    values:
+    - {name: kWindowActivationScopeNone, value: 0}
+    - {name: kWindowActivationScopeIndependent, value: 1}
+    - {name: kWindowActivationScopeAll, value: 2}
+- enum:
+    values:
+    - {name: kWindowGroupAttrSelectAsLayer, value: 1 << 0}
+    - {name: kWindowGroupAttrMoveTogether, value: 1 << 1}
+    - {name: kWindowGroupAttrLayerTogether, value: 1 << 2}
+    - {name: kWindowGroupAttrSharedActivation, value: 1 << 3}
+    - {name: kWindowGroupAttrHideOnCollapse, value: 1 << 4}
+    - {name: kWindowGroupAttrFixedLevel, value: 1 << 5}
+- enum:
+    values:
+    - {name: kWindowGroupContentsReturnWindows, value: 1 << 0}
+    - {name: kWindowGroupContentsRecurse, value: 1 << 1}
+    - {name: kWindowGroupContentsVisible, value: 1 << 2}
+- enum:
+    values:
+    - {name: kWindowGroupLevelActive, value: 1}
+    - {name: kWindowGroupLevelInactive, value: 2}
+    - {name: kWindowGroupLevelPromoted, value: 3}
+- enum:
+    values:
+    - {name: kWindowLatentVisibleFloater, value: 1 << 0}
+    - {name: kWindowLatentVisibleSuspend, value: 1 << 1}
+    - {name: kWindowLatentVisibleFullScreen, value: 1 << 2}
+    - {name: kWindowLatentVisibleAppHidden, value: 1 << 3}
+    - {name: kWindowLatentVisibleCollapsedOwner, value: 1 << 4}
+    - {name: kWindowLatentVisibleCollapsedGroup, value: 1 << 5}
+- enum:
+    values:
+    - {name: kWindowConstrainMayResize, value: 1 << 0}
+    - {name: kWindowConstrainMoveRegardlessOfFit, value: 1 << 1}
+    - {name: kWindowConstrainAllowPartial, value: 1 << 2}
+    - {name: kWindowConstrainCalcOnly, value: 1 << 3}
+    - {name: kWindowConstrainUseTransitionWindow, value: 1 << 4}
+    - {name: kWindowConstrainStandardOptions, value: 1 << 1}
+- enum:
+    values:
+    - {name: kWindowDrawerOpening, value: 1}
+    - {name: kWindowDrawerOpen, value: 2}
+    - {name: kWindowDrawerClosing, value: 3}
+    - {name: kWindowDrawerClosed, value: 4}
+- enum:
+    values:
+    - {name: kWindowEdgeDefault, value: 0}
+    - {name: kWindowEdgeTop, value: 1 << 0}
+    - {name: kWindowEdgeLeft, value: 1 << 1}
+    - {name: kWindowEdgeBottom, value: 1 << 2}
+    - {name: kWindowEdgeRight, value: 1 << 3}
+- enum:
+    values:
+    - {name: kWindowSheetTransitionEffect, value: 3}
+    - {name: kWindowSlideTransitionEffect, value: 4}
+    - {name: kWindowFadeTransitionEffect, value: 5}
+    - {name: kWindowGenieTransitionEffect, value: 6}
+    - {name: kWindowMoveTransitionAction, value: 3}
+    - {name: kWindowResizeTransitionAction, value: 4}
+- enum:
+    values:
+    - {name: kWindowPropertyPersistent, value: 1}
+- enum:
+    values:
+    - {name: kWindowDefProcPtr, value: 0}
+    - {name: kWindowDefObjectClass, value: 1}
+    - {name: kWindowDefProcID, value: 2}
+    - {name: kWindowDefHIView, value: 3}
+- enum:
+    values:
+    - {name: kHIWindowExposeHidden, value: 1 << 0}
+- enum:
+    values:
+    - {name: kHIWindowScaleModeUnscaled, value: 0}
+    - {name: kHIWindowScaleModeMagnified, value: 1}
+    - {name: kHIWindowScaleModeFrameworkScaled, value: 2}
+- struct:
+    name: WindowDefSpec
+    members:
+    - {name: defType, type: WindowDefType}
+    - name: u
+      union:
+      - {name: defProc, type: WindowDefUPP}
+      - {name: classRef, type: void *}
+      - {name: procID, type: short}
+      - {name: rootView, type: void *}
+- typedef: {name: WindowDefSpecPtr, type: WindowDefSpec *}
+- struct:
+    name: TransitionWindowOptions
+    members:
+    - {name: version, type: UInt32}
+    - {name: duration, type: EventTime}
+    - {name: window, type: WindowRef}
+    - {name: userData, type: void *}
+- struct:
+    name: GetGrowImageRegionRec
+    members:
+    - {name: growRect, type: Rect}
+    - {name: growImageRegion, type: RgnHandle}
+- typedef: {name: HIWindowBackingLocation, type: UInt32}
+- enum:
+    values:
+    - {name: kHIWindowBackingLocationDefault, value: 0}
+    - {name: kHIWindowBackingLocationVideoMemory, value: 1}
+    - {name: kHIWindowBackingLocationMainMemory, value: 2}
+- typedef: {name: HIWindowSharingType, type: UInt32}
+- enum:
+    values:
+    - {name: kHIWindowSharingNone, value: 1}
+    - {name: kHIWindowSharingReadOnly, value: 2}
+    - {name: kHIWindowSharingReadWrite, value: 3}
+- struct:
+    name: HIContentBorderMetrics
+    align: power
+    members:
+    - {name: top, type: float}
+    - {name: left, type: float}
+    - {name: bottom, type: float}
+    - {name: right, type: float}
+- typedef: {name: ScrollWindowOptions, type: UInt32}
+- enum:
+    values:
+    - {name: kScrollWindowNoOptions, value: 0}
+    - {name: kScrollWindowInvalidate, value: 1 << 0}
+    - {name: kScrollWindowEraseToPortBackground, value: 1 << 1}
+- enum:
+    values:
+    - {name: kWindowMenuIncludeRotate, value: 1 << 0}
+- enum:
+    values:
+    - {name: kHIWindowDepthInvalid, value: 0}
+    - {name: kHIWindowDepth32Bit, value: 1}
+    - {name: kHIWindowDepth64Bit, value: 2}
+    - {name: kHIWindowDepthFloat, value: 3}
+- function:
+    name: CreateCustomWindow
+    return: OSStatus
+    args:
+    - {name: def, type: const WindowDefSpec *}
+    - {name: windowClass, type: WindowClass}
+    - {name: attributes, type: WindowAttributes}
+    - {name: contentBounds, type: const Rect *}
+    - {name: outWindow, type: WindowRef *}
+- function:
+    name: ReshapeCustomWindow
+    return: OSStatus
+    args:
+    - {name: window, type: WindowRef}
+- function:
+    name: RegisterWindowDefinition
+    return: OSStatus
+    args:
+    - {name: inResID, type: SInt16}
+    - {name: inDefSpec, type: const WindowDefSpec *}
+- function:
+    name: SetWindowClass
+    return: OSStatus
+    args:
+    - {name: inWindow, type: WindowRef}
+    - {name: inWindowClass, type: WindowClass}
+- function:
+    name: GetAvailableWindowAttributes
+    return: OSStatus
+    args:
+    - {name: inClass, type: WindowClass}
+    - {name: outAttributes, type: WindowAttributes *}
+- function:
+    name: ChangeWindowAttributes
+    return: OSStatus
+    args:
+    - {name: window, type: WindowRef}
+    - {name: setTheseAttributes, type: WindowAttributes}
+    - {name: clearTheseAttributes, type: WindowAttributes}
+- function:
+    name: SetWindowKind
+    return: OSStatus
+    args:
+    - {name: inWindow, type: WindowRef}
+    - {name: inWindowKind, type: SInt16}
+- function:
+    name: GetWindowRetainCount
+    return: ItemCount
+    args:
+    - {name: inWindow, type: WindowRef}
+- function:
+    name: RetainWindow
+    return: OSStatus
+    args:
+    - {name: inWindow, type: WindowRef}
+- function:
+    name: ReleaseWindow
+    return: OSStatus
+    args:
+    - {name: inWindow, type: WindowRef}
+- function:
+    name: SetWindowModality
+    return: OSStatus
+    args:
+    - {name: inWindow, type: WindowRef}
+    - {name: inModalKind, type: WindowModality}
+    - {name: inUnavailableWindow, type: WindowRef}
+- function:
+    name: GetWindowModality
+    return: OSStatus
+    args:
+    - {name: inWindow, type: WindowRef}
+    - {name: outModalKind, type: WindowModality *}
+    - {name: outUnavailableWindow, type: WindowRef *}
+- function:
+    name: SetWindowActivationScope
+    return: OSStatus
+    args:
+    - {name: inWindow, type: WindowRef}
+    - {name: inScope, type: WindowActivationScope}
+- function:
+    name: GetWindowActivationScope
+    return: OSStatus
+    args:
+    - {name: inWindow, type: WindowRef}
+    - {name: outScope, type: WindowActivationScope *}
+- function:
+    name: SetWindowTitleWithCFString
+    return: OSStatus
+    args:
+    - {name: inWindow, type: WindowRef}
+    - {name: inString, type: CFStringRef}
+- function:
+    name: CopyWindowTitleAsCFString
+    return: OSStatus
+    args:
+    - {name: inWindow, type: WindowRef}
+    - {name: outString, type: CFStringRef *}
+- function:
+    name: SetWindowAlternateTitle
+    return: OSStatus
+    args:
+    - {name: inWindow, type: WindowRef}
+    - {name: inTitle, type: CFStringRef}
+- function:
+    name: CopyWindowAlternateTitle
+    return: OSStatus
+    args:
+    - {name: inWindow, type: WindowRef}
+    - {name: outTitle, type: CFStringRef *}
+- function:
+    name: SetWindowDefaultButton
+    return: OSStatus
+    args:
+    - {name: inWindow, type: WindowRef}
+    - {name: inControl, type: ControlRef}
+- function:
+    name: SetWindowCancelButton
+    return: OSStatus
+    args:
+    - {name: inWindow, type: WindowRef}
+    - {name: inControl, type: ControlRef}
+- function:
+    name: GetWindowDefaultButton
+    return: OSStatus
+    args:
+    - {name: inWindow, type: WindowRef}
+    - {name: outControl, type: ControlRef *}
+- function:
+    name: GetWindowCancelButton
+    return: OSStatus
+    args:
+    - {name: inWindow, type: WindowRef}
+    - {name: outControl, type: ControlRef *}
+- function:
+    name: GetWindowGreatestAreaDevice
+    return: OSStatus
+    args:
+    - {name: inWindow, type: WindowRef}
+    - {name: inRegion, type: WindowRegionCode}
+    - {name: outGreatestDevice, type: GDHandle *}
+    - {name: outGreatestDeviceRect, type: Rect *}
+- function:
+    name: ConstrainWindowToScreen
+    return: OSStatus
+    args:
+    - {name: inWindowRef, type: WindowRef}
+    - {name: inRegionCode, type: WindowRegionCode}
+    - {name: inOptions, type: WindowConstrainOptions}
+    - {name: inScreenRect, type: const Rect *}
+    - {name: outStructure, type: Rect *}
+- function:
+    name: GetAvailableWindowPositioningBounds
+    return: OSStatus
+    args:
+    - {name: inDevice, type: GDHandle}
+    - {name: outAvailableRect, type: Rect *}
+- function:
+    name: GetWindowStandardState
+    return: Rect *
+    args:
+    - {name: window, type: WindowRef}
+    - {name: rect, type: Rect *}
+- function:
+    name: SetWindowStandardState
+    return: void
+    args:
+    - {name: window, type: WindowRef}
+    - {name: rect, type: const Rect *}
+- function:
+    name: GetWindowUserState
+    return: Rect *
+    args:
+    - {name: window, type: WindowRef}
+    - {name: rect, type: Rect *}
+- function:
+    name: SetWindowUserState
+    return: void
+    args:
+    - {name: window, type: WindowRef}
+    - {name: rect, type: const Rect *}
+- function:
+    name: IsWindowVisible
+    return: Boolean
+    args:
+    - {name: window, type: WindowRef}
+- function:
+    name: IsWindowHilited
+    return: Boolean
+    args:
+    - {name: window, type: WindowRef}
+- function:
+    name: IsWindowActive
+    return: Boolean
+    args:
+    - {name: inWindow, type: WindowRef}
+- function:
+    name: ActivateWindow
+    return: OSStatus
+    args:
+    - {name: inWindow, type: WindowRef}
+    - {name: inActivate, type: Boolean}
+- function:
+    name: IsWindowLatentVisible
+    return: Boolean
+    args:
+    - {name: inWindow, type: WindowRef}
+    - {name: outLatentVisible, type: WindowLatentVisibility *}
+- function:
+    name: IsWindowUpdatePending
+    return: Boolean
+    args:
+    - {name: window, type: WindowRef}
+- function:
+    name: GetNextWindow
+    return: WindowRef
+    args:
+    - {name: window, type: WindowRef}
+- function:
+    name: ActiveNonFloatingWindow
+    return: WindowRef
+    args: []
+- function:
+    name: GetFrontWindowOfClass
+    return: WindowRef
+    args:
+    - {name: inWindowClass, type: WindowClass}
+    - {name: mustBeVisible, type: Boolean}
+- function:
+    name: GetNextWindowOfClass
+    return: WindowRef
+    args:
+    - {name: inWindow, type: WindowRef}
+    - {name: inWindowClass, type: WindowClass}
+    - {name: mustBeVisible, type: Boolean}
+- function:
+    name: FindWindowOfClass
+    return: OSStatus
+    args:
+    - {name: where, type: const Point *}
+    - {name: inWindowClass, type: WindowClass}
+    - {name: outWindow, type: WindowRef *}
+    - {name: outWindowPart, type: WindowPartCode *}
+- function:
+    name: GetIndexedWindow
+    return: OSStatus
+    args:
+    - {name: inStartGroup, type: WindowGroupRef}
+    - {name: inIndex, type: UInt32}
+    - {name: inOptions, type: WindowGroupContentOptions}
+    - {name: outWindow, type: WindowRef *}
+- function:
+    name: GetWindowIndex
+    return: OSStatus
+    args:
+    - {name: inWindow, type: WindowRef}
+    - {name: inStartGroup, type: WindowGroupRef}
+    - {name: inOptions, type: WindowGroupContentOptions}
+    - {name: outIndex, type: UInt32 *}
+- function:
+    name: GetWindowPropertyAttributes
+    return: OSStatus
+    args:
+    - {name: window, type: WindowRef}
+    - {name: propertyCreator, type: OSType}
+    - {name: propertyTag, type: OSType}
+    - {name: attributes, type: UInt32 *}
+- function:
+    name: ChangeWindowPropertyAttributes
+    return: OSStatus
+    args:
+    - {name: window, type: WindowRef}
+    - {name: propertyCreator, type: OSType}
+    - {name: propertyTag, type: OSType}
+    - {name: attributesToSet, type: UInt32}
+    - {name: attributesToClear, type: UInt32}
+- function:
+    name: TransitionWindowAndParent
+    return: OSStatus
+    args:
+    - {name: inWindow, type: WindowRef}
+    - {name: inParentWindow, type: WindowRef}
+    - {name: inEffect, type: WindowTransitionEffect}
+    - {name: inAction, type: WindowTransitionAction}
+    - {name: inRect, type: const Rect *}
+- function:
+    name: ScrollWindowRect
+    return: OSStatus
+    args:
+    - {name: inWindow, type: WindowRef}
+    - {name: inScrollRect, type: const Rect *}
+    - {name: inHPixels, type: SInt16}
+    - {name: inVPixels, type: SInt16}
+    - {name: inOptions, type: ScrollWindowOptions}
+    - {name: outExposedRgn, type: RgnHandle}
+- function:
+    name: ScrollWindowRegion
+    return: OSStatus
+    args:
+    - {name: inWindow, type: WindowRef}
+    - {name: inScrollRgn, type: RgnHandle}
+    - {name: inHPixels, type: SInt16}
+    - {name: inVPixels, type: SInt16}
+    - {name: inOptions, type: ScrollWindowOptions}
+    - {name: outExposedRgn, type: RgnHandle}
+- function:
+    name: IsWindowPathSelectEvent
+    return: Boolean
+    args:
+    - {name: window, type: WindowRef}
+    - {name: inEvent, type: EventRef}
+- function:
+    name: SetWindowGroup
+    return: OSStatus
+    args:
+    - {name: inWindow, type: WindowRef}
+    - {name: inNewGroup, type: WindowGroupRef}
+- function:
+    name: GetWindowGroup
+    return: WindowGroupRef
+    args:
+    - {name: inWindow, type: WindowRef}
+- function:
+    name: GetWindowGroupOfClass
+    return: WindowGroupRef
+    args:
+    - {name: windowClass, type: WindowClass}
+- function:
+    name: CreateWindowGroup
+    return: OSStatus
+    args:
+    - {name: inAttributes, type: WindowGroupAttributes}
+    - {name: outGroup, type: WindowGroupRef *}
+- function:
+    name: RetainWindowGroup
+    return: OSStatus
+    args:
+    - {name: inGroup, type: WindowGroupRef}
+- function:
+    name: ReleaseWindowGroup
+    return: OSStatus
+    args:
+    - {name: inGroup, type: WindowGroupRef}
+- function:
+    name: GetWindowGroupRetainCount
+    return: ItemCount
+    args:
+    - {name: inGroup, type: WindowGroupRef}
+- function:
+    name: SetWindowGroupName
+    return: OSStatus
+    args:
+    - {name: inGroup, type: WindowGroupRef}
+    - {name: inName, type: CFStringRef}
+- function:
+    name: CopyWindowGroupName
+    return: OSStatus
+    args:
+    - {name: inGroup, type: WindowGroupRef}
+    - {name: outName, type: CFStringRef *}
+- function:
+    name: GetWindowGroupAttributes
+    return: OSStatus
+    args:
+    - {name: inGroup, type: WindowGroupRef}
+    - {name: outAttributes, type: WindowGroupAttributes *}
+- function:
+    name: ChangeWindowGroupAttributes
+    return: OSStatus
+    args:
+    - {name: inGroup, type: WindowGroupRef}
+    - {name: setTheseAttributes, type: WindowGroupAttributes}
+    - {name: clearTheseAttributes, type: WindowGroupAttributes}
+- function:
+    name: SetWindowGroupLevel
+    return: OSStatus
+    args:
+    - {name: inGroup, type: WindowGroupRef}
+    - {name: inLevel, type: SInt32}
+- function:
+    name: GetWindowGroupLevel
+    return: OSStatus
+    args:
+    - {name: inGroup, type: WindowGroupRef}
+    - {name: outLevel, type: SInt32 *}
+- function:
+    name: SendWindowGroupBehind
+    return: OSStatus
+    args:
+    - {name: inGroup, type: WindowGroupRef}
+    - {name: behindGroup, type: WindowGroupRef}
+- function:
+    name: GetWindowGroupSibling
+    return: WindowGroupRef
+    args:
+    - {name: inGroup, type: WindowGroupRef}
+    - {name: inNextGroup, type: Boolean}
+- function:
+    name: GetWindowGroupParent
+    return: WindowGroupRef
+    args:
+    - {name: inGroup, type: WindowGroupRef}
+- function:
+    name: SetWindowGroupParent
+    return: OSStatus
+    args:
+    - {name: inGroup, type: WindowGroupRef}
+    - {name: inNewGroup, type: WindowGroupRef}
+- function:
+    name: GetWindowGroupOwner
+    return: WindowRef
+    args:
+    - {name: inGroup, type: WindowGroupRef}
+- function:
+    name: SetWindowGroupOwner
+    return: OSStatus
+    args:
+    - {name: inGroup, type: WindowGroupRef}
+    - {name: inWindow, type: WindowRef}
+- function:
+    name: CountWindowGroupContents
+    return: ItemCount
+    args:
+    - {name: inGroup, type: WindowGroupRef}
+    - {name: inOptions, type: WindowGroupContentOptions}
+- function:
+    name: GetWindowGroupContents
+    return: OSStatus
+    args:
+    - {name: inGroup, type: WindowGroupRef}
+    - {name: inOptions, type: WindowGroupContentOptions}
+    - {name: inAllowedItems, type: ItemCount}
+    - {name: outNumItems, type: ItemCount *}
+    - {name: outItems, type: void **}
+- function:
+    name: IsWindowContainedInGroup
+    return: Boolean
+    args:
+    - {name: inWindow, type: WindowRef}
+    - {name: inGroup, type: WindowGroupRef}
+- function:
+    name: DebugPrintWindowGroup
+    return: OSStatus
+    args:
+    - {name: inGroup, type: WindowGroupRef}
+- function:
+    name: DebugPrintAllWindowGroups
+    return: void
+    args: []
+- function:
+    name: CreateStandardWindowMenu
+    return: OSStatus
+    args:
+    - {name: inOptions, type: OptionBits}
+    - {name: outMenu, type: MenuRef *}
+- function:
+    name: CreateStandardSheet
+    return: OSStatus
+    args:
+    - {name: alertType, type: AlertType}
+    - {name: error, type: CFStringRef}
+    - {name: explanation, type: CFStringRef}
+    - {name: param, type: const AlertStdCFStringAlertParamRec *}
+    - {name: notifyTarget, type: EventTargetRef}
+    - {name: outSheet, type: DialogRef *}
+- function:
+    name: CloseStandardSheet
+    return: OSStatus
+    args:
+    - {name: inSheet, type: DialogRef}
+    - {name: inResultCommand, type: UInt32}
+- function:
+    name: ShowSheetWindow
+    return: OSStatus
+    args:
+    - {name: inSheet, type: WindowRef}
+    - {name: inParentWindow, type: WindowRef}
+- function:
+    name: HideSheetWindow
+    return: OSStatus
+    args:
+    - {name: inSheet, type: WindowRef}
+- function:
+    name: GetSheetWindowParent
+    return: OSStatus
+    args:
+    - {name: inSheet, type: WindowRef}
+    - {name: outParentWindow, type: WindowRef *}
+- function:
+    name: UpdateCollapsedWindowDockTile
+    return: OSStatus
+    args:
+    - {name: inWindow, type: WindowRef}
+- function:
+    name: GetWindowList
+    return: WindowRef
+    args: []
+- function:
+    name: DisableScreenUpdates
+    return: OSStatus
+    args: []
+- function:
+    name: EnableScreenUpdates
+    return: OSStatus
+    args: []
+- function:
+    name: IsValidWindowClass
+    return: Boolean
+    args:
+    - {name: inClass, type: WindowClass}

@@ -1,0 +1,352 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/CarbonSound/Sound.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- enum:
+    values:
+    - {name: soundListRsrc, value: '''snd '''}
+- enum:
+    values:
+    - {name: rate48khz, value: 3145728000}
+    - {name: rate44khz, value: 2890137600}
+    - {name: rate32khz, value: 2097152000}
+    - {name: rate22050hz, value: 1445068800}
+    - {name: rate22khz, value: 1458473891}
+    - {name: rate16khz, value: 1048576000}
+    - {name: rate11khz, value: 729236945}
+    - {name: rate11025hz, value: 722534400}
+    - {name: rate8khz, value: 524288000}
+- enum:
+    values:
+    - {name: squareWaveSynth, value: 1}
+- enum:
+    values:
+    - {name: kMiddleC, value: 60}
+- enum:
+    values:
+    - {name: dataOffsetFlag, value: 32768}
+- enum:
+    values:
+    - {name: kUseOptionalOutputDevice, value: -1}
+- enum:
+    values:
+    - {name: notCompressed, value: 0}
+    - {name: fixedCompression, value: -1}
+    - {name: variableCompression, value: -2}
+- enum:
+    values:
+    - {name: twoToOne, value: 1}
+    - {name: eightToThree, value: 2}
+    - {name: threeToOne, value: 3}
+    - {name: sixToOne, value: 4}
+    - {name: sixToOnePacketSize, value: 8}
+    - {name: threeToOnePacketSize, value: 16}
+- enum:
+    values:
+    - {name: stateBlockSize, value: 64}
+    - {name: leftOverBlockSize, value: 32}
+- enum:
+    values:
+    - {name: firstSoundFormat, value: 1}
+    - {name: secondSoundFormat, value: 2}
+- enum:
+    values:
+    - {name: sysBeepDisable, value: 0}
+    - {name: sysBeepEnable, value: 1}
+    - {name: sysBeepSynchronous, value: 2}
+- enum:
+    values:
+    - {name: unitTypeNoSelection, value: 65535}
+    - {name: unitTypeSeconds, value: 0}
+- enum:
+    values:
+    - {name: reInitCmd, value: 5}
+    - {name: versionCmd, value: 25}
+    - {name: totalLoadCmd, value: 26}
+    - {name: loadCmd, value: 27}
+    - {name: freqDurationCmd, value: 40}
+    - {name: getAmpCmd, value: 45}
+    - {name: volumeCmd, value: 46}
+    - {name: getVolumeCmd, value: 47}
+    - {name: clockComponentCmd, value: 50}
+    - {name: getClockComponentCmd, value: 51}
+    - {name: scheduledSoundCmd, value: 52}
+    - {name: linkSoundComponentsCmd, value: 53}
+    - {name: continueCmd, value: 83}
+    - {name: doubleBufferCmd, value: 84}
+    - {name: getRateCmd, value: 85}
+    - {name: rateMultiplierCmd, value: 86}
+    - {name: getRateMultiplierCmd, value: 87}
+    - {name: sizeCmd, value: 90}
+    - {name: convertCmd, value: 91}
+- enum:
+    values:
+    - {name: initChanLeft, value: 2}
+    - {name: initChanRight, value: 3}
+    - {name: initNoInterp, value: 4}
+    - {name: initNoDrop, value: 8}
+    - {name: initMono, value: 128}
+    - {name: initStereo, value: 192}
+    - {name: initMACE3, value: 768}
+    - {name: initMACE6, value: 1024}
+    - {name: initPanMask, value: 3}
+    - {name: initSRateMask, value: 48}
+    - {name: initStereoMask, value: 192}
+    - {name: initCompMask, value: 65280}
+- enum:
+    values:
+    - {name: kSoundNotCompressed, value: '''NONE'''}
+    - {name: k8BitOffsetBinaryFormat, value: '''raw '''}
+    - {name: k16BitBigEndianFormat, value: '''twos'''}
+    - {name: k16BitLittleEndianFormat, value: '''sowt'''}
+    - {name: kFloat32Format, value: '''fl32'''}
+    - {name: kFloat64Format, value: '''fl64'''}
+    - {name: k24BitFormat, value: '''in24'''}
+    - {name: k32BitFormat, value: '''in32'''}
+    - {name: k32BitLittleEndianFormat, value: '''23ni'''}
+    - {name: kCDXA4Compression, value: '''cdx4'''}
+    - {name: kCDXA2Compression, value: '''cdx2'''}
+    - {name: kIMACompression, value: '''ima4'''}
+    - {name: kULawCompression, value: '''ulaw'''}
+    - {name: kALawCompression, value: '''alaw'''}
+    - {name: kDVAudioFormat, value: '''dvca'''}
+    - {name: kQDesignCompression, value: '''QDMC'''}
+    - {name: kQDesign2Compression, value: '''QDM2'''}
+    - {name: kQUALCOMMCompression, value: '''Qclp'''}
+    - {name: kFullMPEGLay3Format, value: '''.mp3'''}
+    - {name: kMicrosoftADPCMFormat, value: 1836253186}
+    - {name: kDVIIntelIMAFormat, value: 1836253201}
+    - {name: kMPEGLayer3Format, value: 1836253269}
+- enum:
+    values:
+    - {name: kLittleEndianFormat, value: k16BitLittleEndianFormat}
+- enum:
+    values:
+    - {name: siActiveChannels, value: '''chac'''}
+    - {name: siActiveLevels, value: '''lmac'''}
+    - {name: siAGCOnOff, value: '''agc '''}
+    - {name: siAsync, value: '''asyn'''}
+    - {name: siAVDisplayBehavior, value: '''avdb'''}
+    - {name: siCompressionHeader, value: '''cmhd'''}
+    - {name: siCompressionNames, value: '''cnam'''}
+    - {name: siCompressionParams, value: '''evaw'''}
+    - {name: siCompressionSampleRate, value: '''cprt'''}
+    - {name: siCompressionChannels, value: '''cpct'''}
+    - {name: siCompressionOutputSampleRate, value: '''cort'''}
+    - {name: siCompressionInputRateList, value: '''crtl'''}
+    - {name: siCompressionConfiguration, value: '''ccfg'''}
+    - {name: siContinuous, value: '''cont'''}
+    - {name: siDecompressionParams, value: '''wave'''}
+    - {name: siDecompressionConfiguration, value: '''dcfg'''}
+    - {name: siDecompressionOutputFormat, value: '''dcof'''}
+    - {name: siDeviceBufferInfo, value: '''dbin'''}
+    - {name: siDeviceConnected, value: '''dcon'''}
+    - {name: siDeviceIcon, value: '''icon'''}
+    - {name: siDeviceName, value: '''name'''}
+    - {name: siEQSpectrumBands, value: '''eqsb'''}
+    - {name: siEQSpectrumLevels, value: '''eqlv'''}
+    - {name: siEQSpectrumOnOff, value: '''eqlo'''}
+    - {name: siEQSpectrumResolution, value: '''eqrs'''}
+    - {name: siEQToneControlGain, value: '''eqtg'''}
+    - {name: siEQToneControlOnOff, value: '''eqtc'''}
+    - {name: siHardwareBalance, value: '''hbal'''}
+    - {name: siHardwareBalanceSteps, value: '''hbls'''}
+    - {name: siHardwareBass, value: '''hbas'''}
+    - {name: siHardwareBassSteps, value: '''hbst'''}
+    - {name: siHardwareBusy, value: '''hwbs'''}
+    - {name: siHardwareFormat, value: '''hwfm'''}
+    - {name: siHardwareMuteNoPrefs, value: '''hmnp'''}
+    - {name: siHardwareTreble, value: '''htrb'''}
+    - {name: siHardwareTrebleSteps, value: '''hwts'''}
+    - {name: siInputAvailable, value: '''inav'''}
+    - {name: siInputGain, value: '''gain'''}
+    - {name: siInputSource, value: '''sour'''}
+    - {name: siInputSourceNames, value: '''snam'''}
+    - {name: siLevelMeterOnOff, value: '''lmet'''}
+    - {name: siModemGain, value: '''mgai'''}
+    - {name: siMonitorAvailable, value: '''mnav'''}
+    - {name: siMonitorSource, value: '''mons'''}
+    - {name: siOptionsDialog, value: '''optd'''}
+    - {name: siOSTypeInputSource, value: '''inpt'''}
+    - {name: siOSTypeInputAvailable, value: '''inav'''}
+    - {name: siOutputDeviceName, value: '''onam'''}
+    - {name: siPlayThruOnOff, value: '''plth'''}
+    - {name: siPostMixerSoundComponent, value: '''psmx'''}
+    - {name: siRecordingQuality, value: '''qual'''}
+    - {name: siSetupCDAudio, value: '''sucd'''}
+    - {name: siSetupModemAudio, value: '''sumd'''}
+    - {name: siSlopeAndIntercept, value: '''flap'''}
+    - {name: siSoundClock, value: '''sclk'''}
+    - {name: siUseThisSoundClock, value: '''sclc'''}
+    - {name: siSSpSpeakerSetup, value: '''3dst'''}
+    - {name: siStereoInputGain, value: '''sgai'''}
+    - {name: siSubwooferMute, value: '''bmut'''}
+    - {name: siTerminalType, value: '''ttyp'''}
+    - {name: siTwosComplementOnOff, value: '''twos'''}
+    - {name: siVendorProduct, value: '''vpro'''}
+    - {name: siVoxRecordInfo, value: '''voxr'''}
+    - {name: siVoxStopInfo, value: '''voxs'''}
+    - {name: siWideStereo, value: '''wide'''}
+    - {name: siSupportedExtendedFlags, value: '''exfl'''}
+    - {name: siRateConverterRollOffSlope, value: '''rcdb'''}
+    - {name: siOutputLatency, value: '''olte'''}
+    - {name: siHALAudioDeviceID, value: '''hlid'''}
+    - {name: siHALAudioDeviceUniqueID, value: '''huid'''}
+    - {name: siClientAcceptsVBR, value: '''cvbr'''}
+    - {name: siSourceIsExhausted, value: '''srcx'''}
+    - {name: siMediaContextID, value: '''uuid'''}
+    - {name: siCompressionMaxPacketSize, value: '''cmxp'''}
+- enum:
+    values:
+    - {name: siCloseDriver, value: '''clos'''}
+    - {name: siInitializeDriver, value: '''init'''}
+    - {name: siPauseRecording, value: '''paus'''}
+    - {name: siUserInterruptProc, value: '''user'''}
+- enum:
+    values:
+    - {name: siBestQuality, value: '''best'''}
+    - {name: siBetterQuality, value: '''betr'''}
+    - {name: siGoodQuality, value: '''good'''}
+    - {name: siNoneQuality, value: '''none'''}
+- enum:
+    values:
+    - {name: siDeviceIsConnected, value: 1}
+    - {name: siDeviceNotConnected, value: 0}
+    - {name: siDontKnowIfConnected, value: -1}
+    - {name: siReadPermission, value: 0}
+    - {name: siWritePermission, value: 1}
+- funptr:
+    name: SndCallBackProcPtr
+    return: void
+    args:
+    - {name: chan, type: SndChannelPtr}
+    - {name: cmd, type: SndCommand *}
+- struct:
+    name: ModRef
+    members:
+    - {name: modNumber, type: unsigned short}
+    - {name: modInit, type: long}
+    size: 6
+- struct:
+    name: SndListResource
+    members:
+    - {name: format, type: short}
+    - {name: numModifiers, type: short}
+    - {name: modifierPart, type: 'ModRef[1]'}
+    - {name: numCommands, type: short}
+    - {name: commandPart, type: 'SndCommand[1]'}
+    - {name: dataPart, type: 'UInt8[1]'}
+    size: 22
+- typedef: {name: SndListPtr, type: SndListResource *}
+- typedef: {name: SndListHandle, type: SndListPtr *}
+- typedef: {name: SndListHndl, type: SndListHandle}
+- struct:
+    name: Snd2ListResource
+    members:
+    - {name: format, type: short}
+    - {name: refCount, type: short}
+    - {name: numCommands, type: short}
+    - {name: commandPart, type: 'SndCommand[1]'}
+    - {name: dataPart, type: 'UInt8[1]'}
+    size: 16
+- typedef: {name: Snd2ListPtr, type: Snd2ListResource *}
+- typedef: {name: Snd2ListHandle, type: Snd2ListPtr *}
+- typedef: {name: Snd2ListHndl, type: Snd2ListHandle}
+- struct:
+    name: StateBlock
+    members:
+    - {name: stateVar, type: 'short[64]'}
+    size: 128
+- typedef: {name: StateBlockPtr, type: StateBlock *}
+- struct:
+    name: LeftOverBlock
+    members:
+    - {name: count, type: unsigned long}
+    - {name: sampleArea, type: 'SInt8[32]'}
+    size: 36
+- typedef: {name: LeftOverBlockPtr, type: LeftOverBlock *}
+- struct:
+    name: CmpSoundHeader
+    members:
+    - {name: samplePtr, type: Ptr}
+    - {name: numChannels, type: unsigned long}
+    - {name: sampleRate, type: UnsignedFixed}
+    - {name: loopStart, type: unsigned long}
+    - {name: loopEnd, type: unsigned long}
+    - {name: encode, type: UInt8}
+    - {name: baseFrequency, type: UInt8}
+    - {name: numFrames, type: unsigned long}
+    - {name: AIFFSampleRate, type: extended80}
+    - {name: markerChunk, type: Ptr}
+    - {name: format, type: OSType}
+    - {name: futureUse2, type: unsigned long}
+    - {name: stateVars, type: StateBlockPtr}
+    - {name: leftOverSamples, type: LeftOverBlockPtr}
+    - {name: compressionID, type: short}
+    - {name: packetSize, type: unsigned short}
+    - {name: snthID, type: unsigned short}
+    - {name: sampleSize, type: unsigned short}
+    - {name: sampleArea, type: 'UInt8[1]'}
+    size: 66
+- typedef: {name: CmpSoundHeaderPtr, type: CmpSoundHeader *}
+- struct:
+    name: ConversionBlock
+    members:
+    - {name: destination, type: short}
+    - {name: unused, type: short}
+    - {name: inputPtr, type: CmpSoundHeaderPtr}
+    - {name: outputPtr, type: CmpSoundHeaderPtr}
+    size: 12
+- typedef: {name: ConversionBlockPtr, type: ConversionBlock *}
+- struct:
+    name: SMStatus
+    members:
+    - {name: smMaxCPULoad, type: short}
+    - {name: smNumChannels, type: short}
+    - {name: smCurCPULoad, type: short}
+    size: 6
+- struct:
+    name: AudioSelection
+    members:
+    - {name: unitType, type: long}
+    - {name: selStart, type: UnsignedFixed}
+    - {name: selEnd, type: UnsignedFixed}
+    size: 12
+- struct:
+    name: ExtendedSoundComponentData
+    members:
+    - {name: desc, type: SoundComponentData}
+    - {name: recordSize, type: long}
+    - {name: extendedFlags, type: long}
+    - {name: bufferSize, type: long}
+    size: 40
+- typedef: {name: ExtendedSoundComponentDataPtr, type: ExtendedSoundComponentData *}
+- typedef: {name: SoundSourcePtr, type: SoundSource *}
+- funptr:
+    name: SICompletionProcPtr
+    return: void
+    args:
+    - {name: inParamPtr, type: SPBPtr}
+- funptr:
+    name: SIInterruptProcPtr
+    return: void
+    args:
+    - {name: inParamPtr, type: SPBPtr}
+    - {name: dataBuffer, type: Ptr}
+    - {name: peakAmplitude, type: short}
+    - {name: sampleSize, type: long}
+- struct:
+    name: SPB
+    members:
+    - {name: inRefNum, type: long}
+    - {name: count, type: unsigned long}
+    - {name: milliseconds, type: unsigned long}
+    - {name: bufferLength, type: unsigned long}
+    - {name: bufferPtr, type: Ptr}
+    - {name: completionRoutine, type: SICompletionUPP}
+    - {name: interruptRoutine, type: SIInterruptUPP}
+    - {name: userLong, type: long}
+    - {name: error, type: OSErr}
+    - {name: unused1, type: long}
+    size: 38

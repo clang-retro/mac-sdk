@@ -171,7 +171,13 @@ struct AuxWinRec {
 };
 
 typedef pascal LONGINT (*WindowDefProcPtr)(INTEGER varcode, WindowPtr wp, INTEGER message, LONGINT param);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr WindowDefUPP;
+enum { uppWindowDefProcInfo = 0x00003BB0 };
+pascal WindowDefUPP NewWindowDefUPP(WindowDefProcPtr userRoutine) MAC_IMPORT(NewWindowDefUPP);
+pascal void DisposeWindowDefUPP(WindowDefUPP userUPP) MAC_IMPORT(DisposeWindowDefUPP);
+pascal LONGINT InvokeWindowDefUPP(INTEGER varcode, WindowPtr wp, INTEGER message, LONGINT param, WindowDefUPP userUPP) MAC_IMPORT(InvokeWindowDefUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr WindowDefUPP;
 enum { uppWindowDefProcInfo = 0x00003BB0 };
 #define NewWindowDefUPP(proc) ((WindowDefUPP)NewRoutineDescriptor((ProcPtr)(proc), uppWindowDefProcInfo, GetCurrentArchitecture()))

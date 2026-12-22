@@ -1,0 +1,186 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/HIToolbox/MacTextEditor.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- typedef: {name: TXNScrollUnit, type: UInt32}
+- typedef: {name: TXNScrollBarOrientation, type: UInt32}
+- typedef: {name: TXNCountOptions, type: OptionBits}
+- typedef: {name: TXNDrawItems, type: OptionBits}
+- typedef: {name: TXNRectKey, type: UInt32}
+- typedef: {name: TXNCommandEventSupportOptions, type: OptionBits}
+- enum:
+    values:
+    - {name: kTXNTextEditStyleFrameType, value: '1'}
+    - {name: kTXNPageFrameType, value: '2'}
+    - {name: kTXNMultipleFrameType, value: '3'}
+- enum:
+    values:
+    - {name: kTXNRichTextFormatData, value: '''RTF '''}
+- enum:
+    values:
+    - {name: kTXNUnicodeTextFile, value: '''utxt'''}
+- enum:
+    values:
+    - {name: kTXNAlwaysUseQuickDrawTextMask, value: 1 << 3}
+- enum:
+    values:
+    - {name: kTXNSingleLineOnlyMask, value: 1 << 14}
+    - {name: kTXNDisableDragAndDropMask, value: 1 << 15}
+    - {name: kTXNMonostyledTextMask, value: 1 << 17}
+- enum:
+    values:
+    - {name: kTXNATSUIFontFeaturesAttribute, value: '''atfe'''}
+    - {name: kTXNATSUIFontVariationsAttribute, value: '''atva'''}
+    - {name: kTXNURLAttribute, value: '''urla'''}
+    - {name: kTXNATSUIStyle, value: '''astl'''}
+- define: {name: kTXNDefaultFontName, value: ((StringPtr)NULL)}
+- struct:
+    name: TXNLongRect
+    members:
+    - {name: top, type: SInt32}
+    - {name: left, type: SInt32}
+    - {name: bottom, type: SInt32}
+    - {name: right, type: SInt32}
+- struct:
+    name: TXNCarbonEventInfo
+    members:
+    - {name: useCarbonEvents, type: Boolean}
+    - {name: filler, type: UInt8}
+    - {name: flags, type: UInt16}
+    - {name: fDictionary, type: CFDictionaryRef}
+- define: {name: kTXNTextHandlerKey, value: CFSTR("TextInput")}
+- define: {name: kTXNWindowEventHandlerKey, value: CFSTR("WindowEvent")}
+- define: {name: kTXNWindowResizeEventHandlerKey, value: CFSTR("WindowResize")}
+- define: {name: kTXNCommandTargetKey, value: CFSTR("CommandTarget")}
+- define: {name: kTXNCommandUpdateKey, value: CFSTR("CommandUpdate")}
+- define: {name: kTXNFontMenuRefKey, value: CFSTR("FontMenuRef")}
+- define: {name: kTXNFontMenuObjectKey, value: CFSTR("FontMenuObject")}
+- define: {name: kTXNActionKeyMapperKey, value: CFSTR("ActionKeyMapper")}
+- define: {name: kTXNWheelMouseEventHandlerKey, value: CFSTR("WheelMouseEvent")}
+- define: {name: kTXNTSMDocumentAccessHandlerKey, value: CFSTR("TSMDocumentAccess")}
+- define: {name: kTXNFontPanelEventHandlerKey, value: CFSTR("FontPanel")}
+- enum:
+    values:
+    - {name: kTXNUseCarbonEvents, value: '''cbcb'''}
+    - {name: kTXNDrawCaretWhenInactiveTag, value: '''dcrt'''}
+    - {name: kTXNDrawSelectionWhenInactiveTag, value: '''dsln'''}
+    - {name: kTXNDisableDragAndDropTag, value: '''drag'''}
+    - {name: kTXNSingleLevelUndoTag, value: '''undo'''}
+    - {name: kTXNVisibilityTag, value: '''visb'''}
+- enum:
+    values:
+    - {name: kTXNScrollUnitsInPixels, value: '0'}
+    - {name: kTXNScrollUnitsInLines, value: '1'}
+    - {name: kTXNScrollUnitsInViewRects, value: '2'}
+- enum:
+    values:
+    - {name: kTXNHorizontal, value: '0'}
+    - {name: kTXNVertical, value: '1'}
+- enum:
+    values:
+    - {name: kTXNChangeFontFeatureAction, value: '13'}
+    - {name: kTXNChangeFontVariationAction, value: '14'}
+    - {name: kTXNChangeGlyphVariationAction, value: '15'}
+    - {name: kTXNChangeTextPositionAction, value: '16'}
+- enum:
+    values:
+    - {name: kTXNViewRectKey, value: '0'}
+    - {name: kTXNDestinationRectKey, value: '1'}
+    - {name: kTXNTextRectKey, value: '2'}
+    - {name: kTXNVerticalScrollBarRectKey, value: '3'}
+    - {name: kTXNHorizontalScrollBarRectKey, value: '4'}
+- enum:
+    values:
+    - {name: kTXNDrawItemScrollbarsMask, value: 1 << 0}
+    - {name: kTXNDrawItemTextMask, value: 1 << 1}
+    - {name: kTXNDrawItemTextAndSelectionMask, value: 1 << 2}
+- enum:
+    values:
+    - {name: kTXNSupportNone, value: '0'}
+    - {name: kTXNSupportEditCommandProcessing, value: 1 << 0}
+    - {name: kTXNSupportEditCommandUpdating, value: 1 << 1}
+    - {name: kTXNSupportSpellCheckCommandProcessing, value: 1 << 2}
+    - {name: kTXNSupportSpellCheckCommandUpdating, value: 1 << 3}
+    - {name: kTXNSupportFontCommandProcessing, value: 1 << 4}
+    - {name: kTXNSupportFontCommandUpdating, value: 1 << 5}
+- funptr:
+    name: TXNActionKeyMapperProcPtr
+    return: CFStringRef
+    args:
+    - {name: actionKey, type: TXNActionKey}
+    - {name: commandID, type: UInt32}
+- funptr:
+    name: TXNActionNameMapperProcPtr
+    return: CFStringRef
+    args:
+    - {name: actionName, type: CFStringRef}
+    - {name: commandID, type: UInt32}
+    - {name: inUserData, type: void *}
+- funptr:
+    name: TXNContextualMenuSetupProcPtr
+    return: void
+    args:
+    - {name: iContextualMenu, type: MenuRef}
+    - {name: object, type: TXNObject}
+    - {name: inUserData, type: void *}
+- funptr:
+    name: TXNScrollInfoProcPtr
+    return: void
+    args:
+    - {name: iValue, type: SInt32}
+    - {name: iMaximumValue, type: SInt32}
+    - {name: iScrollBarOrientation, type: TXNScrollBarOrientation}
+    - {name: iRefCon, type: SInt32}
+- enum:
+    values:
+    - {name: kTXNUseCGContextRefMask, value: 1 << 6}
+- function:
+    name: TXNGetActionChangeCount
+    return: OSStatus
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    - {name: iOptions, type: TXNCountOptions}
+    - {name: oCount, type: ItemCount *}
+- function:
+    name: TXNClearActionChangeCount
+    return: OSStatus
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    - {name: iOptions, type: TXNCountOptions}
+- function:
+    name: TXNRecalcTextLayout
+    return: OSStatus
+    args:
+    - {name: iTXNObject, type: TXNObject}
+- function:
+    name: TXNGetRectBounds
+    return: OSStatus
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    - {name: oViewRect, type: Rect *}
+    - {name: oDestinationRect, type: TXNLongRect *}
+    - {name: oTextRect, type: TXNLongRect *}
+- function:
+    name: TXNSetRectBounds
+    return: void
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    - {name: iViewRect, type: const Rect *}
+    - {name: iDestinationRect, type: const TXNLongRect *}
+    - {name: iUpdate, type: Boolean}
+- function:
+    name: TXNIsObjectAttachedToSpecificWindow
+    return: OSStatus
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    - {name: iWindow, type: WindowRef}
+    - {name: oAttached, type: Boolean *}
+- function:
+    name: TXNDrawCFStringTextBox
+    return: OSStatus
+    args:
+    - {name: iText, type: CFStringRef}
+    - {name: ioBox, type: Rect *}
+    - {name: iStyle, type: ATSUStyle}
+    - {name: iOptions, type: const TXNTextBoxOptionsData *}

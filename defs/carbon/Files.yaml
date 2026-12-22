@@ -1,0 +1,285 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/CarbonCore/Files.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- enum:
+    values:
+    - {name: kFSPathMakeRefDefaultOptions, value: 0}
+    - {name: kFSPathMakeRefDoNotFollowLeafSymlink, value: 1}
+- typedef: {name: FSVolumeOperation, type: struct OpaqueFSVolumeOperation*}
+- typedef: {name: FSMountStatus, type: UInt32}
+- typedef: {name: FSEjectStatus, type: UInt32}
+- typedef: {name: FSUnmountStatus, type: UInt32}
+- enum:
+    values:
+    - {name: kAsyncMountInProgress, value: 1}
+    - {name: kAsyncMountComplete, value: 2}
+    - {name: kAsyncUnmountInProgress, value: 1}
+    - {name: kAsyncUnmountComplete, value: 2}
+    - {name: kAsyncEjectInProgress, value: 1}
+    - {name: kAsyncEjectComplete, value: 2}
+- enum:
+    values:
+    - {name: kFSMountServerMarkDoNotDisplay, value: 1 << 0}
+    - {name: kFSMountServerMountOnMountDir, value: 1 << 2}
+    - {name: kFSEjectVolumeForceEject, value: 1 << 0}
+    - {name: kFSUnmountVolumeForceUnmount, value: 1 << 0}
+- funptr:
+    name: FSVolumeMountProcPtr
+    return: void
+    args:
+    - {name: volumeOp, type: FSVolumeOperation}
+    - {name: clientData, type: void *}
+    - {name: err, type: OSStatus}
+    - {name: mountedVolumeRefNum, type: FSVolumeRefNum}
+- typedef: {name: FSFileOperationRef, type: struct __FSFileOperation*}
+- typedef: {name: FSFileOperationStage, type: UInt32}
+- enum:
+    values:
+    - {name: kFSOperationStageUndefined, value: 0}
+    - {name: kFSOperationStagePreflighting, value: 1}
+    - {name: kFSOperationStageRunning, value: 2}
+    - {name: kFSOperationStageComplete, value: 3}
+- enum:
+    values:
+    - {name: kFSFileOperationDefaultOptions, value: 0}
+    - {name: kFSFileOperationOverwrite, value: 1}
+    - {name: kFSFileOperationSkipSourcePermissionErrors, value: 2}
+    - {name: kFSFileOperationDoNotMoveAcrossVolumes, value: 4}
+    - {name: kFSFileOperationSkipPreflight, value: 8}
+- struct:
+    name: FSFileOperationClientContext
+    align: power
+    members:
+    - {name: version, type: CFIndex}
+    - {name: info, type: void*}
+    - {name: retain, type: CFAllocatorRetainCallBack}
+    - {name: release, type: CFAllocatorReleaseCallBack}
+    - {name: copyDescription, type: CFAllocatorCopyDescriptionCallBack}
+- funptr:
+    name: FSFileOperationStatusProcPtr
+    callconv: C
+    return: void
+    args:
+    - {name: fileOp, type: FSFileOperationRef}
+    - {name: currentItem, type: const FSRef*}
+    - {name: stage, type: FSFileOperationStage}
+    - {name: error, type: OSStatus}
+    - {name: statusDictionary, type: CFDictionaryRef}
+    - {name: info, type: void*}
+- funptr:
+    name: FSPathFileOperationStatusProcPtr
+    callconv: C
+    return: void
+    args:
+    - {name: fileOp, type: FSFileOperationRef}
+    - {name: currentItem, type: const char*}
+    - {name: stage, type: FSFileOperationStage}
+    - {name: error, type: OSStatus}
+    - {name: statusDictionary, type: CFDictionaryRef}
+    - {name: info, type: void*}
+- typedef: {name: FSFileSecurityRef, type: struct __FSFileSecurity*}
+- enum:
+    values:
+    - {name: kFSReplaceObjectDefaultOptions, value: 0}
+    - {name: kFSReplaceObjectReplaceMetadata, value: 1}
+    - {name: kFSReplaceObjectSaveOriginalAsABackup, value: 2}
+    - {name: kFSReplaceObjectReplacePermissionInfo, value: 4}
+    - {name: kFSReplaceObjectPreservePermissionInfo, value: 8}
+    - {name: kFSReplaceObjectDoNotCheckObjectWriteAccess, value: 16}
+- struct:
+    name: FSRangeLockParam
+    size: 46
+    members:
+    - {name: qLink, type: QElemPtr}
+    - {name: qType, type: short}
+    - {name: ioTrap, type: short}
+    - {name: ioCmdAddr, type: Ptr}
+    - {name: ioCompletion, type: IOCompletionUPP}
+    - {name: ioResult, type: volatile OSErr}
+    - {name: forkRefNum, type: SInt16}
+    - {name: requestCount, type: UInt64}
+    - {name: positionMode, type: UInt16}
+    - {name: positionOffset, type: SInt64}
+    - {name: rangeStart, type: UInt64}
+- typedef: {name: FSRangeLockParamPtr, type: FSRangeLockParam*}
+- struct:
+    name: FSRefForkIOParam
+    size: 54
+    members:
+    - {name: qLink, type: QElemPtr}
+    - {name: qType, type: short}
+    - {name: ioTrap, type: short}
+    - {name: ioCmdAddr, type: Ptr}
+    - {name: ioCompletion, type: IOCompletionUPP}
+    - {name: ioResult, type: volatile OSErr}
+    - {name: parentRef, type: const FSRef*}
+    - {name: nameLength, type: UniCharCount}
+    - {name: name, type: const UniChar*}
+    - {name: whichInfo, type: FSCatalogInfoBitmap}
+    - {name: catInfo, type: const FSCatalogInfo*}
+    - {name: forkNameLength, type: UniCharCount}
+    - {name: forkName, type: const UniChar*}
+    - {name: permissions, type: SInt8}
+    - {name: reserved1, type: UInt8}
+    - {name: forkRefNum, type: SInt16}
+    - {name: newRef, type: FSRef*}
+- typedef: {name: FSRefForkIOParamPtr, type: FSRefForkIOParam*}
+- struct:
+    name: FSPermissionInfo
+    size: 16
+    members:
+    - {name: userID, type: UInt32}
+    - {name: groupID, type: UInt32}
+    - {name: reserved1, type: UInt8}
+    - {name: userAccess, type: UInt8}
+    - {name: mode, type: UInt16}
+    - {name: fileSec, type: FSFileSecurityRef}
+- struct:
+    name: CSParam
+    size: 76
+    members:
+    - {name: qLink, type: QElemPtr}
+    - {name: qType, type: short}
+    - {name: ioTrap, type: short}
+    - {name: ioCmdAddr, type: Ptr}
+    - {name: ioCompletion, type: IOCompletionUPP}
+    - {name: ioResult, type: volatile OSErr}
+    - {name: ioNamePtr, type: StringPtr}
+    - {name: ioVRefNum, type: short}
+    - {name: ioMatchPtr, type: FSSpecPtr}
+    - {name: ioReqMatchCount, type: long}
+    - {name: ioActMatchCount, type: long}
+    - {name: ioSearchBits, type: long}
+    - {name: ioSearchInfo1, type: CInfoPBPtr}
+    - {name: ioSearchInfo2, type: CInfoPBPtr}
+    - {name: ioSearchTime, type: long}
+    - {name: ioCatPosition, type: CatPositionRec}
+    - {name: ioOptBuffer, type: Ptr}
+    - {name: ioOptBufSize, type: long}
+- typedef: {name: CSParamPtr, type: CSParam*}
+- typedef: {name: VolumeType, type: OSType}
+- struct:
+    name: VolMountInfoHeader
+    size: 6
+    members:
+    - {name: length, type: short}
+    - {name: media, type: VolumeType}
+- typedef: {name: VolMountInfoPtr, type: VolMountInfoHeader*}
+- struct:
+    name: AFPVolMountInfo
+    size: 168
+    members:
+    - {name: length, type: short}
+    - {name: media, type: VolumeType}
+    - {name: flags, type: short}
+    - {name: nbpInterval, type: SInt8}
+    - {name: nbpCount, type: SInt8}
+    - {name: uamType, type: short}
+    - {name: zoneNameOffset, type: short}
+    - {name: serverNameOffset, type: short}
+    - {name: volNameOffset, type: short}
+    - {name: userNameOffset, type: short}
+    - {name: userPasswordOffset, type: short}
+    - {name: volPasswordOffset, type: short}
+    - {name: 'AFPData[144]', type: char}
+- typedef: {name: AFPVolMountInfoPtr, type: AFPVolMountInfo*}
+- struct:
+    name: AFPXVolMountInfo
+    size: 206
+    members:
+    - {name: length, type: short}
+    - {name: media, type: VolumeType}
+    - {name: flags, type: short}
+    - {name: nbpInterval, type: SInt8}
+    - {name: nbpCount, type: SInt8}
+    - {name: uamType, type: short}
+    - {name: zoneNameOffset, type: short}
+    - {name: serverNameOffset, type: short}
+    - {name: volNameOffset, type: short}
+    - {name: userNameOffset, type: short}
+    - {name: userPasswordOffset, type: short}
+    - {name: volPasswordOffset, type: short}
+    - {name: extendedFlags, type: short}
+    - {name: uamNameOffset, type: short}
+    - {name: alternateAddressOffset, type: short}
+    - {name: 'AFPData[176]', type: char}
+- typedef: {name: AFPXVolMountInfoPtr, type: AFPXVolMountInfo*}
+- struct:
+    name: AFPTagData
+    size: 4
+    members:
+    - {name: fLength, type: UInt8}
+    - {name: fType, type: UInt8}
+    - {name: 'fData[1]', type: UInt8}
+- struct:
+    name: AFPAlternateAddress
+    size: 4
+    members:
+    - {name: fVersion, type: UInt8}
+    - {name: fAddressCount, type: UInt8}
+    - {name: 'fAddressList[1]', type: UInt8}
+- enum:
+    values:
+    - {name: AppleShareMediaType, value: 1634103405}
+    - {name: kAFPExtendedFlagsAlternateAddressMask, value: 1}
+    - {name: kAFPTagTypeIP, value: 1}
+    - {name: kAFPTagTypeIPPort, value: 2}
+    - {name: kAFPTagTypeDDP, value: 3}
+    - {name: kAFPTagTypeDNS, value: 4}
+    - {name: kAFPTagLengthIP, value: 6}
+    - {name: kAFPTagLengthIPPort, value: 8}
+    - {name: kAFPTagLengthDDP, value: 6}
+- enum:
+    values:
+    - {name: bLimitFCBs, value: 31}
+    - {name: bLocalWList, value: 30}
+    - {name: bNoMiniFndr, value: 29}
+    - {name: bNoVNEdit, value: 28}
+    - {name: bNoLclSync, value: 27}
+    - {name: bTrshOffLine, value: 26}
+    - {name: bNoSwitchTo, value: 25}
+    - {name: bNoDeskItems, value: 20}
+    - {name: bNoBootBlks, value: 19}
+    - {name: bAccessCntl, value: 18}
+    - {name: bNoSysDir, value: 17}
+    - {name: bHasOpenDeny, value: 15}
+    - {name: bHasCopyFile, value: 14}
+    - {name: bHasMoveRename, value: 13}
+    - {name: bHasShortName, value: 11}
+    - {name: bHasFolderLock, value: 10}
+    - {name: bHasPersonalAccessPrivileges, value: 9}
+    - {name: bHasUserGroupList, value: 8}
+    - {name: bHasCatSearch, value: 7}
+    - {name: bHasFileIDs, value: 6}
+    - {name: bHasBTreeMgr, value: 5}
+    - {name: bHasBlankAccessPrivileges, value: 4}
+    - {name: bSupportsAsyncRequests, value: 3}
+    - {name: bSupportsTrashVolumeCache, value: 2}
+- enum:
+    values:
+    - {name: bIsEjectable, value: 0}
+    - {name: bSupportsHFSPlusAPIs, value: 1}
+    - {name: bSupportsFSCatalogSearch, value: 2}
+    - {name: bSupportsFSExchangeObjects, value: 3}
+    - {name: bSupports2TBFiles, value: 4}
+    - {name: bSupportsLongNames, value: 5}
+    - {name: bSupportsMultiScriptNames, value: 6}
+    - {name: bSupportsNamedForks, value: 7}
+    - {name: bSupportsSubtreeIterators, value: 8}
+    - {name: bL2PCanMapFileBlocks, value: 9}
+- function:
+    name: FSPathMakeRef
+    return: OSStatus
+    args:
+    - {name: path, type: const UInt8 *}
+    - {name: ref, type: FSRef *}
+    - {name: isDirectory, type: Boolean *}
+- function:
+    name: FSRefMakePath
+    return: OSStatus
+    args:
+    - {name: ref, type: const FSRef *}
+    - {name: path, type: UInt8 *}
+    - {name: maxPathSize, type: UInt32}

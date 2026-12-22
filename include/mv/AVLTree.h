@@ -55,7 +55,13 @@ struct AVLTreeStruct {
 typedef AVLTreeStruct *AVLTreePtr;
 
 typedef pascal SInt32 (*AVLCompareItemsProcPtr)(AVLTreePtr tree, const void *i1, const void *i2, AVLNodeType nd_typ);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr AVLCompareItemsUPP;
+enum { uppAVLCompareItemsProcInfo = 0x00002FF0 };
+pascal AVLCompareItemsUPP NewAVLCompareItemsUPP(AVLCompareItemsProcPtr userRoutine) MAC_IMPORT(NewAVLCompareItemsUPP);
+pascal void DisposeAVLCompareItemsUPP(AVLCompareItemsUPP userUPP) MAC_IMPORT(DisposeAVLCompareItemsUPP);
+pascal SInt32 InvokeAVLCompareItemsUPP(AVLTreePtr tree, const void *i1, const void *i2, AVLNodeType nd_typ, AVLCompareItemsUPP userUPP) MAC_IMPORT(InvokeAVLCompareItemsUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr AVLCompareItemsUPP;
 enum { uppAVLCompareItemsProcInfo = 0x00002FF0 };
 #define NewAVLCompareItemsUPP(proc) ((AVLCompareItemsUPP)NewRoutineDescriptor((ProcPtr)(proc), uppAVLCompareItemsProcInfo, GetCurrentArchitecture()))
@@ -69,7 +75,13 @@ typedef AVLCompareItemsProcPtr AVLCompareItemsUPP;
 #define DisposeAVLCompareItemsProc(proc) DisposeAVLCompareItemsUPP(proc)
 
 typedef pascal UInt32 (*AVLItemSizeProcPtr)(AVLTreePtr tree, const void *itemPtr);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr AVLItemSizeUPP;
+enum { uppAVLItemSizeProcInfo = 0x000003F0 };
+pascal AVLItemSizeUPP NewAVLItemSizeUPP(AVLItemSizeProcPtr userRoutine) MAC_IMPORT(NewAVLItemSizeUPP);
+pascal void DisposeAVLItemSizeUPP(AVLItemSizeUPP userUPP) MAC_IMPORT(DisposeAVLItemSizeUPP);
+pascal UInt32 InvokeAVLItemSizeUPP(AVLTreePtr tree, const void *itemPtr, AVLItemSizeUPP userUPP) MAC_IMPORT(InvokeAVLItemSizeUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr AVLItemSizeUPP;
 enum { uppAVLItemSizeProcInfo = 0x000003F0 };
 #define NewAVLItemSizeUPP(proc) ((AVLItemSizeUPP)NewRoutineDescriptor((ProcPtr)(proc), uppAVLItemSizeProcInfo, GetCurrentArchitecture()))
@@ -83,7 +95,13 @@ typedef AVLItemSizeProcPtr AVLItemSizeUPP;
 #define DisposeAVLItemSizeProc(proc) DisposeAVLItemSizeUPP(proc)
 
 typedef pascal void (*AVLDisposeItemProcPtr)(AVLTreePtr tree, const void *dataP);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr AVLDisposeItemUPP;
+enum { uppAVLDisposeItemProcInfo = 0x000003C0 };
+pascal AVLDisposeItemUPP NewAVLDisposeItemUPP(AVLDisposeItemProcPtr userRoutine) MAC_IMPORT(NewAVLDisposeItemUPP);
+pascal void DisposeAVLDisposeItemUPP(AVLDisposeItemUPP userUPP) MAC_IMPORT(DisposeAVLDisposeItemUPP);
+pascal void InvokeAVLDisposeItemUPP(AVLTreePtr tree, const void *dataP, AVLDisposeItemUPP userUPP) MAC_IMPORT(InvokeAVLDisposeItemUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr AVLDisposeItemUPP;
 enum { uppAVLDisposeItemProcInfo = 0x000003C0 };
 #define NewAVLDisposeItemUPP(proc) ((AVLDisposeItemUPP)NewRoutineDescriptor((ProcPtr)(proc), uppAVLDisposeItemProcInfo, GetCurrentArchitecture()))
@@ -97,7 +115,13 @@ typedef AVLDisposeItemProcPtr AVLDisposeItemUPP;
 #define DisposeAVLDisposeItemProc(proc) DisposeAVLDisposeItemUPP(proc)
 
 typedef pascal OSErr (*AVLWalkProcPtr)(AVLTreePtr tree, const void *dataP, AVLVisitStage visitStage, AVLNodeType node, UInt32 level, SInt32 balance, void *refCon);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr AVLWalkUPP;
+enum { uppAVLWalkProcInfo = 0x000FEBE0 };
+pascal AVLWalkUPP NewAVLWalkUPP(AVLWalkProcPtr userRoutine) MAC_IMPORT(NewAVLWalkUPP);
+pascal void DisposeAVLWalkUPP(AVLWalkUPP userUPP) MAC_IMPORT(DisposeAVLWalkUPP);
+pascal OSErr InvokeAVLWalkUPP(AVLTreePtr tree, const void *dataP, AVLVisitStage visitStage, AVLNodeType node, UInt32 level, SInt32 balance, void *refCon, AVLWalkUPP userUPP) MAC_IMPORT(InvokeAVLWalkUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr AVLWalkUPP;
 enum { uppAVLWalkProcInfo = 0x000FEBE0 };
 #define NewAVLWalkUPP(proc) ((AVLWalkUPP)NewRoutineDescriptor((ProcPtr)(proc), uppAVLWalkProcInfo, GetCurrentArchitecture()))

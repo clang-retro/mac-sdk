@@ -304,7 +304,13 @@ struct KCCallbackInfo {
 };
 
 typedef pascal OSStatus (*KCCallbackProcPtr)(KCEvent keychainEvent, KCCallbackInfo *info, void *userContext);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr KCCallbackUPP;
+enum { uppKCCallbackProcInfo = 0x00000FB0 };
+pascal KCCallbackUPP NewKCCallbackUPP(KCCallbackProcPtr userRoutine) MAC_IMPORT(NewKCCallbackUPP);
+pascal void DisposeKCCallbackUPP(KCCallbackUPP userUPP) MAC_IMPORT(DisposeKCCallbackUPP);
+pascal OSStatus InvokeKCCallbackUPP(KCEvent keychainEvent, KCCallbackInfo *info, void *userContext, KCCallbackUPP userUPP) MAC_IMPORT(InvokeKCCallbackUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr KCCallbackUPP;
 enum { uppKCCallbackProcInfo = 0x00000FB0 };
 #define NewKCCallbackUPP(proc) ((KCCallbackUPP)NewRoutineDescriptor((ProcPtr)(proc), uppKCCallbackProcInfo, GetCurrentArchitecture()))

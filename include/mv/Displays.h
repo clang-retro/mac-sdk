@@ -23,7 +23,13 @@ extern "C" {
 #endif
 
 typedef pascal void (*DMNotificationProcPtr)(AppleEvent *theEvent);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr DMNotificationUPP;
+enum { uppDMNotificationProcInfo = 0x000000C0 };
+pascal DMNotificationUPP NewDMNotificationUPP(DMNotificationProcPtr userRoutine) MAC_IMPORT(NewDMNotificationUPP);
+pascal void DisposeDMNotificationUPP(DMNotificationUPP userUPP) MAC_IMPORT(DisposeDMNotificationUPP);
+pascal void InvokeDMNotificationUPP(AppleEvent *theEvent, DMNotificationUPP userUPP) MAC_IMPORT(InvokeDMNotificationUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr DMNotificationUPP;
 enum { uppDMNotificationProcInfo = 0x000000C0 };
 #define NewDMNotificationUPP(proc) ((DMNotificationUPP)NewRoutineDescriptor((ProcPtr)(proc), uppDMNotificationProcInfo, GetCurrentArchitecture()))
@@ -171,7 +177,13 @@ typedef UInt32 DMListIndexType;
 typedef UInt32 DMFidelityType;
 
 typedef pascal void (*DMExtendedNotificationProcPtr)(void *userData, short theMessage, void *notifyData);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr DMExtendedNotificationUPP;
+enum { uppDMExtendedNotificationProcInfo = 0x00000CC0 };
+pascal DMExtendedNotificationUPP NewDMExtendedNotificationUPP(DMExtendedNotificationProcPtr userRoutine) MAC_IMPORT(NewDMExtendedNotificationUPP);
+pascal void DisposeDMExtendedNotificationUPP(DMExtendedNotificationUPP userUPP) MAC_IMPORT(DisposeDMExtendedNotificationUPP);
+pascal void InvokeDMExtendedNotificationUPP(void *userData, short theMessage, void *notifyData, DMExtendedNotificationUPP userUPP) MAC_IMPORT(InvokeDMExtendedNotificationUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr DMExtendedNotificationUPP;
 enum { uppDMExtendedNotificationProcInfo = 0x00000CC0 };
 #define NewDMExtendedNotificationUPP(proc) ((DMExtendedNotificationUPP)NewRoutineDescriptor((ProcPtr)(proc), uppDMExtendedNotificationProcInfo, GetCurrentArchitecture()))
@@ -335,7 +347,13 @@ struct DMDisplayModeListEntryRec {
 typedef DMDisplayModeListEntryRec *DMDisplayModeListEntryPtr;
 
 typedef pascal void (*DMComponentListIteratorProcPtr)(void *userData, DMListIndexType itemIndex, DMComponentListEntryPtr componentInfo);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr DMComponentListIteratorUPP;
+enum { uppDMComponentListIteratorProcInfo = 0x00000FC0 };
+pascal DMComponentListIteratorUPP NewDMComponentListIteratorUPP(DMComponentListIteratorProcPtr userRoutine) MAC_IMPORT(NewDMComponentListIteratorUPP);
+pascal void DisposeDMComponentListIteratorUPP(DMComponentListIteratorUPP userUPP) MAC_IMPORT(DisposeDMComponentListIteratorUPP);
+pascal void InvokeDMComponentListIteratorUPP(void *userData, DMListIndexType itemIndex, DMComponentListEntryPtr componentInfo, DMComponentListIteratorUPP userUPP) MAC_IMPORT(InvokeDMComponentListIteratorUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr DMComponentListIteratorUPP;
 enum { uppDMComponentListIteratorProcInfo = 0x00000FC0 };
 #define NewDMComponentListIteratorUPP(proc) ((DMComponentListIteratorUPP)NewRoutineDescriptor((ProcPtr)(proc), uppDMComponentListIteratorProcInfo, GetCurrentArchitecture()))
@@ -349,7 +367,13 @@ typedef DMComponentListIteratorProcPtr DMComponentListIteratorUPP;
 #define DisposeDMComponentListIteratorProc(proc) DisposeDMComponentListIteratorUPP(proc)
 
 typedef pascal void (*DMDisplayModeListIteratorProcPtr)(void *userData, DMListIndexType itemIndex, DMDisplayModeListEntryPtr displaymodeInfo);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr DMDisplayModeListIteratorUPP;
+enum { uppDMDisplayModeListIteratorProcInfo = 0x00000FC0 };
+pascal DMDisplayModeListIteratorUPP NewDMDisplayModeListIteratorUPP(DMDisplayModeListIteratorProcPtr userRoutine) MAC_IMPORT(NewDMDisplayModeListIteratorUPP);
+pascal void DisposeDMDisplayModeListIteratorUPP(DMDisplayModeListIteratorUPP userUPP) MAC_IMPORT(DisposeDMDisplayModeListIteratorUPP);
+pascal void InvokeDMDisplayModeListIteratorUPP(void *userData, DMListIndexType itemIndex, DMDisplayModeListEntryPtr displaymodeInfo, DMDisplayModeListIteratorUPP userUPP) MAC_IMPORT(InvokeDMDisplayModeListIteratorUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr DMDisplayModeListIteratorUPP;
 enum { uppDMDisplayModeListIteratorProcInfo = 0x00000FC0 };
 #define NewDMDisplayModeListIteratorUPP(proc) ((DMDisplayModeListIteratorUPP)NewRoutineDescriptor((ProcPtr)(proc), uppDMDisplayModeListIteratorProcInfo, GetCurrentArchitecture()))
@@ -427,7 +451,13 @@ struct DMProfileListEntryRec {
 typedef DMProfileListEntryRec *DMProfileListEntryPtr;
 
 typedef pascal void (*DMDisplayListIteratorProcPtr)(void *userData, DMListIndexType itemIndex, DisplayListEntryPtr displaymodeInfo);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr DMDisplayListIteratorUPP;
+enum { uppDMDisplayListIteratorProcInfo = 0x00000FC0 };
+pascal DMDisplayListIteratorUPP NewDMDisplayListIteratorUPP(DMDisplayListIteratorProcPtr userRoutine) MAC_IMPORT(NewDMDisplayListIteratorUPP);
+pascal void DisposeDMDisplayListIteratorUPP(DMDisplayListIteratorUPP userUPP) MAC_IMPORT(DisposeDMDisplayListIteratorUPP);
+pascal void InvokeDMDisplayListIteratorUPP(void *userData, DMListIndexType itemIndex, DisplayListEntryPtr displaymodeInfo, DMDisplayListIteratorUPP userUPP) MAC_IMPORT(InvokeDMDisplayListIteratorUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr DMDisplayListIteratorUPP;
 enum { uppDMDisplayListIteratorProcInfo = 0x00000FC0 };
 #define NewDMDisplayListIteratorUPP(proc) ((DMDisplayListIteratorUPP)NewRoutineDescriptor((ProcPtr)(proc), uppDMDisplayListIteratorProcInfo, GetCurrentArchitecture()))
@@ -441,7 +471,13 @@ typedef DMDisplayListIteratorProcPtr DMDisplayListIteratorUPP;
 #define DisposeDMDisplayListIteratorProc(proc) DisposeDMDisplayListIteratorUPP(proc)
 
 typedef pascal void (*DMProfileListIteratorProcPtr)(void *userData, DMListIndexType itemIndex, DMProfileListEntryPtr profileInfo);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr DMProfileListIteratorUPP;
+enum { uppDMProfileListIteratorProcInfo = 0x00000FC0 };
+pascal DMProfileListIteratorUPP NewDMProfileListIteratorUPP(DMProfileListIteratorProcPtr userRoutine) MAC_IMPORT(NewDMProfileListIteratorUPP);
+pascal void DisposeDMProfileListIteratorUPP(DMProfileListIteratorUPP userUPP) MAC_IMPORT(DisposeDMProfileListIteratorUPP);
+pascal void InvokeDMProfileListIteratorUPP(void *userData, DMListIndexType itemIndex, DMProfileListEntryPtr profileInfo, DMProfileListIteratorUPP userUPP) MAC_IMPORT(InvokeDMProfileListIteratorUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr DMProfileListIteratorUPP;
 enum { uppDMProfileListIteratorProcInfo = 0x00000FC0 };
 #define NewDMProfileListIteratorUPP(proc) ((DMProfileListIteratorUPP)NewRoutineDescriptor((ProcPtr)(proc), uppDMProfileListIteratorProcInfo, GetCurrentArchitecture()))

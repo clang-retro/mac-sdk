@@ -1,0 +1,1133 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/HIToolbox/DataBrowser.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- typedef: {name: DataBrowserViewStyle, type: OSType}
+- typedef: {name: DataBrowserSelectionFlags, type: UInt32}
+- enum:
+    values:
+    - {name: kDataBrowserDragSelect, value: 1 << 0}
+    - {name: kDataBrowserSelectOnlyOne, value: 1 << 1}
+    - {name: kDataBrowserResetSelection, value: 1 << 2}
+    - {name: kDataBrowserCmdTogglesSelection, value: 1 << 3}
+    - {name: kDataBrowserNoDisjointSelection, value: 1 << 4}
+    - {name: kDataBrowserAlwaysExtendSelection, value: 1 << 5}
+    - {name: kDataBrowserNeverEmptySelectionSet, value: 1 << 6}
+- typedef: {name: DataBrowserSortOrder, type: UInt16}
+- enum:
+    values:
+    - {name: kDataBrowserOrderUndefined, value: '0'}
+    - {name: kDataBrowserOrderIncreasing, value: '1'}
+    - {name: kDataBrowserOrderDecreasing, value: '2'}
+- typedef: {name: DataBrowserItemID, type: UInt32}
+- enum:
+    values:
+    - {name: kDataBrowserNoItem, value: '0'}
+- typedef: {name: DataBrowserEditCommand, type: UInt32}
+- enum:
+    values:
+    - {name: kDataBrowserEditMsgUndo, value: kHICommandUndo}
+    - {name: kDataBrowserEditMsgRedo, value: kHICommandRedo}
+    - {name: kDataBrowserEditMsgCut, value: kHICommandCut}
+    - {name: kDataBrowserEditMsgCopy, value: kHICommandCopy}
+    - {name: kDataBrowserEditMsgPaste, value: kHICommandPaste}
+    - {name: kDataBrowserEditMsgClear, value: kHICommandClear}
+    - {name: kDataBrowserEditMsgSelectAll, value: kHICommandSelectAll}
+- typedef: {name: DataBrowserItemState, type: UInt32}
+- enum:
+    values:
+    - {name: kDataBrowserItemNoState, value: '0'}
+    - {name: kDataBrowserItemIsSelected, value: 1 << 0}
+    - {name: kDataBrowserContainerIsOpen, value: 1 << 1}
+    - {name: kDataBrowserItemIsDragTarget, value: 1 << 2}
+- typedef: {name: DataBrowserRevealOptions, type: UInt8}
+- enum:
+    values:
+    - {name: kDataBrowserRevealOnly, value: '0'}
+    - {name: kDataBrowserRevealAndCenterInView, value: 1 << 0}
+    - {name: kDataBrowserRevealWithoutSelecting, value: 1 << 1}
+- typedef: {name: DataBrowserSetOption, type: UInt32}
+- enum:
+    values:
+    - {name: kDataBrowserItemsAdd, value: '0'}
+    - {name: kDataBrowserItemsAssign, value: '1'}
+    - {name: kDataBrowserItemsToggle, value: '2'}
+    - {name: kDataBrowserItemsRemove, value: '3'}
+- typedef: {name: DataBrowserSelectionAnchorDirection, type: UInt32}
+- enum:
+    values:
+    - {name: kDataBrowserSelectionAnchorUp, value: '0'}
+    - {name: kDataBrowserSelectionAnchorDown, value: '1'}
+    - {name: kDataBrowserSelectionAnchorLeft, value: '2'}
+    - {name: kDataBrowserSelectionAnchorRight, value: '3'}
+- typedef: {name: DataBrowserItemNotification, type: UInt32}
+- enum:
+    values:
+    - {name: kDataBrowserItemAdded, value: '1'}
+    - {name: kDataBrowserItemRemoved, value: '2'}
+    - {name: kDataBrowserEditStarted, value: '3'}
+    - {name: kDataBrowserEditStopped, value: '4'}
+    - {name: kDataBrowserItemSelected, value: '5'}
+    - {name: kDataBrowserItemDeselected, value: '6'}
+    - {name: kDataBrowserItemDoubleClicked, value: '7'}
+    - {name: kDataBrowserContainerOpened, value: '8'}
+    - {name: kDataBrowserContainerClosing, value: '9'}
+    - {name: kDataBrowserContainerClosed, value: '10'}
+    - {name: kDataBrowserContainerSorting, value: '11'}
+    - {name: kDataBrowserContainerSorted, value: '12'}
+    - {name: kDataBrowserUserStateChanged, value: '13'}
+    - {name: kDataBrowserSelectionSetChanged, value: '14'}
+    - {name: kDataBrowserTargetChanged, value: '15'}
+    - {name: kDataBrowserUserToggledContainer, value: '16'}
+- typedef: {name: DataBrowserPropertyID, type: UInt32}
+- enum:
+    values:
+    - {name: kDataBrowserItemNoProperty, value: '0'}
+    - {name: kDataBrowserItemIsActiveProperty, value: '1'}
+    - {name: kDataBrowserItemIsSelectableProperty, value: '2'}
+    - {name: kDataBrowserItemIsEditableProperty, value: '3'}
+    - {name: kDataBrowserItemIsContainerProperty, value: '4'}
+    - {name: kDataBrowserContainerIsOpenableProperty, value: '5'}
+    - {name: kDataBrowserContainerIsClosableProperty, value: '6'}
+    - {name: kDataBrowserContainerIsSortableProperty, value: '7'}
+    - {name: kDataBrowserItemSelfIdentityProperty, value: '8'}
+    - {name: kDataBrowserContainerAliasIDProperty, value: '9'}
+    - {name: kDataBrowserColumnViewPreviewProperty, value: '10'}
+    - {name: kDataBrowserItemParentContainerProperty, value: '11'}
+- typedef: {name: DataBrowserPropertyType, type: OSType}
+- typedef: {name: DataBrowserPropertyPart, type: OSType}
+- typedef: {name: DataBrowserPropertyFlags, type: UInt32}
+- typedef: {name: DataBrowserMetric, type: UInt32}
+- enum:
+    values:
+    - {name: kDataBrowserMetricCellContentInset, value: '1'}
+    - {name: kDataBrowserMetricIconAndTextGap, value: '2'}
+    - {name: kDataBrowserMetricDisclosureColumnEdgeInset, value: '3'}
+    - {name: kDataBrowserMetricDisclosureTriangleAndContentGap, value: '4'}
+    - {name: kDataBrowserMetricDisclosureColumnPerDepthGap, value: '5'}
+    - {name: kDataBrowserMetricLast, value: '5'}
+- enum:
+    values:
+    - {name: kDataBrowserAttributeNone, value: '0'}
+    - {name: kDataBrowserAttributeColumnViewResizeWindow, value: 1 << 0}
+    - {name: kDataBrowserAttributeListViewAlternatingRowColors, value: 1 << 1}
+    - {name: kDataBrowserAttributeListViewDrawColumnDividers, value: 1 << 2}
+- typedef: {name: DataBrowserTableViewHiliteStyle, type: UInt32}
+- enum:
+    values:
+    - {name: kDataBrowserTableViewMinimalHilite, value: '0'}
+    - {name: kDataBrowserTableViewFillHilite, value: '1'}
+- typedef: {name: DataBrowserTableViewRowIndex, type: UInt32}
+- typedef: {name: DataBrowserTableViewColumnIndex, type: UInt32}
+- typedef: {name: DataBrowserTableViewColumnID, type: DataBrowserPropertyID}
+- typedef: {name: DataBrowserItemDataRef, type: void *}
+- typedef: {name: DataBrowserDragFlags, type: UInt32}
+- typedef: {name: DataBrowserTrackingResult, type: SInt16}
+- enum:
+    values:
+    - {name: kDataBrowserContentHit, value: '1'}
+    - {name: kDataBrowserNothingHit, value: '0'}
+    - {name: kDataBrowserStopTracking, value: '-1'}
+- struct:
+    name: DataBrowserPropertyDesc
+    members:
+    - {name: propertyID, type: DataBrowserPropertyID}
+    - {name: propertyType, type: DataBrowserPropertyType}
+    - {name: propertyFlags, type: DataBrowserPropertyFlags}
+- typedef: {name: DataBrowserTableViewColumnDesc, type: DataBrowserPropertyDesc}
+- enum:
+    values:
+    - {name: kDataBrowserListViewLatestHeaderDesc, value: '0'}
+- struct:
+    name: DataBrowserListViewHeaderDesc
+    members:
+    - {name: version, type: UInt32}
+    - {name: minimumWidth, type: UInt16}
+    - {name: maximumWidth, type: UInt16}
+    - {name: titleOffset, type: SInt16}
+    - {name: titleString, type: CFStringRef}
+    - {name: initialOrder, type: DataBrowserSortOrder}
+    - {name: btnFontStyle, type: ControlFontStyleRec}
+    - {name: btnContentInfo, type: ControlButtonContentInfo}
+- struct:
+    name: DataBrowserListViewColumnDesc
+    members:
+    - {name: propertyDesc, type: DataBrowserTableViewColumnDesc}
+    - {name: headerBtnDesc, type: DataBrowserListViewHeaderDesc}
+- funptr:
+    name: DataBrowserItemDataProcPtr
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: item, type: DataBrowserItemID}
+    - {name: property, type: DataBrowserPropertyID}
+    - {name: itemData, type: DataBrowserItemDataRef}
+    - {name: setValue, type: Boolean}
+- funptr:
+    name: DataBrowserItemCompareProcPtr
+    return: Boolean
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: itemOne, type: DataBrowserItemID}
+    - {name: itemTwo, type: DataBrowserItemID}
+    - {name: sortProperty, type: DataBrowserPropertyID}
+- funptr:
+    name: DataBrowserItemNotificationWithItemProcPtr
+    return: void
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: item, type: DataBrowserItemID}
+    - {name: message, type: DataBrowserItemNotification}
+    - {name: itemData, type: DataBrowserItemDataRef}
+- funptr:
+    name: DataBrowserItemNotificationProcPtr
+    return: void
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: item, type: DataBrowserItemID}
+    - {name: message, type: DataBrowserItemNotification}
+- funptr:
+    name: DataBrowserAddDragItemProcPtr
+    return: Boolean
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: theDrag, type: DragReference}
+    - {name: item, type: DataBrowserItemID}
+    - {name: itemRef, type: ItemReference *}
+- funptr:
+    name: DataBrowserAcceptDragProcPtr
+    return: Boolean
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: theDrag, type: DragReference}
+    - {name: item, type: DataBrowserItemID}
+- funptr:
+    name: DataBrowserReceiveDragProcPtr
+    return: Boolean
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: theDrag, type: DragReference}
+    - {name: item, type: DataBrowserItemID}
+- funptr:
+    name: DataBrowserPostProcessDragProcPtr
+    return: void
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: theDrag, type: DragReference}
+    - {name: trackDragResult, type: OSStatus}
+- funptr:
+    name: DataBrowserGetContextualMenuProcPtr
+    return: void
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: menu, type: MenuRef *}
+    - {name: helpType, type: UInt32 *}
+    - {name: helpItemString, type: CFStringRef *}
+    - {name: selection, type: AEDesc *}
+- funptr:
+    name: DataBrowserSelectContextualMenuProcPtr
+    return: void
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: menu, type: MenuRef}
+    - {name: selectionType, type: UInt32}
+    - {name: menuID, type: SInt16}
+    - {name: menuItem, type: MenuItemIndex}
+- funptr:
+    name: DataBrowserItemHelpContentProcPtr
+    return: void
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: item, type: DataBrowserItemID}
+    - {name: property, type: DataBrowserPropertyID}
+    - {name: inRequest, type: HMContentRequest}
+    - {name: outContentProvided, type: HMContentProvidedType *}
+    - {name: ioHelpContent, type: HMHelpContentPtr}
+- funptr:
+    name: DataBrowserDrawItemProcPtr
+    return: void
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: item, type: DataBrowserItemID}
+    - {name: property, type: DataBrowserPropertyID}
+    - {name: itemState, type: DataBrowserItemState}
+    - {name: theRect, type: const Rect *}
+    - {name: gdDepth, type: SInt16}
+    - {name: colorDevice, type: Boolean}
+- funptr:
+    name: DataBrowserEditItemProcPtr
+    return: Boolean
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: item, type: DataBrowserItemID}
+    - {name: property, type: DataBrowserPropertyID}
+    - {name: theString, type: CFStringRef}
+    - {name: maxEditTextRect, type: Rect *}
+    - {name: shrinkToFit, type: Boolean *}
+- funptr:
+    name: DataBrowserHitTestProcPtr
+    return: Boolean
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: itemID, type: DataBrowserItemID}
+    - {name: property, type: DataBrowserPropertyID}
+    - {name: theRect, type: const Rect *}
+    - {name: mouseRect, type: const Rect *}
+- funptr:
+    name: DataBrowserTrackingProcPtr
+    return: DataBrowserTrackingResult
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: itemID, type: DataBrowserItemID}
+    - {name: property, type: DataBrowserPropertyID}
+    - {name: theRect, type: const Rect *}
+    - {name: startPt, type: Point}
+    - {name: modifiers, type: EventModifiers}
+- funptr:
+    name: DataBrowserItemDragRgnProcPtr
+    return: void
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: itemID, type: DataBrowserItemID}
+    - {name: property, type: DataBrowserPropertyID}
+    - {name: theRect, type: const Rect *}
+    - {name: dragRgn, type: RgnHandle}
+- funptr:
+    name: DataBrowserItemAcceptDragProcPtr
+    return: DataBrowserDragFlags
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: itemID, type: DataBrowserItemID}
+    - {name: property, type: DataBrowserPropertyID}
+    - {name: theRect, type: const Rect *}
+    - {name: theDrag, type: DragReference}
+- funptr:
+    name: DataBrowserItemReceiveDragProcPtr
+    return: Boolean
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: itemID, type: DataBrowserItemID}
+    - {name: property, type: DataBrowserPropertyID}
+    - {name: dragFlags, type: DataBrowserDragFlags}
+    - {name: theDrag, type: DragReference}
+- funptr:
+    name: DataBrowserItemProcPtr
+    return: void
+    args:
+    - {name: item, type: DataBrowserItemID}
+    - {name: state, type: DataBrowserItemState}
+    - {name: clientData, type: void *}
+- enum:
+    values:
+    - {name: kDataBrowserLatestCallbacks, value: '0'}
+    - {name: kDataBrowserLatestCustomCallbacks, value: '0'}
+- struct:
+    name: DataBrowserCallbacks
+    members:
+    - {name: version, type: UInt32}
+    - name: u
+      union:
+      - name: v1
+        struct:
+        - {name: itemDataCallback, type: DataBrowserItemDataUPP}
+        - {name: itemCompareCallback, type: DataBrowserItemCompareUPP}
+        - {name: itemNotificationCallback, type: DataBrowserItemNotificationUPP}
+        - {name: addDragItemCallback, type: DataBrowserAddDragItemUPP}
+        - {name: acceptDragCallback, type: DataBrowserAcceptDragUPP}
+        - {name: receiveDragCallback, type: DataBrowserReceiveDragUPP}
+        - {name: postProcessDragCallback, type: DataBrowserPostProcessDragUPP}
+        - {name: itemHelpContentCallback, type: DataBrowserItemHelpContentUPP}
+        - {name: getContextualMenuCallback, type: DataBrowserGetContextualMenuUPP}
+        - {name: selectContextualMenuCallback, type: DataBrowserSelectContextualMenuUPP}
+- struct:
+    name: DataBrowserCustomCallbacks
+    members:
+    - {name: version, type: UInt32}
+    - name: u
+      union:
+      - name: v1
+        struct:
+        - {name: drawItemCallback, type: DataBrowserDrawItemUPP}
+        - {name: editTextCallback, type: DataBrowserEditItemUPP}
+        - {name: hitTestCallback, type: DataBrowserHitTestUPP}
+        - {name: trackingCallback, type: DataBrowserTrackingUPP}
+        - {name: dragRegionCallback, type: DataBrowserItemDragRgnUPP}
+        - {name: acceptDragCallback, type: DataBrowserItemAcceptDragUPP}
+        - {name: receiveDragCallback, type: DataBrowserItemReceiveDragUPP}
+- struct:
+    name: DataBrowserAccessibilityItemInfoV0
+    members:
+    - {name: container, type: DataBrowserItemID}
+    - {name: columnProperty, type: DataBrowserPropertyID}
+    - {name: item, type: DataBrowserItemID}
+    - {name: itemProperty, type: DataBrowserPropertyID}
+- struct:
+    name: DataBrowserAccessibilityItemInfoV1
+    members:
+    - {name: container, type: DataBrowserItemID}
+    - {name: columnProperty, type: DataBrowserPropertyID}
+    - {name: item, type: DataBrowserItemID}
+    - {name: itemProperty, type: DataBrowserPropertyID}
+    - {name: rowIndex, type: DataBrowserTableViewRowIndex}
+    - {name: columnIndex, type: DataBrowserTableViewColumnIndex}
+- struct:
+    name: DataBrowserAccessibilityItemInfo
+    members:
+    - {name: version, type: UInt32}
+    - name: u
+      union:
+      - {name: v0, type: DataBrowserAccessibilityItemInfoV0}
+      - {name: v1, type: DataBrowserAccessibilityItemInfoV1}
+- function:
+    name: CreateDataBrowserControl
+    return: OSStatus
+    args:
+    - {name: window, type: WindowRef}
+    - {name: boundsRect, type: const Rect *}
+    - {name: style, type: DataBrowserViewStyle}
+    - {name: outControl, type: ControlRef *}
+- function:
+    name: GetDataBrowserViewStyle
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: style, type: DataBrowserViewStyle *}
+- function:
+    name: SetDataBrowserViewStyle
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: style, type: DataBrowserViewStyle}
+- function:
+    name: AddDataBrowserItems
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: container, type: DataBrowserItemID}
+    - {name: numItems, type: UInt32}
+    - {name: items, type: const DataBrowserItemID *}
+    - {name: preSortProperty, type: DataBrowserPropertyID}
+- function:
+    name: RemoveDataBrowserItems
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: container, type: DataBrowserItemID}
+    - {name: numItems, type: UInt32}
+    - {name: items, type: const DataBrowserItemID *}
+    - {name: preSortProperty, type: DataBrowserPropertyID}
+- function:
+    name: UpdateDataBrowserItems
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: container, type: DataBrowserItemID}
+    - {name: numItems, type: UInt32}
+    - {name: items, type: const DataBrowserItemID *}
+    - {name: preSortProperty, type: DataBrowserPropertyID}
+    - {name: propertyID, type: DataBrowserPropertyID}
+- function:
+    name: EnableDataBrowserEditCommand
+    return: Boolean
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: command, type: DataBrowserEditCommand}
+- function:
+    name: ExecuteDataBrowserEditCommand
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: command, type: DataBrowserEditCommand}
+- function:
+    name: GetDataBrowserSelectionAnchor
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: first, type: DataBrowserItemID *}
+    - {name: last, type: DataBrowserItemID *}
+- function:
+    name: MoveDataBrowserSelectionAnchor
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: direction, type: DataBrowserSelectionAnchorDirection}
+    - {name: extendSelection, type: Boolean}
+- function:
+    name: OpenDataBrowserContainer
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: container, type: DataBrowserItemID}
+- function:
+    name: CloseDataBrowserContainer
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: container, type: DataBrowserItemID}
+- function:
+    name: SortDataBrowserContainer
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: container, type: DataBrowserItemID}
+    - {name: sortChildren, type: Boolean}
+- function:
+    name: GetDataBrowserItems
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: container, type: DataBrowserItemID}
+    - {name: recurse, type: Boolean}
+    - {name: state, type: DataBrowserItemState}
+    - {name: items, type: Handle}
+- function:
+    name: GetDataBrowserItemCount
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: container, type: DataBrowserItemID}
+    - {name: recurse, type: Boolean}
+    - {name: state, type: DataBrowserItemState}
+    - {name: numItems, type: UInt32 *}
+- function:
+    name: ForEachDataBrowserItem
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: container, type: DataBrowserItemID}
+    - {name: recurse, type: Boolean}
+    - {name: state, type: DataBrowserItemState}
+    - {name: callback, type: DataBrowserItemUPP}
+    - {name: clientData, type: void *}
+- function:
+    name: IsDataBrowserItemSelected
+    return: Boolean
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: item, type: DataBrowserItemID}
+- function:
+    name: GetDataBrowserItemState
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: item, type: DataBrowserItemID}
+    - {name: state, type: DataBrowserItemState *}
+- function:
+    name: RevealDataBrowserItem
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: item, type: DataBrowserItemID}
+    - {name: propertyID, type: DataBrowserPropertyID}
+    - {name: options, type: DataBrowserRevealOptions}
+- function:
+    name: SetDataBrowserSelectedItems
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: numItems, type: UInt32}
+    - {name: items, type: const DataBrowserItemID *}
+    - {name: operation, type: DataBrowserSetOption}
+- function:
+    name: SetDataBrowserUserState
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: stateInfo, type: CFDataRef}
+- function:
+    name: GetDataBrowserUserState
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: stateInfo, type: CFDataRef *}
+- function:
+    name: SetDataBrowserActiveItems
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: active, type: Boolean}
+- function:
+    name: GetDataBrowserActiveItems
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: active, type: Boolean *}
+- function:
+    name: SetDataBrowserScrollBarInset
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: insetRect, type: Rect *}
+- function:
+    name: GetDataBrowserScrollBarInset
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: insetRect, type: Rect *}
+- function:
+    name: SetDataBrowserTarget
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: target, type: DataBrowserItemID}
+- function:
+    name: GetDataBrowserTarget
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: target, type: DataBrowserItemID *}
+- function:
+    name: SetDataBrowserSortOrder
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: order, type: DataBrowserSortOrder}
+- function:
+    name: GetDataBrowserSortOrder
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: order, type: DataBrowserSortOrder *}
+- function:
+    name: SetDataBrowserScrollPosition
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: top, type: UInt32}
+    - {name: left, type: UInt32}
+- function:
+    name: GetDataBrowserScrollPosition
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: top, type: UInt32 *}
+    - {name: left, type: UInt32 *}
+- function:
+    name: SetDataBrowserHasScrollBars
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: horiz, type: Boolean}
+    - {name: vert, type: Boolean}
+- function:
+    name: GetDataBrowserHasScrollBars
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: horiz, type: Boolean *}
+    - {name: vert, type: Boolean *}
+- function:
+    name: SetDataBrowserSortProperty
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: property, type: DataBrowserPropertyID}
+- function:
+    name: GetDataBrowserSortProperty
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: property, type: DataBrowserPropertyID *}
+- function:
+    name: SetDataBrowserSelectionFlags
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: selectionFlags, type: DataBrowserSelectionFlags}
+- function:
+    name: GetDataBrowserSelectionFlags
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: selectionFlags, type: DataBrowserSelectionFlags *}
+- function:
+    name: SetDataBrowserPropertyFlags
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: property, type: DataBrowserPropertyID}
+    - {name: flags, type: DataBrowserPropertyFlags}
+- function:
+    name: GetDataBrowserPropertyFlags
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: property, type: DataBrowserPropertyID}
+    - {name: flags, type: DataBrowserPropertyFlags *}
+- function:
+    name: SetDataBrowserEditItem
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: item, type: DataBrowserItemID}
+    - {name: property, type: DataBrowserPropertyID}
+- function:
+    name: GetDataBrowserEditItem
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: item, type: DataBrowserItemID *}
+    - {name: property, type: DataBrowserPropertyID *}
+- function:
+    name: SetDataBrowserTableViewHiliteStyle
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: hiliteStyle, type: DataBrowserTableViewHiliteStyle}
+- function:
+    name: GetDataBrowserTableViewHiliteStyle
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: hiliteStyle, type: DataBrowserTableViewHiliteStyle *}
+- function:
+    name: SetDataBrowserTableViewRowHeight
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: height, type: UInt16}
+- function:
+    name: GetDataBrowserTableViewRowHeight
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: height, type: UInt16 *}
+- function:
+    name: SetDataBrowserTableViewColumnWidth
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: width, type: UInt16}
+- function:
+    name: GetDataBrowserTableViewColumnWidth
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: width, type: UInt16 *}
+- function:
+    name: SetDataBrowserTableViewItemRowHeight
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: item, type: DataBrowserItemID}
+    - {name: height, type: UInt16}
+- function:
+    name: GetDataBrowserTableViewItemRowHeight
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: item, type: DataBrowserItemID}
+    - {name: height, type: UInt16 *}
+- function:
+    name: SetDataBrowserTableViewNamedColumnWidth
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: column, type: DataBrowserTableViewColumnID}
+    - {name: width, type: UInt16}
+- function:
+    name: GetDataBrowserTableViewNamedColumnWidth
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: column, type: DataBrowserTableViewColumnID}
+    - {name: width, type: UInt16 *}
+- function:
+    name: SetDataBrowserTableViewGeometry
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: variableWidthColumns, type: Boolean}
+    - {name: variableHeightRows, type: Boolean}
+- function:
+    name: GetDataBrowserTableViewGeometry
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: variableWidthColumns, type: Boolean *}
+    - {name: variableHeightRows, type: Boolean *}
+- function:
+    name: SetDataBrowserTableViewItemRow
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: item, type: DataBrowserItemID}
+    - {name: row, type: DataBrowserTableViewRowIndex}
+- function:
+    name: GetDataBrowserTableViewItemRow
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: item, type: DataBrowserItemID}
+    - {name: row, type: DataBrowserTableViewRowIndex *}
+- function:
+    name: SetDataBrowserTableViewColumnPosition
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: column, type: DataBrowserTableViewColumnID}
+    - {name: position, type: DataBrowserTableViewColumnIndex}
+- function:
+    name: GetDataBrowserTableViewColumnPosition
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: column, type: DataBrowserTableViewColumnID}
+    - {name: position, type: DataBrowserTableViewColumnIndex *}
+- function:
+    name: SetDataBrowserListViewHeaderBtnHeight
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: height, type: UInt16}
+- function:
+    name: GetDataBrowserListViewHeaderBtnHeight
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: height, type: UInt16 *}
+- function:
+    name: SetDataBrowserListViewUsePlainBackground
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: usePlainBackground, type: Boolean}
+- function:
+    name: GetDataBrowserListViewUsePlainBackground
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: usePlainBackground, type: Boolean *}
+- function:
+    name: SetDataBrowserListViewDisclosureColumn
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: column, type: DataBrowserTableViewColumnID}
+    - {name: expandableRows, type: Boolean}
+- function:
+    name: GetDataBrowserListViewDisclosureColumn
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: column, type: DataBrowserTableViewColumnID *}
+    - {name: expandableRows, type: Boolean *}
+- function:
+    name: SetDataBrowserListViewHeaderDesc
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: column, type: DataBrowserTableViewColumnID}
+    - {name: desc, type: DataBrowserListViewHeaderDesc *}
+- function:
+    name: GetDataBrowserListViewHeaderDesc
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: column, type: DataBrowserTableViewColumnID}
+    - {name: desc, type: DataBrowserListViewHeaderDesc *}
+- function:
+    name: SetDataBrowserColumnViewDisplayType
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: propertyType, type: DataBrowserPropertyType}
+- function:
+    name: GetDataBrowserColumnViewDisplayType
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: propertyType, type: DataBrowserPropertyType *}
+- function:
+    name: SetDataBrowserCallbacks
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: callbacks, type: const DataBrowserCallbacks *}
+- function:
+    name: GetDataBrowserCallbacks
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: callbacks, type: DataBrowserCallbacks *}
+- function:
+    name: SetDataBrowserCustomCallbacks
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: callbacks, type: const DataBrowserCustomCallbacks *}
+- function:
+    name: GetDataBrowserCustomCallbacks
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: callbacks, type: DataBrowserCustomCallbacks *}
+- function:
+    name: SetDataBrowserEditText
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: text, type: CFStringRef}
+- function:
+    name: CopyDataBrowserEditText
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: text, type: CFStringRef *}
+- function:
+    name: GetDataBrowserEditText
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: text, type: CFMutableStringRef}
+- function:
+    name: GetDataBrowserItemPartBounds
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: item, type: DataBrowserItemID}
+    - {name: property, type: DataBrowserPropertyID}
+    - {name: part, type: DataBrowserPropertyPart}
+    - {name: bounds, type: Rect *}
+- function:
+    name: InitDataBrowserCallbacks
+    return: OSStatus
+    args:
+    - {name: callbacks, type: DataBrowserCallbacks *}
+- function:
+    name: InitDataBrowserCustomCallbacks
+    return: OSStatus
+    args:
+    - {name: callbacks, type: DataBrowserCustomCallbacks *}
+- function:
+    name: RemoveDataBrowserTableViewColumn
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: column, type: DataBrowserTableViewColumnID}
+- function:
+    name: GetDataBrowserTableViewColumnCount
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: numColumns, type: UInt32 *}
+- function:
+    name: GetDataBrowserTableViewItemID
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: row, type: DataBrowserTableViewRowIndex}
+    - {name: item, type: DataBrowserItemID *}
+- function:
+    name: GetDataBrowserTableViewColumnProperty
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: column, type: DataBrowserTableViewColumnIndex}
+    - {name: property, type: DataBrowserTableViewColumnID *}
+- function:
+    name: AutoSizeDataBrowserListViewColumns
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+- function:
+    name: AddDataBrowserListViewColumn
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: columnDesc, type: DataBrowserListViewColumnDesc *}
+    - {name: position, type: DataBrowserTableViewColumnIndex}
+- function:
+    name: GetDataBrowserColumnViewPath
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: path, type: Handle}
+- function:
+    name: GetDataBrowserColumnViewPathLength
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: pathLength, type: UInt32 *}
+- function:
+    name: SetDataBrowserColumnViewPath
+    return: OSStatus
+    args:
+    - {name: browser, type: ControlRef}
+    - {name: length, type: UInt32}
+    - {name: path, type: const DataBrowserItemID *}
+- function:
+    name: SetDataBrowserItemDataIcon
+    return: OSStatus
+    args:
+    - {name: itemData, type: DataBrowserItemDataRef}
+    - {name: theData, type: IconRef}
+- function:
+    name: GetDataBrowserItemDataIcon
+    return: OSStatus
+    args:
+    - {name: itemData, type: DataBrowserItemDataRef}
+    - {name: theData, type: IconRef *}
+- function:
+    name: SetDataBrowserItemDataText
+    return: OSStatus
+    args:
+    - {name: itemData, type: DataBrowserItemDataRef}
+    - {name: theData, type: CFStringRef}
+- function:
+    name: GetDataBrowserItemDataText
+    return: OSStatus
+    args:
+    - {name: itemData, type: DataBrowserItemDataRef}
+    - {name: theData, type: CFStringRef *}
+- function:
+    name: SetDataBrowserItemDataValue
+    return: OSStatus
+    args:
+    - {name: itemData, type: DataBrowserItemDataRef}
+    - {name: theData, type: SInt32}
+- function:
+    name: GetDataBrowserItemDataValue
+    return: OSStatus
+    args:
+    - {name: itemData, type: DataBrowserItemDataRef}
+    - {name: theData, type: SInt32 *}
+- function:
+    name: SetDataBrowserItemDataMinimum
+    return: OSStatus
+    args:
+    - {name: itemData, type: DataBrowserItemDataRef}
+    - {name: theData, type: SInt32}
+- function:
+    name: GetDataBrowserItemDataMinimum
+    return: OSStatus
+    args:
+    - {name: itemData, type: DataBrowserItemDataRef}
+    - {name: theData, type: SInt32 *}
+- function:
+    name: SetDataBrowserItemDataMaximum
+    return: OSStatus
+    args:
+    - {name: itemData, type: DataBrowserItemDataRef}
+    - {name: theData, type: SInt32}
+- function:
+    name: GetDataBrowserItemDataMaximum
+    return: OSStatus
+    args:
+    - {name: itemData, type: DataBrowserItemDataRef}
+    - {name: theData, type: SInt32 *}
+- function:
+    name: SetDataBrowserItemDataBooleanValue
+    return: OSStatus
+    args:
+    - {name: itemData, type: DataBrowserItemDataRef}
+    - {name: theData, type: Boolean}
+- function:
+    name: GetDataBrowserItemDataBooleanValue
+    return: OSStatus
+    args:
+    - {name: itemData, type: DataBrowserItemDataRef}
+    - {name: theData, type: Boolean *}
+- function:
+    name: SetDataBrowserItemDataMenuRef
+    return: OSStatus
+    args:
+    - {name: itemData, type: DataBrowserItemDataRef}
+    - {name: theData, type: MenuRef}
+- function:
+    name: GetDataBrowserItemDataMenuRef
+    return: OSStatus
+    args:
+    - {name: itemData, type: DataBrowserItemDataRef}
+    - {name: theData, type: MenuRef *}
+- function:
+    name: SetDataBrowserItemDataRGBColor
+    return: OSStatus
+    args:
+    - {name: itemData, type: DataBrowserItemDataRef}
+    - {name: theData, type: const RGBColor *}
+- function:
+    name: GetDataBrowserItemDataRGBColor
+    return: OSStatus
+    args:
+    - {name: itemData, type: DataBrowserItemDataRef}
+    - {name: theData, type: RGBColor *}
+- function:
+    name: SetDataBrowserItemDataDrawState
+    return: OSStatus
+    args:
+    - {name: itemData, type: DataBrowserItemDataRef}
+    - {name: theData, type: ThemeDrawState}
+- function:
+    name: GetDataBrowserItemDataDrawState
+    return: OSStatus
+    args:
+    - {name: itemData, type: DataBrowserItemDataRef}
+    - {name: theData, type: ThemeDrawState *}
+- function:
+    name: SetDataBrowserItemDataButtonValue
+    return: OSStatus
+    args:
+    - {name: itemData, type: DataBrowserItemDataRef}
+    - {name: theData, type: ThemeButtonValue}
+- function:
+    name: GetDataBrowserItemDataButtonValue
+    return: OSStatus
+    args:
+    - {name: itemData, type: DataBrowserItemDataRef}
+    - {name: theData, type: ThemeButtonValue *}
+- function:
+    name: SetDataBrowserItemDataIconTransform
+    return: OSStatus
+    args:
+    - {name: itemData, type: DataBrowserItemDataRef}
+    - {name: theData, type: IconTransformType}
+- function:
+    name: GetDataBrowserItemDataIconTransform
+    return: OSStatus
+    args:
+    - {name: itemData, type: DataBrowserItemDataRef}
+    - {name: theData, type: IconTransformType *}
+- function:
+    name: SetDataBrowserItemDataDateTime
+    return: OSStatus
+    args:
+    - {name: itemData, type: DataBrowserItemDataRef}
+    - {name: theData, type: long}
+- function:
+    name: GetDataBrowserItemDataDateTime
+    return: OSStatus
+    args:
+    - {name: itemData, type: DataBrowserItemDataRef}
+    - {name: theData, type: long *}
+- function:
+    name: SetDataBrowserItemDataLongDateTime
+    return: OSStatus
+    args:
+    - {name: itemData, type: DataBrowserItemDataRef}
+    - {name: theData, type: const LongDateTime *}
+- function:
+    name: GetDataBrowserItemDataLongDateTime
+    return: OSStatus
+    args:
+    - {name: itemData, type: DataBrowserItemDataRef}
+    - {name: theData, type: LongDateTime *}
+- function:
+    name: SetDataBrowserItemDataItemID
+    return: OSStatus
+    args:
+    - {name: itemData, type: DataBrowserItemDataRef}
+    - {name: theData, type: DataBrowserItemID}
+- function:
+    name: GetDataBrowserItemDataItemID
+    return: OSStatus
+    args:
+    - {name: itemData, type: DataBrowserItemDataRef}
+    - {name: theData, type: DataBrowserItemID *}
+- function:
+    name: GetDataBrowserItemDataProperty
+    return: OSStatus
+    args:
+    - {name: itemData, type: DataBrowserItemDataRef}
+    - {name: theData, type: DataBrowserPropertyID *}

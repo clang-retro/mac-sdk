@@ -1,0 +1,123 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/CarbonCore/fp.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- define: {name: DECSTROUTLEN, value: '80'}
+- enum:
+    values:
+    - {name: FLOATDECIMAL, value: 0}
+    - {name: FIXEDDECIMAL, value: 1}
+- struct:
+    name: decimal
+    members:
+    - {name: sgn, type: char}
+    - {name: unused, type: char}
+    - {name: exp, type: short}
+    - name: sig
+      struct:
+      - {name: length, type: unsigned char}
+      - {name: text, type: 'unsigned char[SIGDIGLEN]'}
+      - {name: unused, type: unsigned char}
+- struct:
+    name: decform
+    members:
+    - {name: style, type: char}
+    - {name: unused, type: char}
+    - {name: digits, type: short}
+- typedef: {name: relop, type: short}
+- enum:
+    values:
+    - {name: GREATERTHAN, value: 0}
+    - {name: LESSTHAN, value: 1}
+    - {name: EQUALTO, value: 2}
+    - {name: UNORDERED, value: 3}
+- variable: {name: pi, type: const double}
+- function:
+    name: compound
+    return: double
+    args:
+    - {name: rate, type: double}
+    - {name: periods, type: double}
+- function:
+    name: annuity
+    return: double
+    args:
+    - {name: rate, type: double}
+    - {name: periods, type: double}
+- function:
+    name: randomx
+    return: double
+    args:
+    - {name: x, type: double *}
+- function:
+    name: relation
+    return: relop
+    args:
+    - {name: x, type: double}
+    - {name: y, type: double}
+- function:
+    name: num2dec
+    return: void
+    args:
+    - {name: f, type: const decform *}
+    - {name: x, type: double}
+    - {name: d, type: decimal *}
+- function:
+    name: dec2num
+    return: double
+    args:
+    - {name: d, type: const decimal *}
+- function:
+    name: dec2str
+    return: void
+    args:
+    - {name: f, type: const decform *}
+    - {name: d, type: const decimal *}
+    - {name: s, type: char *}
+- function:
+    name: str2dec
+    return: void
+    args:
+    - {name: s, type: const char *}
+    - {name: ix, type: short *}
+    - {name: d, type: decimal *}
+    - {name: vp, type: short *}
+- function:
+    name: dec2f
+    return: float
+    args:
+    - {name: d, type: const decimal *}
+- function:
+    name: dec2s
+    return: short
+    args:
+    - {name: d, type: const decimal *}
+- function:
+    name: dec2l
+    return: long
+    args:
+    - {name: d, type: const decimal *}
+- function:
+    name: x80tod
+    return: double
+    args:
+    - {name: x80, type: const extended80 *}
+- function:
+    name: dtox80
+    return: void
+    args:
+    - {name: x, type: const double *}
+    - {name: x80, type: extended80 *}
+- function:
+    name: ldtox80
+    return: void
+    args:
+    - {name: x, type: const long double *}
+    - {name: x80, type: extended80 *}
+- function:
+    name: x80told
+    return: void
+    args:
+    - {name: x80, type: const extended80 *}
+    - {name: x, type: long double *}

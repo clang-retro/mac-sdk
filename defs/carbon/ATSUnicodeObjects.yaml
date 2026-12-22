@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/QD/ATSUnicodeObjects.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- function:
+    name: ATSUCreateFontFallbacks
+    return: OSStatus
+    args:
+    - {name: oFontFallback, type: ATSUFontFallbacks *}
+- function:
+    name: ATSUDisposeFontFallbacks
+    return: OSStatus
+    args:
+    - {name: iFontFallbacks, type: ATSUFontFallbacks}
+- function:
+    name: ATSUSetObjFontFallbacks
+    return: OSStatus
+    args:
+    - {name: iFontFallbacks, type: ATSUFontFallbacks}
+    - {name: iFontFallbacksCount, type: ItemCount}
+    - {name: iFonts, type: 'const ATSUFontID[]'}
+    - {name: iFontFallbackMethod, type: ATSUFontFallbackMethod}
+- function:
+    name: ATSUGetObjFontFallbacks
+    return: OSStatus
+    args:
+    - {name: iFontFallbacks, type: ATSUFontFallbacks}
+    - {name: iMaxFontFallbacksCount, type: ItemCount}
+    - {name: oFonts, type: 'ATSUFontID[]'}
+    - {name: oFontFallbackMethod, type: ATSUFontFallbackMethod *}
+    - {name: oActualFallbacksCount, type: ItemCount *}

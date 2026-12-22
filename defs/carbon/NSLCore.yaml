@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/OSServices/NSLCore.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- enum:
+    values:
+    - {name: kNSLServicesLookupDataEvent, value: 6}
+    - {name: kNSLNeighborhoodLookupDataEvent, value: 7}
+    - {name: kNSLNewDataEvent, value: 8}
+    - {name: kNSLContinueLookupEvent, value: 9}
+- typedef: {name: NSLOneBasedIndex, type: UInt32}
+- enum:
+    values:
+    - {name: kNSLMinSystemVersion, value: 2304}
+    - {name: kNSLMinOTVersion, value: 304}
+    - {name: kNSLDefaultListSize, value: 256}
+    - {name: kNSLURLDelimiter, value: ''','''}
+    - {name: kNSLNoContext, value: 0}
+- funptr:
+    name: NSLMgrNotifyProcPtr
+    return: void
+    args:
+    - {name: thePluginAsyncInfo, type: NSLPluginAsyncInfo *}
+- struct:
+    name: NSLServicesListHeader
+    align: power
+    members:
+    - {name: numServices, type: unsigned long}
+    - {name: logicalLen, type: unsigned long}
+- typedef: {name: NSLServicesListHeaderPtr, type: NSLServicesListHeader*}

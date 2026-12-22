@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/LaunchServices/IconsCore.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- function:
+    name: GetIconRefFromFileInfo
+    return: OSErr
+    args:
+    - {name: inRef, type: const FSRef *}
+    - {name: inFileNameLength, type: UniCharCount}
+    - {name: inFileName, type: const UniChar *}
+    - {name: inWhichInfo, type: FSCatalogInfoBitmap}
+    - {name: inCatalogInfo, type: const FSCatalogInfo *}
+    - {name: inUsageFlags, type: IconServicesUsageFlags}
+    - {name: outIconRef, type: IconRef *}
+    - {name: outLabel, type: SInt16 *}
+- function:
+    name: ReadIconFromFSRef
+    return: OSErr
+    args:
+    - {name: ref, type: const FSRef *}
+    - {name: iconFamily, type: IconFamilyHandle *}
+- function:
+    name: RegisterIconRefFromFSRef
+    return: OSErr
+    args:
+    - {name: creator, type: OSType}
+    - {name: iconType, type: OSType}
+    - {name: iconFile, type: const FSRef *}
+    - {name: theIconRef, type: IconRef *}

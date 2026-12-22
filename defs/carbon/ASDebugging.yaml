@@ -1,0 +1,115 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/OpenScripting/ASDebugging.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- typedef: {name: OSADebugSessionRef, type: OSAID}
+- typedef: {name: OSADebugCallFrameRef, type: OSAID}
+- typedef: {name: OSADebugStepKind, type: UInt32}
+- enum:
+    values:
+    - {name: eStepOver, value: 0}
+    - {name: eStepIn, value: 1}
+    - {name: eStepOut, value: 2}
+    - {name: eRun, value: 3}
+- function:
+    name: OSADebuggerCreateSession
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: ComponentInstance}
+    - {name: inScript, type: OSAID}
+    - {name: inContext, type: OSAID}
+    - {name: outSession, type: OSADebugSessionRef *}
+- function:
+    name: OSADebuggerGetSessionState
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: ComponentInstance}
+    - {name: inSession, type: OSADebugSessionRef}
+    - {name: outState, type: AERecord *}
+- function:
+    name: OSADebuggerSessionStep
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: ComponentInstance}
+    - {name: inSession, type: OSADebugSessionRef}
+    - {name: inKind, type: OSADebugStepKind}
+- function:
+    name: OSADebuggerDisposeSession
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: ComponentInstance}
+    - {name: inSession, type: OSADebugSessionRef}
+- function:
+    name: OSADebuggerGetStatementRanges
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: ComponentInstance}
+    - {name: inSession, type: OSADebugSessionRef}
+    - {name: outStatementRangeArray, type: AEDescList *}
+- function:
+    name: OSADebuggerGetBreakpoint
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: ComponentInstance}
+    - {name: inSession, type: OSADebugSessionRef}
+    - {name: inSrcOffset, type: UInt32}
+    - {name: outBreakpoint, type: OSAID *}
+- function:
+    name: OSADebuggerSetBreakpoint
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: ComponentInstance}
+    - {name: inSession, type: OSADebugSessionRef}
+    - {name: inSrcOffset, type: UInt32}
+    - {name: inBreakpoint, type: OSAID}
+- function:
+    name: OSADebuggerGetDefaultBreakpoint
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: ComponentInstance}
+    - {name: inSession, type: OSADebugSessionRef}
+    - {name: outBreakpoint, type: OSAID *}
+- function:
+    name: OSADebuggerGetCurrentCallFrame
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: ComponentInstance}
+    - {name: inSession, type: OSADebugSessionRef}
+    - {name: outCallFrame, type: OSADebugCallFrameRef *}
+- function:
+    name: OSADebuggerGetCallFrameState
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: ComponentInstance}
+    - {name: inCallFrame, type: OSADebugCallFrameRef}
+    - {name: outState, type: AERecord *}
+- function:
+    name: OSADebuggerGetVariable
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: ComponentInstance}
+    - {name: inCallFrame, type: OSADebugCallFrameRef}
+    - {name: inVariableName, type: const AEDesc *}
+    - {name: outVariable, type: OSAID *}
+- function:
+    name: OSADebuggerSetVariable
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: ComponentInstance}
+    - {name: inCallFrame, type: OSADebugCallFrameRef}
+    - {name: inVariableName, type: const AEDesc *}
+    - {name: inVariable, type: OSAID}
+- function:
+    name: OSADebuggerGetPreviousCallFrame
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: ComponentInstance}
+    - {name: inCurrentFrame, type: OSADebugCallFrameRef}
+    - {name: outPrevFrame, type: OSADebugCallFrameRef *}
+- function:
+    name: OSADebuggerDisposeCallFrame
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: ComponentInstance}
+    - {name: inCallFrame, type: OSADebugCallFrameRef}

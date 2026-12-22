@@ -1,0 +1,339 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/ATS/ATSFont.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- enum:
+    values:
+    - {name: kATSOptionFlagsDefault, value: kNilOptions}
+    - {name: kATSOptionFlagsComposeFontPostScriptName, value: 1 << 0}
+    - {name: kATSOptionFlagsUseDataForkAsResourceFork, value: 1 << 8}
+    - {name: kATSOptionFlagsUseResourceFork, value: 2 << 8}
+    - {name: kATSOptionFlagsUseDataFork, value: 3 << 8}
+- enum:
+    values:
+    - {name: kATSIterationCompleted, value: -980}
+    - {name: kATSInvalidFontFamilyAccess, value: -981}
+    - {name: kATSInvalidFontAccess, value: -982}
+    - {name: kATSIterationScopeModified, value: -983}
+    - {name: kATSInvalidFontTableAccess, value: -984}
+    - {name: kATSInvalidFontContainerAccess, value: -985}
+    - {name: kATSInvalidGlyphAccess, value: -986}
+- typedef: {name: ATSFontContext, type: UInt32}
+- enum:
+    values:
+    - {name: kATSFontContextUnspecified, value: 0}
+    - {name: kATSFontContextGlobal, value: 1}
+    - {name: kATSFontContextLocal, value: 2}
+- typedef: {name: ATSFontFormat, type: UInt32}
+- enum:
+    values:
+    - {name: kATSFontFormatUnspecified, value: 0}
+- funptr:
+    name: ATSFontFamilyApplierFunction
+    return: OSStatus
+    args:
+    - {name: iFamily, type: ATSFontFamilyRef}
+    - {name: iRefCon, type: void *}
+    callconv: C
+- funptr:
+    name: ATSFontApplierFunction
+    return: OSStatus
+    args:
+    - {name: iFont, type: ATSFontRef}
+    - {name: iRefCon, type: void *}
+    callconv: C
+- typedef: {name: ATSFontFamilyIterator, type: struct ATSFontFamilyIterator_ *}
+- typedef: {name: ATSFontIterator, type: struct ATSFontIterator_ *}
+- enum:
+    values:
+    - {name: kATSFontFilterCurrentVersion, value: 0}
+- typedef: {name: ATSFontFilterSelector, type: UInt32}
+- enum:
+    values:
+    - {name: kATSFontFilterSelectorUnspecified, value: 0}
+    - {name: kATSFontFilterSelectorGeneration, value: 3}
+    - {name: kATSFontFilterSelectorFontFamily, value: 7}
+    - {name: kATSFontFilterSelectorFontFamilyApplierFunction, value: 8}
+    - {name: kATSFontFilterSelectorFontApplierFunction, value: 9}
+    - {name: kATSFileReferenceFilterSelector, value: 10}
+- struct:
+    name: ATSFontFilter
+    size: 12
+    members:
+    - {name: version, type: UInt32}
+    - {name: filterSelector, type: ATSFontFilterSelector}
+    - name: filter
+      union:
+      - {name: generationFilter, type: ATSGeneration}
+      - {name: fontFamilyFilter, type: ATSFontFamilyRef}
+      - {name: fontFamilyApplierFunctionFilter, type: ATSFontFamilyApplierFunction}
+      - {name: fontApplierFunctionFilter, type: ATSFontApplierFunction}
+      - {name: fontFileRefFilter, type: const FSRef *}
+- typedef: {name: ATSFontNotificationRef, type: struct ATSFontNotificationRefPrivate *}
+- typedef: {name: ATSFontNotificationInfoRef, type: struct ATSFontNotificationInfoRefPrivate *}
+- typedef: {name: ATSFontNotifyOption, type: UInt32}
+- enum:
+    values:
+    - {name: kATSFontNotifyOptionDefault, value: 0}
+    - {name: kATSFontNotifyOptionReceiveWhileSuspended, value: 1 << 0}
+- typedef: {name: ATSFontNotifyAction, type: UInt32}
+- enum:
+    values:
+    - {name: kATSFontNotifyActionFontsChanged, value: 1}
+    - {name: kATSFontNotifyActionDirectoriesChanged, value: 2}
+- funptr:
+    name: ATSNotificationCallback
+    return: void
+    args:
+    - {name: info, type: ATSFontNotificationInfoRef}
+    - {name: refCon, type: void *}
+    callconv: C
+- typedef: {name: ATSFontAutoActivationSetting, type: UInt32}
+- enum:
+    values:
+    - {name: kATSFontAutoActivationDefault, value: 0}
+    - {name: kATSFontAutoActivationDisabled, value: 1}
+    - {name: kATSFontAutoActivationEnabled, value: 2}
+    - {name: kATSFontAutoActivationAsk, value: 4}
+- enum:
+    name: ATSFontQueryMessageID
+    values:
+    - {name: kATSQueryActivateFontMessage, value: '''atsa'''}
+- funptr:
+    name: ATSFontQueryCallback
+    return: CFPropertyListRef
+    args:
+    - {name: msgid, type: ATSFontQueryMessageID}
+    - {name: data, type: CFPropertyListRef}
+    - {name: refCon, type: void *}
+    callconv: C
+- struct:
+    name: ATSFontQuerySourceContext
+    members:
+    - {name: version, type: UInt32}
+    - {name: refCon, type: void*}
+    - {name: retain, type: CFAllocatorRetainCallBack}
+    - {name: release, type: CFAllocatorReleaseCallBack}
+- function:
+    name: ATSGetGeneration
+    return: ATSGeneration
+    args: []
+- function:
+    name: ATSFontActivateFromFileSpecification
+    return: OSStatus
+    args:
+    - {name: iFile, type: const FSSpec *}
+    - {name: iContext, type: ATSFontContext}
+    - {name: iFormat, type: ATSFontFormat}
+    - {name: iReserved, type: void *}
+    - {name: iOptions, type: ATSOptionFlags}
+    - {name: oContainer, type: ATSFontContainerRef *}
+- function:
+    name: ATSFontActivateFromMemory
+    return: OSStatus
+    args:
+    - {name: iData, type: LogicalAddress}
+    - {name: iLength, type: ByteCount}
+    - {name: iContext, type: ATSFontContext}
+    - {name: iFormat, type: ATSFontFormat}
+    - {name: iReserved, type: void *}
+    - {name: iOptions, type: ATSOptionFlags}
+    - {name: oContainer, type: ATSFontContainerRef *}
+- function:
+    name: ATSFontDeactivate
+    return: OSStatus
+    args:
+    - {name: iContainer, type: ATSFontContainerRef}
+    - {name: iRefCon, type: void *}
+    - {name: iOptions, type: ATSOptionFlags}
+- function:
+    name: ATSFontFamilyApplyFunction
+    return: OSStatus
+    args:
+    - {name: iFunction, type: ATSFontFamilyApplierFunction}
+    - {name: iRefCon, type: void *}
+- function:
+    name: ATSFontFamilyIteratorCreate
+    return: OSStatus
+    args:
+    - {name: iContext, type: ATSFontContext}
+    - {name: iFilter, type: const ATSFontFilter *}
+    - {name: iRefCon, type: void *}
+    - {name: iOptions, type: ATSOptionFlags}
+    - {name: ioIterator, type: ATSFontFamilyIterator *}
+- function:
+    name: ATSFontFamilyIteratorRelease
+    return: OSStatus
+    args:
+    - {name: ioIterator, type: ATSFontFamilyIterator *}
+- function:
+    name: ATSFontFamilyIteratorReset
+    return: OSStatus
+    args:
+    - {name: iContext, type: ATSFontContext}
+    - {name: iFilter, type: const ATSFontFilter *}
+    - {name: iRefCon, type: void *}
+    - {name: iOptions, type: ATSOptionFlags}
+    - {name: ioIterator, type: ATSFontFamilyIterator *}
+- function:
+    name: ATSFontFamilyIteratorNext
+    return: OSStatus
+    args:
+    - {name: iIterator, type: ATSFontFamilyIterator}
+    - {name: oFamily, type: ATSFontFamilyRef *}
+- function:
+    name: ATSFontFamilyFindFromName
+    return: ATSFontFamilyRef
+    args:
+    - {name: iName, type: CFStringRef}
+    - {name: iOptions, type: ATSOptionFlags}
+- function:
+    name: ATSFontFamilyGetGeneration
+    return: ATSGeneration
+    args:
+    - {name: iFamily, type: ATSFontFamilyRef}
+- function:
+    name: ATSFontFamilyGetName
+    return: OSStatus
+    args:
+    - {name: iFamily, type: ATSFontFamilyRef}
+    - {name: iOptions, type: ATSOptionFlags}
+    - {name: oName, type: CFStringRef *}
+- function:
+    name: ATSFontFamilyGetEncoding
+    return: TextEncoding
+    args:
+    - {name: iFamily, type: ATSFontFamilyRef}
+- function:
+    name: ATSFontApplyFunction
+    return: OSStatus
+    args:
+    - {name: iFunction, type: ATSFontApplierFunction}
+    - {name: iRefCon, type: void *}
+- function:
+    name: ATSFontIteratorCreate
+    return: OSStatus
+    args:
+    - {name: iContext, type: ATSFontContext}
+    - {name: iFilter, type: const ATSFontFilter *}
+    - {name: iRefCon, type: void *}
+    - {name: iOptions, type: ATSOptionFlags}
+    - {name: ioIterator, type: ATSFontIterator *}
+- function:
+    name: ATSFontIteratorRelease
+    return: OSStatus
+    args:
+    - {name: ioIterator, type: ATSFontIterator *}
+- function:
+    name: ATSFontIteratorReset
+    return: OSStatus
+    args:
+    - {name: iContext, type: ATSFontContext}
+    - {name: iFilter, type: const ATSFontFilter *}
+    - {name: iRefCon, type: void *}
+    - {name: iOptions, type: ATSOptionFlags}
+    - {name: ioIterator, type: ATSFontIterator *}
+- function:
+    name: ATSFontIteratorNext
+    return: OSStatus
+    args:
+    - {name: iIterator, type: ATSFontIterator}
+    - {name: oFont, type: ATSFontRef *}
+- function:
+    name: ATSFontFindFromName
+    return: ATSFontRef
+    args:
+    - {name: iName, type: CFStringRef}
+    - {name: iOptions, type: ATSOptionFlags}
+- function:
+    name: ATSFontFindFromPostScriptName
+    return: ATSFontRef
+    args:
+    - {name: iName, type: CFStringRef}
+    - {name: iOptions, type: ATSOptionFlags}
+- function:
+    name: ATSFontFindFromContainer
+    return: OSStatus
+    args:
+    - {name: iContainer, type: ATSFontContainerRef}
+    - {name: iOptions, type: ATSOptionFlags}
+    - {name: iCount, type: ItemCount}
+    - {name: ioArray, type: ATSFontRef *}
+    - {name: oCount, type: ItemCount *}
+- function:
+    name: ATSFontGetGeneration
+    return: ATSGeneration
+    args:
+    - {name: iFont, type: ATSFontRef}
+- function:
+    name: ATSFontGetName
+    return: OSStatus
+    args:
+    - {name: iFont, type: ATSFontRef}
+    - {name: iOptions, type: ATSOptionFlags}
+    - {name: oName, type: CFStringRef *}
+- function:
+    name: ATSFontGetPostScriptName
+    return: OSStatus
+    args:
+    - {name: iFont, type: ATSFontRef}
+    - {name: iOptions, type: ATSOptionFlags}
+    - {name: oName, type: CFStringRef *}
+- function:
+    name: ATSFontGetTableDirectory
+    return: OSStatus
+    args:
+    - {name: iFont, type: ATSFontRef}
+    - {name: iBufferSize, type: ByteCount}
+    - {name: ioBuffer, type: void *}
+    - {name: oSize, type: ByteCount *}
+- function:
+    name: ATSFontGetTable
+    return: OSStatus
+    args:
+    - {name: iFont, type: ATSFontRef}
+    - {name: iTag, type: FourCharCode}
+    - {name: iOffset, type: ByteOffset}
+    - {name: iBufferSize, type: ByteCount}
+    - {name: ioBuffer, type: void *}
+    - {name: oSize, type: ByteCount *}
+- function:
+    name: ATSFontGetHorizontalMetrics
+    return: OSStatus
+    args:
+    - {name: iFont, type: ATSFontRef}
+    - {name: iOptions, type: ATSOptionFlags}
+    - {name: oMetrics, type: ATSFontMetrics *}
+- function:
+    name: ATSFontGetVerticalMetrics
+    return: OSStatus
+    args:
+    - {name: iFont, type: ATSFontRef}
+    - {name: iOptions, type: ATSOptionFlags}
+    - {name: oMetrics, type: ATSFontMetrics *}
+- function:
+    name: ATSFontFamilyFindFromQuickDrawName
+    return: ATSFontFamilyRef
+    args:
+    - {name: iName, type: ConstStr255Param}
+- function:
+    name: ATSFontFamilyGetQuickDrawName
+    return: OSStatus
+    args:
+    - {name: iFamily, type: ATSFontFamilyRef}
+    - {name: oName, type: Str255}
+- function:
+    name: ATSFontGetFileSpecification
+    return: OSStatus
+    args:
+    - {name: iFont, type: ATSFontRef}
+    - {name: oFile, type: FSSpec *}
+- function:
+    name: ATSFontGetFontFamilyResource
+    return: OSStatus
+    args:
+    - {name: iFont, type: ATSFontRef}
+    - {name: iBufferSize, type: ByteCount}
+    - {name: ioBuffer, type: void *}
+    - {name: oSize, type: ByteCount *}

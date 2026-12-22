@@ -1,0 +1,205 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/LaunchServices/LSInfo.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- enum:
+    values:
+    - {name: kLSAppInTrashErr, value: -10660}
+    - {name: kLSUnknownErr, value: -10810}
+    - {name: kLSNotAnApplicationErr, value: -10811}
+    - {name: kLSNotInitializedErr, value: -10812}
+    - {name: kLSDataUnavailableErr, value: -10813}
+    - {name: kLSApplicationNotFoundErr, value: -10814}
+    - {name: kLSUnknownTypeErr, value: -10815}
+    - {name: kLSDataTooOldErr, value: -10816}
+    - {name: kLSDataErr, value: -10817}
+    - {name: kLSLaunchInProgressErr, value: -10818}
+    - {name: kLSNotRegisteredErr, value: -10819}
+    - {name: kLSAppDoesNotClaimTypeErr, value: -10820}
+    - {name: kLSAppDoesNotSupportSchemeWarning, value: -10821}
+    - {name: kLSServerCommunicationErr, value: -10822}
+    - {name: kLSCannotSetInfoErr, value: -10823}
+    - {name: kLSNoRegistrationInfoErr, value: -10824}
+    - {name: kLSIncompatibleSystemVersionErr, value: -10825}
+    - {name: kLSNoLaunchPermissionErr, value: -10826}
+    - {name: kLSNoExecutableErr, value: -10827}
+    - {name: kLSNoClassicEnvironmentErr, value: -10828}
+    - {name: kLSMultipleSessionsNotSupportedErr, value: -10829}
+- typedef: {name: LSInitializeFlags, type: OptionBits}
+- enum:
+    values:
+    - {name: kLSInitializeDefaults, value: 1}
+- enum:
+    values:
+    - {name: kLSMinCatInfoBitmap, value: kFSCatInfoNodeFlags | kFSCatInfoParentDirID | kFSCatInfoFinderInfo
+        | kFSCatInfoFinderXInfo}
+- enum:
+    values:
+    - {name: kLSInvalidExtensionIndex, value: 4294967295}
+- typedef: {name: LSRequestedInfo, type: OptionBits}
+- typedef: {name: LSItemInfoFlags, type: OptionBits}
+- enum:
+    values:
+    - {name: kLSItemInfoIsPlainFile, value: 1}
+    - {name: kLSItemInfoIsPackage, value: 2}
+    - {name: kLSItemInfoIsApplication, value: 4}
+    - {name: kLSItemInfoIsContainer, value: 8}
+    - {name: kLSItemInfoIsAliasFile, value: 16}
+    - {name: kLSItemInfoIsSymlink, value: 32}
+    - {name: kLSItemInfoIsInvisible, value: 64}
+    - {name: kLSItemInfoIsNativeApp, value: 128}
+    - {name: kLSItemInfoIsClassicApp, value: 256}
+    - {name: kLSItemInfoAppPrefersNative, value: 512}
+    - {name: kLSItemInfoAppPrefersClassic, value: 1024}
+    - {name: kLSItemInfoAppIsScriptable, value: 2048}
+    - {name: kLSItemInfoIsVolume, value: 4096}
+    - {name: kLSItemInfoExtensionIsHidden, value: 1048576}
+- typedef: {name: LSAcceptanceFlags, type: OptionBits}
+- enum:
+    values:
+    - {name: kLSAcceptDefault, value: 1}
+    - {name: kLSAcceptAllowLoginUI, value: 2}
+- typedef: {name: LSRolesMask, type: OptionBits}
+- typedef: {name: LSKindID, type: UInt32}
+- enum:
+    values:
+    - {name: kLSUnknownKindID, value: 0}
+- enum:
+    values:
+    - {name: kLSUnknownType, value: 0}
+    - {name: kLSUnknownCreator, value: 0}
+- struct:
+    name: LSItemInfoRecord
+    size: 24
+    members:
+    - {name: flags, type: LSItemInfoFlags}
+    - {name: filetype, type: OSType}
+    - {name: creator, type: OSType}
+    - {name: extension, type: CFStringRef}
+    - {name: iconFileName, type: CFStringRef, if: '!__LP64__'}
+    - {name: kindID, type: LSKindID, if: '!__LP64__'}
+- typedef: {name: LSHandlerOptions, type: OptionBits}
+- enum:
+    values:
+    - {name: kLSHandlerOptionsDefault, value: 0}
+    - {name: kLSHandlerOptionsIgnoreCreator, value: 1}
+- function:
+    name: LSInit
+    return: OSStatus
+    args:
+    - {name: inFlags, type: LSInitializeFlags}
+- function:
+    name: LSTerm
+    return: OSStatus
+    args: []
+- function:
+    name: LSCopyItemInfoForRef
+    return: OSStatus
+    args:
+    - {name: inItemRef, type: const FSRef *}
+    - {name: inWhichInfo, type: LSRequestedInfo}
+    - {name: outItemInfo, type: LSItemInfoRecord *}
+- function:
+    name: LSCopyItemInfoForURL
+    return: OSStatus
+    args:
+    - {name: inURL, type: CFURLRef}
+    - {name: inWhichInfo, type: LSRequestedInfo}
+    - {name: outItemInfo, type: LSItemInfoRecord *}
+- function:
+    name: LSGetExtensionInfo
+    return: OSStatus
+    args:
+    - {name: inNameLen, type: UniCharCount}
+    - {name: inNameBuffer, type: const UniChar *}
+    - {name: outExtStartIndex, type: UniCharCount *}
+- function:
+    name: LSCopyDisplayNameForRef
+    return: OSStatus
+    args:
+    - {name: inRef, type: const FSRef *}
+    - {name: outDisplayName, type: CFStringRef *}
+- function:
+    name: LSCopyDisplayNameForURL
+    return: OSStatus
+    args:
+    - {name: inURL, type: CFURLRef}
+    - {name: outDisplayName, type: CFStringRef *}
+- function:
+    name: LSSetExtensionHiddenForRef
+    return: OSStatus
+    args:
+    - {name: inRef, type: const FSRef *}
+    - {name: inHide, type: Boolean}
+- function:
+    name: LSSetExtensionHiddenForURL
+    return: OSStatus
+    args:
+    - {name: inURL, type: CFURLRef}
+    - {name: inHide, type: Boolean}
+- function:
+    name: LSCopyKindStringForRef
+    return: OSStatus
+    args:
+    - {name: inFSRef, type: const FSRef *}
+    - {name: outKindString, type: CFStringRef *}
+- function:
+    name: LSCopyKindStringForURL
+    return: OSStatus
+    args:
+    - {name: inURL, type: CFURLRef}
+    - {name: outKindString, type: CFStringRef *}
+- function:
+    name: LSGetApplicationForItem
+    return: OSStatus
+    args:
+    - {name: inItemRef, type: const FSRef *}
+    - {name: inRoleMask, type: LSRolesMask}
+    - {name: outAppRef, type: FSRef *}
+    - {name: outAppURL, type: CFURLRef *}
+- function:
+    name: LSGetApplicationForInfo
+    return: OSStatus
+    args:
+    - {name: inType, type: OSType}
+    - {name: inCreator, type: OSType}
+    - {name: inExtension, type: CFStringRef}
+    - {name: inRoleMask, type: LSRolesMask}
+    - {name: outAppRef, type: FSRef *}
+    - {name: outAppURL, type: CFURLRef *}
+- function:
+    name: LSGetApplicationForURL
+    return: OSStatus
+    args:
+    - {name: inURL, type: CFURLRef}
+    - {name: inRoleMask, type: LSRolesMask}
+    - {name: outAppRef, type: FSRef *}
+    - {name: outAppURL, type: CFURLRef *}
+- function:
+    name: LSFindApplicationForInfo
+    return: OSStatus
+    args:
+    - {name: inCreator, type: OSType}
+    - {name: inBundleID, type: CFStringRef}
+    - {name: inName, type: CFStringRef}
+    - {name: outAppRef, type: FSRef *}
+    - {name: outAppURL, type: CFURLRef *}
+- function:
+    name: LSCanRefAcceptItem
+    return: OSStatus
+    args:
+    - {name: inItemFSRef, type: const FSRef *}
+    - {name: inTargetRef, type: const FSRef *}
+    - {name: inRoleMask, type: LSRolesMask}
+    - {name: inFlags, type: LSAcceptanceFlags}
+    - {name: outAcceptsItem, type: Boolean *}
+- function:
+    name: LSCanURLAcceptURL
+    return: OSStatus
+    args:
+    - {name: inItemURL, type: CFURLRef}
+    - {name: inTargetURL, type: CFURLRef}
+    - {name: inRoleMask, type: LSRolesMask}
+    - {name: inFlags, type: LSAcceptanceFlags}
+    - {name: outAcceptsItem, type: Boolean *}

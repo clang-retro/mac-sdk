@@ -102,7 +102,13 @@ struct PickerMenuItemInfo {
 };
 
 typedef pascal void (*ColorChangedProcPtr)(long userData, PMColor *newColor);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr ColorChangedUPP;
+enum { uppColorChangedProcInfo = 0x00000300 };
+pascal ColorChangedUPP NewColorChangedUPP(ColorChangedProcPtr userRoutine) MAC_IMPORT(NewColorChangedUPP);
+pascal void DisposeColorChangedUPP(ColorChangedUPP userUPP) MAC_IMPORT(DisposeColorChangedUPP);
+pascal void InvokeColorChangedUPP(long userData, PMColor *newColor, ColorChangedUPP userUPP) MAC_IMPORT(InvokeColorChangedUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr ColorChangedUPP;
 enum { uppColorChangedProcInfo = 0x00000300 };
 #define NewColorChangedUPP(proc) ((ColorChangedUPP)NewRoutineDescriptor((ProcPtr)(proc), uppColorChangedProcInfo, GetCurrentArchitecture()))
@@ -116,7 +122,13 @@ typedef ColorChangedProcPtr ColorChangedUPP;
 #define DisposeColorChangedProc(proc) DisposeColorChangedUPP(proc)
 
 typedef pascal void (*NColorChangedProcPtr)(long userData, NPMColor *newColor);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr NColorChangedUPP;
+enum { uppNColorChangedProcInfo = 0x00000300 };
+pascal NColorChangedUPP NewNColorChangedUPP(NColorChangedProcPtr userRoutine) MAC_IMPORT(NewNColorChangedUPP);
+pascal void DisposeNColorChangedUPP(NColorChangedUPP userUPP) MAC_IMPORT(DisposeNColorChangedUPP);
+pascal void InvokeNColorChangedUPP(long userData, NPMColor *newColor, NColorChangedUPP userUPP) MAC_IMPORT(InvokeNColorChangedUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr NColorChangedUPP;
 enum { uppNColorChangedProcInfo = 0x00000300 };
 #define NewNColorChangedUPP(proc) ((NColorChangedUPP)NewRoutineDescriptor((ProcPtr)(proc), uppNColorChangedProcInfo, GetCurrentArchitecture()))
@@ -130,7 +142,13 @@ typedef NColorChangedProcPtr NColorChangedUPP;
 #define DisposeNColorChangedProc(proc) DisposeNColorChangedUPP(proc)
 
 typedef pascal Boolean (*UserEventProcPtr)(EventRecord *event);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr UserEventUPP;
+enum { uppUserEventProcInfo = 0x000000D0 };
+pascal UserEventUPP NewUserEventUPP(UserEventProcPtr userRoutine) MAC_IMPORT(NewUserEventUPP);
+pascal void DisposeUserEventUPP(UserEventUPP userUPP) MAC_IMPORT(DisposeUserEventUPP);
+pascal Boolean InvokeUserEventUPP(EventRecord *event, UserEventUPP userUPP) MAC_IMPORT(InvokeUserEventUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr UserEventUPP;
 enum { uppUserEventProcInfo = 0x000000D0 };
 #define NewUserEventUPP(proc) ((UserEventUPP)NewRoutineDescriptor((ProcPtr)(proc), uppUserEventProcInfo, GetCurrentArchitecture()))

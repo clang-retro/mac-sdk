@@ -1,0 +1,53 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/HIToolbox/TypeSelect.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- typedef: {name: TSCode, type: SInt16}
+- enum:
+    values:
+    - {name: tsPreviousSelectMode, value: -1}
+    - {name: tsNormalSelectMode, value: 0}
+    - {name: tsNextSelectMode, value: 1}
+- struct:
+    name: TypeSelectRecord
+    members:
+    - {name: tsrLastKeyTime, type: unsigned long, lp64: UInt32}
+    - {name: tsrScript, type: ScriptCode}
+    - {name: tsrKeyStrokes, type: Str63}
+    size: 70
+- funptr:
+    name: IndexToStringProcPtr
+    return: Boolean
+    args:
+    - {name: item, type: short}
+    - {name: itemsScript, type: ScriptCode *}
+    - {name: itemsStringPtr, type: StringPtr *}
+    - {name: yourDataPtr, type: void *}
+- function:
+    name: TypeSelectNewKey
+    return: Boolean
+    args:
+    - {name: theEvent, type: const EventRecord *}
+    - {name: tsr, type: TypeSelectRecord *}
+- function:
+    name: TypeSelectFindItem
+    return: short
+    args:
+    - {name: tsr, type: const TypeSelectRecord *}
+    - {name: listSize, type: short}
+    - {name: selectMode, type: TSCode}
+    - {name: getStringProc, type: IndexToStringUPP}
+    - {name: yourDataPtr, type: void *}
+- function:
+    name: TypeSelectCompare
+    return: short
+    args:
+    - {name: tsr, type: const TypeSelectRecord *}
+    - {name: testStringScript, type: ScriptCode}
+    - {name: testStringPtr, type: StringPtr}
+- function:
+    name: TypeSelectClear
+    return: void
+    args:
+    - {name: tsr, type: TypeSelectRecord *}

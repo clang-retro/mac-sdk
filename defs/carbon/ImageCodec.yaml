@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/QuickTime/ImageCodec.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- funptr:
+    name: ImageCodecDrawBandCompleteProcPtr
+    return: void
+    args:
+    - {name: refcon, type: void *}
+    - {name: drawBandResult, type: ComponentResult}
+    - {name: drawBandCompleteFlags, type: UInt32}

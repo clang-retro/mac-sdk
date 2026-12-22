@@ -70,7 +70,13 @@ struct CProcRec {
 };
 
 typedef pascal void (*DeviceLoopDrawingProcPtr)(INTEGER depth, INTEGER deviceFlags, GDHandle targetDevice, LONGINT userData);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr DeviceLoopDrawingUPP;
+enum { uppDeviceLoopDrawingProcInfo = 0x00003E80 };
+pascal DeviceLoopDrawingUPP NewDeviceLoopDrawingUPP(DeviceLoopDrawingProcPtr userRoutine) MAC_IMPORT(NewDeviceLoopDrawingUPP);
+pascal void DisposeDeviceLoopDrawingUPP(DeviceLoopDrawingUPP userUPP) MAC_IMPORT(DisposeDeviceLoopDrawingUPP);
+pascal void InvokeDeviceLoopDrawingUPP(INTEGER depth, INTEGER deviceFlags, GDHandle targetDevice, LONGINT userData, DeviceLoopDrawingUPP userUPP) MAC_IMPORT(InvokeDeviceLoopDrawingUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr DeviceLoopDrawingUPP;
 enum { uppDeviceLoopDrawingProcInfo = 0x00003E80 };
 #define NewDeviceLoopDrawingUPP(proc) ((DeviceLoopDrawingUPP)NewRoutineDescriptor((ProcPtr)(proc), uppDeviceLoopDrawingProcInfo, GetCurrentArchitecture()))

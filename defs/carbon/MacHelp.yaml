@@ -1,0 +1,251 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/HIToolbox/MacHelp.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- typedef: {name: HMContentType, type: OSType}
+- enum:
+    values:
+    - {name: kHMNoContent, value: '''none'''}
+    - {name: kHMCFStringContent, value: '''cfst'''}
+    - {name: kHMCFStringLocalizedContent, value: '''cfsl'''}
+    - {name: kHMCFStringResContent, value: '''cfsr'''}
+    - {name: kHMTEHandleContent, value: '''txth'''}
+    - {name: kHMTextResContent, value: '''text'''}
+    - {name: kHMStrResContent, value: '''str#'''}
+- typedef: {name: HMTagDisplaySide, type: SInt16}
+- enum:
+    values:
+    - {name: kHMDefaultSide, value: 0}
+    - {name: kHMOutsideTopScriptAligned, value: 1}
+    - {name: kHMOutsideLeftCenterAligned, value: 2}
+    - {name: kHMOutsideBottomScriptAligned, value: 3}
+    - {name: kHMOutsideRightCenterAligned, value: 4}
+    - {name: kHMOutsideTopLeftAligned, value: 5}
+    - {name: kHMOutsideTopRightAligned, value: 6}
+    - {name: kHMOutsideLeftTopAligned, value: 7}
+    - {name: kHMOutsideLeftBottomAligned, value: 8}
+    - {name: kHMOutsideBottomLeftAligned, value: 9}
+    - {name: kHMOutsideBottomRightAligned, value: 10}
+    - {name: kHMOutsideRightTopAligned, value: 11}
+    - {name: kHMOutsideRightBottomAligned, value: 12}
+    - {name: kHMOutsideTopCenterAligned, value: 13}
+    - {name: kHMOutsideBottomCenterAligned, value: 14}
+    - {name: kHMInsideRightCenterAligned, value: 15}
+    - {name: kHMInsideLeftCenterAligned, value: 16}
+    - {name: kHMInsideBottomCenterAligned, value: 17}
+    - {name: kHMInsideTopCenterAligned, value: 18}
+    - {name: kHMInsideTopLeftCorner, value: 19}
+    - {name: kHMInsideTopRightCorner, value: 20}
+    - {name: kHMInsideBottomLeftCorner, value: 21}
+    - {name: kHMInsideBottomRightCorner, value: 22}
+    - {name: kHMAbsoluteCenterAligned, value: 23}
+- enum:
+    values:
+    - {name: kMacHelpVersion, value: 3}
+- enum:
+    values:
+    - {name: kHMMinimumContentIndex, value: 0}
+    - {name: kHMMaximumContentIndex, value: 1}
+- struct:
+    name: HMHelpContent
+    members:
+    - {name: contentType, type: HMContentType}
+    - name: u
+      union:
+      - {name: tagCFString, type: CFStringRef}
+      - {name: tagString, type: Str255}
+      - {name: tagStringRes, type: HMStringResType}
+      - {name: tagTEHandle, type: TEHandle}
+      - {name: tagTextRes, type: SInt16}
+      - {name: tagStrRes, type: SInt16}
+- struct:
+    name: HMHelpContentRec
+    members:
+    - {name: version, type: SInt32}
+    - {name: absHotRect, type: Rect}
+    - {name: tagSide, type: HMTagDisplaySide}
+    - {name: content, type: 'HMHelpContent[2]'}
+- typedef: {name: HMHelpContentPtr, type: HMHelpContentRec *}
+- typedef: {name: HMContentRequest, type: SInt16}
+- enum:
+    values:
+    - {name: kHMSupplyContent, value: 0}
+    - {name: kHMDisposeContent, value: 1}
+- typedef: {name: HMContentProvidedType, type: SInt16}
+- enum:
+    values:
+    - {name: kHMContentProvided, value: 0}
+    - {name: kHMContentNotProvided, value: 1}
+    - {name: kHMContentNotProvidedDontPropagate, value: 2}
+- enum:
+    values:
+    - {name: kHMHideTagFade, value: 1 << 0}
+    - {name: kHMHideTagImmediately, value: 1 << 1}
+- funptr:
+    name: HMControlContentProcPtr
+    return: OSStatus
+    args:
+    - {name: inControl, type: ControlRef}
+    - {name: inGlobalMouse, type: Point}
+    - {name: inRequest, type: HMContentRequest}
+    - {name: outContentProvided, type: HMContentProvidedType *}
+    - {name: ioHelpContent, type: HMHelpContentPtr}
+- funptr:
+    name: HMWindowContentProcPtr
+    return: OSStatus
+    args:
+    - {name: inWindow, type: WindowRef}
+    - {name: inGlobalMouse, type: Point}
+    - {name: inRequest, type: HMContentRequest}
+    - {name: outContentProvided, type: HMContentProvidedType *}
+    - {name: ioHelpContent, type: HMHelpContentPtr}
+- funptr:
+    name: HMMenuTitleContentProcPtr
+    return: OSStatus
+    args:
+    - {name: inMenu, type: MenuRef}
+    - {name: inRequest, type: HMContentRequest}
+    - {name: outContentProvided, type: HMContentProvidedType *}
+    - {name: ioHelpContent, type: HMHelpContentPtr}
+- funptr:
+    name: HMMenuItemContentProcPtr
+    return: OSStatus
+    args:
+    - {name: inTrackingData, type: const MenuTrackingData *}
+    - {name: inRequest, type: HMContentRequest}
+    - {name: outContentProvided, type: HMContentProvidedType *}
+    - {name: ioHelpContent, type: HMHelpContentPtr}
+- function:
+    name: HMGetHelpMenu
+    return: OSStatus
+    args:
+    - {name: outHelpMenu, type: MenuRef *}
+    - {name: outFirstCustomItemIndex, type: MenuItemIndex *}
+- function:
+    name: HMSetControlHelpContent
+    return: OSStatus
+    args:
+    - {name: inControl, type: ControlRef}
+    - {name: inContent, type: const HMHelpContentRec *}
+- function:
+    name: HMGetControlHelpContent
+    return: OSStatus
+    args:
+    - {name: inControl, type: ControlRef}
+    - {name: outContent, type: HMHelpContentRec *}
+- function:
+    name: HMSetWindowHelpContent
+    return: OSStatus
+    args:
+    - {name: inWindow, type: WindowRef}
+    - {name: inContent, type: const HMHelpContentRec *}
+- function:
+    name: HMGetWindowHelpContent
+    return: OSStatus
+    args:
+    - {name: inWindow, type: WindowRef}
+    - {name: outContent, type: HMHelpContentRec *}
+- function:
+    name: HMSetMenuItemHelpContent
+    return: OSStatus
+    args:
+    - {name: inMenu, type: MenuRef}
+    - {name: inItem, type: MenuItemIndex}
+    - {name: inContent, type: const HMHelpContentRec *}
+- function:
+    name: HMGetMenuItemHelpContent
+    return: OSStatus
+    args:
+    - {name: inMenu, type: MenuRef}
+    - {name: inItem, type: MenuItemIndex}
+    - {name: outContent, type: HMHelpContentRec *}
+- function:
+    name: HMInstallControlContentCallback
+    return: OSStatus
+    args:
+    - {name: inControl, type: ControlRef}
+    - {name: inContentUPP, type: HMControlContentUPP}
+- function:
+    name: HMInstallWindowContentCallback
+    return: OSStatus
+    args:
+    - {name: inWindow, type: WindowRef}
+    - {name: inContentUPP, type: HMWindowContentUPP}
+- function:
+    name: HMInstallMenuTitleContentCallback
+    return: OSStatus
+    args:
+    - {name: inMenu, type: MenuRef}
+    - {name: inContentUPP, type: HMMenuTitleContentUPP}
+- function:
+    name: HMInstallMenuItemContentCallback
+    return: OSStatus
+    args:
+    - {name: inMenu, type: MenuRef}
+    - {name: inContentUPP, type: HMMenuItemContentUPP}
+- function:
+    name: HMGetControlContentCallback
+    return: OSStatus
+    args:
+    - {name: inControl, type: ControlRef}
+    - {name: outContentUPP, type: HMControlContentUPP *}
+- function:
+    name: HMGetWindowContentCallback
+    return: OSStatus
+    args:
+    - {name: inWindow, type: WindowRef}
+    - {name: outContentUPP, type: HMWindowContentUPP *}
+- function:
+    name: HMGetMenuTitleContentCallback
+    return: OSStatus
+    args:
+    - {name: inMenu, type: MenuRef}
+    - {name: outContentUPP, type: HMMenuTitleContentUPP *}
+- function:
+    name: HMGetMenuItemContentCallback
+    return: OSStatus
+    args:
+    - {name: inMenu, type: MenuRef}
+    - {name: outContentUPP, type: HMMenuItemContentUPP *}
+- function:
+    name: HMAreHelpTagsDisplayed
+    return: Boolean
+    args: []
+- function:
+    name: HMSetHelpTagsDisplayed
+    return: OSStatus
+    args:
+    - {name: inDisplayTags, type: Boolean}
+- function:
+    name: HMSetTagDelay
+    return: OSStatus
+    args:
+    - {name: inDelay, type: Duration}
+- function:
+    name: HMGetTagDelay
+    return: OSStatus
+    args:
+    - {name: outDelay, type: Duration *}
+- function:
+    name: HMSetMenuHelpFromBalloonRsrc
+    return: OSStatus
+    args:
+    - {name: inMenu, type: MenuRef}
+    - {name: inHmnuRsrcID, type: SInt16}
+- function:
+    name: HMSetDialogHelpFromBalloonRsrc
+    return: OSStatus
+    args:
+    - {name: inDialog, type: DialogRef}
+    - {name: inHdlgRsrcID, type: SInt16}
+    - {name: inItemStart, type: SInt16}
+- function:
+    name: HMDisplayTag
+    return: OSStatus
+    args:
+    - {name: inContent, type: const HMHelpContentRec *}
+- function:
+    name: HMHideTag
+    return: OSStatus
+    args: []

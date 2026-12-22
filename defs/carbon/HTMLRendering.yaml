@@ -1,0 +1,177 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/HTMLRendering/HTMLRendering.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- funptr:
+    name: HRWasCFURLVisitedProcPtr
+    return: Boolean
+    args:
+    - {name: url, type: CFURLRef}
+    - {name: refCon, type: void *}
+- funptr:
+    name: HRNewCFURLProcPtr
+    return: OSStatus
+    args:
+    - {name: url, type: CFURLRef}
+    - {name: targetString, type: CFStringRef}
+    - {name: addToHistory, type: Boolean}
+    - {name: refCon, type: void *}
+- funptr:
+    name: HRURLToFSRefProcPtr
+    return: OSStatus
+    args:
+    - {name: rootString, type: CFStringRef}
+    - {name: linkString, type: CFStringRef}
+    - {name: fref, type: FSRef *}
+    - {name: urlSourceType, type: URLSourceType}
+    - {name: refCon, type: void *}
+- function:
+    name: HRNewReferenceInWindow
+    return: OSStatus
+    args:
+    - {name: hrRef, type: HRReference *}
+    - {name: rendererType, type: OSType}
+    - {name: inWindowRef, type: WindowRef}
+- function:
+    name: HRSetWindowRef
+    return: OSStatus
+    args:
+    - {name: hrRef, type: HRReference}
+    - {name: windowRef, type: WindowRef}
+- function:
+    name: HRSetEmbeddingControl
+    return: OSStatus
+    args:
+    - {name: hrRef, type: HRReference}
+    - {name: controlRef, type: ControlRef}
+- function:
+    name: HRGetRenderedImageSize32
+    return: OSStatus
+    args:
+    - {name: hrRef, type: HRReference}
+    - {name: height, type: UInt32 *}
+    - {name: width, type: UInt32 *}
+- function:
+    name: HRScrollToImageLocation32
+    return: OSStatus
+    args:
+    - {name: hrRef, type: HRReference}
+    - {name: h, type: SInt32}
+    - {name: v, type: SInt32}
+- function:
+    name: HRGoToFSRef
+    return: OSStatus
+    args:
+    - {name: hrRef, type: HRReference}
+    - {name: fref, type: const FSRef *}
+    - {name: addToHistory, type: Boolean}
+    - {name: forceRefresh, type: Boolean}
+- function:
+    name: HRGoToCFURL
+    return: OSStatus
+    args:
+    - {name: hrRef, type: HRReference}
+    - {name: url, type: CFURLRef}
+    - {name: addToHistory, type: Boolean}
+    - {name: forceRefresh, type: Boolean}
+- function:
+    name: HRGoToAnchorCFString
+    return: OSStatus
+    args:
+    - {name: hrRef, type: HRReference}
+    - {name: anchorName, type: CFStringRef}
+- function:
+    name: HRGoToData
+    return: OSStatus
+    args:
+    - {name: hrRef, type: HRReference}
+    - {name: data, type: CFDataRef}
+    - {name: addToHistory, type: Boolean}
+    - {name: forceRefresh, type: Boolean}
+- function:
+    name: HRGetRootURLAsCFString
+    return: OSStatus
+    args:
+    - {name: hrRef, type: HRReference}
+    - {name: rootString, type: CFStringRef *}
+- function:
+    name: HRGetBaseURLAsCFString
+    return: OSStatus
+    args:
+    - {name: hrRef, type: HRReference}
+    - {name: baseString, type: CFStringRef *}
+- function:
+    name: HRGetHTMLURLAsCFURL
+    return: OSStatus
+    args:
+    - {name: hrRef, type: HRReference}
+    - {name: theURL, type: CFURLRef *}
+- function:
+    name: HRGetTitleAsCFString
+    return: OSStatus
+    args:
+    - {name: hrRef, type: HRReference}
+    - {name: title, type: CFStringRef *}
+- function:
+    name: HRGetHTMLFileAsFSRef
+    return: OSStatus
+    args:
+    - {name: hrRef, type: HRReference}
+    - {name: fref, type: FSRef *}
+- function:
+    name: HRUtilCreateFullCFURL
+    return: OSStatus
+    args:
+    - {name: rootString, type: CFStringRef}
+    - {name: linkString, type: CFStringRef}
+    - {name: url, type: CFURLRef *}
+- function:
+    name: HRUtilGetFSRefFromURL
+    return: OSStatus
+    args:
+    - {name: rootString, type: CFStringRef}
+    - {name: linkString, type: CFStringRef}
+    - {name: destRef, type: FSRef *}
+- function:
+    name: HRUtilGetURLFromFSRef
+    return: OSStatus
+    args:
+    - {name: fileRef, type: const FSRef *}
+    - {name: url, type: CFURLRef *}
+- function:
+    name: HRRegisterWasCFURLVisitedUPP
+    return: void
+    args:
+    - {name: inWasCFURLVisitedUPP, type: HRWasCFURLVisitedUPP}
+    - {name: hrRef, type: HRReference}
+    - {name: inRefCon, type: void *}
+- function:
+    name: HRUnregisterWasCFURLVisitedUPP
+    return: void
+    args:
+    - {name: hrRef, type: HRReference}
+- function:
+    name: HRRegisterNewCFURLUPP
+    return: void
+    args:
+    - {name: inURLUPP, type: HRNewCFURLUPP}
+    - {name: hrRef, type: HRReference}
+    - {name: inRefCon, type: void *}
+- function:
+    name: HRUnregisterNewCFURLUPP
+    return: void
+    args:
+    - {name: hrRef, type: HRReference}
+- function:
+    name: HRRegisterURLToFSRefUPP
+    return: void
+    args:
+    - {name: inURLToFSRefUPP, type: HRURLToFSRefUPP}
+    - {name: hrRef, type: HRReference}
+    - {name: inRefCon, type: void *}
+- function:
+    name: HRUnregisterURLToFSRefUPP
+    return: void
+    args:
+    - {name: hrRef, type: HRReference}

@@ -163,7 +163,13 @@ enum {
 };
 
 typedef pascal OSErr (*OSAActiveProcPtr)(long refCon);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr OSAActiveUPP;
+enum { uppOSAActiveProcInfo = 0x000000E0 };
+pascal OSAActiveUPP NewOSAActiveUPP(OSAActiveProcPtr userRoutine) MAC_IMPORT(NewOSAActiveUPP);
+pascal void DisposeOSAActiveUPP(OSAActiveUPP userUPP) MAC_IMPORT(DisposeOSAActiveUPP);
+pascal OSErr InvokeOSAActiveUPP(long refCon, OSAActiveUPP userUPP) MAC_IMPORT(InvokeOSAActiveUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr OSAActiveUPP;
 enum { uppOSAActiveProcInfo = 0x000000E0 };
 #define NewOSAActiveUPP(proc) ((OSAActiveUPP)NewRoutineDescriptor((ProcPtr)(proc), uppOSAActiveProcInfo, GetCurrentArchitecture()))
@@ -177,7 +183,13 @@ typedef OSAActiveProcPtr OSAActiveUPP;
 #define DisposeOSAActiveProc(proc) DisposeOSAActiveUPP(proc)
 
 typedef pascal OSErr (*OSACreateAppleEventProcPtr)(AEEventClass theAEEventClass, AEEventID theAEEventID, const AEAddressDesc *target, short returnID, long transactionID, AppleEvent *result, long refCon);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr OSACreateAppleEventUPP;
+enum { uppOSACreateAppleEventProcInfo = 0x000FCFE0 };
+pascal OSACreateAppleEventUPP NewOSACreateAppleEventUPP(OSACreateAppleEventProcPtr userRoutine) MAC_IMPORT(NewOSACreateAppleEventUPP);
+pascal void DisposeOSACreateAppleEventUPP(OSACreateAppleEventUPP userUPP) MAC_IMPORT(DisposeOSACreateAppleEventUPP);
+pascal OSErr InvokeOSACreateAppleEventUPP(AEEventClass theAEEventClass, AEEventID theAEEventID, const AEAddressDesc *target, short returnID, long transactionID, AppleEvent *result, long refCon, OSACreateAppleEventUPP userUPP) MAC_IMPORT(InvokeOSACreateAppleEventUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr OSACreateAppleEventUPP;
 enum { uppOSACreateAppleEventProcInfo = 0x000FCFE0 };
 #define NewOSACreateAppleEventUPP(proc) ((OSACreateAppleEventUPP)NewRoutineDescriptor((ProcPtr)(proc), uppOSACreateAppleEventProcInfo, GetCurrentArchitecture()))
@@ -191,7 +203,13 @@ typedef OSACreateAppleEventProcPtr OSACreateAppleEventUPP;
 #define DisposeOSACreateAppleEventProc(proc) DisposeOSACreateAppleEventUPP(proc)
 
 typedef pascal OSErr (*OSASendProcPtr)(const AppleEvent *theAppleEvent, AppleEvent *reply, AESendMode sendMode, AESendPriority sendPriority, long timeOutInTicks, AEIdleUPP idleProc, AEFilterUPP filterProc, long refCon);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr OSASendUPP;
+enum { uppOSASendProcInfo = 0x003FEFE0 };
+pascal OSASendUPP NewOSASendUPP(OSASendProcPtr userRoutine) MAC_IMPORT(NewOSASendUPP);
+pascal void DisposeOSASendUPP(OSASendUPP userUPP) MAC_IMPORT(DisposeOSASendUPP);
+pascal OSErr InvokeOSASendUPP(const AppleEvent *theAppleEvent, AppleEvent *reply, AESendMode sendMode, AESendPriority sendPriority, long timeOutInTicks, AEIdleUPP idleProc, AEFilterUPP filterProc, long refCon, OSASendUPP userUPP) MAC_IMPORT(InvokeOSASendUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr OSASendUPP;
 enum { uppOSASendProcInfo = 0x003FEFE0 };
 #define NewOSASendUPP(proc) ((OSASendUPP)NewRoutineDescriptor((ProcPtr)(proc), uppOSASendProcInfo, GetCurrentArchitecture()))

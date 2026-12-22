@@ -65,16 +65,27 @@ def reference(libs=None):
             if (lib in libs if libs else lib not in EXCLUDED)}
 
 
-def declared_in(defines):
-    """Return the names that the headers declare for PowerPC with defines."""
+def declared_in(defines, include_carbon_only=True):
+    """Return the names that the headers declare for PowerPC with defines.
+
+    include_carbon_only: false to leave out the names that only the Carbon
+    interfaces (include/mv/carbon/ and include/CoreFoundation/) declare."""
     clang = os.environ.get("CLANG", "clang")
     args = [clang, "--target=powerpc-apple-macos9", "-I" + os.path.join(ROOT, "include"),
             "-isystem", os.path.join(ROOT, "tests", "libc"),
             "-Wno-everything"] + defines + [os.path.join(ROOT, "tests", "all.c")]
     ast = json.loads(subprocess.run(args + ["-fsyntax-only", "-Xclang", "-ast-dump=json"],
                                     check=True, capture_output=True, text=True).stdout)
-    names = {n["name"] for n in ast["inner"]
-             if n.get("kind") in ("FunctionDecl", "VarDecl") and not n.get("isImplicit")}
+    names, where = set(), ""
+    for n in ast["inner"]:
+        # The syntax tree gives the file of a node only when it changes.
+        loc = n.get("loc", {})
+        where = (loc.get("file") or loc.get("spellingLoc", {}).get("file")
+                 or loc.get("expansionLoc", {}).get("file") or where)
+        if not include_carbon_only and re.search(r"[/\\](mv[/\\]carbon|CoreFoundation)[/\\]", where):
+            continue
+        if n.get("kind") in ("FunctionDecl", "VarDecl") and not n.get("isImplicit"):
+            names.add(n["name"])
     macros = subprocess.run(args + ["-E", "-dM"], check=True,
                             capture_output=True, text=True).stdout
     names |= set(re.findall(r"^#define (\w+)\(", macros, re.M))
@@ -84,8 +95,9 @@ def declared_in(defines):
 def declared():
     """Return the names that the headers declare for PowerPC, with the
     default settings, with TARGET_API_MAC_CARBON set, or with AltiVec
-    (-maltivec) for the vecLib vector calls."""
-    return (declared_in([]) | declared_in(["-DTARGET_API_MAC_CARBON=1"])
+    (-maltivec) for the vecLib vector calls. The Carbon-only interfaces
+    do not count: a classic program cannot call them."""
+    return (declared_in([]) | declared_in(["-DTARGET_API_MAC_CARBON=1"], include_carbon_only=False)
             | declared_in(["-maltivec"]))
 
 

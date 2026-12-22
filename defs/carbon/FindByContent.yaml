@@ -1,0 +1,56 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/FindByContent/FindByContent.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- typedef: {name: FBCSummaryRef, type: struct OpaqueFBCSummaryRef *}
+- enum:
+    values:
+    - {name: kFBCphIndexing, value: 0}
+    - {name: kFBCphFlushing, value: 1}
+    - {name: kFBCphMerging, value: 2}
+    - {name: kFBCphMakingIndexAccessor, value: 3}
+    - {name: kFBCphCompacting, value: 4}
+    - {name: kFBCphIndexWaiting, value: 5}
+- funptr:
+    name: FBCHitTestProcPtr
+    return: Boolean
+    args:
+    - {name: theFile, type: const FSRef *}
+    - {name: data, type: void *}
+- function:
+    name: FBCDoCFStringSearch
+    return: OSErr
+    args:
+    - {name: theSession, type: FBCSearchSession}
+    - {name: queryString, type: CFStringRef}
+    - {name: targetDirs, type: 'const FSSpec[]'}
+    - {name: numTargets, type: UInt32}
+    - {name: maxHits, type: UInt32}
+    - {name: maxHitWords, type: UInt32}
+- function:
+    name: FBCGetHitDocumentRef
+    return: OSErr
+    args:
+    - {name: theSession, type: FBCSearchSession}
+    - {name: hitNumber, type: UInt32}
+    - {name: theDocument, type: FSRef *}
+- function:
+    name: FBCIndexItemsInLanguages
+    return: OSErr
+    args:
+    - {name: theItems, type: FSSpecArrayPtr}
+    - {name: itemCount, type: UInt32}
+    - {name: languageHighBits, type: UInt32}
+    - {name: languageLowBits, type: UInt32}
+- function:
+    name: FBCFindIndexFileFolderForFolder
+    return: OSErr
+    args:
+    - {name: inFolder, type: const FSRef *}
+    - {name: outFolder, type: FSRef *}
+- function:
+    name: FBCDeleteIndexFileForFolder
+    return: OSErr
+    args:
+    - {name: folder, type: const FSRef *}

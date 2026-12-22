@@ -171,7 +171,13 @@ struct FolderRouting {
 };
 
 typedef pascal OSStatus (*FolderManagerNotificationProcPtr)(OSType message, void *arg, void *userRefCon);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr FolderManagerNotificationUPP;
+enum { uppFolderManagerNotificationProcInfo = 0x00000FF0 };
+pascal FolderManagerNotificationUPP NewFolderManagerNotificationUPP(FolderManagerNotificationProcPtr userRoutine) MAC_IMPORT(NewFolderManagerNotificationUPP);
+pascal void DisposeFolderManagerNotificationUPP(FolderManagerNotificationUPP userUPP) MAC_IMPORT(DisposeFolderManagerNotificationUPP);
+pascal OSStatus InvokeFolderManagerNotificationUPP(OSType message, void *arg, void *userRefCon, FolderManagerNotificationUPP userUPP) MAC_IMPORT(InvokeFolderManagerNotificationUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr FolderManagerNotificationUPP;
 enum { uppFolderManagerNotificationProcInfo = 0x00000FF0 };
 #define NewFolderManagerNotificationUPP(proc) ((FolderManagerNotificationUPP)NewRoutineDescriptor((ProcPtr)(proc), uppFolderManagerNotificationProcInfo, GetCurrentArchitecture()))

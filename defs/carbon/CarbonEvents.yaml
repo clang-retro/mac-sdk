@@ -1,0 +1,597 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/HIToolbox/CarbonEvents.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- enum:
+    values:
+    - {name: kEventClassMouse, value: '''mous'''}
+    - {name: kEventClassKeyboard, value: '''keyb'''}
+    - {name: kEventClassTextInput, value: '''text'''}
+    - {name: kEventClassApplication, value: '''appl'''}
+    - {name: kEventClassAppleEvent, value: '''eppc'''}
+    - {name: kEventClassMenu, value: '''menu'''}
+    - {name: kEventClassWindow, value: '''wind'''}
+    - {name: kEventClassControl, value: '''cntl'''}
+    - {name: kEventClassCommand, value: '''cmds'''}
+    - {name: kEventClassTablet, value: '''tblt'''}
+    - {name: kEventClassVolume, value: '''vol '''}
+    - {name: kEventClassAppearance, value: '''appm'''}
+    - {name: kEventClassService, value: '''serv'''}
+    - {name: kEventClassToolbar, value: '''tbar'''}
+    - {name: kEventClassToolbarItem, value: '''tbit'''}
+    - {name: kEventClassAccessibility, value: '''acce'''}
+- enum:
+    values:
+    - {name: kEventMouseDown, value: '1'}
+    - {name: kEventMouseUp, value: '2'}
+    - {name: kEventMouseMoved, value: '5'}
+    - {name: kEventMouseDragged, value: '6'}
+    - {name: kEventMouseEntered, value: '8'}
+    - {name: kEventMouseExited, value: '9'}
+    - {name: kEventMouseWheelMoved, value: '10'}
+- enum:
+    values:
+    - {name: kEventRawKeyDown, value: '1'}
+    - {name: kEventRawKeyRepeat, value: '2'}
+    - {name: kEventRawKeyUp, value: '3'}
+    - {name: kEventRawKeyModifiersChanged, value: '4'}
+    - {name: kEventHotKeyPressed, value: '5'}
+    - {name: kEventHotKeyReleased, value: '6'}
+- enum:
+    values:
+    - {name: kEventTextInputUpdateActiveInputArea, value: '1'}
+    - {name: kEventTextInputUnicodeForKeyEvent, value: '2'}
+    - {name: kEventTextInputOffsetToPos, value: '3'}
+    - {name: kEventTextInputPosToOffset, value: '4'}
+    - {name: kEventTextInputShowHideBottomWindow, value: '5'}
+    - {name: kEventTextInputGetSelectedText, value: '6'}
+    - {name: kEventTextInputUnicodeText, value: '7'}
+- enum:
+    values:
+    - {name: kEventAppActivated, value: '1'}
+    - {name: kEventAppDeactivated, value: '2'}
+    - {name: kEventAppQuit, value: '3'}
+    - {name: kEventAppLaunchNotification, value: '4'}
+    - {name: kEventAppLaunched, value: '5'}
+    - {name: kEventAppTerminated, value: '6'}
+    - {name: kEventAppFrontSwitched, value: '7'}
+    - {name: kEventAppHidden, value: '107'}
+    - {name: kEventAppShown, value: '108'}
+    - {name: kEventAppSystemUIModeChanged, value: '109'}
+- enum:
+    values:
+    - {name: kEventAppleEvent, value: '1'}
+- enum:
+    values:
+    - {name: kEventCommandProcess, value: '1'}
+    - {name: kEventCommandUpdateStatus, value: '2'}
+- enum:
+    values:
+    - {name: kEventWindowUpdate, value: '1'}
+    - {name: kEventWindowDrawContent, value: '2'}
+    - {name: kEventWindowActivated, value: '5'}
+    - {name: kEventWindowDeactivated, value: '6'}
+    - {name: kEventWindowGetClickActivation, value: '7'}
+    - {name: kEventWindowShowing, value: '22'}
+    - {name: kEventWindowHiding, value: '23'}
+    - {name: kEventWindowShown, value: '24'}
+    - {name: kEventWindowHidden, value: '25'}
+    - {name: kEventWindowBoundsChanging, value: '26'}
+    - {name: kEventWindowBoundsChanged, value: '27'}
+    - {name: kEventWindowResizeStarted, value: '28'}
+    - {name: kEventWindowResizeCompleted, value: '29'}
+    - {name: kEventWindowDragStarted, value: '30'}
+    - {name: kEventWindowDragCompleted, value: '31'}
+    - {name: kEventWindowClickDragRgn, value: '32'}
+    - {name: kEventWindowClickResizeRgn, value: '33'}
+    - {name: kEventWindowClickCollapseRgn, value: '34'}
+    - {name: kEventWindowClickCloseRgn, value: '35'}
+    - {name: kEventWindowClickZoomRgn, value: '36'}
+    - {name: kEventWindowClickContentRgn, value: '37'}
+    - {name: kEventWindowClickProxyIconRgn, value: '38'}
+    - {name: kEventWindowCursorChange, value: '40'}
+    - {name: kEventWindowClickToolbarButtonRgn, value: '41'}
+    - {name: kEventWindowClickStructureRgn, value: '42'}
+    - {name: kEventWindowCollapse, value: '66'}
+    - {name: kEventWindowCollapsed, value: '67'}
+    - {name: kEventWindowCollapseAll, value: '68'}
+    - {name: kEventWindowExpand, value: '69'}
+    - {name: kEventWindowExpanded, value: '70'}
+    - {name: kEventWindowExpandAll, value: '71'}
+    - {name: kEventWindowClose, value: '72'}
+    - {name: kEventWindowClosed, value: '73'}
+    - {name: kEventWindowCloseAll, value: '74'}
+    - {name: kEventWindowZoom, value: '75'}
+    - {name: kEventWindowZoomed, value: '76'}
+    - {name: kEventWindowZoomAll, value: '77'}
+    - {name: kEventWindowContextualMenuSelect, value: '78'}
+    - {name: kEventWindowPathSelect, value: '79'}
+    - {name: kEventWindowGetIdealSize, value: '80'}
+    - {name: kEventWindowGetMinimumSize, value: '81'}
+    - {name: kEventWindowGetMaximumSize, value: '82'}
+    - {name: kEventWindowConstrain, value: '83'}
+    - {name: kEventWindowHandleContentClick, value: '85'}
+    - {name: kEventWindowProxyBeginDrag, value: '128'}
+    - {name: kEventWindowProxyEndDrag, value: '129'}
+    - {name: kEventWindowToolbarSwitchMode, value: '150'}
+    - {name: kEventWindowFocusAcquired, value: '200'}
+    - {name: kEventWindowFocusRelinquish, value: '201'}
+    - {name: kEventWindowDrawerOpening, value: '220'}
+    - {name: kEventWindowDrawerOpened, value: '221'}
+    - {name: kEventWindowDrawerClosing, value: '222'}
+    - {name: kEventWindowDrawerClosed, value: '223'}
+    - {name: kEventWindowDrawFrame, value: '1000'}
+    - {name: kEventWindowDrawPart, value: '1001'}
+    - {name: kEventWindowGetRegion, value: '1002'}
+    - {name: kEventWindowHitTest, value: '1003'}
+    - {name: kEventWindowInit, value: '1004'}
+    - {name: kEventWindowDispose, value: '1005'}
+    - {name: kEventWindowDragHilite, value: '1006'}
+    - {name: kEventWindowModified, value: '1007'}
+    - {name: kEventWindowSetupProxyDragImage, value: '1008'}
+    - {name: kEventWindowStateChanged, value: '1009'}
+    - {name: kEventWindowMeasureTitle, value: '1010'}
+    - {name: kEventWindowDrawGrowBox, value: '1011'}
+    - {name: kEventWindowGetGrowImageRegion, value: '1012'}
+    - {name: kEventWindowPaint, value: '1013'}
+- enum:
+    values:
+    - {name: kEventMenuBeginTracking, value: '1'}
+    - {name: kEventMenuEndTracking, value: '2'}
+    - {name: kEventMenuChangeTrackingMode, value: '3'}
+    - {name: kEventMenuOpening, value: '4'}
+    - {name: kEventMenuClosed, value: '5'}
+    - {name: kEventMenuTargetItem, value: '6'}
+    - {name: kEventMenuMatchKey, value: '7'}
+    - {name: kEventMenuEnableItems, value: '8'}
+    - {name: kEventMenuPopulate, value: '9'}
+    - {name: kEventMenuMeasureItemWidth, value: '100'}
+    - {name: kEventMenuMeasureItemHeight, value: '101'}
+    - {name: kEventMenuDrawItem, value: '102'}
+    - {name: kEventMenuDrawItemContent, value: '103'}
+    - {name: kEventMenuDispose, value: '1001'}
+- enum:
+    values:
+    - {name: kEventControlInitialize, value: '1000'}
+    - {name: kEventControlDispose, value: '1001'}
+    - {name: kEventControlGetOptimalBounds, value: '1003'}
+    - {name: kEventControlHit, value: '1'}
+    - {name: kEventControlSimulateHit, value: '2'}
+    - {name: kEventControlHitTest, value: '3'}
+    - {name: kEventControlDraw, value: '4'}
+    - {name: kEventControlApplyBackground, value: '5'}
+    - {name: kEventControlApplyTextColor, value: '6'}
+    - {name: kEventControlSetFocusPart, value: '7'}
+    - {name: kEventControlGetFocusPart, value: '8'}
+    - {name: kEventControlActivate, value: '9'}
+    - {name: kEventControlDeactivate, value: '10'}
+    - {name: kEventControlSetCursor, value: '11'}
+    - {name: kEventControlContextualMenuClick, value: '12'}
+    - {name: kEventControlClick, value: '13'}
+    - {name: kEventControlGetNextFocusCandidate, value: '14'}
+    - {name: kEventControlGetAutoToggleValue, value: '15'}
+    - {name: kEventControlInterceptSubviewClick, value: '16'}
+    - {name: kEventControlGetClickActivation, value: '17'}
+    - {name: kEventControlTrack, value: '51'}
+    - {name: kEventControlGetScrollToHereStartPoint, value: '52'}
+    - {name: kEventControlGetIndicatorDragConstraint, value: '53'}
+    - {name: kEventControlIndicatorMoved, value: '54'}
+    - {name: kEventControlGhostingFinished, value: '55'}
+    - {name: kEventControlGetActionProcPart, value: '56'}
+    - {name: kEventControlGetPartRegion, value: '101'}
+    - {name: kEventControlGetPartBounds, value: '102'}
+    - {name: kEventControlSetData, value: '103'}
+    - {name: kEventControlGetData, value: '104'}
+    - {name: kEventControlGetSizeConstraints, value: '105'}
+    - {name: kEventControlValueFieldChanged, value: '151'}
+    - {name: kEventControlAddedSubControl, value: '152'}
+    - {name: kEventControlRemovingSubControl, value: '153'}
+    - {name: kEventControlBoundsChanged, value: '154'}
+    - {name: kEventControlTitleChanged, value: '158'}
+    - {name: kEventControlOwningWindowChanged, value: '159'}
+    - {name: kEventControlHiliteChanged, value: '160'}
+    - {name: kEventControlEnabledStateChanged, value: '161'}
+    - {name: kEventControlArbitraryMessage, value: '201'}
+- enum:
+    values:
+    - {name: kEventParamDirectObject, value: '''----'''}
+    - {name: kEventParamWindowRef, value: '''wind'''}
+    - {name: kEventParamGrafPort, value: '''graf'''}
+    - {name: kEventParamMenuRef, value: '''menu'''}
+    - {name: kEventParamEventRef, value: '''evnt'''}
+    - {name: kEventParamControlRef, value: '''ctrl'''}
+    - {name: kEventParamRgnHandle, value: '''rgnh'''}
+    - {name: kEventParamEnabled, value: '''enab'''}
+    - {name: kEventParamDimensions, value: '''dims'''}
+    - {name: kEventParamAvailableBounds, value: '''avlb'''}
+    - {name: kEventParamAEEventID, value: '''evti'''}
+    - {name: kEventParamAEEventClass, value: '''evcl'''}
+    - {name: kEventParamCGContextRef, value: '''cntx'''}
+    - {name: kEventParamDeviceDepth, value: '''devd'''}
+    - {name: kEventParamDeviceColor, value: '''devc'''}
+    - {name: kEventParamMutableArray, value: '''marr'''}
+    - {name: kEventParamResult, value: '''ansr'''}
+    - {name: kEventParamMinimumSize, value: '''mnsz'''}
+    - {name: kEventParamMaximumSize, value: '''mxsz'''}
+    - {name: kEventParamAttributes, value: '''attr'''}
+    - {name: kEventParamReason, value: '''why?'''}
+    - {name: kEventParamTransactionID, value: '''trns'''}
+    - {name: kEventParamGDevice, value: '''gdev'''}
+    - {name: kEventParamIndex, value: '''indx'''}
+    - {name: kEventParamUserData, value: '''usrd'''}
+    - {name: kEventParamShape, value: '''shap'''}
+- enum:
+    values:
+    - {name: kEventParamMouseLocation, value: '''mloc'''}
+    - {name: kEventParamWindowMouseLocation, value: '''wmou'''}
+    - {name: kEventParamMouseButton, value: '''mbtn'''}
+    - {name: kEventParamClickCount, value: '''ccnt'''}
+    - {name: kEventParamMouseWheelAxis, value: '''mwax'''}
+    - {name: kEventParamMouseWheelDelta, value: '''mwdl'''}
+    - {name: kEventParamMouseDelta, value: '''mdta'''}
+    - {name: kEventParamMouseChord, value: '''chor'''}
+    - {name: kEventParamTabletEventType, value: '''tblt'''}
+    - {name: kEventParamMouseTrackingRef, value: '''mtrf'''}
+    - {name: kEventParamKeyCode, value: '''kcod'''}
+    - {name: kEventParamKeyMacCharCodes, value: '''kchr'''}
+    - {name: kEventParamKeyModifiers, value: '''kmod'''}
+    - {name: kEventParamKeyUnicodes, value: '''kuni'''}
+    - {name: kEventParamKeyboardType, value: '''kbdt'''}
+    - {name: kEventParamHICommand, value: '''hcmd'''}
+    - {name: kEventParamCurrentBounds, value: '''crct'''}
+    - {name: kEventParamOriginalBounds, value: '''orct'''}
+    - {name: kEventParamPreviousBounds, value: '''prct'''}
+    - {name: kEventParamWindowPartCode, value: '''wpar'''}
+    - {name: kEventParamWindowRegionCode, value: '''wshp'''}
+    - {name: kEventParamControlPart, value: '''cprt'''}
+    - {name: kEventParamControlAction, value: '''caup'''}
+    - {name: kEventParamTextInputSendText, value: '''tstx'''}
+    - {name: kEventParamTextInputSendKeyboardEvent, value: '''tske'''}
+    - {name: kEventParamTextInputSendComponentInstance, value: '''tsci'''}
+    - {name: kEventParamTextInputSendRefCon, value: '''tsrc'''}
+    - {name: kEventParamProcessID, value: '''psn '''}
+    - {name: kEventParamLaunchRefCon, value: '''lref'''}
+    - {name: kEventParamLaunchErr, value: '''err '''}
+    - {name: kEventParamPostTarget, value: '''ptrg'''}
+    - {name: kEventParamPostOptions, value: '''popt'''}
+    - {name: kEventParamMenuItemIndex, value: '''item'''}
+    - {name: kEventParamMenuCommand, value: '''mcmd'''}
+    - {name: kEventParamMenuFirstOpen, value: '''1sto'''}
+    - {name: kEventParamMenuContext, value: '''mctx'''}
+- enum:
+    values:
+    - {name: typeWindowRef, value: '''wind'''}
+    - {name: typeGrafPtr, value: '''graf'''}
+    - {name: typeGWorldPtr, value: '''gwld'''}
+    - {name: typeMenuRef, value: '''menu'''}
+    - {name: typeControlRef, value: '''ctrl'''}
+    - {name: typeCollection, value: '''cltn'''}
+    - {name: typeQDRgnHandle, value: '''rgnh'''}
+    - {name: typeOSStatus, value: '''osst'''}
+    - {name: typeCFIndex, value: '''cfix'''}
+    - {name: typeCGContextRef, value: '''cntx'''}
+    - {name: typeHIPoint, value: '''hipt'''}
+    - {name: typeHISize, value: '''hisz'''}
+    - {name: typeHIRect, value: '''hirc'''}
+    - {name: typeHIShapeRef, value: '''shap'''}
+    - {name: typeVoidPtr, value: '''void'''}
+    - {name: typeGDHandle, value: '''gdev'''}
+    - {name: typeMouseButton, value: '''mbtn'''}
+    - {name: typeMouseWheelAxis, value: '''mwax'''}
+    - {name: typeHICommand, value: '''hcmd'''}
+    - {name: typeWindowRegionCode, value: '''wshp'''}
+    - {name: typeWindowDefPartCode, value: '''wdpt'''}
+    - {name: typeClickActivationResult, value: '''clac'''}
+    - {name: typeControlPartCode, value: '''cprt'''}
+    - {name: typeEventHotKeyID, value: '''hkid'''}
+    - {name: typeCFStringRef, value: '''cfst'''}
+    - {name: typeCFMutableStringRef, value: '''cfms'''}
+    - {name: typeCFArrayRef, value: '''cfar'''}
+    - {name: typeCFMutableArrayRef, value: '''cfma'''}
+    - {name: typeCFDictionaryRef, value: '''cfdc'''}
+    - {name: typeCFMutableDictionaryRef, value: '''cfmd'''}
+    - {name: typeCFTypeRef, value: '''cfty'''}
+    - {name: typeEventRef, value: '''evrf'''}
+    - {name: typeMenuItemIndex, value: '''midx'''}
+    - {name: typeMenuCommand, value: '''mcmd'''}
+    - {name: typeMouseTrackingRef, value: '''mtrf'''}
+    - {name: typeMenuEventOptions, value: '''meop'''}
+    - {name: typeEventTargetRef, value: '''etrg'''}
+    - {name: typeHIObjectRef, value: '''hobj'''}
+- typedef: {name: EventMouseButton, type: UInt16}
+- enum:
+    values:
+    - {name: kEventMouseButtonPrimary, value: 1}
+    - {name: kEventMouseButtonSecondary, value: 2}
+    - {name: kEventMouseButtonTertiary, value: 3}
+- typedef: {name: EventMouseWheelAxis, type: UInt16}
+- enum:
+    values:
+    - {name: kEventMouseWheelAxisX, value: 0}
+    - {name: kEventMouseWheelAxisY, value: 1}
+- typedef: {name: MouseTrackingResult, type: UInt16}
+- enum:
+    values:
+    - {name: kMouseTrackingMouseDown, value: 1}
+    - {name: kMouseTrackingMouseUp, value: 2}
+    - {name: kMouseTrackingMouseExited, value: 3}
+    - {name: kMouseTrackingMouseEntered, value: 4}
+    - {name: kMouseTrackingMouseDragged, value: 5}
+    - {name: kMouseTrackingKeyModifiersChanged, value: 6}
+    - {name: kMouseTrackingUserCancelled, value: 7}
+    - {name: kMouseTrackingTimedOut, value: 8}
+    - {name: kMouseTrackingMouseMoved, value: 9}
+- enum:
+    values:
+    - {name: kHICommandFromMenu, value: 1 << 0}
+    - {name: kHICommandFromControl, value: 1 << 1}
+    - {name: kHICommandFromWindow, value: 1 << 2}
+- struct:
+    name: HICommand
+    size: 14
+    members:
+    - {name: attributes, type: UInt32}
+    - {name: commandID, type: UInt32}
+    - name: menu
+      struct:
+      - {name: menuRef, type: MenuRef}
+      - {name: menuItemIndex, type: MenuItemIndex}
+- struct:
+    name: HICommandExtended
+    size: 14
+    members:
+    - {name: attributes, type: UInt32}
+    - {name: commandID, type: UInt32}
+    - name: source
+      union:
+      - {name: control, type: ControlRef}
+      - {name: window, type: WindowRef}
+      - name: menu
+        struct:
+        - {name: menuRef, type: MenuRef}
+        - {name: menuItemIndex, type: MenuItemIndex}
+- define: {name: 'InstallApplicationEventHandler(h, n, l, u, r)', value: 'InstallEventHandler(GetApplicationEventTarget(),
+      (h), (n), (l), (u), (r))'}
+- define: {name: 'InstallWindowEventHandler(t, h, n, l, u, r)', value: 'InstallEventHandler(GetWindowEventTarget(t),
+      (h), (n), (l), (u), (r))'}
+- define: {name: 'InstallControlEventHandler(t, h, n, l, u, r)', value: 'InstallEventHandler(GetControlEventTarget(t),
+      (h), (n), (l), (u), (r))'}
+- define: {name: 'InstallMenuEventHandler(t, h, n, l, u, r)', value: 'InstallEventHandler(GetMenuEventTarget(t),
+      (h), (n), (l), (u), (r))'}
+- enum:
+    values:
+    - {name: kHICommandOK, value: '''ok  '''}
+    - {name: kHICommandCancel, value: '''not!'''}
+    - {name: kHICommandQuit, value: '''quit'''}
+    - {name: kHICommandUndo, value: '''undo'''}
+    - {name: kHICommandRedo, value: '''redo'''}
+    - {name: kHICommandCut, value: '''cut '''}
+    - {name: kHICommandCopy, value: '''copy'''}
+    - {name: kHICommandPaste, value: '''past'''}
+    - {name: kHICommandClear, value: '''clea'''}
+    - {name: kHICommandSelectAll, value: '''sall'''}
+    - {name: kHICommandHide, value: '''hide'''}
+    - {name: kHICommandHideOthers, value: '''hido'''}
+    - {name: kHICommandShowAll, value: '''shal'''}
+    - {name: kHICommandPreferences, value: '''pref'''}
+    - {name: kHICommandZoomWindow, value: '''zoom'''}
+    - {name: kHICommandMinimizeWindow, value: '''mini'''}
+    - {name: kHICommandMinimizeAll, value: '''mina'''}
+    - {name: kHICommandMaximizeWindow, value: '''maxi'''}
+    - {name: kHICommandMaximizeAll, value: '''maxa'''}
+    - {name: kHICommandArrangeInFront, value: '''frnt'''}
+    - {name: kHICommandBringAllToFront, value: '''bfrt'''}
+    - {name: kHICommandWindowListSeparator, value: '''wldv'''}
+    - {name: kHICommandWindowListTerminator, value: '''wlst'''}
+    - {name: kHICommandSelectWindow, value: '''swin'''}
+    - {name: kHICommandRotateWindowsForward, value: '''rotw'''}
+    - {name: kHICommandRotateWindowsBackward, value: '''rotb'''}
+    - {name: kHICommandRotateFloatingWindowsForward, value: '''rtfw'''}
+    - {name: kHICommandRotateFloatingWindowsBackward, value: '''rtfb'''}
+    - {name: kHICommandAbout, value: '''abou'''}
+    - {name: kHICommandNew, value: '''new '''}
+    - {name: kHICommandOpen, value: '''open'''}
+    - {name: kHICommandClose, value: '''clos'''}
+    - {name: kHICommandSave, value: '''save'''}
+    - {name: kHICommandSaveAs, value: '''svas'''}
+    - {name: kHICommandRevert, value: '''rvrt'''}
+    - {name: kHICommandPrint, value: '''prnt'''}
+    - {name: kHICommandPageSetup, value: '''page'''}
+    - {name: kHICommandAppHelp, value: '''ahlp'''}
+- typedef: {name: MouseTrackingRef, type: struct OpaqueMouseTrackingRef *}
+- typedef: {name: MouseTrackingOptions, type: UInt32}
+- enum:
+    values:
+    - {name: kMouseTrackingOptionsLocalClip, value: 0}
+    - {name: kMouseTrackingOptionsGlobalClip, value: 1}
+    - {name: kMouseTrackingOptionsStandard, value: 0}
+- struct:
+    name: MouseTrackingRegionID
+    size: 8
+    members:
+    - {name: signature, type: OSType}
+    - {name: id, type: SInt32}
+- enum:
+    values:
+    - {name: kMouseParamsSticky, value: '''stic'''}
+    - {name: kMouseParamsDragInitiation, value: '''drag'''}
+    - {name: kMouseParamsClickAndHold, value: '''clhd'''}
+    - {name: kMouseParamsProxyIcon, value: '''prxy'''}
+- typedef: {name: ToolboxObjectClassRef, type: struct OpaqueToolboxObjectClassRef *}
+- enum:
+    values:
+    - {name: kEventTabletPoint, value: 1}
+    - {name: kEventTabletProximity, value: 2}
+    - {name: kEventTabletPointer, value: 1}
+- enum:
+    values:
+    - {name: kEventParamTabletPointRec, value: '''tbrc'''}
+    - {name: kEventParamTabletProximityRec, value: '''tbpx'''}
+    - {name: typeTabletPointRec, value: '''tbrc'''}
+    - {name: typeTabletProximityRec, value: '''tbpx'''}
+    - {name: kEventParamTabletPointerRec, value: '''tbrc'''}
+    - {name: typeTabletPointerRec, value: '''tbrc'''}
+- struct:
+    name: TabletPointRec
+    members:
+    - {name: absX, type: SInt32}
+    - {name: absY, type: SInt32}
+    - {name: absZ, type: SInt32}
+    - {name: buttons, type: UInt16}
+    - {name: pressure, type: UInt16}
+    - {name: tiltX, type: SInt16}
+    - {name: tiltY, type: SInt16}
+    - {name: rotation, type: UInt16}
+    - {name: tangentialPressure, type: SInt16}
+    - {name: deviceID, type: UInt16}
+    - {name: vendor1, type: SInt16}
+    - {name: vendor2, type: SInt16}
+    - {name: vendor3, type: SInt16}
+    size: 32
+- typedef: {name: TabletPointerRec, type: TabletPointRec}
+- function:
+    name: GetWindowEventTarget
+    return: EventTargetRef
+    args:
+    - {name: inWindow, type: WindowRef}
+- function:
+    name: GetControlEventTarget
+    return: EventTargetRef
+    args:
+    - {name: inControl, type: ControlRef}
+- function:
+    name: GetMenuEventTarget
+    return: EventTargetRef
+    args:
+    - {name: inMenu, type: MenuRef}
+- function:
+    name: GetApplicationEventTarget
+    return: EventTargetRef
+    args: []
+- function:
+    name: GetUserFocusEventTarget
+    return: EventTargetRef
+    args: []
+- function:
+    name: GetEventDispatcherTarget
+    return: EventTargetRef
+    args: []
+- function:
+    name: RunApplicationEventLoop
+    return: void
+    args: []
+- function:
+    name: QuitApplicationEventLoop
+    return: void
+    args: []
+- function:
+    name: RunAppModalLoopForWindow
+    return: OSStatus
+    args:
+    - {name: inWindow, type: WindowRef}
+- function:
+    name: QuitAppModalLoopForWindow
+    return: OSStatus
+    args:
+    - {name: inWindow, type: WindowRef}
+- function:
+    name: BeginAppModalStateForWindow
+    return: OSStatus
+    args:
+    - {name: inWindow, type: WindowRef}
+- function:
+    name: EndAppModalStateForWindow
+    return: OSStatus
+    args:
+    - {name: inWindow, type: WindowRef}
+- function:
+    name: SetUserFocusWindow
+    return: OSStatus
+    args:
+    - {name: inWindow, type: WindowRef}
+- function:
+    name: GetUserFocusWindow
+    return: WindowRef
+    args: []
+- function:
+    name: ProcessHICommand
+    return: OSStatus
+    args:
+    - {name: inCommand, type: const HICommand *}
+- function:
+    name: ConvertEventRefToEventRecord
+    return: Boolean
+    args:
+    - {name: inEvent, type: EventRef}
+    - {name: outEvent, type: EventRecord *}
+- function:
+    name: IsEventInMask
+    return: Boolean
+    args:
+    - {name: inEvent, type: EventRef}
+    - {name: inMask, type: EventMask}
+- function:
+    name: GetLastUserEventTime
+    return: EventTime
+    args: []
+- function:
+    name: IsMouseCoalescingEnabled
+    return: Boolean
+    args: []
+- function:
+    name: SetMouseCoalescingEnabled
+    return: OSStatus
+    args:
+    - {name: inNewState, type: Boolean}
+    - {name: outOldState, type: Boolean *}
+- function:
+    name: TrackMouseLocation
+    return: OSStatus
+    args:
+    - {name: inPort, type: GrafPtr}
+    - {name: outPt, type: Point *}
+    - {name: outResult, type: MouseTrackingResult *}
+- function:
+    name: TrackMouseLocationWithOptions
+    return: OSStatus
+    args:
+    - {name: inPort, type: GrafPtr}
+    - {name: inOptions, type: OptionBits}
+    - {name: inTimeout, type: EventTimeout}
+    - {name: outPt, type: Point *}
+    - {name: outModifiers, type: UInt32 *}
+    - {name: outResult, type: MouseTrackingResult *}
+- function:
+    name: TrackMouseRegion
+    return: OSStatus
+    args:
+    - {name: inPort, type: GrafPtr}
+    - {name: inRegion, type: RgnHandle}
+    - {name: ioWasInRgn, type: Boolean *}
+    - {name: outResult, type: MouseTrackingResult *}
+- function:
+    name: IsUserCancelEventRef
+    return: Boolean
+    args:
+    - {name: event, type: EventRef}
+- function:
+    name: CheckEventQueueForUserCancel
+    return: Boolean
+    args: []
+- function:
+    name: RegisterToolboxObjectClass
+    return: OSStatus
+    args:
+    - {name: inClassID, type: CFStringRef}
+    - {name: inBaseClass, type: ToolboxObjectClassRef}
+    - {name: inNumEvents, type: UInt32}
+    - {name: inEventList, type: const EventTypeSpec *}
+    - {name: inEventHandler, type: EventHandlerUPP}
+    - {name: inEventHandlerData, type: void *}
+    - {name: outClassRef, type: ToolboxObjectClassRef *}
+- function:
+    name: UnregisterToolboxObjectClass
+    return: OSStatus
+    args:
+    - {name: inClassRef, type: ToolboxObjectClassRef}

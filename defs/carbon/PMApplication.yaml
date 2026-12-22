@@ -1,0 +1,244 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/Print/PMApplication.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- funptr:
+    name: PMItemProcPtr
+    return: void
+    args:
+    - {name: theDialog, type: DialogRef}
+    - {name: item, type: short}
+- funptr:
+    name: PMPrintDialogInitProcPtr
+    return: void
+    args:
+    - {name: printSettings, type: PMPrintSettings}
+    - {name: theDialog, type: PMDialog *}
+- funptr:
+    name: PMPageSetupDialogInitProcPtr
+    return: void
+    args:
+    - {name: pageFormat, type: PMPageFormat}
+    - {name: theDialog, type: PMDialog *}
+- funptr:
+    name: PMSheetDoneProcPtr
+    return: void
+    args:
+    - {name: printSession, type: PMPrintSession}
+    - {name: documentWindow, type: WindowRef}
+    - {name: accepted, type: Boolean}
+- typedef: {name: PMPrintDialogOptionFlags, type: OptionBits}
+- enum:
+    values:
+    - {name: kPMHideInlineItems, value: 0}
+    - {name: kPMShowDefaultInlineItems, value: 1 << 15}
+    - {name: kPMShowInlineCopies, value: 1 << 0}
+    - {name: kPMShowInlinePageRange, value: 1 << 1}
+    - {name: kPMShowInlinePageRangeWithSelection, value: 1 << 6}
+    - {name: kPMShowInlinePaperSize, value: 1 << 2}
+    - {name: kPMShowInlineOrientation, value: 1 << 3}
+    - {name: kPMShowInlineScale, value: 1 << 7}
+    - {name: kPMShowPageAttributesPDE, value: 1 << 8}
+- function:
+    name: PMSessionBeginDocument
+    return: OSStatus
+    args:
+    - {name: printSession, type: PMPrintSession}
+    - {name: printSettings, type: PMPrintSettings}
+    - {name: pageFormat, type: PMPageFormat}
+- function:
+    name: PMSessionEndDocument
+    return: OSStatus
+    args:
+    - {name: printSession, type: PMPrintSession}
+- function:
+    name: PMSessionBeginPage
+    return: OSStatus
+    args:
+    - {name: printSession, type: PMPrintSession}
+    - {name: pageFormat, type: PMPageFormat}
+    - {name: pageFrame, type: const PMRect *}
+- function:
+    name: PMSessionEndPage
+    return: OSStatus
+    args:
+    - {name: printSession, type: PMPrintSession}
+- function:
+    name: PMSessionPageSetupDialog
+    return: OSStatus
+    args:
+    - {name: printSession, type: PMPrintSession}
+    - {name: pageFormat, type: PMPageFormat}
+    - {name: accepted, type: Boolean *}
+- function:
+    name: PMSessionPrintDialog
+    return: OSStatus
+    args:
+    - {name: printSession, type: PMPrintSession}
+    - {name: printSettings, type: PMPrintSettings}
+    - {name: constPageFormat, type: PMPageFormat}
+    - {name: accepted, type: Boolean *}
+- function:
+    name: PMSessionPageSetupDialogInit
+    return: OSStatus
+    args:
+    - {name: printSession, type: PMPrintSession}
+    - {name: pageFormat, type: PMPageFormat}
+    - {name: newDialog, type: PMDialog *}
+- function:
+    name: PMSessionPrintDialogInit
+    return: OSStatus
+    args:
+    - {name: printSession, type: PMPrintSession}
+    - {name: printSettings, type: PMPrintSettings}
+    - {name: constPageFormat, type: PMPageFormat}
+    - {name: newDialog, type: PMDialog *}
+- function:
+    name: PMSessionPrintDialogMain
+    return: OSStatus
+    args:
+    - {name: printSession, type: PMPrintSession}
+    - {name: printSettings, type: PMPrintSettings}
+    - {name: constPageFormat, type: PMPageFormat}
+    - {name: accepted, type: Boolean *}
+    - {name: myInitProc, type: PMPrintDialogInitUPP}
+- function:
+    name: PMSessionPageSetupDialogMain
+    return: OSStatus
+    args:
+    - {name: printSession, type: PMPrintSession}
+    - {name: pageFormat, type: PMPageFormat}
+    - {name: accepted, type: Boolean *}
+    - {name: myInitProc, type: PMPageSetupDialogInitUPP}
+- function:
+    name: PMSessionUseSheets
+    return: OSStatus
+    args:
+    - {name: printSession, type: PMPrintSession}
+    - {name: documentWindow, type: WindowRef}
+    - {name: sheetDoneProc, type: PMSheetDoneUPP}
+- function:
+    name: PMGetDialogPtr
+    return: OSStatus
+    args:
+    - {name: pmDialog, type: PMDialog}
+    - {name: theDialog, type: DialogRef *}
+- function:
+    name: PMGetModalFilterProc
+    return: OSStatus
+    args:
+    - {name: pmDialog, type: PMDialog}
+    - {name: filterProc, type: ModalFilterUPP *}
+- function:
+    name: PMSetModalFilterProc
+    return: OSStatus
+    args:
+    - {name: pmDialog, type: PMDialog}
+    - {name: filterProc, type: ModalFilterUPP}
+- function:
+    name: PMGetItemProc
+    return: OSStatus
+    args:
+    - {name: pmDialog, type: PMDialog}
+    - {name: itemProc, type: PMItemUPP *}
+- function:
+    name: PMSetItemProc
+    return: OSStatus
+    args:
+    - {name: pmDialog, type: PMDialog}
+    - {name: itemProc, type: PMItemUPP}
+- function:
+    name: PMGetDialogAccepted
+    return: OSStatus
+    args:
+    - {name: pmDialog, type: PMDialog}
+    - {name: process, type: Boolean *}
+- function:
+    name: PMSetDialogAccepted
+    return: OSStatus
+    args:
+    - {name: pmDialog, type: PMDialog}
+    - {name: process, type: Boolean}
+- function:
+    name: PMGetDialogDone
+    return: OSStatus
+    args:
+    - {name: pmDialog, type: PMDialog}
+    - {name: done, type: Boolean *}
+- function:
+    name: PMSetDialogDone
+    return: OSStatus
+    args:
+    - {name: pmDialog, type: PMDialog}
+    - {name: done, type: Boolean}
+- function:
+    name: PMBeginDocument
+    return: OSStatus
+    args:
+    - {name: printSettings, type: PMPrintSettings}
+    - {name: pageFormat, type: PMPageFormat}
+    - {name: printContext, type: PMPrintContext *}
+- function:
+    name: PMEndDocument
+    return: OSStatus
+    args:
+    - {name: printContext, type: PMPrintContext}
+- function:
+    name: PMBeginPage
+    return: OSStatus
+    args:
+    - {name: printContext, type: PMPrintContext}
+    - {name: pageFrame, type: const PMRect *}
+- function:
+    name: PMEndPage
+    return: OSStatus
+    args:
+    - {name: printContext, type: PMPrintContext}
+- function:
+    name: PMPageSetupDialog
+    return: OSStatus
+    args:
+    - {name: pageFormat, type: PMPageFormat}
+    - {name: accepted, type: Boolean *}
+- function:
+    name: PMPrintDialog
+    return: OSStatus
+    args:
+    - {name: printSettings, type: PMPrintSettings}
+    - {name: constPageFormat, type: PMPageFormat}
+    - {name: accepted, type: Boolean *}
+- function:
+    name: PMPageSetupDialogInit
+    return: OSStatus
+    args:
+    - {name: pageFormat, type: PMPageFormat}
+    - {name: newDialog, type: PMDialog *}
+- function:
+    name: PMPrintDialogInit
+    return: OSStatus
+    args:
+    - {name: printSettings, type: PMPrintSettings}
+    - {name: newDialog, type: PMDialog *}
+- function:
+    name: PMPrintDialogInitWithPageFormat
+    return: OSStatus
+    args:
+    - {name: printSettings, type: PMPrintSettings}
+    - {name: constPageFormat, type: PMPageFormat}
+    - {name: newDialog, type: PMDialog *}
+- function:
+    name: PMPrintDialogMain
+    return: OSStatus
+    args:
+    - {name: printSettings, type: PMPrintSettings}
+    - {name: constPageFormat, type: PMPageFormat}
+    - {name: accepted, type: Boolean *}
+    - {name: myInitProc, type: PMPrintDialogInitUPP}
+- function:
+    name: PMPageSetupDialogMain
+    return: OSStatus
+    args:
+    - {name: pageFormat, type: PMPageFormat}
+    - {name: accepted, type: Boolean *}
+    - {name: myInitProc, type: PMPageSetupDialogInitUPP}

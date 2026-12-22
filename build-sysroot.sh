@@ -79,6 +79,7 @@ lic=$out/share/licenses
 mkdir -p "$lic/mac-sdk" "$lic/picolibc" "$lic/llvm"
 cp "$here/LICENSE" "$lic/mac-sdk/LICENSE"
 cp "$here/defs/COPYING.multiversal" "$lic/mac-sdk/COPYING.multiversal"
+cp "$here/include/CoreFoundation/APSL-2.0.txt" "$lic/mac-sdk/APSL-2.0.txt"
 cp "$PICOLIBC_SRC/COPYING.picolibc" "$lic/picolibc/"
 # A sparse checkout of LLVM can lack some of these files; each part of
 # LLVM has the same license, so one of them is enough.

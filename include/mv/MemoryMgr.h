@@ -38,7 +38,13 @@ enum {
 };
 
 typedef pascal LONGINT (*GrowZoneProcPtr)(Size);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr GrowZoneUPP;
+enum { uppGrowZoneProcInfo = 0x000000F0 };
+pascal GrowZoneUPP NewGrowZoneUPP(GrowZoneProcPtr userRoutine) MAC_IMPORT(NewGrowZoneUPP);
+pascal void DisposeGrowZoneUPP(GrowZoneUPP userUPP) MAC_IMPORT(DisposeGrowZoneUPP);
+pascal LONGINT InvokeGrowZoneUPP(Size arg0, GrowZoneUPP userUPP) MAC_IMPORT(InvokeGrowZoneUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr GrowZoneUPP;
 enum { uppGrowZoneProcInfo = 0x000000F0 };
 #define NewGrowZoneUPP(proc) ((GrowZoneUPP)NewRoutineDescriptor((ProcPtr)(proc), uppGrowZoneProcInfo, GetCurrentArchitecture()))

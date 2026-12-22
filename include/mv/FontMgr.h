@@ -489,7 +489,13 @@ enum {
 };
 
 typedef pascal OSStatus (*FMFontFamilyCallbackFilterProcPtr)(FMFontFamily iFontFamily, void *iRefCon);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr FMFontFamilyCallbackFilterUPP;
+enum { uppFMFontFamilyCallbackFilterProcInfo = 0x000003B0 };
+pascal FMFontFamilyCallbackFilterUPP NewFMFontFamilyCallbackFilterUPP(FMFontFamilyCallbackFilterProcPtr userRoutine) MAC_IMPORT(NewFMFontFamilyCallbackFilterUPP);
+pascal void DisposeFMFontFamilyCallbackFilterUPP(FMFontFamilyCallbackFilterUPP userUPP) MAC_IMPORT(DisposeFMFontFamilyCallbackFilterUPP);
+pascal OSStatus InvokeFMFontFamilyCallbackFilterUPP(FMFontFamily iFontFamily, void *iRefCon, FMFontFamilyCallbackFilterUPP userUPP) MAC_IMPORT(InvokeFMFontFamilyCallbackFilterUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr FMFontFamilyCallbackFilterUPP;
 enum { uppFMFontFamilyCallbackFilterProcInfo = 0x000003B0 };
 #define NewFMFontFamilyCallbackFilterUPP(proc) ((FMFontFamilyCallbackFilterUPP)NewRoutineDescriptor((ProcPtr)(proc), uppFMFontFamilyCallbackFilterProcInfo, GetCurrentArchitecture()))
@@ -503,7 +509,13 @@ typedef FMFontFamilyCallbackFilterProcPtr FMFontFamilyCallbackFilterUPP;
 #define DisposeFMFontFamilyCallbackFilterProc(proc) DisposeFMFontFamilyCallbackFilterUPP(proc)
 
 typedef pascal OSStatus (*FMFontCallbackFilterProcPtr)(FMFont iFont, void *iRefCon);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr FMFontCallbackFilterUPP;
+enum { uppFMFontCallbackFilterProcInfo = 0x000003F0 };
+pascal FMFontCallbackFilterUPP NewFMFontCallbackFilterUPP(FMFontCallbackFilterProcPtr userRoutine) MAC_IMPORT(NewFMFontCallbackFilterUPP);
+pascal void DisposeFMFontCallbackFilterUPP(FMFontCallbackFilterUPP userUPP) MAC_IMPORT(DisposeFMFontCallbackFilterUPP);
+pascal OSStatus InvokeFMFontCallbackFilterUPP(FMFont iFont, void *iRefCon, FMFontCallbackFilterUPP userUPP) MAC_IMPORT(InvokeFMFontCallbackFilterUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr FMFontCallbackFilterUPP;
 enum { uppFMFontCallbackFilterProcInfo = 0x000003F0 };
 #define NewFMFontCallbackFilterUPP(proc) ((FMFontCallbackFilterUPP)NewRoutineDescriptor((ProcPtr)(proc), uppFMFontCallbackFilterProcInfo, GetCurrentArchitecture()))

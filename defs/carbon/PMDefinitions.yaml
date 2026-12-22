@@ -1,0 +1,179 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/PrintCore/PMDefinitions.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- typedef: {name: PMDialog, type: struct OpaquePMDialog *}
+- typedef: {name: PMPageFormat, type: struct OpaquePMPageFormat *}
+- typedef: {name: PMPrintSettings, type: struct OpaquePMPrintSettings *}
+- typedef: {name: PMPrintContext, type: struct OpaquePMPrintContext *}
+- typedef: {name: PMPrintSession, type: struct OpaquePMPrintSession *}
+- typedef: {name: PMPrinter, type: struct OpaquePMPrinter *}
+- typedef: {name: PMServer, type: struct OpaquePMServer *}
+- typedef: {name: PMPreset, type: struct OpaquePMPreset *}
+- typedef: {name: PMPaper, type: struct OpaquePMPaper *}
+- enum:
+    values:
+    - {name: kPMCancel, value: 128}
+- define: {name: kPMNoPrintSettings, value: ((PMPrintSettings)NULL)}
+- define: {name: kPMNoPageFormat, value: ((PMPageFormat)NULL)}
+- define: {name: kPMServerLocal, value: ((PMServer)NULL)}
+- typedef: {name: PMDestinationType, type: UInt16}
+- enum:
+    values:
+    - {name: kPMDestinationInvalid, value: 0}
+    - {name: kPMDestinationPrinter, value: 1}
+    - {name: kPMDestinationFile, value: 2}
+    - {name: kPMDestinationFax, value: 3}
+    - {name: kPMDestinationPreview, value: 4}
+    - {name: kPMDestinationProcessPDF, value: 5}
+- enum:
+    values:
+    - {name: kPMDestinationTypeDefault, value: kPMDestinationPrinter}
+- typedef: {name: PMTag, type: UInt32}
+- enum:
+    values:
+    - {name: kPMCurrentValue, value: '''curr'''}
+    - {name: kPMDefaultValue, value: '''dflt'''}
+    - {name: kPMMinimumValue, value: '''minv'''}
+    - {name: kPMMaximumValue, value: '''maxv'''}
+    - {name: kPMSourceProfile, value: '''srcp'''}
+    - {name: kPMMinRange, value: '''mnrg'''}
+    - {name: kPMMaxRange, value: '''mxrg'''}
+    - {name: kPMMinSquareResolution, value: '''mins'''}
+    - {name: kPMMaxSquareResolution, value: '''maxs'''}
+    - {name: kPMDefaultResolution, value: '''dftr'''}
+- typedef: {name: PMOrientation, type: UInt16}
+- enum:
+    values:
+    - {name: kPMPortrait, value: 1}
+    - {name: kPMLandscape, value: 2}
+    - {name: kPMReversePortrait, value: 3}
+    - {name: kPMReverseLandscape, value: 4}
+- typedef: {name: PMPrinterState, type: UInt16}
+- enum:
+    values:
+    - {name: kPMPrinterIdle, value: 3}
+    - {name: kPMPrinterProcessing, value: 4}
+    - {name: kPMPrinterStopped, value: 5}
+- typedef: {name: PMColorSpaceModel, type: UInt32}
+- enum:
+    values:
+    - {name: kPMUnknownColorSpaceModel, value: 0}
+    - {name: kPMGrayColorSpaceModel, value: 1}
+    - {name: kPMRGBColorSpaceModel, value: 2}
+    - {name: kPMCMYKColorSpaceModel, value: 3}
+    - {name: kPMDevNColorSpaceModel, value: 4}
+- typedef: {name: PMColorMode, type: UInt32}
+- enum:
+    values:
+    - {name: kPMBlackAndWhite, value: 1}
+    - {name: kPMGray, value: 2}
+    - {name: kPMColor, value: 3}
+    - {name: kPMColorModeDuotone, value: 4}
+    - {name: kPMColorModeSpecialColor, value: 5}
+- typedef: {name: PMQualityMode, type: UInt32}
+- enum:
+    values:
+    - {name: kPMQualityLowest, value: 0}
+    - {name: kPMQualityInkSaver, value: 1}
+    - {name: kPMQualityDraft, value: 4}
+    - {name: kPMQualityNormal, value: 8}
+    - {name: kPMQualityPhoto, value: 11}
+    - {name: kPMQualityBest, value: 13}
+    - {name: kPMQualityHighest, value: 15}
+- typedef: {name: PMPaperType, type: UInt32}
+- enum:
+    values:
+    - {name: kPMPaperTypeUnknown, value: 0}
+    - {name: kPMPaperTypePlain, value: 1}
+    - {name: kPMPaperTypeCoated, value: 2}
+    - {name: kPMPaperTypePremium, value: 3}
+    - {name: kPMPaperTypeGlossy, value: 4}
+    - {name: kPMPaperTypeTransparency, value: 5}
+    - {name: kPMPaperTypeTShirt, value: 6}
+- typedef: {name: PMDuplexMode, type: UInt32}
+- enum:
+    values:
+    - {name: kPMDuplexNone, value: 1}
+    - {name: kPMDuplexNoTumble, value: 2}
+    - {name: kPMDuplexTumble, value: 3}
+    - {name: kPMSimplexTumble, value: 4}
+- typedef: {name: PMDataFormat, type: UInt32}
+- enum:
+    values:
+    - {name: kPMDataFormatXMLDefault, value: 0}
+    - {name: kPMDataFormatXMLMinimal, value: 1}
+    - {name: kPMDataFormatXMLCompressed, value: 2}
+- typedef: {name: PMPPDDomain, type: UInt16}
+- enum:
+    values:
+    - {name: kAllPPDDomains, value: 1}
+    - {name: kSystemPPDDomain, value: 2}
+    - {name: kLocalPPDDomain, value: 3}
+    - {name: kNetworkPPDDomain, value: 4}
+    - {name: kUserPPDDomain, value: 5}
+    - {name: kCUPSPPDDomain, value: 6}
+- define: {name: kPMDocumentFormatDefault, value: CFSTR("com.apple.documentformat.default")}
+- define: {name: kPMDocumentFormatPDF, value: CFSTR("application/pdf")}
+- define: {name: kPMDocumentFormatPICT, value: CFSTR("application/vnd.apple.printing-pict")}
+- define: {name: kPMDocumentFormatPostScript, value: CFSTR("application/postscript")}
+- define: {name: kPMGraphicsContextDefault, value: CFSTR("com.apple.graphicscontext.default")}
+- define: {name: kPMGraphicsContextQuickDraw, value: CFSTR("com.apple.graphicscontext.quickdraw")}
+- define: {name: kPMGraphicsContextCoreGraphics, value: CFSTR("com.apple.graphicscontext.coregraphics")}
+- define: {name: kPMPPDDescriptionType, value: CFSTR("PPD")}
+- define: {name: kPMPrinterURI, value: CFSTR("Printer URI")}
+- enum:
+    values:
+    - {name: kPMGeneralError, value: -30870}
+    - {name: kPMOutOfScope, value: -30871}
+    - {name: kPMNoDefaultPrinter, value: -30872}
+    - {name: kPMNotImplemented, value: -30873}
+    - {name: kPMNoSuchEntry, value: -30874}
+    - {name: kPMInvalidPrintSettings, value: -30875}
+    - {name: kPMInvalidPageFormat, value: -30876}
+    - {name: kPMValueOutOfRange, value: -30877}
+    - {name: kPMLockIgnored, value: -30878}
+    - {name: kPMInvalidPrintSession, value: -30879}
+    - {name: kPMInvalidPrinter, value: -30880}
+    - {name: kPMObjectInUse, value: -30881}
+    - {name: kPMInvalidPreset, value: -30899}
+- enum:
+    values:
+    - {name: kPMAllocationFailure, value: memFullErr}
+    - {name: kPMInternalError, value: kPMGeneralError}
+    - {name: kPMInvalidParameter, value: paramErr}
+- enum:
+    values:
+    - {name: kPMPrintAllPages, value: -1}
+- enum:
+    values:
+    - {name: kPMUnlocked, value: 'false'}
+    - {name: kPMLocked, value: 'true'}
+- struct:
+    name: PMRect
+    size: 32
+    members:
+    - {name: top, type: double}
+    - {name: left, type: double}
+    - {name: bottom, type: double}
+    - {name: right, type: double}
+- typedef: {name: PMPaperMargins, type: PMRect}
+- struct:
+    name: PMResolution
+    size: 16
+    members:
+    - {name: hRes, type: double}
+    - {name: vRes, type: double}
+- struct:
+    name: PMLanguageInfo
+    size: 100
+    members:
+    - {name: level, type: Str32}
+    - {name: version, type: Str32}
+    - {name: release, type: Str32}
+- typedef: {name: PMLanguageInfoPtr, type: PMLanguageInfo *}
+- funptr:
+    name: PMIdleProcPtr
+    return: void
+    args: []

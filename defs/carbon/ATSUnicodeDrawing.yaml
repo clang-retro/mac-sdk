@@ -1,0 +1,34 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/QD/ATSUnicodeDrawing.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- function:
+    name: ATSUSetHighlightingMethod
+    return: OSStatus
+    args:
+    - {name: iTextLayout, type: ATSUTextLayout}
+    - {name: iMethod, type: ATSUHighlightMethod}
+    - {name: iUnhighlightData, type: const ATSUUnhighlightData *}
+- function:
+    name: ATSUPositionToCursorOffset
+    return: OSStatus
+    args:
+    - {name: iTextLayout, type: ATSUTextLayout}
+    - {name: iLocationX, type: ATSUTextMeasurement}
+    - {name: iLocationY, type: ATSUTextMeasurement}
+    - {name: iMovementType, type: ATSUCursorMovementType}
+    - {name: ioPrimaryOffset, type: UniCharArrayOffset *}
+    - {name: oIsLeading, type: Boolean *}
+    - {name: oSecondaryOffset, type: UniCharArrayOffset *}
+- function:
+    name: ATSUOffsetToCursorPosition
+    return: OSStatus
+    args:
+    - {name: iTextLayout, type: ATSUTextLayout}
+    - {name: iOffset, type: UniCharArrayOffset}
+    - {name: iIsLeading, type: Boolean}
+    - {name: iMovementType, type: ATSUCursorMovementType}
+    - {name: oMainCaret, type: ATSUCaret *}
+    - {name: oSecondCaret, type: ATSUCaret *}
+    - {name: oCaretIsSplit, type: Boolean *}

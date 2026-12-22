@@ -94,7 +94,13 @@ struct URLCallbackInfo {
 };
 
 typedef pascal OSStatus (*URLNotifyProcPtr)(void *userContext, URLEvent event, URLCallbackInfo *callbackInfo);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr URLNotifyUPP;
+enum { uppURLNotifyProcInfo = 0x00000FF0 };
+pascal URLNotifyUPP NewURLNotifyUPP(URLNotifyProcPtr userRoutine) MAC_IMPORT(NewURLNotifyUPP);
+pascal void DisposeURLNotifyUPP(URLNotifyUPP userUPP) MAC_IMPORT(DisposeURLNotifyUPP);
+pascal OSStatus InvokeURLNotifyUPP(void *userContext, URLEvent event, URLCallbackInfo *callbackInfo, URLNotifyUPP userUPP) MAC_IMPORT(InvokeURLNotifyUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr URLNotifyUPP;
 enum { uppURLNotifyProcInfo = 0x00000FF0 };
 #define NewURLNotifyUPP(proc) ((URLNotifyUPP)NewRoutineDescriptor((ProcPtr)(proc), uppURLNotifyProcInfo, GetCurrentArchitecture()))
@@ -108,7 +114,13 @@ typedef URLNotifyProcPtr URLNotifyUPP;
 #define DisposeURLNotifyProc(proc) DisposeURLNotifyUPP(proc)
 
 typedef pascal OSStatus (*URLSystemEventProcPtr)(void *userContext, EventRecord *event);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr URLSystemEventUPP;
+enum { uppURLSystemEventProcInfo = 0x000003F0 };
+pascal URLSystemEventUPP NewURLSystemEventUPP(URLSystemEventProcPtr userRoutine) MAC_IMPORT(NewURLSystemEventUPP);
+pascal void DisposeURLSystemEventUPP(URLSystemEventUPP userUPP) MAC_IMPORT(DisposeURLSystemEventUPP);
+pascal OSStatus InvokeURLSystemEventUPP(void *userContext, EventRecord *event, URLSystemEventUPP userUPP) MAC_IMPORT(InvokeURLSystemEventUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr URLSystemEventUPP;
 enum { uppURLSystemEventProcInfo = 0x000003F0 };
 #define NewURLSystemEventUPP(proc) ((URLSystemEventUPP)NewRoutineDescriptor((ProcPtr)(proc), uppURLSystemEventProcInfo, GetCurrentArchitecture()))

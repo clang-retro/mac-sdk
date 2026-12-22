@@ -44,7 +44,13 @@ enum {
 };
 
 typedef pascal void (*DebugComponentCallbackProcPtr)(SInt32 optionSelectorNum, UInt32 command, Boolean *optionSetting);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr DebugComponentCallbackUPP;
+enum { uppDebugComponentCallbackProcInfo = 0x00000FC0 };
+pascal DebugComponentCallbackUPP NewDebugComponentCallbackUPP(DebugComponentCallbackProcPtr userRoutine) MAC_IMPORT(NewDebugComponentCallbackUPP);
+pascal void DisposeDebugComponentCallbackUPP(DebugComponentCallbackUPP userUPP) MAC_IMPORT(DisposeDebugComponentCallbackUPP);
+pascal void InvokeDebugComponentCallbackUPP(SInt32 optionSelectorNum, UInt32 command, Boolean *optionSetting, DebugComponentCallbackUPP userUPP) MAC_IMPORT(InvokeDebugComponentCallbackUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr DebugComponentCallbackUPP;
 enum { uppDebugComponentCallbackProcInfo = 0x00000FC0 };
 #define NewDebugComponentCallbackUPP(proc) ((DebugComponentCallbackUPP)NewRoutineDescriptor((ProcPtr)(proc), uppDebugComponentCallbackProcInfo, GetCurrentArchitecture()))
@@ -58,7 +64,13 @@ typedef DebugComponentCallbackProcPtr DebugComponentCallbackUPP;
 #define DisposeDebugComponentCallbackProc(proc) DisposeDebugComponentCallbackUPP(proc)
 
 typedef pascal void (*DebugAssertOutputHandlerProcPtr)(OSType componentSignature, UInt32 options, const char *assertionString, const char *exceptionString, const char *errorString, const char *fileName, SInt32 lineNumber, void *value, ConstStr255Param outputMsg);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr DebugAssertOutputHandlerUPP;
+enum { uppDebugAssertOutputHandlerProcInfo = 0x00FFFFC0 };
+pascal DebugAssertOutputHandlerUPP NewDebugAssertOutputHandlerUPP(DebugAssertOutputHandlerProcPtr userRoutine) MAC_IMPORT(NewDebugAssertOutputHandlerUPP);
+pascal void DisposeDebugAssertOutputHandlerUPP(DebugAssertOutputHandlerUPP userUPP) MAC_IMPORT(DisposeDebugAssertOutputHandlerUPP);
+pascal void InvokeDebugAssertOutputHandlerUPP(OSType componentSignature, UInt32 options, const char *assertionString, const char *exceptionString, const char *errorString, const char *fileName, SInt32 lineNumber, void *value, ConstStr255Param outputMsg, DebugAssertOutputHandlerUPP userUPP) MAC_IMPORT(InvokeDebugAssertOutputHandlerUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr DebugAssertOutputHandlerUPP;
 enum { uppDebugAssertOutputHandlerProcInfo = 0x00FFFFC0 };
 #define NewDebugAssertOutputHandlerUPP(proc) ((DebugAssertOutputHandlerUPP)NewRoutineDescriptor((ProcPtr)(proc), uppDebugAssertOutputHandlerProcInfo, GetCurrentArchitecture()))

@@ -1,0 +1,116 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/AE/AEObjects.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- enum:
+    values:
+    - {name: kAEAND, value: '''AND '''}
+    - {name: kAEOR, value: '''OR  '''}
+    - {name: kAENOT, value: '''NOT '''}
+    - {name: kAEFirst, value: '''firs'''}
+    - {name: kAELast, value: '''last'''}
+    - {name: kAEMiddle, value: '''midd'''}
+    - {name: kAEAny, value: '''any '''}
+    - {name: kAEAll, value: '''all '''}
+    - {name: kAENext, value: '''next'''}
+    - {name: kAEPrevious, value: '''prev'''}
+    - {name: keyAECompOperator, value: '''relo'''}
+    - {name: keyAELogicalTerms, value: '''term'''}
+    - {name: keyAELogicalOperator, value: '''logc'''}
+    - {name: keyAEObject1, value: '''obj1'''}
+    - {name: keyAEObject2, value: '''obj2'''}
+    - {name: keyAEDesiredClass, value: '''want'''}
+    - {name: keyAEContainer, value: '''from'''}
+    - {name: keyAEKeyForm, value: '''form'''}
+    - {name: keyAEKeyData, value: '''seld'''}
+    - {name: keyAERangeStart, value: '''star'''}
+    - {name: keyAERangeStop, value: '''stop'''}
+- enum:
+    values:
+    - {name: typeObjectSpecifier, value: '''obj '''}
+    - {name: typeObjectBeingExamined, value: '''exmn'''}
+    - {name: typeCurrentContainer, value: '''ccnt'''}
+    - {name: typeToken, value: '''toke'''}
+    - {name: typeRelativeDescriptor, value: '''rel '''}
+    - {name: typeAbsoluteOrdinal, value: '''abso'''}
+    - {name: typeIndexDescriptor, value: '''inde'''}
+    - {name: typeRangeDescriptor, value: '''rang'''}
+    - {name: typeLogicalDescriptor, value: '''logi'''}
+    - {name: typeCompDescriptor, value: '''cmpd'''}
+    - {name: typeOSLTokenList, value: '''ostl'''}
+- enum:
+    values:
+    - {name: typeWhoseDescriptor, value: '''whos'''}
+    - {name: formWhose, value: '''whos'''}
+    - {name: typeWhoseRange, value: '''wrng'''}
+    - {name: keyAEWhoseRangeStart, value: '''wstr'''}
+    - {name: keyAEWhoseRangeStop, value: '''wstp'''}
+    - {name: keyAEIndex, value: '''kidx'''}
+    - {name: keyAETest, value: '''ktst'''}
+- struct:
+    name: ccntTokenRecord
+    size: 12
+    members:
+    - {name: tokenClass, type: DescType}
+    - {name: token, type: AEDesc}
+- typedef: {name: ccntTokenRecPtr, type: ccntTokenRecord *}
+- typedef: {name: ccntTokenRecHandle, type: ccntTokenRecPtr *}
+- funptr:
+    name: OSLAccessorProcPtr
+    return: OSErr
+    args:
+    - {name: desiredClass, type: DescType}
+    - {name: container, type: const AEDesc *}
+    - {name: containerClass, type: DescType}
+    - {name: form, type: DescType}
+    - {name: selectionData, type: const AEDesc *}
+    - {name: value, type: AEDesc *}
+    - {name: accessorRefcon, type: long}
+- funptr:
+    name: OSLCompareProcPtr
+    return: OSErr
+    args:
+    - {name: oper, type: DescType}
+    - {name: obj1, type: const AEDesc *}
+    - {name: obj2, type: const AEDesc *}
+    - {name: result, type: Boolean *}
+- funptr:
+    name: OSLCountProcPtr
+    return: OSErr
+    args:
+    - {name: desiredType, type: DescType}
+    - {name: containerClass, type: DescType}
+    - {name: container, type: const AEDesc *}
+    - {name: result, type: long *}
+- funptr:
+    name: OSLDisposeTokenProcPtr
+    return: OSErr
+    args:
+    - {name: unneededToken, type: AEDesc *}
+- funptr:
+    name: OSLGetMarkTokenProcPtr
+    return: OSErr
+    args:
+    - {name: dContainerToken, type: const AEDesc *}
+    - {name: containerClass, type: DescType}
+    - {name: result, type: AEDesc *}
+- funptr:
+    name: OSLGetErrDescProcPtr
+    return: OSErr
+    args:
+    - {name: appDescPtr, type: AEDesc **}
+- funptr:
+    name: OSLMarkProcPtr
+    return: OSErr
+    args:
+    - {name: dToken, type: const AEDesc *}
+    - {name: markToken, type: const AEDesc *}
+    - {name: index, type: long}
+- funptr:
+    name: OSLAdjustMarksProcPtr
+    return: OSErr
+    args:
+    - {name: newStart, type: long}
+    - {name: newStop, type: long}
+    - {name: markToken, type: const AEDesc *}

@@ -1,0 +1,55 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/HIToolbox/TextServices.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- typedef: {name: TSMDocumentPropertyTag, type: OSType}
+- enum:
+    values:
+    - {name: kTSMDocumentPropertySupportGlyphInfo, value: '''dpgi'''}
+    - {name: kTSMDocumentPropertyUnicodeInputWindow, value: '''dpub'''}
+    - {name: kTSMDocumentRefconPropertyTag, value: '''refc'''}
+    - {name: kTSMDocumentInputModePropertyTag, value: '''imim'''}
+    - {name: kTSMDocumentWindowLevelPropertyTag, value: '''twlp'''}
+    - {name: kTSMDocumentTextServicePropertyTag, value: '''tssp'''}
+    - {name: kTSMDocumentUnicodePropertyTag, value: '''uprp'''}
+    - {name: kTSMDocumentTSMTEPropertyTag, value: '''tmte'''}
+    - {name: kTSMDocumentSupportDocumentAccessPropertyTag, value: '''dapy'''}
+    - {name: kTSMDocumentUseFloatingWindowPropertyTag, value: '''uswm'''}
+- typedef: {name: TextServiceClass, type: OSType}
+- enum:
+    values:
+    - {name: kKeyboardInputMethodClass, value: '''inpm'''}
+    - {name: kInkInputMethodClass, value: '''ink '''}
+    - {name: kCharacterPaletteInputMethodClass, value: '''cplt'''}
+- function:
+    name: TSMGetActiveDocument
+    return: TSMDocumentID
+    args: []
+- function:
+    name: TSMSetInlineInputRegion
+    return: OSStatus
+    args:
+    - {name: inTSMDocument, type: TSMDocumentID}
+    - {name: inWindow, type: WindowRef}
+    - {name: inRegion, type: RgnHandle}
+- function:
+    name: GetTextServiceProperty
+    return: OSErr
+    args:
+    - {name: ts, type: ComponentInstance}
+    - {name: propertySelector, type: OSType}
+    - {name: result, type: SInt32 *}
+- function:
+    name: SetTextServiceProperty
+    return: OSErr
+    args:
+    - {name: ts, type: ComponentInstance}
+    - {name: propertySelector, type: OSType}
+    - {name: value, type: SInt32}
+- function:
+    name: TextServiceEventRef
+    return: ComponentResult
+    args:
+    - {name: aTextServiceComponent, type: ComponentInstance}
+    - {name: event, type: EventRef}

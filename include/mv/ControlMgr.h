@@ -103,7 +103,13 @@ enum {
 };
 
 typedef pascal void (*ControlActionProcPtr)(ControlHandle, int16_t);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr ControlActionUPP;
+enum { uppControlActionProcInfo = 0x000002C0 };
+pascal ControlActionUPP NewControlActionUPP(ControlActionProcPtr userRoutine) MAC_IMPORT(NewControlActionUPP);
+pascal void DisposeControlActionUPP(ControlActionUPP userUPP) MAC_IMPORT(DisposeControlActionUPP);
+pascal void InvokeControlActionUPP(ControlHandle arg0, int16_t arg1, ControlActionUPP userUPP) MAC_IMPORT(InvokeControlActionUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr ControlActionUPP;
 enum { uppControlActionProcInfo = 0x000002C0 };
 #define NewControlActionUPP(proc) ((ControlActionUPP)NewRoutineDescriptor((ProcPtr)(proc), uppControlActionProcInfo, GetCurrentArchitecture()))
@@ -312,7 +318,13 @@ MAC_SINCE(0x0500, "5.0") MAC_COLOR_QD pascal void SetControlColor(ControlHandle 
 typedef ControlHandle ControlRef;
 
 typedef pascal LONGINT (*ControlDefProcPtr)(INTEGER varCode, ControlHandle theControl, INTEGER message, LONGINT param);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr ControlDefUPP;
+enum { uppControlDefProcInfo = 0x00003BB0 };
+pascal ControlDefUPP NewControlDefUPP(ControlDefProcPtr userRoutine) MAC_IMPORT(NewControlDefUPP);
+pascal void DisposeControlDefUPP(ControlDefUPP userUPP) MAC_IMPORT(DisposeControlDefUPP);
+pascal LONGINT InvokeControlDefUPP(INTEGER varCode, ControlHandle theControl, INTEGER message, LONGINT param, ControlDefUPP userUPP) MAC_IMPORT(InvokeControlDefUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr ControlDefUPP;
 enum { uppControlDefProcInfo = 0x00003BB0 };
 #define NewControlDefUPP(proc) ((ControlDefUPP)NewRoutineDescriptor((ProcPtr)(proc), uppControlDefProcInfo, GetCurrentArchitecture()))
@@ -685,7 +697,13 @@ enum {
 };
 
 typedef pascal OSStatus (*ControlColorProcPtr)(ControlRef inControl, SInt16 inMessage, SInt16 inDrawDepth, Boolean inDrawInColor);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr ControlColorUPP;
+enum { uppControlColorProcInfo = 0x00001AF0 };
+pascal ControlColorUPP NewControlColorUPP(ControlColorProcPtr userRoutine) MAC_IMPORT(NewControlColorUPP);
+pascal void DisposeControlColorUPP(ControlColorUPP userUPP) MAC_IMPORT(DisposeControlColorUPP);
+pascal OSStatus InvokeControlColorUPP(ControlRef inControl, SInt16 inMessage, SInt16 inDrawDepth, Boolean inDrawInColor, ControlColorUPP userUPP) MAC_IMPORT(InvokeControlColorUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr ControlColorUPP;
 enum { uppControlColorProcInfo = 0x00001AF0 };
 #define NewControlColorUPP(proc) ((ControlColorUPP)NewRoutineDescriptor((ProcPtr)(proc), uppControlColorProcInfo, GetCurrentArchitecture()))
@@ -699,7 +717,13 @@ typedef ControlColorProcPtr ControlColorUPP;
 #define DisposeControlColorProc(proc) DisposeControlColorUPP(proc)
 
 typedef pascal SInt16 (*ControlKeyFilterProcPtr)(ControlRef theControl, SInt16 *keyCode, SInt16 *charCode, SInt16 *modifiers);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr ControlKeyFilterUPP;
+enum { uppControlKeyFilterProcInfo = 0x00003FE0 };
+pascal ControlKeyFilterUPP NewControlKeyFilterUPP(ControlKeyFilterProcPtr userRoutine) MAC_IMPORT(NewControlKeyFilterUPP);
+pascal void DisposeControlKeyFilterUPP(ControlKeyFilterUPP userUPP) MAC_IMPORT(DisposeControlKeyFilterUPP);
+pascal SInt16 InvokeControlKeyFilterUPP(ControlRef theControl, SInt16 *keyCode, SInt16 *charCode, SInt16 *modifiers, ControlKeyFilterUPP userUPP) MAC_IMPORT(InvokeControlKeyFilterUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr ControlKeyFilterUPP;
 enum { uppControlKeyFilterProcInfo = 0x00003FE0 };
 #define NewControlKeyFilterUPP(proc) ((ControlKeyFilterUPP)NewRoutineDescriptor((ProcPtr)(proc), uppControlKeyFilterProcInfo, GetCurrentArchitecture()))
@@ -713,7 +737,13 @@ typedef ControlKeyFilterProcPtr ControlKeyFilterUPP;
 #define DisposeControlKeyFilterProc(proc) DisposeControlKeyFilterUPP(proc)
 
 typedef pascal void (*ControlUserPaneDrawProcPtr)(ControlRef control, SInt16 part);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr ControlUserPaneDrawUPP;
+enum { uppControlUserPaneDrawProcInfo = 0x000002C0 };
+pascal ControlUserPaneDrawUPP NewControlUserPaneDrawUPP(ControlUserPaneDrawProcPtr userRoutine) MAC_IMPORT(NewControlUserPaneDrawUPP);
+pascal void DisposeControlUserPaneDrawUPP(ControlUserPaneDrawUPP userUPP) MAC_IMPORT(DisposeControlUserPaneDrawUPP);
+pascal void InvokeControlUserPaneDrawUPP(ControlRef control, SInt16 part, ControlUserPaneDrawUPP userUPP) MAC_IMPORT(InvokeControlUserPaneDrawUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr ControlUserPaneDrawUPP;
 enum { uppControlUserPaneDrawProcInfo = 0x000002C0 };
 #define NewControlUserPaneDrawUPP(proc) ((ControlUserPaneDrawUPP)NewRoutineDescriptor((ProcPtr)(proc), uppControlUserPaneDrawProcInfo, GetCurrentArchitecture()))
@@ -727,7 +757,13 @@ typedef ControlUserPaneDrawProcPtr ControlUserPaneDrawUPP;
 #define DisposeControlUserPaneDrawProc(proc) DisposeControlUserPaneDrawUPP(proc)
 
 typedef pascal ControlPartCode (*ControlUserPaneHitTestProcPtr)(ControlRef control, Point where);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr ControlUserPaneHitTestUPP;
+enum { uppControlUserPaneHitTestProcInfo = 0x000003E0 };
+pascal ControlUserPaneHitTestUPP NewControlUserPaneHitTestUPP(ControlUserPaneHitTestProcPtr userRoutine) MAC_IMPORT(NewControlUserPaneHitTestUPP);
+pascal void DisposeControlUserPaneHitTestUPP(ControlUserPaneHitTestUPP userUPP) MAC_IMPORT(DisposeControlUserPaneHitTestUPP);
+pascal ControlPartCode InvokeControlUserPaneHitTestUPP(ControlRef control, Point where, ControlUserPaneHitTestUPP userUPP) MAC_IMPORT(InvokeControlUserPaneHitTestUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr ControlUserPaneHitTestUPP;
 enum { uppControlUserPaneHitTestProcInfo = 0x000003E0 };
 #define NewControlUserPaneHitTestUPP(proc) ((ControlUserPaneHitTestUPP)NewRoutineDescriptor((ProcPtr)(proc), uppControlUserPaneHitTestProcInfo, GetCurrentArchitecture()))
@@ -741,7 +777,13 @@ typedef ControlUserPaneHitTestProcPtr ControlUserPaneHitTestUPP;
 #define DisposeControlUserPaneHitTestProc(proc) DisposeControlUserPaneHitTestUPP(proc)
 
 typedef pascal ControlPartCode (*ControlUserPaneTrackingProcPtr)(ControlRef control, Point startPt, ControlActionUPP actionProc);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr ControlUserPaneTrackingUPP;
+enum { uppControlUserPaneTrackingProcInfo = 0x00000FE0 };
+pascal ControlUserPaneTrackingUPP NewControlUserPaneTrackingUPP(ControlUserPaneTrackingProcPtr userRoutine) MAC_IMPORT(NewControlUserPaneTrackingUPP);
+pascal void DisposeControlUserPaneTrackingUPP(ControlUserPaneTrackingUPP userUPP) MAC_IMPORT(DisposeControlUserPaneTrackingUPP);
+pascal ControlPartCode InvokeControlUserPaneTrackingUPP(ControlRef control, Point startPt, ControlActionUPP actionProc, ControlUserPaneTrackingUPP userUPP) MAC_IMPORT(InvokeControlUserPaneTrackingUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr ControlUserPaneTrackingUPP;
 enum { uppControlUserPaneTrackingProcInfo = 0x00000FE0 };
 #define NewControlUserPaneTrackingUPP(proc) ((ControlUserPaneTrackingUPP)NewRoutineDescriptor((ProcPtr)(proc), uppControlUserPaneTrackingProcInfo, GetCurrentArchitecture()))
@@ -755,7 +797,13 @@ typedef ControlUserPaneTrackingProcPtr ControlUserPaneTrackingUPP;
 #define DisposeControlUserPaneTrackingProc(proc) DisposeControlUserPaneTrackingUPP(proc)
 
 typedef pascal void (*ControlUserPaneIdleProcPtr)(ControlRef control);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr ControlUserPaneIdleUPP;
+enum { uppControlUserPaneIdleProcInfo = 0x000000C0 };
+pascal ControlUserPaneIdleUPP NewControlUserPaneIdleUPP(ControlUserPaneIdleProcPtr userRoutine) MAC_IMPORT(NewControlUserPaneIdleUPP);
+pascal void DisposeControlUserPaneIdleUPP(ControlUserPaneIdleUPP userUPP) MAC_IMPORT(DisposeControlUserPaneIdleUPP);
+pascal void InvokeControlUserPaneIdleUPP(ControlRef control, ControlUserPaneIdleUPP userUPP) MAC_IMPORT(InvokeControlUserPaneIdleUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr ControlUserPaneIdleUPP;
 enum { uppControlUserPaneIdleProcInfo = 0x000000C0 };
 #define NewControlUserPaneIdleUPP(proc) ((ControlUserPaneIdleUPP)NewRoutineDescriptor((ProcPtr)(proc), uppControlUserPaneIdleProcInfo, GetCurrentArchitecture()))
@@ -769,7 +817,13 @@ typedef ControlUserPaneIdleProcPtr ControlUserPaneIdleUPP;
 #define DisposeControlUserPaneIdleProc(proc) DisposeControlUserPaneIdleUPP(proc)
 
 typedef pascal ControlPartCode (*ControlUserPaneKeyDownProcPtr)(ControlRef control, SInt16 keyCode, SInt16 charCode, SInt16 modifiers);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr ControlUserPaneKeyDownUPP;
+enum { uppControlUserPaneKeyDownProcInfo = 0x00002AE0 };
+pascal ControlUserPaneKeyDownUPP NewControlUserPaneKeyDownUPP(ControlUserPaneKeyDownProcPtr userRoutine) MAC_IMPORT(NewControlUserPaneKeyDownUPP);
+pascal void DisposeControlUserPaneKeyDownUPP(ControlUserPaneKeyDownUPP userUPP) MAC_IMPORT(DisposeControlUserPaneKeyDownUPP);
+pascal ControlPartCode InvokeControlUserPaneKeyDownUPP(ControlRef control, SInt16 keyCode, SInt16 charCode, SInt16 modifiers, ControlUserPaneKeyDownUPP userUPP) MAC_IMPORT(InvokeControlUserPaneKeyDownUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr ControlUserPaneKeyDownUPP;
 enum { uppControlUserPaneKeyDownProcInfo = 0x00002AE0 };
 #define NewControlUserPaneKeyDownUPP(proc) ((ControlUserPaneKeyDownUPP)NewRoutineDescriptor((ProcPtr)(proc), uppControlUserPaneKeyDownProcInfo, GetCurrentArchitecture()))
@@ -783,7 +837,13 @@ typedef ControlUserPaneKeyDownProcPtr ControlUserPaneKeyDownUPP;
 #define DisposeControlUserPaneKeyDownProc(proc) DisposeControlUserPaneKeyDownUPP(proc)
 
 typedef pascal void (*ControlUserPaneActivateProcPtr)(ControlRef control, Boolean activating);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr ControlUserPaneActivateUPP;
+enum { uppControlUserPaneActivateProcInfo = 0x000001C0 };
+pascal ControlUserPaneActivateUPP NewControlUserPaneActivateUPP(ControlUserPaneActivateProcPtr userRoutine) MAC_IMPORT(NewControlUserPaneActivateUPP);
+pascal void DisposeControlUserPaneActivateUPP(ControlUserPaneActivateUPP userUPP) MAC_IMPORT(DisposeControlUserPaneActivateUPP);
+pascal void InvokeControlUserPaneActivateUPP(ControlRef control, Boolean activating, ControlUserPaneActivateUPP userUPP) MAC_IMPORT(InvokeControlUserPaneActivateUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr ControlUserPaneActivateUPP;
 enum { uppControlUserPaneActivateProcInfo = 0x000001C0 };
 #define NewControlUserPaneActivateUPP(proc) ((ControlUserPaneActivateUPP)NewRoutineDescriptor((ProcPtr)(proc), uppControlUserPaneActivateProcInfo, GetCurrentArchitecture()))
@@ -797,7 +857,13 @@ typedef ControlUserPaneActivateProcPtr ControlUserPaneActivateUPP;
 #define DisposeControlUserPaneActivateProc(proc) DisposeControlUserPaneActivateUPP(proc)
 
 typedef pascal ControlPartCode (*ControlUserPaneFocusProcPtr)(ControlRef control, ControlFocusPart action);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr ControlUserPaneFocusUPP;
+enum { uppControlUserPaneFocusProcInfo = 0x000002E0 };
+pascal ControlUserPaneFocusUPP NewControlUserPaneFocusUPP(ControlUserPaneFocusProcPtr userRoutine) MAC_IMPORT(NewControlUserPaneFocusUPP);
+pascal void DisposeControlUserPaneFocusUPP(ControlUserPaneFocusUPP userUPP) MAC_IMPORT(DisposeControlUserPaneFocusUPP);
+pascal ControlPartCode InvokeControlUserPaneFocusUPP(ControlRef control, ControlFocusPart action, ControlUserPaneFocusUPP userUPP) MAC_IMPORT(InvokeControlUserPaneFocusUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr ControlUserPaneFocusUPP;
 enum { uppControlUserPaneFocusProcInfo = 0x000002E0 };
 #define NewControlUserPaneFocusUPP(proc) ((ControlUserPaneFocusUPP)NewRoutineDescriptor((ProcPtr)(proc), uppControlUserPaneFocusProcInfo, GetCurrentArchitecture()))

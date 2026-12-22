@@ -20,5 +20,12 @@ Inside Macintosh and are under the license of the SDK.
 3-clause license (`include/Quesa/LICENSE`). The `include/QD3D*.h` files
 that include it are under the license of the SDK.
 
+`include/CoreFoundation/` comes from CF-368.28 of the Darwin sources
+and stays under the Apple Public Source License 2.0
+(`include/CoreFoundation/APSL-2.0.txt`). Each file tells what we
+changed. `defs/MacErrors.yaml` holds the result codes of `MacErrors.h`
+of the Darwin sources, also under the APSL 2.0. `defs/carbon/` comes
+from clang-retro/macosx-sdk and is under the license of the SDK.
+
 Each contributor keeps the copyright in their own work and contributes
 it under the same license; see [CONTRIBUTING.md](../CONTRIBUTING.md).

@@ -1,0 +1,216 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/AE/AEHelpers.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- typedef: {name: AEBuildErrorCode, type: UInt32}
+- enum:
+    values:
+    - {name: aeBuildSyntaxNoErr, value: 0}
+    - {name: aeBuildSyntaxBadToken, value: 1}
+    - {name: aeBuildSyntaxBadEOF, value: 2}
+    - {name: aeBuildSyntaxNoEOF, value: 3}
+    - {name: aeBuildSyntaxBadNegative, value: 4}
+    - {name: aeBuildSyntaxMissingQuote, value: 5}
+    - {name: aeBuildSyntaxBadHex, value: 6}
+    - {name: aeBuildSyntaxOddHex, value: 7}
+    - {name: aeBuildSyntaxNoCloseHex, value: 8}
+    - {name: aeBuildSyntaxUncoercedHex, value: 9}
+    - {name: aeBuildSyntaxNoCloseString, value: 10}
+    - {name: aeBuildSyntaxBadDesc, value: 11}
+    - {name: aeBuildSyntaxBadData, value: 12}
+    - {name: aeBuildSyntaxNoCloseParen, value: 13}
+    - {name: aeBuildSyntaxNoCloseBracket, value: 14}
+    - {name: aeBuildSyntaxNoCloseBrace, value: 15}
+    - {name: aeBuildSyntaxNoKey, value: 16}
+    - {name: aeBuildSyntaxNoColon, value: 17}
+    - {name: aeBuildSyntaxCoercedList, value: 18}
+    - {name: aeBuildSyntaxUncoercedDoubleAt, value: 19}
+- struct:
+    name: AEBuildError
+    size: 8
+    members:
+    - {name: fError, type: AEBuildErrorCode}
+    - {name: fErrorPos, type: UInt32}
+- typedef: {name: AEStreamRef, type: struct OpaqueAEStreamRef *}
+- function:
+    name: AEBuildDesc
+    return: OSStatus
+    args:
+    - {name: dst, type: AEDesc *}
+    - {name: error, type: AEBuildError *}
+    - {name: src, type: const char *}
+    - {type: '...'}
+- function:
+    name: vAEBuildDesc
+    return: OSStatus
+    args:
+    - {name: dst, type: AEDesc *}
+    - {name: error, type: AEBuildError *}
+    - {name: src, type: const char *}
+    - {name: args, type: va_list}
+- function:
+    name: AEBuildParameters
+    return: OSStatus
+    args:
+    - {name: event, type: AppleEvent *}
+    - {name: error, type: AEBuildError *}
+    - {name: format, type: const char *}
+    - {type: '...'}
+- function:
+    name: vAEBuildParameters
+    return: OSStatus
+    args:
+    - {name: event, type: AppleEvent *}
+    - {name: error, type: AEBuildError *}
+    - {name: format, type: const char *}
+    - {name: args, type: va_list}
+- function:
+    name: AEBuildAppleEvent
+    return: OSStatus
+    args:
+    - {name: theClass, type: AEEventClass}
+    - {name: theID, type: AEEventID}
+    - {name: addressType, type: DescType}
+    - {name: addressData, type: const void *}
+    - {name: addressLength, type: Size}
+    - {name: returnID, type: SInt16}
+    - {name: transactionID, type: SInt32}
+    - {name: result, type: AppleEvent *}
+    - {name: error, type: AEBuildError *}
+    - {name: paramsFmt, type: const char *}
+    - {type: '...'}
+- function:
+    name: vAEBuildAppleEvent
+    return: OSStatus
+    args:
+    - {name: theClass, type: AEEventClass}
+    - {name: theID, type: AEEventID}
+    - {name: addressType, type: DescType}
+    - {name: addressData, type: const void *}
+    - {name: addressLength, type: Size}
+    - {name: returnID, type: SInt16}
+    - {name: transactionID, type: SInt32}
+    - {name: resultEvt, type: AppleEvent *}
+    - {name: error, type: AEBuildError *}
+    - {name: paramsFmt, type: const char *}
+    - {name: args, type: va_list}
+- function:
+    name: AEPrintDescToHandle
+    return: OSStatus
+    args:
+    - {name: desc, type: const AEDesc *}
+    - {name: result, type: Handle *}
+- function:
+    name: AEStreamOpen
+    return: AEStreamRef
+    args: []
+- function:
+    name: AEStreamClose
+    return: OSStatus
+    args:
+    - {name: ref, type: AEStreamRef}
+    - {name: desc, type: AEDesc *}
+- function:
+    name: AEStreamOpenDesc
+    return: OSStatus
+    args:
+    - {name: ref, type: AEStreamRef}
+    - {name: newType, type: DescType}
+- function:
+    name: AEStreamWriteData
+    return: OSStatus
+    args:
+    - {name: ref, type: AEStreamRef}
+    - {name: data, type: const void *}
+    - {name: length, type: Size}
+- function:
+    name: AEStreamCloseDesc
+    return: OSStatus
+    args:
+    - {name: ref, type: AEStreamRef}
+- function:
+    name: AEStreamWriteDesc
+    return: OSStatus
+    args:
+    - {name: ref, type: AEStreamRef}
+    - {name: newType, type: DescType}
+    - {name: data, type: const void *}
+    - {name: length, type: Size}
+- function:
+    name: AEStreamWriteAEDesc
+    return: OSStatus
+    args:
+    - {name: ref, type: AEStreamRef}
+    - {name: desc, type: const AEDesc *}
+- function:
+    name: AEStreamOpenList
+    return: OSStatus
+    args:
+    - {name: ref, type: AEStreamRef}
+- function:
+    name: AEStreamCloseList
+    return: OSStatus
+    args:
+    - {name: ref, type: AEStreamRef}
+- function:
+    name: AEStreamOpenRecord
+    return: OSStatus
+    args:
+    - {name: ref, type: AEStreamRef}
+    - {name: newType, type: DescType}
+- function:
+    name: AEStreamSetRecordType
+    return: OSStatus
+    args:
+    - {name: ref, type: AEStreamRef}
+    - {name: newType, type: DescType}
+- function:
+    name: AEStreamCloseRecord
+    return: OSStatus
+    args:
+    - {name: ref, type: AEStreamRef}
+- function:
+    name: AEStreamWriteKeyDesc
+    return: OSStatus
+    args:
+    - {name: ref, type: AEStreamRef}
+    - {name: key, type: AEKeyword}
+    - {name: newType, type: DescType}
+    - {name: data, type: const void *}
+    - {name: length, type: Size}
+- function:
+    name: AEStreamOpenKeyDesc
+    return: OSStatus
+    args:
+    - {name: ref, type: AEStreamRef}
+    - {name: key, type: AEKeyword}
+    - {name: newType, type: DescType}
+- function:
+    name: AEStreamWriteKey
+    return: OSStatus
+    args:
+    - {name: ref, type: AEStreamRef}
+    - {name: key, type: AEKeyword}
+- function:
+    name: AEStreamCreateEvent
+    return: AEStreamRef
+    args:
+    - {name: clazz, type: AEEventClass}
+    - {name: id, type: AEEventID}
+    - {name: targetType, type: DescType}
+    - {name: targetData, type: const void *}
+    - {name: targetLength, type: Size}
+    - {name: returnID, type: SInt16}
+    - {name: transactionID, type: SInt32}
+- function:
+    name: AEStreamOpenEvent
+    return: AEStreamRef
+    args:
+    - {name: event, type: AppleEvent *}
+- function:
+    name: AEStreamOptionalParam
+    return: OSStatus
+    args:
+    - {name: ref, type: AEStreamRef}
+    - {name: key, type: AEKeyword}

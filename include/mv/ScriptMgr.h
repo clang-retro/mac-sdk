@@ -394,7 +394,13 @@ typedef int16_t FormatOrder[1];
 typedef FormatOrder *FormatOrderPtr;
 
 typedef pascal Boolean (*StyleRunDirectionProcPtr)(int16_t styleRunIndex, void *dirParam);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr StyleRunDirectionUPP;
+enum { uppStyleRunDirectionProcInfo = 0x00000390 };
+pascal StyleRunDirectionUPP NewStyleRunDirectionUPP(StyleRunDirectionProcPtr userRoutine) MAC_IMPORT(NewStyleRunDirectionUPP);
+pascal void DisposeStyleRunDirectionUPP(StyleRunDirectionUPP userUPP) MAC_IMPORT(DisposeStyleRunDirectionUPP);
+pascal Boolean InvokeStyleRunDirectionUPP(int16_t styleRunIndex, void *dirParam, StyleRunDirectionUPP userUPP) MAC_IMPORT(InvokeStyleRunDirectionUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr StyleRunDirectionUPP;
 enum { uppStyleRunDirectionProcInfo = 0x00000390 };
 #define NewStyleRunDirectionUPP(proc) ((StyleRunDirectionUPP)NewRoutineDescriptor((ProcPtr)(proc), uppStyleRunDirectionProcInfo, GetCurrentArchitecture()))

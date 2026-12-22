@@ -1,0 +1,51 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/HIToolbox/IBCarbonRuntime.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- typedef: {name: IBNibRef, type: struct OpaqueIBNibRef *}
+- function:
+    name: CreateNibReference
+    return: OSStatus
+    args:
+    - {name: inNibName, type: CFStringRef}
+    - {name: outNibRef, type: IBNibRef *}
+- function:
+    name: CreateNibReferenceWithCFBundle
+    return: OSStatus
+    args:
+    - {name: inBundle, type: CFBundleRef}
+    - {name: inNibName, type: CFStringRef}
+    - {name: outNibRef, type: IBNibRef *}
+- function:
+    name: DisposeNibReference
+    return: void
+    args:
+    - {name: inNibRef, type: IBNibRef}
+- function:
+    name: CreateWindowFromNib
+    return: OSStatus
+    args:
+    - {name: inNibRef, type: IBNibRef}
+    - {name: inName, type: CFStringRef}
+    - {name: outWindow, type: WindowRef *}
+- function:
+    name: CreateMenuFromNib
+    return: OSStatus
+    args:
+    - {name: inNibRef, type: IBNibRef}
+    - {name: inName, type: CFStringRef}
+    - {name: outMenuRef, type: MenuRef *}
+- function:
+    name: CreateMenuBarFromNib
+    return: OSStatus
+    args:
+    - {name: inNibRef, type: IBNibRef}
+    - {name: inName, type: CFStringRef}
+    - {name: outMenuBar, type: Handle *}
+- function:
+    name: SetMenuBarFromNib
+    return: OSStatus
+    args:
+    - {name: inNibRef, type: IBNibRef}
+    - {name: inName, type: CFStringRef}
