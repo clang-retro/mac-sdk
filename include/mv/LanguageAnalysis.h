@@ -241,6 +241,10 @@ pascal OSStatus LAShiftMorphemes(LAContextRef context, ItemCount morphemeCount, 
 pascal OSStatus LAResetAnalysis(LAContextRef context) MAC_IMPORT(LAResetAnalysis);
 #endif
 
+#if !TARGET_CPU_68K
+pascal OSStatus LAAddNewWord(LAEnvironmentRef environ, const FSSpec *dictionary, const AEDesc *dataList) MAC_IMPORT(LAAddNewWord);
+#endif
+
 #ifdef __cplusplus
 }
 #endif

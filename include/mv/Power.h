@@ -975,6 +975,10 @@ pascal void SetWakeOnNetworkOptions(OptionBits inOptions) MAC_IMPORT(SetWakeOnNe
 pascal OSStatus UpdatePowerSource(PowerSourceParamBlock *ioSource) MAC_IMPORT(UpdatePowerSource);
 #endif
 
+#if !TARGET_CPU_68K
+pascal UInt32 NumBatteriesInstalled(void) MAC_IMPORT(NumBatteriesInstalled);
+#endif
+
 #if TARGET_CPU_68K
 static __inline__ OSErr BatteryStatus(Byte *status, Byte *power) {
     /* As MPW's glue does: Power Manager command 0x68 (read the battery)

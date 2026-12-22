@@ -119,6 +119,10 @@ MAC_SINCE(0x0500, "5.0") MAC_COLOR_QD static __inline__ __attribute__((__always_
 MAC_SINCE(0x0500, "5.0") MAC_COLOR_QD pascal OSErr SetADBInfo(ADBSetInfoBlock *adbp, INTEGER address) MAC_IMPORT(SetADBInfo);
 #endif
 
+typedef SInt8 ADBAddress;
+
+typedef UniversalProcPtr ADBServiceRoutineUPP;
+
 #if TARGET_CPU_68K
 static __inline__ OSErr ADBOp(Ptr data, ProcPtr procp, Ptr buffer, INTEGER command) {
     /* _ADBOp: A0 = {buffer, completion, data}, D0 = command */

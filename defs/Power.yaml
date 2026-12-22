@@ -1269,3 +1269,13 @@
     - {name: ioSource, type: 'PowerSourceParamBlock*'}
     m68k: none
 
+
+# ####
+
+# From the "Power Manager" part of the Carbon reference on the October 2001
+# Developer Tools CD. The call is in PowerMgrLib, so it is for PowerPC
+# only.
+- function:
+    name: NumBatteriesInstalled
+    return: UInt32
+    m68k: none

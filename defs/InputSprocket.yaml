@@ -670,3 +670,221 @@
 # ####
 
 - function: {name: ISpUptime, return: AbsoluteTime, callconv: C, m68k: none}
+
+# ####
+
+# The driver calls below come from the "Game Sprockets" part of the Carbon
+# reference on the October 2001 Developer Tools CD (InputSprocket.h). No
+# Apple header text is reproduced. A driver calls them to make devices
+# and elements. The ADB defer calls are in InputSprocketDeferLib; the
+# other calls are in InputSprocketLib. Carbon does not have them.
+- typedef: {name: ISpADBDeferRef, type: UInt32}
+
+# ####
+
+- typedef: {name: ISpMetaHandlerSelector, type: UInt32}
+
+# ####
+
+- enum:
+    values:
+    - {name: kISpSelector_Init, value: 1}
+    - {name: kISpSelector_Stop, value: 2}
+    - {name: kISpSelector_GetSize, value: 3}
+    - {name: kISpSelector_HandleEvent, value: 4}
+    - {name: kISpSelector_Show, value: 5}
+    - {name: kISpSelector_Hide, value: 6}
+    - {name: kISpSelector_BeginConfiguration, value: 7}
+    - {name: kISpSelector_EndConfiguration, value: 8}
+    - {name: kISpSelector_GetIcon, value: 9}
+    - {name: kISpSelector_GetState, value: 10}
+    - {name: kISpSelector_SetState, value: 11}
+    - {name: kISpSelector_Dirty, value: 12}
+    - {name: kISpSelector_SetActive, value: 13}
+    - {name: kISpSelector_DialogItemHit, value: 14}
+    - {name: kISpSelector_Tickle, value: 15}
+    - {name: kISpSelector_InterruptTickle, value: 16}
+    - {name: kISpSelector_Draw, value: 17}
+    - {name: kISpSelector_Click, value: 18}
+    - {name: kISpSelector_ADBReInit, value: 19}
+    - {name: kISpSelector_GetCalibration, value: 20}
+    - {name: kISpSelector_SetCalibration, value: 21}
+    - {name: kISpSelector_CalibrateDialog, value: 22}
+
+# ####
+
+- funptr:
+    name: ISpDriverFunctionPtr_Generic
+    return: OSStatus
+    args:
+    - {name: refCon, type: UInt32}
+    - {name: flags, type: SInt32}
+    - {type: '...'}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: ISpDriverFunctionPtr_MetaHandler
+    return: ISpDriverFunctionPtr_Generic
+    args:
+    - {name: refCon, type: UInt32}
+    - {name: metaHandlerSelector, type: ISpMetaHandlerSelector}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: ISpADBDeferCallbackProcPtr
+    return: void
+    args:
+    - {name: adbCommand, type: UInt8}
+    - {name: adbBuffer, type: void*}
+    - {name: refcon, type: UInt32}
+    callconv: C
+
+# ####
+
+- struct:
+    name: ISpElementDefinitionStruct
+    members:
+    - {name: device, type: ISpDeviceReference}
+    - {name: group, type: UInt32}
+    - {name: theString, type: Str63}
+    - {name: kind, type: ISpElementKind}
+    - {name: theLabel, type: ISpElementLabel}
+    - {name: configInfo, type: void*}
+    - {name: configInfoLength, type: UInt32}
+    - {name: dataSize, type: UInt32}
+    - {name: reserved1, type: UInt32}
+    - {name: reserved2, type: UInt32}
+    - {name: reserved3, type: UInt32}
+    align: power
+    size: 104
+
+# ####
+
+- function:
+    name: ISpDevice_New
+    return: OSStatus
+    args:
+    - {name: inStruct, type: const ISpDeviceDefinition*}
+    - {name: metaHandler, type: ISpDriverFunctionPtr_MetaHandler}
+    - {name: refCon, type: UInt32}
+    - {name: outReference, type: ISpDeviceReference*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: ISpDevice_Dispose
+    return: OSStatus
+    args:
+    - {name: inReference, type: ISpDeviceReference}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: ISpElement_New
+    return: OSStatus
+    args:
+    - {name: inStruct, type: const ISpElementDefinitionStruct*}
+    - {name: outElement, type: ISpElementReference*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: ISpElement_Dispose
+    return: OSStatus
+    args:
+    - {name: inElement, type: ISpElementReference}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: ISpElement_PushSimpleData
+    return: OSStatus
+    args:
+    - {name: inElement, type: ISpElementReference}
+    - {name: data, type: UInt32}
+    - {name: time, type: const AbsoluteTime*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: ISpElement_PushComplexData
+    return: OSStatus
+    args:
+    - {name: inElement, type: ISpElementReference}
+    - {name: buflen, type: UInt32}
+    - {name: state, type: void*}
+    - {name: time, type: const AbsoluteTime*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: ISpPlotAppIconSuite
+    return: OSErr
+    args:
+    - {name: theRect, type: const Rect*}
+    - {name: align, type: IconAlignmentType}
+    - {name: transform, type: IconTransformType}
+    - {name: iconSuiteResourceId, type: SInt16}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: ISpAllocateADBDeferBlock
+    return: OSErr
+    args:
+    - {name: createBlock, type: ISpADBDeferRef*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: ISpDisposeADBDeferBlock
+    return: OSErr
+    args:
+    - {name: disposeBlock, type: ISpADBDeferRef}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: ISpInstallADBDefer
+    return: OSErr
+    args:
+    - {name: refBlock, type: ISpADBDeferRef}
+    - {name: reqAddress, type: ADBAddress}
+    - {name: installProc, type: ISpADBDeferCallbackProcPtr}
+    - {name: clientRefCon, type: UInt32}
+    - {name: prevRoutine, type: ADBServiceRoutineUPP*}
+    - {name: prevDataArea, type: Ptr*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: ISpRemoveADBDefer
+    return: OSErr
+    args:
+    - {name: refBlock, type: ISpADBDeferRef}
+    callconv: C
+    m68k: none

@@ -138,3 +138,13 @@
     name: ADBOp
     executor_raw: true
     trap: 0xA07C
+
+# ####
+
+# From Inside Macintosh: Devices (1994), chapter 5, "ADB Manager": an ADB
+# device address is a signed byte. The service routine type is a UPP.
+- typedef: {name: ADBAddress, type: SInt8}
+
+# ####
+
+- typedef: {name: ADBServiceRoutineUPP, type: UniversalProcPtr}

@@ -351,6 +351,10 @@ pascal NSLError NSLStartServicesLookup(NSLRequestRef ref, NSLNeighborhood neighb
 pascal char* NSLFreeURL(char *url) MAC_IMPORT(NSLFreeURL);
 #endif
 
+#if !TARGET_CPU_68K
+pascal OSErr NSLSaveURLAliasToFolder(OSType folderSelectorType, const char *url, const char *userFriendlyName) MAC_IMPORT(NSLSaveURLAliasToFolder);
+#endif
+
 #ifdef __cplusplus
 }
 #endif

@@ -972,3 +972,40 @@ The document gives the names of the constants (`kALMDefaultSwitchFlags`,
 `kALMNoLocationIndex`, ...), but not their values. Thus the header does
 not declare them. The calls are in WalkaboutLib and are for PowerPC
 only.
+
+## Calls from the October 2001 Carbon reference
+
+The source of these calls is the Carbon reference on the Mac OS X 10.1
+Developer Tools CD (October 2001). The reference also shows the calls
+that Carbon does not support. A local check found the same record sizes
+and call types as in the shipped interface.
+
+- `<FileMapping.h>` declares the 14 file mapping calls of Mac OS 9
+  (`FSpOpenMappedFile`, `OpenMappedScratchFile`, `MapFileView`,
+  `UnmapFileView`, `GetFileViewInformation`, ...), with
+  `MappedFileInformation` (32 bytes) and `FileViewInformation`
+  (40 bytes). The reference does not give `OpenMappedFile`, so the
+  header does not declare it.
+- `<InputSprocket.h>` declares the 11 driver calls (`ISpDevice_New`,
+  `ISpElement_New`, `ISpElement_PushSimpleData`, `ISpPlotAppIconSuite`,
+  the 4 ADB defer calls of InputSprocketDeferLib, ...), with
+  `ISpElementDefinitionStruct` (104 bytes), the meta handler selectors
+  and the driver callback types.
+- `<ADB.h>` declares `ADBAddress` (a signed byte, from Inside Macintosh:
+  Devices) and `ADBServiceRoutineUPP`.
+- `<MacTextEditor.h>` declares `TXNGetActionChangeCount`,
+  `TXNClearActionChangeCount` and `TXNCountOptions` (MLTE 1.2).
+- `NSLSaveURLAliasToFolder`, `LAAddNewWord`, `NumBatteriesInstalled`
+  and `DMDisplayGestalt`.
+- `LMGetTheCursor`, `LMSetTheCursor`, `LMGetDiskFormatingHFSDefaults`
+  and `LMSetDiskFormatingHFSDefaults`. The reference gives no low-memory
+  address for these values.
+
+All of these calls are for PowerPC only. The reference gives no 68k
+trap or selector for them.
+
+These calls are not declared: `KCChooseCertificate`,
+`KCFindX509Certificates` and `SecMacGetDefaultPolicyOIDs` use Core
+Foundation types, which classic programs do not have.
+`TXNIsObjectAttachedToSpecificWindow` and `PrLoadDriver` have no
+prototype in the reference.

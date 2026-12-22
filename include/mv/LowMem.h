@@ -3,6 +3,8 @@
 #define __MV_LOWMEM__
 
 #include "../ConditionalMacros.h"
+#include "MacTypes.h"
+#include "QuickDraw.h"
 
 #pragma options align=mac68k
 /* The headers' own inline code may call newer calls behind a
@@ -304,6 +306,22 @@ void LMSetStackLowPoint(Ptr value) MAC_IMPORT(LMSetStackLowPoint);
 #else
 #define LMGetABusGlobals() (*(Ptr *)0x000002D8)
 #define LMSetABusGlobals(val) ((*(Ptr *)0x000002D8) = (val))
+#endif
+
+#if !TARGET_CPU_68K
+pascal void LMGetTheCursor(Cursor *currentCursor) MAC_IMPORT(LMGetTheCursor);
+#endif
+
+#if !TARGET_CPU_68K
+pascal void LMSetTheCursor(const Cursor *newCursor) MAC_IMPORT(LMSetTheCursor);
+#endif
+
+#if !TARGET_CPU_68K
+pascal Ptr LMGetDiskFormatingHFSDefaults(void) MAC_IMPORT(LMGetDiskFormatingHFSDefaults);
+#endif
+
+#if !TARGET_CPU_68K
+pascal void LMSetDiskFormatingHFSDefaults(Ptr value) MAC_IMPORT(LMSetDiskFormatingHFSDefaults);
 #endif
 
 #ifdef __cplusplus

@@ -326,3 +326,43 @@
     name: ABusGlobals
     type: Ptr
     address: 728
+
+# ####
+
+# From the "Low Memory Accessors" part of the Carbon reference on the
+# October 2001 Developer Tools CD. The reference gives no low-memory
+# address for these values, so the calls are for PowerPC only
+# (InterfaceLib). The reference gives only the set call of
+# DiskFormatingHFSDefaults; the get call returns the same Ptr, as the
+# Carbon interfaces of clang-retro/macosx-sdk declare it.
+- function:
+    name: LMGetTheCursor
+    return: void
+    args:
+    - {name: currentCursor, type: Cursor*}
+    m68k: none
+
+# ####
+
+- function:
+    name: LMSetTheCursor
+    return: void
+    args:
+    - {name: newCursor, type: const Cursor*}
+    m68k: none
+
+# ####
+
+- function:
+    name: LMGetDiskFormatingHFSDefaults
+    return: Ptr
+    m68k: none
+
+# ####
+
+- function:
+    name: LMSetDiskFormatingHFSDefaults
+    return: void
+    args:
+    - {name: value, type: Ptr}
+    m68k: none

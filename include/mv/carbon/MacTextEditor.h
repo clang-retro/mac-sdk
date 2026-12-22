@@ -30,8 +30,6 @@ typedef UInt32 TXNScrollUnit;
 
 typedef UInt32 TXNScrollBarOrientation;
 
-typedef OptionBits TXNCountOptions;
-
 typedef OptionBits TXNDrawItems;
 
 typedef UInt32 TXNRectKey;
@@ -232,10 +230,6 @@ pascal TXNFindUPP NewTXNFindUPP(TXNFindProcPtr userRoutine) MAC_IMPORT(NewTXNFin
 pascal void DisposeTXNFindUPP(TXNFindUPP userUPP) MAC_IMPORT(DisposeTXNFindUPP);
 pascal OSStatus InvokeTXNFindUPP(const TXNMatchTextRecord *matchData, TXNDataType iDataType, TXNMatchOptions iMatchOptions, const void *iSearchTextPtr, TextEncoding encoding, TXNOffset absStartOffset, ByteCount searchTextLength, TXNOffset *oStartMatch, TXNOffset *oEndMatch, Boolean *ofound, UInt32 refCon, TXNFindUPP userUPP) MAC_IMPORT(InvokeTXNFindUPP);
 #endif
-
-pascal OSStatus TXNGetActionChangeCount(TXNObject iTXNObject, TXNCountOptions iOptions, ItemCount *oCount) MAC_IMPORT(TXNGetActionChangeCount);
-
-pascal OSStatus TXNClearActionChangeCount(TXNObject iTXNObject, TXNCountOptions iOptions) MAC_IMPORT(TXNClearActionChangeCount);
 
 pascal OSStatus TXNRecalcTextLayout(TXNObject iTXNObject) MAC_IMPORT(TXNRecalcTextLayout);
 

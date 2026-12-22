@@ -1352,3 +1352,45 @@
     args:
     - {name: oFeatureFlags, type: 'TXNFeatureBits*'}
     m68k: none
+
+# ####
+
+# From the "Multilingual Text Engine" part of the Carbon reference on the
+# October 2001 Developer Tools CD (MLTE 1.2, Carbon 1.3).
+- typedef: {name: TXNCountOptions, type: OptionBits}
+
+# ####
+
+- enum:
+    values:
+    - {name: kTXNTextInputCountBit, value: 0}
+    - {name: kTXNRunCountBit, value: 1}
+
+# ####
+
+- enum:
+    values:
+    - {name: kTXNTextInputCountMask, value: 1}
+    - {name: kTXNRunCountMask, value: 2}
+    - {name: kTXNAllCountMask, value: 3}
+
+# ####
+
+- function:
+    name: TXNGetActionChangeCount
+    return: OSStatus
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    - {name: iOptions, type: TXNCountOptions}
+    - {name: oCount, type: ItemCount*}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNClearActionChangeCount
+    return: OSStatus
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    - {name: iOptions, type: TXNCountOptions}
+    m68k: none

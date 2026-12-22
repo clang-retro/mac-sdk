@@ -8,7 +8,6 @@
 #include "../../ConditionalMacros.h"
 #if TARGET_API_MAC_CARBON
 #include <CoreFoundation/CoreFoundation.h>
-#include "../MacTypes.h"
 
 #pragma options align=mac68k
 /* The headers' own inline code may call newer calls behind a
@@ -20,10 +19,6 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-
-pascal Ptr LMGetDiskFormatingHFSDefaults(void) MAC_IMPORT(LMGetDiskFormatingHFSDefaults);
-
-pascal void LMSetDiskFormatingHFSDefaults(Ptr value) MAC_IMPORT(LMSetDiskFormatingHFSDefaults);
 
 #ifdef __cplusplus
 }
