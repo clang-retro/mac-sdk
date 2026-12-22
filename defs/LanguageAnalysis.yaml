@@ -395,3 +395,16 @@
 
 # ####
 
+
+# ####
+
+# From the "Language Analysis Manager" part of the Carbon reference on the
+# October 2001 Developer Tools CD.
+- function:
+    name: LAAddNewWord
+    return: OSStatus
+    args:
+    - {name: environ, type: LAEnvironmentRef}
+    - {name: dictionary, type: const FSSpec*}
+    - {name: dataList, type: const AEDesc*}
+    m68k: none

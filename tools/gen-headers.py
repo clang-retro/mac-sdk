@@ -113,7 +113,7 @@ APPLE_NAMES = [
     "Movies", "ImageCompression", "QuickTimeComponents", "MediaHandler", "ImageCodec", "MoviesFormat",
     "QuickTimeMusic", "QuickTimeVR", "QuickTimeStreaming", "JManager", "Telephones", "CMApplication", "AppleGuide", "ATSUnicode", "MacTextEditor", "FontSync", "InternetConfig", "USB", "HID", "QTSMovie", "QTStreamingComponents", "FindByContent", "CMScriptingPlugin", "NSL", "NSLCore", "VideoServices", "Translation", "TranslationExtensions", "Editions",
     "FSM", "GXMath", "GXTypes", "GXErrors", "GXEnvironment", "GXGraphics", "GXLayout", "GXFonts",
-    "Errors", "Events", "Files", "Finder", "FixMath", "Folders", "Fonts",
+    "Errors", "Events", "FileMapping", "Files", "Finder", "FixMath", "Folders", "Fonts",
     "Gestalt", "Icons", "Interrupts", "Kernel", "Lists", "LowMem",
     "MacErrors", "MacMemory", "MacTCP", "MacTypes", "MacWindows", "Memory", "Menus",
     "MixedMode", "NameRegistry", "Navigation", "Notification",

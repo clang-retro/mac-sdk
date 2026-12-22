@@ -575,3 +575,16 @@
     args:
     - {name: url, type: 'char*'}
     m68k: none
+
+# ####
+
+# From the "NSL Manager" part of the Carbon reference on the October 2001
+# Developer Tools CD.
+- function:
+    name: NSLSaveURLAliasToFolder
+    return: OSErr
+    args:
+    - {name: folderSelectorType, type: OSType}
+    - {name: url, type: const char*}
+    - {name: userFriendlyName, type: const char*}
+    m68k: none

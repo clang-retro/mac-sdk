@@ -1541,3 +1541,17 @@
       type: Handle
     dispatcher: DisplayDispatch
     selector: 1004
+
+# ####
+
+# From the "Display Manager" part of the Carbon reference on the October
+# 2001 Developer Tools CD. The reference gives no 68k selector, so the
+# call is for PowerPC only (DisplayLib).
+- function:
+    name: DMDisplayGestalt
+    return: OSErr
+    args:
+    - {name: theDisplayID, type: DisplayIDType}
+    - {name: displayGestaltSelector, type: ResType}
+    - {name: displayGestaltResponse, type: UInt32*}
+    m68k: none

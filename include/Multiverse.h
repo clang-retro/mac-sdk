@@ -76,6 +76,7 @@
 #include "mv/EditionMgr.h"
 #include "mv/Executor.h"
 #include "mv/FSM.h"
+#include "mv/FileMapping.h"
 #include "mv/Keychain.h"
 #include "mv/FileSigning.h"
 #include "mv/FileTransfers.h"

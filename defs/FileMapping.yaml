@@ -1,0 +1,257 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Copyright (C) clang-retro contributors.
+#
+# Written for clang-retro from the "Memory Manager" part of the Carbon
+# reference on the October 2001 Developer Tools CD (FileMapping.h). No
+# Apple header text is reproduced. The calls map a file fork into the
+# address space. They are in InterfaceLib (Mac OS 9) and are for PowerPC
+# only (m68k: none). Carbon does not have them. The reference does not
+# give OpenMappedFile, so this file does not declare it.
+
+- typedef: {name: BackingFileID, type: struct OpaqueBackingFileID*}
+
+# ####
+
+- typedef: {name: FileViewID, type: struct OpaqueFileViewID*}
+
+# ####
+
+- typedef: {name: MappingPrivileges, type: UInt32}
+
+# ####
+
+- enum:
+    values:
+    - {name: kInvalidMappedPrivileges, value: 0}
+    - {name: kCanReadMappedFile, value: 1}
+    - {name: kCanWriteMappedFile, value: 2}
+    - {name: kNoProcessMappedFile, value: -2147483648}
+    - {name: kValidMappingPrivilegesMask, value: -2147483645}
+
+# ####
+
+- typedef: {name: MappedFileAttributes, type: UInt32}
+
+# ####
+
+- enum:
+    values:
+    - {name: kIsMappedScratchFile, value: 1}
+
+# ####
+
+- enum:
+    values:
+    - {name: kMappedFileInformationVersion1, value: 1}
+
+# ####
+
+- struct:
+    name: MappedFileInformation
+    members:
+    - {name: owningProcess, type: ProcessSerialNumber}
+    - {name: ref, type: FSRef*}
+    - {name: forkName, type: HFSUniStr255*}
+    - {name: privileges, type: MappingPrivileges}
+    - {name: currentSize, type: UInt64}
+    - {name: attributes, type: MappedFileAttributes}
+    size: 32
+
+# ####
+
+- typedef: {name: FileViewAccess, type: UInt32}
+
+# ####
+
+- enum:
+    values:
+    - {name: kFileViewAccessReadBit, value: 0}
+    - {name: kFileViewAccessWriteBit, value: 1}
+    - {name: kFileViewAccessExecuteBit, value: 2}
+    - {name: kFileViewAccessReadMask, value: 1}
+    - {name: kFileViewAccessWriteMask, value: 2}
+    - {name: kFileViewAccessExecuteMask, value: 4}
+    - {name: kFileViewAccessExcluded, value: 0}
+    - {name: kFileViewAccessReadOnly, value: 5}
+    - {name: kFileViewAccessReadWrite, value: 7}
+
+# ####
+
+- typedef: {name: FileViewOptions, type: OptionBits}
+
+# ####
+
+- enum:
+    values:
+    - {name: kFileViewInformationVersion1, value: 1}
+
+# ####
+
+- enum:
+    values:
+    - {name: kMapEntireFork, value: -1}
+
+# ####
+
+- struct:
+    name: FileViewInformation
+    members:
+    - {name: owningProcess, type: ProcessSerialNumber}
+    - {name: viewBase, type: LogicalAddress}
+    - {name: viewLength, type: ByteCount}
+    - {name: backingFile, type: BackingFileID}
+    - {name: backingBase, type: UInt64}
+    - {name: access, type: FileViewAccess}
+    - {name: guardLength, type: ByteCount}
+    - {name: options, type: FileViewOptions}
+    size: 40
+
+# ####
+
+- function:
+    name: FSpOpenMappedFile
+    return: OSErr
+    args:
+    - {name: spec, type: const FSSpec*}
+    - {name: mapResFork, type: Boolean}
+    - {name: privileges, type: MappingPrivileges}
+    - {name: backingFile, type: BackingFileID*}
+    m68k: none
+
+# ####
+
+- function:
+    name: OpenMappedScratchFile
+    return: OSErr
+    args:
+    - {name: volume, type: FSVolumeRefNum}
+    - {name: fileSize, type: ByteCount}
+    - {name: privileges, type: MappingPrivileges}
+    - {name: backingFile, type: BackingFileID*}
+    m68k: none
+
+# ####
+
+- function:
+    name: CloseMappedFile
+    return: OSErr
+    args:
+    - {name: backingFile, type: BackingFileID}
+    m68k: none
+
+# ####
+
+- function:
+    name: SetMappedFileSize
+    return: OSErr
+    args:
+    - {name: backingFile, type: BackingFileID}
+    - {name: positionMode, type: UInt16}
+    - {name: positionOffset, type: const SInt64*}
+    m68k: none
+
+# ####
+
+- function:
+    name: GetMappedFileInformation
+    return: OSErr
+    args:
+    - {name: backingFile, type: BackingFileID}
+    - {name: version, type: PBVersion}
+    - {name: mappedFileInfo, type: MappedFileInformation*}
+    m68k: none
+
+# ####
+
+- function:
+    name: GetNextMappedFile
+    return: OSErr
+    args:
+    - {name: backingFile, type: BackingFileID*}
+    m68k: none
+
+# ####
+
+- function:
+    name: MapFileView
+    return: OSErr
+    args:
+    - {name: backingFile, type: BackingFileID}
+    - {name: backingBase, type: const UInt64*}
+    - {name: backingLength, type: ByteCount}
+    - {name: access, type: FileViewAccess}
+    - {name: guardLength, type: ByteCount}
+    - {name: options, type: FileViewOptions}
+    - {name: viewBase, type: LogicalAddress*}
+    - {name: viewLength, type: ByteCount*}
+    - {name: theView, type: FileViewID*}
+    m68k: none
+
+# ####
+
+- function:
+    name: UnmapFileView
+    return: OSErr
+    args:
+    - {name: theView, type: FileViewID}
+    m68k: none
+
+# ####
+
+- function:
+    name: SetFileViewAccess
+    return: OSErr
+    args:
+    - {name: theView, type: FileViewID}
+    - {name: access, type: FileViewAccess}
+    m68k: none
+
+# ####
+
+- function:
+    name: SetFileViewBackingBase
+    return: OSErr
+    args:
+    - {name: theView, type: FileViewID}
+    - {name: newBackingBase, type: const UInt64*}
+    m68k: none
+
+# ####
+
+- function:
+    name: GetFileViewInformation
+    return: OSErr
+    args:
+    - {name: theView, type: FileViewID}
+    - {name: version, type: PBVersion}
+    - {name: fileViewInfo, type: FileViewInformation*}
+    m68k: none
+
+# ####
+
+- function:
+    name: GetFileViewFromAddress
+    return: OSErr
+    args:
+    - {name: address, type: LogicalAddress}
+    - {name: theView, type: FileViewID*}
+    m68k: none
+
+# ####
+
+- function:
+    name: GetNextFileView
+    return: OSErr
+    args:
+    - {name: theView, type: FileViewID*}
+    m68k: none
+
+# ####
+
+- function:
+    name: GetFileViewAccessOptions
+    return: OSErr
+    args:
+    - {name: access, type: FileViewAccess*}
+    - {name: options, type: FileViewOptions*}
+    m68k: none

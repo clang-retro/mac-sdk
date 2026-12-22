@@ -3,8 +3,10 @@
 #define __MV_INPUTSPROCKET__
 
 #include "../ConditionalMacros.h"
+#include "ADB.h"
 #include "DriverServices.h"
 #include "EventMgr.h"
+#include "Iconutil.h"
 #include "MacTypes.h"
 #include "SoundMgr.h"
 
@@ -362,6 +364,102 @@ OSStatus ISpTimeToMicroseconds(const AbsoluteTime *inTime, UnsignedWide *outMicr
 
 #if !TARGET_CPU_68K
 AbsoluteTime ISpUptime(void) MAC_IMPORT(ISpUptime);
+#endif
+
+typedef UInt32 ISpADBDeferRef;
+
+typedef UInt32 ISpMetaHandlerSelector;
+
+enum {
+    kISpSelector_Init = 1,
+    kISpSelector_Stop = 2,
+    kISpSelector_GetSize = 3,
+    kISpSelector_HandleEvent = 4,
+    kISpSelector_Show = 5,
+    kISpSelector_Hide = 6,
+    kISpSelector_BeginConfiguration = 7,
+    kISpSelector_EndConfiguration = 8,
+    kISpSelector_GetIcon = 9,
+    kISpSelector_GetState = 10,
+    kISpSelector_SetState = 11,
+    kISpSelector_Dirty = 12,
+    kISpSelector_SetActive = 13,
+    kISpSelector_DialogItemHit = 14,
+    kISpSelector_Tickle = 15,
+    kISpSelector_InterruptTickle = 16,
+    kISpSelector_Draw = 17,
+    kISpSelector_Click = 18,
+    kISpSelector_ADBReInit = 19,
+    kISpSelector_GetCalibration = 20,
+    kISpSelector_SetCalibration = 21,
+    kISpSelector_CalibrateDialog = 22,
+};
+
+typedef OSStatus (*ISpDriverFunctionPtr_Generic)(UInt32 refCon, SInt32 flags, ...);
+
+typedef ISpDriverFunctionPtr_Generic (*ISpDriverFunctionPtr_MetaHandler)(UInt32 refCon, ISpMetaHandlerSelector metaHandlerSelector);
+
+typedef void (*ISpADBDeferCallbackProcPtr)(UInt8 adbCommand, void *adbBuffer, UInt32 refcon);
+
+typedef struct ISpElementDefinitionStruct ISpElementDefinitionStruct;
+#pragma options align=power
+struct ISpElementDefinitionStruct {
+    ISpDeviceReference device;
+    UInt32 group;
+    Str63 theString;
+    ISpElementKind kind;
+    ISpElementLabel theLabel;
+    void *configInfo;
+    UInt32 configInfoLength;
+    UInt32 dataSize;
+    UInt32 reserved1;
+    UInt32 reserved2;
+    UInt32 reserved3;
+};
+#pragma options align=reset
+
+#if !TARGET_CPU_68K
+OSStatus ISpDevice_New(const ISpDeviceDefinition *inStruct, ISpDriverFunctionPtr_MetaHandler metaHandler, UInt32 refCon, ISpDeviceReference *outReference) MAC_IMPORT(ISpDevice_New);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus ISpDevice_Dispose(ISpDeviceReference inReference) MAC_IMPORT(ISpDevice_Dispose);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus ISpElement_New(const ISpElementDefinitionStruct *inStruct, ISpElementReference *outElement) MAC_IMPORT(ISpElement_New);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus ISpElement_Dispose(ISpElementReference inElement) MAC_IMPORT(ISpElement_Dispose);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus ISpElement_PushSimpleData(ISpElementReference inElement, UInt32 data, const AbsoluteTime *time) MAC_IMPORT(ISpElement_PushSimpleData);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus ISpElement_PushComplexData(ISpElementReference inElement, UInt32 buflen, void *state, const AbsoluteTime *time) MAC_IMPORT(ISpElement_PushComplexData);
+#endif
+
+#if !TARGET_CPU_68K
+OSErr ISpPlotAppIconSuite(const Rect *theRect, IconAlignmentType align, IconTransformType transform, SInt16 iconSuiteResourceId) MAC_IMPORT(ISpPlotAppIconSuite);
+#endif
+
+#if !TARGET_CPU_68K
+OSErr ISpAllocateADBDeferBlock(ISpADBDeferRef *createBlock) MAC_IMPORT(ISpAllocateADBDeferBlock);
+#endif
+
+#if !TARGET_CPU_68K
+OSErr ISpDisposeADBDeferBlock(ISpADBDeferRef disposeBlock) MAC_IMPORT(ISpDisposeADBDeferBlock);
+#endif
+
+#if !TARGET_CPU_68K
+OSErr ISpInstallADBDefer(ISpADBDeferRef refBlock, ADBAddress reqAddress, ISpADBDeferCallbackProcPtr installProc, UInt32 clientRefCon, ADBServiceRoutineUPP *prevRoutine, Ptr *prevDataArea) MAC_IMPORT(ISpInstallADBDefer);
+#endif
+
+#if !TARGET_CPU_68K
+OSErr ISpRemoveADBDefer(ISpADBDeferRef refBlock) MAC_IMPORT(ISpRemoveADBDefer);
 #endif
 
 #ifdef __cplusplus

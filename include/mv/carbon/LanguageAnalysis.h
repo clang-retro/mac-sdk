@@ -9,9 +9,6 @@
 #if TARGET_API_MAC_CARBON
 #include <CoreFoundation/CoreFoundation.h>
 #include "../AppleEvents.h"
-#include "../DriverServices.h"
-#include "../FileMgr.h"
-#include "../LanguageAnalysis.h"
 
 #pragma options align=mac68k
 /* The headers' own inline code may call newer calls behind a
@@ -50,8 +47,6 @@ enum {
 enum {
     kLAAllMorphemes = 0,
 };
-
-pascal OSStatus LAAddNewWord(LAEnvironmentRef environ, const FSSpec *dictionary, const AEDesc *dataList) MAC_IMPORT(LAAddNewWord);
 
 #ifdef __cplusplus
 }

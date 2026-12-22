@@ -734,6 +734,27 @@ pascal void TXNSetViewRect(TXNObject iTXNObject, const Rect *iViewRect) MAC_IMPO
 pascal TXNVersionValue TXNVersionInformation(TXNFeatureBits *oFeatureFlags) MAC_IMPORT(TXNVersionInformation);
 #endif
 
+typedef OptionBits TXNCountOptions;
+
+enum {
+    kTXNTextInputCountBit = 0,
+    kTXNRunCountBit = 1,
+};
+
+enum {
+    kTXNTextInputCountMask = 1,
+    kTXNRunCountMask = 2,
+    kTXNAllCountMask = 3,
+};
+
+#if !TARGET_CPU_68K
+pascal OSStatus TXNGetActionChangeCount(TXNObject iTXNObject, TXNCountOptions iOptions, ItemCount *oCount) MAC_IMPORT(TXNGetActionChangeCount);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus TXNClearActionChangeCount(TXNObject iTXNObject, TXNCountOptions iOptions) MAC_IMPORT(TXNClearActionChangeCount);
+#endif
+
 #ifdef __cplusplus
 }
 #endif

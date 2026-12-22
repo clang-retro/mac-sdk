@@ -510,6 +510,10 @@ pascal OSErr DMSuspendConfigure(Handle displayState, UInt32 reserved1) MAC_IMPOR
 
 pascal OSErr DMUseScreenPrefs(Boolean usePrefs, Handle displayState) MAC_IMPORT(DMUseScreenPrefs) M68K_INLINE(0x303C, 0x03EC, 0xABEB);
 
+#if !TARGET_CPU_68K
+pascal OSErr DMDisplayGestalt(DisplayIDType theDisplayID, ResType displayGestaltSelector, UInt32 *displayGestaltResponse) MAC_IMPORT(DMDisplayGestalt);
+#endif
+
 #ifdef __cplusplus
 }
 #endif
