@@ -23,6 +23,10 @@ OUT = os.path.join(ROOT, "defs", "MacErrors.yaml")
 MACERRORS = os.path.join("frameworks", "CoreServices.framework", "Frameworks",
                          "CarbonCore.framework", "Headers", "MacErrors.h")
 
+# The codes that stay out because programs define them as macros:
+# softqd3d (Quesa) defines kGeneralFailureErr for QuickDraw 3D.
+EXCLUDE = {"kGeneralFailureErr"}
+
 HEAD = """\
 # SPDX-License-Identifier: APSL-2.0
 # The result codes of CarbonHeaders-18.1/MacErrors.h of the Darwin sources
@@ -63,7 +67,7 @@ def main():
     have = declared(gen)
     seen, values = set(), []
     for name, value in codes(open(os.path.join(sys.argv[1], MACERRORS), encoding="latin-1").read()):
-        if name not in have and name not in seen:
+        if name not in have and name not in seen and name not in EXCLUDE:
             seen.add(name)
             values.append({"name": name, "value": int(value, 0)})
     with open(OUT, "w", encoding="utf-8") as f:

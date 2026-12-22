@@ -803,7 +803,6 @@ enum {
     kBadSpeedErr = -9067,
     kReadFailureErr = -9068,
     kWriteFailureErr = -9069,
-    kGeneralFailureErr = -9070,
     kNoCardErr = -9071,
     kUnsupportedFunctionErr = -9072,
     kUnsupportedModeErr = -9073,

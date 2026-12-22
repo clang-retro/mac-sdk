@@ -789,7 +789,6 @@
     - {name: kBadSpeedErr, value: -9067}
     - {name: kReadFailureErr, value: -9068}
     - {name: kWriteFailureErr, value: -9069}
-    - {name: kGeneralFailureErr, value: -9070}
     - {name: kNoCardErr, value: -9071}
     - {name: kUnsupportedFunctionErr, value: -9072}
     - {name: kUnsupportedModeErr, value: -9073}
