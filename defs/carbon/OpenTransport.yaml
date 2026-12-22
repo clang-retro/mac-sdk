@@ -1,8 +1,10 @@
-# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# SPDX-License-Identifier: MIT AND Apache-2.0 WITH LLVM-exception
 # Imported by tools/import-carbon.py from clang-retro/macosx-sdk
-# headers/carbon/OSServices/OpenTransport.own.yaml, which was written from the published
-# documentation of the interface. Do not edit: change macosx-sdk
-# and import again.
+# headers/carbon/OSServices/OpenTransport.own.yaml
+# headers/carbon/OSServices/OpenTransport.yaml
+# (the HEADER.yaml files come from Multiversal Interfaces, see
+# defs/COPYING.multiversal).
+# Do not edit: change macosx-sdk and import again.
 - typedef: {name: OTTimerTask, type: long}
 - define: {name: InitOpenTransport(), value: 'InitOpenTransportInContext(kInitOTForApplicationMask, NULL)'}
 - define: {name: CloseOpenTransport(), value: CloseOpenTransportInContext(NULL)}
@@ -20,6 +22,16 @@
 - define: {name: 'OTCreateTimerTask(proc, arg)', value: 'OTCreateTimerTaskInContext(proc, arg, NULL)'}
 - define: {name: 'OTCreateDeferredTask(proc, arg)', value: 'OTCreateDeferredTaskInContext(proc, arg, NULL)'}
 - typedef: {name: OTSlotNumber, type: UInt16}
+- uppcalls:
+    name: OTListSearchUPPCalls
+    return: Boolean
+    args:
+    - {name: ref, type: const void *}
+    - {name: linkToCheck, type: OTLink *}
+    callback: OTListSearch
+    calls: [NewOTListSearchUPP, DisposeOTListSearchUPP, InvokeOTListSearchUPP]
+    procptr: false
+    upp: true
 - function:
     name: InitOpenTransportInContext
     return: OSStatus
@@ -108,3 +120,11 @@
     - {name: upp, type: OTProcessUPP}
     - {name: arg, type: void *}
     - {name: clientContext, type: OTClientContextPtr}
+- uppcalls:
+    name: OTProcessUPPCalls
+    args:
+    - {name: arg, type: void*}
+    callback: OTProcess
+    calls: [InvokeOTProcessUPP]
+    procptr: false
+    upp: false

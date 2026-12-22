@@ -8,6 +8,7 @@
 #include "../../ConditionalMacros.h"
 #if TARGET_API_MAC_CARBON
 #include <CoreFoundation/CoreFoundation.h>
+#include "../CarbonBaseTypes.h"
 #include "../Collections.h"
 #include "../DriverServices.h"
 #include "../FontMgr.h"
@@ -215,6 +216,10 @@ pascal OSStatus GetMenuTitleIcon(MenuRef inMenu, UInt32 *outType, void **outIcon
 pascal OSStatus InvalidateMenuSize(MenuRef inMenu) MAC_IMPORT(InvalidateMenuSize);
 
 pascal Boolean IsMenuSizeInvalid(MenuRef inMenu) MAC_IMPORT(IsMenuSizeInvalid);
+
+pascal OSStatus EraseMenuBackground(MenuRef inMenu, const Rect *inEraseRect, CGContextRef inContext) MAC_IMPORT(EraseMenuBackground);
+
+pascal OSStatus ScrollMenuImage(MenuRef inMenu, const Rect *inScrollRect, int inHScroll, int inVScroll, CGContextRef inContext) MAC_IMPORT(ScrollMenuImage);
 
 pascal OSStatus AppendMenuItemTextWithCFString(MenuRef inMenu, CFStringRef inString, MenuItemAttributes inAttributes, MenuCommand inCommandID, MenuItemIndex *outNewItem) MAC_IMPORT(AppendMenuItemTextWithCFString);
 

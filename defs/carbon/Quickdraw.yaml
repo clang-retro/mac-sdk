@@ -1,8 +1,10 @@
-# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# SPDX-License-Identifier: MIT AND Apache-2.0 WITH LLVM-exception
 # Imported by tools/import-carbon.py from clang-retro/macosx-sdk
-# headers/carbon/QD/Quickdraw.own.yaml, which was written from the published
-# documentation of the interface. Do not edit: change macosx-sdk
-# and import again.
+# headers/carbon/QD/Quickdraw.own.yaml
+# headers/carbon/QD/Quickdraw.yaml
+# (the HEADER.yaml files come from Multiversal Interfaces, see
+# defs/COPYING.multiversal).
+# Do not edit: change macosx-sdk and import again.
 - typedef: {name: QDRegionParseDirection, type: SInt32}
 - enum:
     values:
@@ -73,6 +75,13 @@
     - {name: kPrinterFontStatus, value: 0}
     - {name: kPrinterScalingStatus, value: 1}
 - funptr:
+    name: QDPrinterStatusProcPtr
+    return: OSStatus
+    args:
+    - {name: opcode, type: PrinterStatusOpcode}
+    - {name: currentPort, type: CGrafPtr}
+    - {name: printerStatus, type: void *}
+- funptr:
     name: DragGrayRgnProcPtr
     return: void
     args: []
@@ -103,6 +112,266 @@
     - {name: top, type: short}
     - {name: right, type: short}
     - {name: bottom, type: short}
+- funptr:
+    name: QDTxMeasUPP
+    return: INTEGER
+    args:
+    - {name: byteCount, type: INTEGER}
+    - {name: textAddr, type: const void*}
+    - {name: numer, type: Point*}
+    - {name: denom, type: Point*}
+    - {name: info, type: FontInfo*}
+- struct: {name: PixMapExtension}
+- typedef: {name: PixMapExtPtr, type: PixMapExtension*}
+- typedef: {name: PixMapExtHandle, type: PixMapExtPtr*}
+- function:
+    name: GetPortPixMap
+    return: PixMapHandle
+    args:
+    - {name: port, type: CGrafPtr}
+- function:
+    name: GetPortForeColor
+    return: RGBColor *
+    args:
+    - {name: port, type: CGrafPtr}
+    - {name: foreColor, type: RGBColor *}
+- function:
+    name: GetPortBackColor
+    return: RGBColor *
+    args:
+    - {name: port, type: CGrafPtr}
+    - {name: backColor, type: RGBColor *}
+- function:
+    name: GetPortOpColor
+    return: RGBColor *
+    args:
+    - {name: port, type: CGrafPtr}
+    - {name: opColor, type: RGBColor *}
+- function:
+    name: GetPortHiliteColor
+    return: RGBColor *
+    args:
+    - {name: port, type: CGrafPtr}
+    - {name: hiliteColor, type: RGBColor *}
+- function:
+    name: GetPortGrafProcs
+    return: CQDProcsPtr
+    args:
+    - {name: port, type: CGrafPtr}
+- function:
+    name: GetPortTextMode
+    return: short
+    args:
+    - {name: port, type: CGrafPtr}
+- function:
+    name: GetPortChExtra
+    return: short
+    args:
+    - {name: port, type: CGrafPtr}
+- function:
+    name: GetPortFracHPenLocation
+    return: short
+    args:
+    - {name: port, type: CGrafPtr}
+- function:
+    name: GetPortSpExtra
+    return: Fixed
+    args:
+    - {name: port, type: CGrafPtr}
+- function:
+    name: GetPortPenVisibility
+    return: short
+    args:
+    - {name: port, type: CGrafPtr}
+- function:
+    name: GetPortClipRegion
+    return: RgnHandle
+    args:
+    - {name: port, type: CGrafPtr}
+    - {name: clipRgn, type: RgnHandle}
+- function:
+    name: GetPortBackPixPat
+    return: PixPatHandle
+    args:
+    - {name: port, type: CGrafPtr}
+    - {name: backPattern, type: PixPatHandle}
+- function:
+    name: GetPortPenPixPat
+    return: PixPatHandle
+    args:
+    - {name: port, type: CGrafPtr}
+    - {name: penPattern, type: PixPatHandle}
+- function:
+    name: GetPortFillPixPat
+    return: PixPatHandle
+    args:
+    - {name: port, type: CGrafPtr}
+    - {name: fillPattern, type: PixPatHandle}
+- function:
+    name: GetPortPenSize
+    return: Point *
+    args:
+    - {name: port, type: CGrafPtr}
+    - {name: penSize, type: Point *}
+- function:
+    name: GetPortPenMode
+    return: SInt32
+    args:
+    - {name: port, type: CGrafPtr}
+- function:
+    name: GetPortPenLocation
+    return: Point *
+    args:
+    - {name: port, type: CGrafPtr}
+    - {name: penLocation, type: Point *}
+- function:
+    name: IsPortRegionBeingDefined
+    return: Boolean
+    args:
+    - {name: port, type: CGrafPtr}
+- function:
+    name: IsPortPictureBeingDefined
+    return: Boolean
+    args:
+    - {name: port, type: CGrafPtr}
+- function:
+    name: IsPortPolyBeingDefined
+    return: Boolean
+    args:
+    - {name: port, type: CGrafPtr}
+- function:
+    name: IsPortOffscreen
+    return: Boolean
+    args:
+    - {name: port, type: CGrafPtr}
+- function:
+    name: IsPortColor
+    return: Boolean
+    args:
+    - {name: port, type: CGrafPtr}
+- function:
+    name: IsPortVisibleRegionEmpty
+    return: Boolean
+    args:
+    - {name: port, type: CGrafPtr}
+- function:
+    name: IsPortClipRegionEmpty
+    return: Boolean
+    args:
+    - {name: port, type: CGrafPtr}
+- function:
+    name: IsValidPort
+    return: Boolean
+    args:
+    - {name: port, type: CGrafPtr}
+- function:
+    name: SectRegionWithPortClipRegion
+    return: void
+    args:
+    - {name: port, type: CGrafPtr}
+    - {name: ioRegion, type: RgnHandle}
+- function:
+    name: SectRegionWithPortVisibleRegion
+    return: void
+    args:
+    - {name: port, type: CGrafPtr}
+    - {name: ioRegion, type: RgnHandle}
+- function:
+    name: SwapPortPicSaveHandle
+    return: Handle
+    args:
+    - {name: port, type: CGrafPtr}
+    - {name: inPicSaveHdl, type: Handle}
+- function:
+    name: SetPortBounds
+    return: void
+    args:
+    - {name: port, type: CGrafPtr}
+    - {name: rect, type: const Rect *}
+- function:
+    name: SetPortOpColor
+    return: void
+    args:
+    - {name: port, type: CGrafPtr}
+    - {name: opColor, type: const RGBColor *}
+- function:
+    name: SetPortGrafProcs
+    return: void
+    args:
+    - {name: port, type: CGrafPtr}
+    - {name: procs, type: CQDProcsPtr}
+- function:
+    name: SetPortTextFont
+    return: void
+    args:
+    - {name: port, type: CGrafPtr}
+    - {name: txFont, type: short}
+- function:
+    name: SetPortTextSize
+    return: void
+    args:
+    - {name: port, type: CGrafPtr}
+    - {name: txSize, type: short}
+- function:
+    name: SetPortTextFace
+    return: void
+    args:
+    - {name: port, type: CGrafPtr}
+    - {name: face, type: StyleParameter}
+- function:
+    name: SetPortTextMode
+    return: void
+    args:
+    - {name: port, type: CGrafPtr}
+    - {name: mode, type: short}
+- function:
+    name: SetPortVisibleRegion
+    return: void
+    args:
+    - {name: port, type: CGrafPtr}
+    - {name: visRgn, type: RgnHandle}
+- function:
+    name: SetPortClipRegion
+    return: void
+    args:
+    - {name: port, type: CGrafPtr}
+    - {name: clipRgn, type: RgnHandle}
+- function:
+    name: SetPortPenPixPat
+    return: void
+    args:
+    - {name: port, type: CGrafPtr}
+    - {name: penPattern, type: PixPatHandle}
+- function:
+    name: SetPortFillPixPat
+    return: void
+    args:
+    - {name: port, type: CGrafPtr}
+    - {name: penPattern, type: PixPatHandle}
+- function:
+    name: SetPortBackPixPat
+    return: void
+    args:
+    - {name: port, type: CGrafPtr}
+    - {name: backPattern, type: PixPatHandle}
+- function:
+    name: SetPortPenSize
+    return: void
+    args:
+    - {name: port, type: CGrafPtr}
+    - {name: penSize, type: Point}
+- function:
+    name: SetPortPenMode
+    return: void
+    args:
+    - {name: port, type: CGrafPtr}
+    - {name: penMode, type: SInt32}
+- function:
+    name: SetPortFracHPenLocation
+    return: void
+    args:
+    - {name: port, type: CGrafPtr}
+    - {name: pnLocHFrac, type: short}
 - function:
     name: GetPixBounds
     return: Rect *
@@ -149,6 +418,10 @@
     args:
     - {name: white, type: Pattern *}
 - function:
+    name: GetQDGlobalsThePort
+    return: CGrafPtr
+    args: []
+- function:
     name: SetQDGlobalsRandomSeed
     return: void
     args:
@@ -164,10 +437,25 @@
     args:
     - {name: region, type: RgnHandle}
 - function:
+    name: CreateNewPort
+    return: CGrafPtr
+    args: []
+- function:
+    name: DisposePort
+    return: void
+    args:
+    - {name: port, type: CGrafPtr}
+- function:
     name: SetQDError
     return: void
     args:
     - {name: err, type: OSErr}
+- function:
+    name: QDSwapPort
+    return: Boolean
+    args:
+    - {name: inNewPort, type: CGrafPtr}
+    - {name: outOldPort, type: CGrafPtr *}
 - function:
     name: LockPortBits
     return: OSErr
@@ -190,6 +478,71 @@
     - {name: flags, type: GWorldFlags}
     - {name: newBuffer, type: Ptr}
     - {name: rowBytes, type: SInt32}
+- function:
+    name: QDBeginCGContext
+    return: OSStatus
+    args:
+    - {name: inPort, type: CGrafPtr}
+    - {name: outContext, type: CGContextRef *}
+- function:
+    name: QDEndCGContext
+    return: OSStatus
+    args:
+    - {name: inPort, type: CGrafPtr}
+    - {name: inoutContext, type: CGContextRef *}
+- function:
+    name: CreateCGContextForPort
+    return: OSStatus
+    args:
+    - {name: inPort, type: CGrafPtr}
+    - {name: outContext, type: CGContextRef *}
+- function:
+    name: SyncCGContextOriginWithPort
+    return: OSStatus
+    args:
+    - {name: inContext, type: CGContextRef}
+    - {name: port, type: CGrafPtr}
+- function:
+    name: ClipCGContextToRegion
+    return: OSStatus
+    args:
+    - {name: gc, type: CGContextRef}
+    - {name: portRect, type: const Rect *}
+    - {name: region, type: RgnHandle}
+- function:
+    name: QDIsPortBuffered
+    return: Boolean
+    args:
+    - {name: port, type: CGrafPtr}
+- function:
+    name: QDIsPortBufferDirty
+    return: Boolean
+    args:
+    - {name: port, type: CGrafPtr}
+- function:
+    name: QDAddRectToDirtyRegion
+    return: void
+    args:
+    - {name: port, type: CGrafPtr}
+    - {name: bounds, type: const Rect *}
+- function:
+    name: QDAddRegionToDirtyRegion
+    return: void
+    args:
+    - {name: port, type: CGrafPtr}
+    - {name: region, type: RgnHandle}
+- function:
+    name: QDGetDirtyRegion
+    return: OSStatus
+    args:
+    - {name: port, type: CGrafPtr}
+    - {name: rgn, type: RgnHandle}
+- function:
+    name: QDSetDirtyRegion
+    return: OSStatus
+    args:
+    - {name: port, type: CGrafPtr}
+    - {name: rgn, type: RgnHandle}
 - function:
     name: QDRegionToRects
     return: OSStatus
@@ -249,3 +602,8 @@
     return: void
     args:
     - {name: forceWaitCursor, type: Boolean}
+- function:
+    name: CreateNewPortForCGDisplayID
+    return: CGrafPtr
+    args:
+    - {name: inCGDisplayID, type: UInt32}

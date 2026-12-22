@@ -13,6 +13,7 @@
 #include "../MacTypes.h"
 #include "../QuickDraw.h"
 #include "../QuickTime.h"
+#include "../QuickTime4.h"
 
 #pragma options align=mac68k
 /* The headers' own inline code may call newer calls behind a
@@ -462,6 +463,48 @@ struct QTRuntimeSpriteDescStruct {
 typedef OSStatus (*AudioContextInsertResetCallback)(void *inUserData, Float64 inSampleRate, UInt32 inMaxFramesPerSlice, Float64 *outLatency, Float64 *outTailTime);
 
 typedef OSStatus (*AudioContextInsertFinalizeCallback)(void *inUserData);
+
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef pascal OSErr (*TrackTransferProcPtr)(Track t, long refCon);
+pascal TrackTransferUPP NewTrackTransferUPP(TrackTransferProcPtr userRoutine) MAC_IMPORT(NewTrackTransferUPP);
+pascal void DisposeTrackTransferUPP(TrackTransferUPP userUPP) MAC_IMPORT(DisposeTrackTransferUPP);
+pascal OSErr InvokeTrackTransferUPP(Track t, long refCon, TrackTransferUPP userUPP) MAC_IMPORT(InvokeTrackTransferUPP);
+#endif
+
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef pascal void (*MoviePrePrerollCompleteProcPtr)(Movie theMovie, OSErr prerollErr, void *refcon);
+pascal MoviePrePrerollCompleteUPP NewMoviePrePrerollCompleteUPP(MoviePrePrerollCompleteProcPtr userRoutine) MAC_IMPORT(NewMoviePrePrerollCompleteUPP);
+pascal void DisposeMoviePrePrerollCompleteUPP(MoviePrePrerollCompleteUPP userUPP) MAC_IMPORT(DisposeMoviePrePrerollCompleteUPP);
+pascal void InvokeMoviePrePrerollCompleteUPP(Movie theMovie, OSErr prerollErr, void *refcon, MoviePrePrerollCompleteUPP userUPP) MAC_IMPORT(InvokeMoviePrePrerollCompleteUPP);
+#endif
+
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef pascal OSErr (*MovieExecuteWiredActionsProcPtr)(Movie theMovie, void *refcon, long flags, QTAtomContainer wiredActions);
+pascal MovieExecuteWiredActionsUPP NewMovieExecuteWiredActionsUPP(MovieExecuteWiredActionsProcPtr userRoutine) MAC_IMPORT(NewMovieExecuteWiredActionsUPP);
+pascal void DisposeMovieExecuteWiredActionsUPP(MovieExecuteWiredActionsUPP userUPP) MAC_IMPORT(DisposeMovieExecuteWiredActionsUPP);
+pascal OSErr InvokeMovieExecuteWiredActionsUPP(Movie theMovie, void *refcon, long flags, QTAtomContainer wiredActions, MovieExecuteWiredActionsUPP userUPP) MAC_IMPORT(InvokeMovieExecuteWiredActionsUPP);
+#endif
+
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef pascal OSErr (*ActionsProcPtr)(void *refcon, Track targetTrack, long targetRefCon, QTEventRecordPtr theEvent);
+pascal ActionsUPP NewActionsUPP(ActionsProcPtr userRoutine) MAC_IMPORT(NewActionsUPP);
+pascal void DisposeActionsUPP(ActionsUPP userUPP) MAC_IMPORT(DisposeActionsUPP);
+pascal OSErr InvokeActionsUPP(void *refcon, Track targetTrack, long targetRefCon, QTEventRecordPtr theEvent, ActionsUPP userUPP) MAC_IMPORT(InvokeActionsUPP);
+#endif
+
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef pascal OSErr (*DoMCActionProcPtr)(void *refcon, short action, void *params, Boolean *handled);
+pascal DoMCActionUPP NewDoMCActionUPP(DoMCActionProcPtr userRoutine) MAC_IMPORT(NewDoMCActionUPP);
+pascal void DisposeDoMCActionUPP(DoMCActionUPP userUPP) MAC_IMPORT(DisposeDoMCActionUPP);
+pascal OSErr InvokeDoMCActionUPP(void *refcon, short action, void *params, Boolean *handled, DoMCActionUPP userUPP) MAC_IMPORT(InvokeDoMCActionUPP);
+#endif
+
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef pascal OSErr (*QTBandwidthNotificationProcPtr)(long flags, void *reserved, void *refcon);
+pascal QTBandwidthNotificationUPP NewQTBandwidthNotificationUPP(QTBandwidthNotificationProcPtr userRoutine) MAC_IMPORT(NewQTBandwidthNotificationUPP);
+pascal void DisposeQTBandwidthNotificationUPP(QTBandwidthNotificationUPP userUPP) MAC_IMPORT(DisposeQTBandwidthNotificationUPP);
+pascal OSErr InvokeQTBandwidthNotificationUPP(long flags, void *reserved, void *refcon, QTBandwidthNotificationUPP userUPP) MAC_IMPORT(InvokeQTBandwidthNotificationUPP);
+#endif
 
 #ifdef __cplusplus
 }

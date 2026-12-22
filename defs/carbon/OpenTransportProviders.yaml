@@ -1,8 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 # Imported by tools/import-carbon.py from clang-retro/macosx-sdk
-# headers/carbon/OSServices/OpenTransportProviders.own.yaml, which was written from the published
-# documentation of the interface. Do not edit: change macosx-sdk
-# and import again.
+# headers/carbon/OSServices/OpenTransportProviders.own.yaml
+# Do not edit: change macosx-sdk and import again.
 - define: {name: 'OTOpenInternetServices(cfig, oflags, err)', value: 'OTOpenInternetServicesInContext(cfig,
       oflags, err, NULL)'}
 - define: {name: 'OTAsyncOpenInternetServices(cfig, oflags, proc, contextPtr)', value: 'OTAsyncOpenInternetServicesInContext(cfig,

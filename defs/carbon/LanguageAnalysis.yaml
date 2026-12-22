@@ -1,8 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 # Imported by tools/import-carbon.py from clang-retro/macosx-sdk
-# headers/carbon/LangAnalysis/LanguageAnalysis.own.yaml, which was written from the published
-# documentation of the interface. Do not edit: change macosx-sdk
-# and import again.
+# headers/carbon/LangAnalysis/LanguageAnalysis.own.yaml
+# Do not edit: change macosx-sdk and import again.
 - typedef: {name: LAPropertyKey, type: AEKeyword}
 - typedef: {name: LAPropertyType, type: DescType}
 - enum:

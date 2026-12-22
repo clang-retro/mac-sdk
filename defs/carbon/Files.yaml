@@ -1,8 +1,10 @@
-# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# SPDX-License-Identifier: MIT AND Apache-2.0 WITH LLVM-exception
 # Imported by tools/import-carbon.py from clang-retro/macosx-sdk
-# headers/carbon/CarbonCore/Files.own.yaml, which was written from the published
-# documentation of the interface. Do not edit: change macosx-sdk
-# and import again.
+# headers/carbon/CarbonCore/Files.own.yaml
+# headers/carbon/CarbonCore/Files.yaml
+# (the HEADER.yaml files come from Multiversal Interfaces, see
+# defs/COPYING.multiversal).
+# Do not edit: change macosx-sdk and import again.
 - enum:
     values:
     - {name: kFSPathMakeRefDefaultOptions, value: 0}
@@ -33,6 +35,24 @@
     - {name: clientData, type: void *}
     - {name: err, type: OSStatus}
     - {name: mountedVolumeRefNum, type: FSVolumeRefNum}
+- funptr:
+    name: FSVolumeUnmountProcPtr
+    return: void
+    args:
+    - {name: volumeOp, type: FSVolumeOperation}
+    - {name: clientData, type: void *}
+    - {name: err, type: OSStatus}
+    - {name: volumeRefNum, type: FSVolumeRefNum}
+    - {name: dissenter, type: pid_t}
+- funptr:
+    name: FSVolumeEjectProcPtr
+    return: void
+    args:
+    - {name: volumeOp, type: FSVolumeOperation}
+    - {name: clientData, type: void *}
+    - {name: err, type: OSStatus}
+    - {name: volumeRefNum, type: FSVolumeRefNum}
+    - {name: dissenter, type: pid_t}
 - typedef: {name: FSFileOperationRef, type: struct __FSFileOperation*}
 - typedef: {name: FSFileOperationStage, type: UInt32}
 - enum:
@@ -283,3 +303,12 @@
     - {name: ref, type: const FSRef *}
     - {name: path, type: UInt8 *}
     - {name: maxPathSize, type: UInt32}
+- uppcalls:
+    name: IOCompletionUPPCalls
+    return: void
+    args:
+    - {name: paramBlock, type: ParmBlkPtr}
+    callback: IOCompletion
+    calls: [NewIOCompletionUPP, DisposeIOCompletionUPP, InvokeIOCompletionUPP]
+    procptr: true
+    upp: false

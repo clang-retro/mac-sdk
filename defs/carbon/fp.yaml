@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 # Imported by tools/import-carbon.py from clang-retro/macosx-sdk
-# headers/carbon/CarbonCore/fp.own.yaml, which was written from the published
-# documentation of the interface. Do not edit: change macosx-sdk
-# and import again.
+# headers/carbon/CarbonCore/fp.own.yaml
+# tools/import-carbon.py (EXTRA)
+# Do not edit: change macosx-sdk and import again.
 - define: {name: DECSTROUTLEN, value: '80'}
 - enum:
     values:
@@ -32,6 +32,11 @@
     - {name: LESSTHAN, value: 1}
     - {name: EQUALTO, value: 2}
     - {name: UNORDERED, value: 3}
+- define: {name: rinttoll(x), value: rinttol(x)}
+- define: {name: roundtoll(x), value: roundtol(x)}
+- define: {name: 'relationl(x, y)', value: 'relation(x, y)'}
+- define: {name: 'num2decl(f, x, d)', value: 'num2dec(f, x, d)'}
+- define: {name: dec2numl(d), value: dec2num(d)}
 - variable: {name: pi, type: const double}
 - function:
     name: compound
@@ -121,3 +126,19 @@
     args:
     - {name: x80, type: const extended80 *}
     - {name: x, type: long double *}
+- function:
+    name: nextafterd
+    return: double
+    args:
+    - {name: x, type: double}
+    - {name: y, type: double}
+- function:
+    name: rinttol
+    return: long
+    args:
+    - {name: x, type: double}
+- function:
+    name: roundtol
+    return: long
+    args:
+    - {name: round, type: double}

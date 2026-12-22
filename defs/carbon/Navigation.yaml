@@ -1,8 +1,10 @@
-# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# SPDX-License-Identifier: MIT AND Apache-2.0 WITH LLVM-exception
 # Imported by tools/import-carbon.py from clang-retro/macosx-sdk
-# headers/carbon/NavigationServices/Navigation.own.yaml, which was written from the published
-# documentation of the interface. Do not edit: change macosx-sdk
-# and import again.
+# headers/carbon/NavigationServices/Navigation.own.yaml
+# headers/carbon/NavigationServices/Navigation.yaml
+# (the HEADER.yaml files come from Multiversal Interfaces, see
+# defs/COPYING.multiversal).
+# Do not edit: change macosx-sdk and import again.
 - enum:
     values:
     - {name: kNavDialogCreationOptionsVersion, value: 0}
@@ -24,8 +26,173 @@
     - {name: parentWindow, type: WindowRef}
     - {name: reserved, type: 'char[16]'}
     size: 66
+- enum:
+    values:
+    - {name: kNavCBUserAction, value: kNavCBAdjustPreview + 1}
+- typedef: {name: NavUserAction, type: UInt32}
+- enum:
+    values:
+    - {name: kNavUserActionNone, value: 0}
+    - {name: kNavUserActionCancel}
+    - {name: kNavUserActionOpen}
+    - {name: kNavUserActionSaveAs}
+    - {name: kNavUserActionChoose}
+    - {name: kNavUserActionNewFolder}
+    - {name: kNavUserActionSaveChanges}
+    - {name: kNavUserActionDontSaveChanges}
+    - {name: kNavUserActionDiscardChanges}
+    - {name: kNavUserActionReviewDocuments}
+    - {name: kNavUserActionDiscardDocuments}
+- typedef: {name: NavDialogRef, type: struct __NavDialog *}
+- typedef: {name: NavMenuItemSpecArray, type: 'NavMenuItemSpec[1]'}
+- typedef: {name: NavMenuItemSpecArrayPtr, type: NavMenuItemSpec *}
+- typedef: {name: NavMenuItemSpecArrayHandle, type: NavMenuItemSpecArrayPtr *}
+- typedef: {name: NavMenuItemSpecPtr, type: NavMenuItemSpec *}
+- typedef: {name: NavMenuItemSpecHandle, type: NavMenuItemSpec **}
 - function:
     name: NavGetDefaultDialogCreationOptions
     return: OSStatus
     args:
     - {name: outOptions, type: NavDialogCreationOptions *}
+- function:
+    name: NavCreateGetFileDialog
+    return: OSStatus
+    args:
+    - {name: inOptions, type: const NavDialogCreationOptions *}
+    - {name: inTypeList, type: NavTypeListHandle}
+    - {name: inEventProc, type: NavEventUPP}
+    - {name: inPreviewProc, type: NavPreviewUPP}
+    - {name: inFilterProc, type: NavObjectFilterUPP}
+    - {name: inClientData, type: void *}
+    - {name: outDialog, type: NavDialogRef *}
+- function:
+    name: NavCreatePutFileDialog
+    return: OSStatus
+    args:
+    - {name: inOptions, type: const NavDialogCreationOptions *}
+    - {name: inFileType, type: OSType}
+    - {name: inFileCreator, type: OSType}
+    - {name: inEventProc, type: NavEventUPP}
+    - {name: inClientData, type: void *}
+    - {name: outDialog, type: NavDialogRef *}
+- function:
+    name: NavCreateAskReviewDocumentsDialog
+    return: OSStatus
+    args:
+    - {name: inOptions, type: const NavDialogCreationOptions *}
+    - {name: inDocumentCount, type: UInt32}
+    - {name: inEventProc, type: NavEventUPP}
+    - {name: inClientData, type: void *}
+    - {name: outDialog, type: NavDialogRef *}
+- function:
+    name: NavCreateAskSaveChangesDialog
+    return: OSStatus
+    args:
+    - {name: inOptions, type: const NavDialogCreationOptions *}
+    - {name: inAction, type: NavAskSaveChangesAction}
+    - {name: inEventProc, type: NavEventUPP}
+    - {name: inClientData, type: void *}
+    - {name: outDialog, type: NavDialogRef *}
+- function:
+    name: NavCreateAskDiscardChangesDialog
+    return: OSStatus
+    args:
+    - {name: inOptions, type: const NavDialogCreationOptions *}
+    - {name: inEventProc, type: NavEventUPP}
+    - {name: inClientData, type: void *}
+    - {name: outDialog, type: NavDialogRef *}
+- function:
+    name: NavCreateChooseFileDialog
+    return: OSStatus
+    args:
+    - {name: inOptions, type: const NavDialogCreationOptions *}
+    - {name: inTypeList, type: NavTypeListHandle}
+    - {name: inEventProc, type: NavEventUPP}
+    - {name: inPreviewProc, type: NavPreviewUPP}
+    - {name: inFilterProc, type: NavObjectFilterUPP}
+    - {name: inClientData, type: void *}
+    - {name: outDialog, type: NavDialogRef *}
+- function:
+    name: NavCreateChooseFolderDialog
+    return: OSStatus
+    args:
+    - {name: inOptions, type: const NavDialogCreationOptions *}
+    - {name: inEventProc, type: NavEventUPP}
+    - {name: inFilterProc, type: NavObjectFilterUPP}
+    - {name: inClientData, type: void *}
+    - {name: outDialog, type: NavDialogRef *}
+- function:
+    name: NavCreateChooseVolumeDialog
+    return: OSStatus
+    args:
+    - {name: inOptions, type: const NavDialogCreationOptions *}
+    - {name: inEventProc, type: NavEventUPP}
+    - {name: inFilterProc, type: NavObjectFilterUPP}
+    - {name: inClientData, type: void *}
+    - {name: outDialog, type: NavDialogRef *}
+- function:
+    name: NavCreateChooseObjectDialog
+    return: OSStatus
+    args:
+    - {name: inOptions, type: const NavDialogCreationOptions *}
+    - {name: inEventProc, type: NavEventUPP}
+    - {name: inPreviewProc, type: NavPreviewUPP}
+    - {name: inFilterProc, type: NavObjectFilterUPP}
+    - {name: inClientData, type: void *}
+    - {name: outDialog, type: NavDialogRef *}
+- function:
+    name: NavCreateNewFolderDialog
+    return: OSStatus
+    args:
+    - {name: inOptions, type: const NavDialogCreationOptions *}
+    - {name: inEventProc, type: NavEventUPP}
+    - {name: inClientData, type: void *}
+    - {name: outDialog, type: NavDialogRef *}
+- function:
+    name: NavDialogRun
+    return: OSStatus
+    args:
+    - {name: inDialog, type: NavDialogRef}
+- function:
+    name: NavDialogDispose
+    return: void
+    args:
+    - {name: inDialog, type: NavDialogRef}
+- function:
+    name: NavDialogGetWindow
+    return: WindowRef
+    args:
+    - {name: inDialog, type: NavDialogRef}
+- function:
+    name: NavDialogGetUserAction
+    return: NavUserAction
+    args:
+    - {name: inDialog, type: NavDialogRef}
+- function:
+    name: NavDialogGetReply
+    return: OSStatus
+    args:
+    - {name: inDialog, type: NavDialogRef}
+    - {name: outReply, type: NavReplyRecord *}
+- function:
+    name: NavDialogGetSaveFileName
+    return: CFStringRef
+    args:
+    - {name: inPutFileDialog, type: NavDialogRef}
+- function:
+    name: NavDialogSetSaveFileName
+    return: OSStatus
+    args:
+    - {name: inPutFileDialog, type: NavDialogRef}
+    - {name: inFileName, type: CFStringRef}
+- function:
+    name: NavDialogGetSaveFileExtensionHidden
+    return: Boolean
+    args:
+    - {name: inPutFileDialog, type: NavDialogRef}
+- function:
+    name: NavDialogSetSaveFileExtensionHidden
+    return: OSStatus
+    args:
+    - {name: inPutFileDialog, type: NavDialogRef}
+    - {name: inHidden, type: Boolean}

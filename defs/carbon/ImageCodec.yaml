@@ -1,8 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 # Imported by tools/import-carbon.py from clang-retro/macosx-sdk
-# headers/carbon/QuickTime/ImageCodec.own.yaml, which was written from the published
-# documentation of the interface. Do not edit: change macosx-sdk
-# and import again.
+# headers/carbon/QuickTime/ImageCodec.own.yaml
+# Do not edit: change macosx-sdk and import again.
 - funptr:
     name: ImageCodecDrawBandCompleteProcPtr
     return: void
@@ -10,3 +9,22 @@
     - {name: refcon, type: void *}
     - {name: drawBandResult, type: ComponentResult}
     - {name: drawBandCompleteFlags, type: UInt32}
+- uppcalls:
+    name: ImageCodecTimeTriggerUPPCalls
+    return: void
+    args:
+    - {name: refcon, type: void *}
+    callback: ImageCodecTimeTrigger
+    calls: [NewImageCodecTimeTriggerUPP, DisposeImageCodecTimeTriggerUPP, InvokeImageCodecTimeTriggerUPP]
+    procptr: true
+    upp: false
+- uppcalls:
+    name: ImageCodecMPDrawBandUPPCalls
+    return: ComponentResult
+    args:
+    - {name: refcon, type: void *}
+    - {name: drp, type: ImageSubCodecDecompressRecord *}
+    callback: ImageCodecMPDrawBand
+    calls: [NewImageCodecMPDrawBandUPP, DisposeImageCodecMPDrawBandUPP, InvokeImageCodecMPDrawBandUPP]
+    procptr: true
+    upp: false

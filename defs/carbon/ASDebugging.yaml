@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 # Imported by tools/import-carbon.py from clang-retro/macosx-sdk
-# headers/carbon/OpenScripting/ASDebugging.own.yaml, which was written from the published
-# documentation of the interface. Do not edit: change macosx-sdk
-# and import again.
+# headers/carbon/OpenScripting/ASDebugging.own.yaml
+# tools/import-carbon.py (EXTRA)
+# Do not edit: change macosx-sdk and import again.
 - typedef: {name: OSADebugSessionRef, type: OSAID}
 - typedef: {name: OSADebugCallFrameRef, type: OSAID}
 - typedef: {name: OSADebugStepKind, type: UInt32}
@@ -113,3 +113,10 @@
     args:
     - {name: scriptingComponent, type: ComponentInstance}
     - {name: inCallFrame, type: OSADebugCallFrameRef}
+- function:
+    name: OSADebuggerCountVariables
+    return: OSAError
+    args:
+    - {name: scriptingComponent, type: ComponentInstance}
+    - {name: inCallFrame, type: OSADebugCallFrameRef}
+    - {name: outVariableCount, type: long *}

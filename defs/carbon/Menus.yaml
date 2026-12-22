@@ -1,8 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 # Imported by tools/import-carbon.py from clang-retro/macosx-sdk
-# headers/carbon/HIToolbox/Menus.own.yaml, which was written from the published
-# documentation of the interface. Do not edit: change macosx-sdk
-# and import again.
+# headers/carbon/HIToolbox/Menus.own.yaml
+# Do not edit: change macosx-sdk and import again.
 - typedef: {name: MenuItemIndex, type: UInt16}
 - typedef: {name: MenuID, type: SInt16}
 - typedef: {name: MenuItemID, type: UInt32}
@@ -219,6 +218,22 @@
     return: Boolean
     args:
     - {name: inMenu, type: MenuRef}
+- function:
+    name: EraseMenuBackground
+    return: OSStatus
+    args:
+    - {name: inMenu, type: MenuRef}
+    - {name: inEraseRect, type: const Rect *}
+    - {name: inContext, type: CGContextRef}
+- function:
+    name: ScrollMenuImage
+    return: OSStatus
+    args:
+    - {name: inMenu, type: MenuRef}
+    - {name: inScrollRect, type: const Rect *}
+    - {name: inHScroll, type: int}
+    - {name: inVScroll, type: int}
+    - {name: inContext, type: CGContextRef}
 - function:
     name: AppendMenuItemTextWithCFString
     return: OSStatus

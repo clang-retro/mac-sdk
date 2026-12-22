@@ -1,8 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 # Imported by tools/import-carbon.py from clang-retro/macosx-sdk
-# headers/carbon/CarbonCore/MachineExceptions.own.yaml, which was written from the published
-# documentation of the interface. Do not edit: change macosx-sdk
-# and import again.
+# headers/carbon/CarbonCore/MachineExceptions.own.yaml
+# Do not edit: change macosx-sdk and import again.
 - struct:
     name: MachineInformationPowerPC
     align: power

@@ -1,8 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 # Imported by tools/import-carbon.py from clang-retro/macosx-sdk
-# headers/carbon/HTMLRendering/HTMLRendering.own.yaml, which was written from the published
-# documentation of the interface. Do not edit: change macosx-sdk
-# and import again.
+# headers/carbon/HTMLRendering/HTMLRendering.own.yaml
+# Do not edit: change macosx-sdk and import again.
 - funptr:
     name: HRWasCFURLVisitedProcPtr
     return: Boolean
@@ -45,6 +44,13 @@
     args:
     - {name: hrRef, type: HRReference}
     - {name: controlRef, type: ControlRef}
+- function:
+    name: HRDrawInPort
+    return: OSStatus
+    args:
+    - {name: hrRef, type: HRReference}
+    - {name: updateRgnH, type: RgnHandle}
+    - {name: grafPtr, type: CGrafPtr}
 - function:
     name: HRGetRenderedImageSize32
     return: OSStatus

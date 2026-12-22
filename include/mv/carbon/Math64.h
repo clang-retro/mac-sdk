@@ -21,6 +21,14 @@
 extern "C" {
 #endif
 
+#define SInt64ToLongDouble(value) ((long double)(SInt64)(value))
+
+#define UInt64ToLongDouble(value) ((long double)(UInt64)(value))
+
+#define LongDoubleToSInt64(value) ((SInt64)(long double)(value))
+
+#define LongDoubleToUInt64(value) ((UInt64)(long double)(value))
+
 pascal SInt64 S64Max(void) MAC_IMPORT(S64Max);
 
 pascal SInt64 S64Min(void) MAC_IMPORT(S64Min);

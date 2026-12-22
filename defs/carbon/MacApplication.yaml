@@ -1,8 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 # Imported by tools/import-carbon.py from clang-retro/macosx-sdk
-# headers/carbon/HIToolbox/MacApplication.own.yaml, which was written from the published
-# documentation of the interface. Do not edit: change macosx-sdk
-# and import again.
+# headers/carbon/HIToolbox/MacApplication.own.yaml
+# Do not edit: change macosx-sdk and import again.
 - typedef: {name: SystemUIMode, type: UInt32}
 - enum:
     values:
@@ -29,9 +28,37 @@
 - define: {name: kHISymbolicHotKeyModifiers, value: CFSTR("kHISymbolicHotKeyModifiers")}
 - define: {name: kHISymbolicHotKeyEnabled, value: CFSTR("kHISymbolicHotKeyEnabled")}
 - function:
+    name: SetApplicationDockTileImage
+    return: OSStatus
+    args:
+    - {name: inImage, type: CGImageRef}
+- function:
+    name: OverlayApplicationDockTileImage
+    return: OSStatus
+    args:
+    - {name: inImage, type: CGImageRef}
+- function:
     name: RestoreApplicationDockTileImage
     return: OSStatus
     args: []
+- function:
+    name: BeginCGContextForApplicationDockTile
+    return: CGContextRef
+    args: []
+- function:
+    name: EndCGContextForApplicationDockTile
+    return: void
+    args:
+    - {name: inContext, type: CGContextRef}
+- function:
+    name: BeginQDContextForApplicationDockTile
+    return: CGrafPtr
+    args: []
+- function:
+    name: EndQDContextForApplicationDockTile
+    return: void
+    args:
+    - {name: inContext, type: CGrafPtr}
 - function:
     name: SetApplicationDockTileMenu
     return: OSStatus
@@ -41,6 +68,13 @@
     name: GetApplicationDockTileMenu
     return: MenuRef
     args: []
+- function:
+    name: CreateCGImageFromPixMaps
+    return: OSStatus
+    args:
+    - {name: inImage, type: PixMapHandle}
+    - {name: inMask, type: PixMapHandle}
+    - {name: outImage, type: CGImageRef *}
 - function:
     name: GetApplicationTextEncoding
     return: TextEncoding

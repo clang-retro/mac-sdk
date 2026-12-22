@@ -1,8 +1,10 @@
-# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# SPDX-License-Identifier: MIT AND Apache-2.0 WITH LLVM-exception
 # Imported by tools/import-carbon.py from clang-retro/macosx-sdk
-# headers/carbon/CarbonCore/OSUtils.own.yaml, which was written from the published
-# documentation of the interface. Do not edit: change macosx-sdk
-# and import again.
+# headers/carbon/CarbonCore/OSUtils.own.yaml
+# headers/carbon/CarbonCore/OSUtils.yaml
+# (the HEADER.yaml files come from Multiversal Interfaces, see
+# defs/COPYING.multiversal).
+# Do not edit: change macosx-sdk and import again.
 - function:
     name: CSCopyUserName
     return: CFStringRef
@@ -12,3 +14,21 @@
     name: CSCopyMachineName
     return: CFStringRef
     args: []
+- uppcalls:
+    name: DeferredTaskUPPCalls
+    return: void
+    args:
+    - {name: dtParam, type: long}
+    callback: DeferredTask
+    calls: [NewDeferredTaskUPP, DisposeDeferredTaskUPP, InvokeDeferredTaskUPP]
+    procptr: true
+    upp: false
+- uppcalls:
+    name: UserFnUPPCalls
+    return: void
+    args:
+    - {name: parameter, type: void *}
+    callback: UserFn
+    calls: [NewUserFnUPP, DisposeUserFnUPP, InvokeUserFnUPP]
+    procptr: true
+    upp: false

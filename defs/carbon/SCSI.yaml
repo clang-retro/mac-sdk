@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: MIT AND Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/OSServices/SCSI.yaml
+# (the HEADER.yaml files come from Multiversal Interfaces, see
+# defs/COPYING.multiversal).
+# Do not edit: change macosx-sdk and import again.
+- uppcalls:
+    name: SCSICallbackUPPCalls
+    return: void
+    args:
+    - {name: scsiPB, type: void *}
+    callback: SCSICallback
+    calls: [NewSCSICallbackUPP, DisposeSCSICallbackUPP, InvokeSCSICallbackUPP]
+    procptr: true
+    upp: false

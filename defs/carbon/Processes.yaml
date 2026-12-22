@@ -1,8 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 # Imported by tools/import-carbon.py from clang-retro/macosx-sdk
-# headers/carbon/HIServices/Processes.own.yaml, which was written from the published
-# documentation of the interface. Do not edit: change macosx-sdk
-# and import again.
+# headers/carbon/HIServices/Processes.own.yaml
+# Do not edit: change macosx-sdk and import again.
 - enum:
     values:
     - {name: launchNoFileFlags, value: 2048}
@@ -78,6 +77,18 @@
     args:
     - {name: psn, type: const ProcessSerialNumber *}
     - {name: name, type: CFStringRef *}
+- function:
+    name: GetProcessPID
+    return: OSStatus
+    args:
+    - {name: psn, type: const ProcessSerialNumber *}
+    - {name: pid, type: pid_t *}
+- function:
+    name: GetProcessForPID
+    return: OSStatus
+    args:
+    - {name: pid, type: pid_t}
+    - {name: psn, type: ProcessSerialNumber *}
 - function:
     name: IsProcessVisible
     return: Boolean

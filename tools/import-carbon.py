@@ -13,7 +13,8 @@ defs/carbon/HEADER.yaml in the long form, with only the parts that a
 Carbon program on CarbonLib can use:
 
   - a function or a variable only if CarbonLib exports it,
-  - no item with an "if" condition (they are for Mac OS X releases),
+  - no item with an "if" condition that does not hold for the Mac OS X
+    release of CarbonLib (10.2, see carbonlib_if),
   - no item that the classic definitions (defs/*.yaml) already declare,
   - no item that uses a name that nothing declares.
 
@@ -69,6 +70,11 @@ def classic_names(gen):
         names |= h.carbon_names()
         for item in h.items:
             kind, v = gen.main_elem(item)
+            if kind == "funptr" and v.get("callconv") != "C":
+                # gen-headers.py declares the UPP calls that CarbonLib exports
+                # (for a TVector callback, New and Dispose are macros).
+                base = re.sub(r"(ProcPtr|UPP)$", "", v["name"])
+                names |= {f"{verb}{base}UPP" for verb in ("New", "Dispose", "Invoke")}
             if kind == "typedef" and v["type"] == "struct " + v["name"]:
                 forward.add(v["name"])
             elif kind in ("struct", "union") and v.get("members") is not None:
@@ -101,6 +107,57 @@ def cf_names():
     return names | set(re.findall(r"^#define (\w+)", macros, re.M))
 
 
+# Definitions for CarbonLib exports that macosx-sdk does not have, in its
+# short form, by header. They were written from the published
+# documentation of the interface.
+EXTRA = {
+    # CarbonLib 1.3 and later. It gives the number of variables of a call
+    # frame of the script debugger.
+    "ASDebugging": [
+        {"proto": "OSAError OSADebuggerCountVariables(ComponentInstance scriptingComponent, "
+                  "OSADebugCallFrameRef inCallFrame, long *outVariableCount)"},
+    ],
+    # The MathLib calls of fp.h that the C library does not have. The
+    # long double forms take the 128-bit long double of MathLib; here,
+    # long double is double, so they are the double forms.
+    "fp": [
+        {"proto": "double nextafterd(double x, double y)"},
+        {"proto": "long rinttol(double x)"},
+        {"proto": "long roundtol(double round)"},
+        {"define": {"name": "rinttoll(x)", "value": "rinttol(x)"}},
+        {"define": {"name": "roundtoll(x)", "value": "roundtol(x)"}},
+        {"define": {"name": "relationl(x, y)", "value": "relation(x, y)"}},
+        {"define": {"name": "num2decl(f, x, d)", "value": "num2dec(f, x, d)"}},
+        {"define": {"name": "dec2numl(d)", "value": "dec2num(d)"}},
+    ],
+    # The long double calls of Math64 take the 128-bit long double of
+    # MathLib. Here, long double is double: a C conversion does the work.
+    "Math64": [
+        {"define": {"name": "SInt64ToLongDouble(value)", "value": "((long double)(SInt64)(value))"}},
+        {"define": {"name": "UInt64ToLongDouble(value)", "value": "((long double)(UInt64)(value))"}},
+        {"define": {"name": "LongDoubleToSInt64(value)", "value": "((SInt64)(long double)(value))"}},
+        {"define": {"name": "LongDoubleToUInt64(value)", "value": "((UInt64)(long double)(value))"}},
+    ],
+}
+
+# The Mac OS X release whose interface CarbonLib has (AvailabilityMacros.h).
+CARBONLIB_RELEASE = 1020
+
+
+def carbonlib_if(cond):
+    """Tell if the "if" condition COND of a macosx-sdk item holds for
+    CarbonLib: MAC_OS_X_VERSION_MAX_ALLOWED is 10.2 and __LP64__ is not
+    defined. A condition that uses other names does not hold."""
+    if cond is None:
+        return True
+    expr = str(cond).replace("MAC_OS_X_VERSION_MAX_ALLOWED", str(CARBONLIB_RELEASE))
+    expr = expr.replace("__LP64__", "0").replace("&&", " and ").replace("||", " or ")
+    expr = re.sub(r"!(?!=)", " not ", expr)
+    if re.search(r"[A-Za-z_]\w*", re.sub(r"\b(and|or|not)\b", "", expr)):
+        return False
+    return bool(eval(expr, {"__builtins__": {}}))
+
+
 class Item:
     """One definition of a header: what it declares and what it needs."""
 
@@ -125,8 +182,10 @@ class Item:
         elif kind in ("struct", "union"):
             self.needs |= self.member_words(body.get("members") or [], words)
             # The types of the members that are not pointers or arrays.
-            self.by_value = {m["type"] for m in body.get("members") or []
-                             if re.fullmatch(r"\w+", m.get("type", ""))}
+            # (or arrays of them).
+            self.by_value = {re.sub(r"\s*\[.*$", "", m["type"])
+                             for m in body.get("members") or []
+                             if re.fullmatch(r"\w+\s*(\[.*\])?", m.get("type", ""))}
         elif kind in ("function", "funptr"):
             self.needs |= words(body.get("return") or "void")
             for a in body.get("args") or []:
@@ -156,12 +215,14 @@ def read_items(sdk, carbon):
     out = []
     for fw in sorted(os.listdir(base)):
         for f in sorted(os.listdir(os.path.join(base, fw))):
-            if not f.endswith(".own.yaml"):
+            if not f.endswith(".yaml"):
                 continue
-            header = f[:-len(".own.yaml")]
+            # HEADER.own.yaml, HEADER.yaml and HEADER.PART.yaml all go to
+            # defs/carbon/HEADER.yaml.
+            header = f.split(".")[0]
             items = []
             for raw in yaml.safe_load(open(os.path.join(base, fw, f))) or []:
-                if not isinstance(raw, dict) or "if" in raw:
+                if not isinstance(raw, dict) or not carbonlib_if(raw.get("if")):
                     continue
                 kind, body = carbon.normalize(raw)
                 if kind in ("include", "verbatim") or not isinstance(body, dict):
@@ -173,6 +234,9 @@ def read_items(sdk, carbon):
                     body["callconv"] = "C"
                 items.append(Item(header, kind, body, carbon.words))
             out.append((header, f"{fw}/{f}", items))
+    for header, raws in EXTRA.items():
+        items = [Item(header, *carbon.normalize(raw), carbon.words) for raw in raws]
+        out.append((header, "tools/import-carbon.py", items))
     return out
 
 
@@ -194,12 +258,33 @@ def select(files, exports, known, incomplete):
     for i in items:
         if i.kind == "enum":
             # Keep the enum values that the classic headers do not have.
-            i.body = dict(i.body, values=[v for v in i.body["values"]
-                                          if v["name"] not in known | first])
+            values, prev, kept_prev = [], None, True
+            for v in i.body["values"]:
+                keep_v = v["name"] not in known | first
+                if keep_v:
+                    if "value" not in v and prev is not None and not kept_prev:
+                        # Its value follows a value that another header
+                        # declares: give it in full.
+                        v = dict(v, value=f"{prev} + 1")
+                    values.append(v)
+                prev, kept_prev = v["name"], keep_v
+            i.body = dict(i.body, values=values)
             i.names = {v["name"] for v in i.body["values"]} | (
                 {i.body["name"]} if i.body.get("name") else set())
             if not i.body["values"]:
                 continue
+        elif i.kind == "funptr" and i.names & (known | first) and upp_calls(i, exports, known | first):
+            # The UPP type is known, but not its UPP calls: declare only them.
+            calls = upp_calls(i, exports, known | first)
+            base = re.sub(r"(ProcPtr|UPP)$", "", i.body["name"])
+            types = {t: base + t not in known | first for t in ("ProcPtr", "UPP")}
+            i.kind = "uppcalls"
+            # The item's own name differs from every C name, so that no
+            # other definition replaces it.
+            i.body = dict(i.body, name=base + "UPPCalls", callback=base, calls=calls,
+                          procptr=types["ProcPtr"], upp=types["UPP"])
+            i.body.pop("callconv", None)
+            i.names = set(calls) | {base + t for t, new in types.items() if new}
         elif i.names & (known | first) or i.by_value & incomplete:
             continue
         if i.kind in ("function", "variable") and i.body["name"] not in exports:
@@ -217,6 +302,16 @@ def select(files, exports, known, incomplete):
     return live(keep.values(), exports)
 
 
+def upp_calls(item, exports, known):
+    """Give the UPP calls of the callback ITEM that CarbonLib exports and
+    that no definition in KNOWN declares, in the order New, Dispose, Invoke."""
+    if item.body.get("callconv") == "C":
+        return []
+    base = re.sub(r"(ProcPtr|UPP)$", "", item.body["name"])
+    return [c for c in (f"{verb}{base}UPP" for verb in ("New", "Dispose", "Invoke"))
+            if c in exports and c not in known]
+
+
 def live(items, exports):
     """Give the ids of the ITEMS that a Carbon program can use.
 
@@ -229,7 +324,7 @@ def live(items, exports):
     byname = {n: i for i in items for n in i.names}
 
     def root(i):
-        if i.kind in ("function", "variable"):
+        if i.kind in ("function", "variable", "uppcalls"):
             return True
         return i.kind == "funptr" and bool(i.names & exports)
     headers = {i.header for i in items if root(i)}
@@ -244,15 +339,23 @@ def live(items, exports):
     return set(out)
 
 
-def dump(header, source, items):
-    """Write defs/carbon/HEADER.yaml with ITEMS, imported from SOURCE."""
+def dump(header, sources, items):
+    """Write defs/carbon/HEADER.yaml with ITEMS, imported from SOURCES."""
     path = os.path.join(OUT, header + ".yaml")
+    # A HEADER.yaml of macosx-sdk comes from defs/ of this repository and
+    # from Multiversal Interfaces (MIT); a HEADER.own.yaml was written
+    # from the published documentation.
+    mit = any(s.endswith(".yaml") and not s.endswith(".own.yaml") for s in sources)
+    spdx = ("MIT AND " if mit else "") + "Apache-2.0 WITH LLVM-exception"
     with open(path, "w", encoding="utf-8") as f:
-        f.write("# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception\n"
-                f"# Imported by tools/import-carbon.py from clang-retro/macosx-sdk\n"
-                f"# headers/carbon/{source}, which was written from the published\n"
-                "# documentation of the interface. Do not edit: change macosx-sdk\n"
-                "# and import again.\n")
+        f.write(f"# SPDX-License-Identifier: {spdx}\n"
+                "# Imported by tools/import-carbon.py from clang-retro/macosx-sdk\n")
+        for s in sources:
+            f.write(f"# {s} (EXTRA)\n" if s.startswith("tools/") else f"# headers/carbon/{s}\n")
+        if mit:
+            f.write("# (the HEADER.yaml files come from Multiversal Interfaces, see\n"
+                    "# defs/COPYING.multiversal).\n")
+        f.write("# Do not edit: change macosx-sdk and import again.\n")
         yaml.safe_dump([{i.kind: i.body} for i in items], f, sort_keys=False,
                        default_flow_style=None, width=100)
 
@@ -271,14 +374,19 @@ def main():
         if f.endswith(".yaml"):
             os.remove(os.path.join(OUT, f))
     count = 0
+    headers = {}
     for header, source, items in files:
+        items = [i for i in items if id(i) in keep]
+        if items:
+            srcs, its = headers.setdefault(header, ([], []))
+            srcs.append(source)
+            its += items
+    for header, (sources, items) in headers.items():
         # The types first, as gen-carbon.py of macosx-sdk writes them:
         # a function may use a type that the file gives later.
-        items = [i for i in items if id(i) in keep]
-        items.sort(key=lambda i: i.kind in ("function", "variable"))
-        if items:
-            dump(header, source, items)
-            count += sum(i.kind == "function" for i in items)
+        items.sort(key=lambda i: i.kind in ("function", "variable", "uppcalls"))
+        dump(header, sources, items)
+        count += sum(i.kind in ("function", "uppcalls") for i in items)
     print(f"import-carbon: {count} functions", file=sys.stderr)
 
 

@@ -1,8 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 # Imported by tools/import-carbon.py from clang-retro/macosx-sdk
-# headers/carbon/HIToolbox/MacTextEditor.own.yaml, which was written from the published
-# documentation of the interface. Do not edit: change macosx-sdk
-# and import again.
+# headers/carbon/HIToolbox/MacTextEditor.own.yaml
+# Do not edit: change macosx-sdk and import again.
 - typedef: {name: TXNScrollUnit, type: UInt32}
 - typedef: {name: TXNScrollBarOrientation, type: UInt32}
 - typedef: {name: TXNCountOptions, type: OptionBits}
@@ -135,6 +134,25 @@
 - enum:
     values:
     - {name: kTXNUseCGContextRefMask, value: 1 << 6}
+- uppcalls:
+    name: TXNFindUPPCalls
+    return: OSStatus
+    args:
+    - {name: matchData, type: const TXNMatchTextRecord *}
+    - {name: iDataType, type: TXNDataType}
+    - {name: iMatchOptions, type: TXNMatchOptions}
+    - {name: iSearchTextPtr, type: const void *}
+    - {name: encoding, type: TextEncoding}
+    - {name: absStartOffset, type: TXNOffset}
+    - {name: searchTextLength, type: ByteCount}
+    - {name: oStartMatch, type: TXNOffset *}
+    - {name: oEndMatch, type: TXNOffset *}
+    - {name: ofound, type: Boolean *}
+    - {name: refCon, type: UInt32}
+    callback: TXNFind
+    calls: [NewTXNFindUPP, DisposeTXNFindUPP, InvokeTXNFindUPP]
+    procptr: true
+    upp: false
 - function:
     name: TXNGetActionChangeCount
     return: OSStatus

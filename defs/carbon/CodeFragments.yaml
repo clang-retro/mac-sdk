@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/CarbonCore/CodeFragments.own.yaml
+# Do not edit: change macosx-sdk and import again.
+- struct:
+    name: CFragCFBundleLocator
+    members:
+    - {name: fragmentBundle, type: CFBundleRef}
+    - {name: offset, type: UInt32}
+    - {name: length, type: UInt32}
+- function:
+    name: ConvertBundlePreLocator
+    return: OSErr
+    args:
+    - {name: initBlockLocator, type: CFragSystem7LocatorPtr}

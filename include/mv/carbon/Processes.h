@@ -8,6 +8,7 @@
 #include "../../ConditionalMacros.h"
 #if TARGET_API_MAC_CARBON
 #include <CoreFoundation/CoreFoundation.h>
+#include "../CarbonBaseTypes.h"
 #include "../DriverServices.h"
 #include "../FileMgr.h"
 #include "../MacTypes.h"
@@ -101,6 +102,10 @@ enum {
 pascal OSStatus GetProcessBundleLocation(const ProcessSerialNumber *psn, FSRef *location) MAC_IMPORT(GetProcessBundleLocation);
 
 pascal OSStatus CopyProcessName(const ProcessSerialNumber *psn, CFStringRef *name) MAC_IMPORT(CopyProcessName);
+
+pascal OSStatus GetProcessPID(const ProcessSerialNumber *psn, pid_t *pid) MAC_IMPORT(GetProcessPID);
+
+pascal OSStatus GetProcessForPID(pid_t pid, ProcessSerialNumber *psn) MAC_IMPORT(GetProcessForPID);
 
 pascal Boolean IsProcessVisible(const ProcessSerialNumber *psn) MAC_IMPORT(IsProcessVisible);
 

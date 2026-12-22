@@ -70,6 +70,9 @@ typedef ThreadEntryProcPtr ThreadEntryUPP;
 #define DisposeThreadEntryUPP(upp) ((void)0)
 #define NewThreadEntryProc(proc) NewThreadEntryUPP(proc)
 #define DisposeThreadEntryProc(proc) DisposeThreadEntryUPP(proc)
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+pascal voidPtr InvokeThreadEntryUPP(void *threadParam, ThreadEntryUPP userUPP) MAC_IMPORT(InvokeThreadEntryUPP);
+#endif
 
 typedef pascal ThreadID (*ThreadSchedulerProcPtr)(SchedulerInfoRecPtr schedulerInfo);
 typedef ThreadSchedulerProcPtr ThreadSchedulerUPP;
@@ -77,6 +80,9 @@ typedef ThreadSchedulerProcPtr ThreadSchedulerUPP;
 #define DisposeThreadSchedulerUPP(upp) ((void)0)
 #define NewThreadSchedulerProc(proc) NewThreadSchedulerUPP(proc)
 #define DisposeThreadSchedulerProc(proc) DisposeThreadSchedulerUPP(proc)
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+pascal ThreadID InvokeThreadSchedulerUPP(SchedulerInfoRecPtr schedulerInfo, ThreadSchedulerUPP userUPP) MAC_IMPORT(InvokeThreadSchedulerUPP);
+#endif
 
 typedef pascal void (*ThreadSwitchProcPtr)(ThreadID threadBeingSwitched, void *switchProcParam);
 typedef ThreadSwitchProcPtr ThreadSwitchUPP;
@@ -84,6 +90,9 @@ typedef ThreadSwitchProcPtr ThreadSwitchUPP;
 #define DisposeThreadSwitchUPP(upp) ((void)0)
 #define NewThreadSwitchProc(proc) NewThreadSwitchUPP(proc)
 #define DisposeThreadSwitchProc(proc) DisposeThreadSwitchUPP(proc)
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+pascal void InvokeThreadSwitchUPP(ThreadID threadBeingSwitched, void *switchProcParam, ThreadSwitchUPP userUPP) MAC_IMPORT(InvokeThreadSwitchUPP);
+#endif
 
 typedef pascal void (*ThreadTerminationProcPtr)(ThreadID threadTerminated, void *terminationProcParam);
 typedef ThreadTerminationProcPtr ThreadTerminationUPP;
@@ -91,6 +100,9 @@ typedef ThreadTerminationProcPtr ThreadTerminationUPP;
 #define DisposeThreadTerminationUPP(upp) ((void)0)
 #define NewThreadTerminationProc(proc) NewThreadTerminationUPP(proc)
 #define DisposeThreadTerminationProc(proc) DisposeThreadTerminationUPP(proc)
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+pascal void InvokeThreadTerminationUPP(ThreadID threadTerminated, void *terminationProcParam, ThreadTerminationUPP userUPP) MAC_IMPORT(InvokeThreadTerminationUPP);
+#endif
 
 typedef pascal void (*DebuggerNewThreadProcPtr)(ThreadID threadCreated);
 typedef DebuggerNewThreadProcPtr DebuggerNewThreadUPP;
@@ -98,6 +110,9 @@ typedef DebuggerNewThreadProcPtr DebuggerNewThreadUPP;
 #define DisposeDebuggerNewThreadUPP(upp) ((void)0)
 #define NewDebuggerNewThreadProc(proc) NewDebuggerNewThreadUPP(proc)
 #define DisposeDebuggerNewThreadProc(proc) DisposeDebuggerNewThreadUPP(proc)
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+pascal void InvokeDebuggerNewThreadUPP(ThreadID threadCreated, DebuggerNewThreadUPP userUPP) MAC_IMPORT(InvokeDebuggerNewThreadUPP);
+#endif
 
 typedef pascal void (*DebuggerDisposeThreadProcPtr)(ThreadID threadDeleted);
 typedef DebuggerDisposeThreadProcPtr DebuggerDisposeThreadUPP;
@@ -105,6 +120,9 @@ typedef DebuggerDisposeThreadProcPtr DebuggerDisposeThreadUPP;
 #define DisposeDebuggerDisposeThreadUPP(upp) ((void)0)
 #define NewDebuggerDisposeThreadProc(proc) NewDebuggerDisposeThreadUPP(proc)
 #define DisposeDebuggerDisposeThreadProc(proc) DisposeDebuggerDisposeThreadUPP(proc)
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+pascal void InvokeDebuggerDisposeThreadUPP(ThreadID threadDeleted, DebuggerDisposeThreadUPP userUPP) MAC_IMPORT(InvokeDebuggerDisposeThreadUPP);
+#endif
 
 typedef pascal ThreadID (*DebuggerThreadSchedulerProcPtr)(SchedulerInfoRecPtr schedulerInfo);
 typedef DebuggerThreadSchedulerProcPtr DebuggerThreadSchedulerUPP;
@@ -112,6 +130,9 @@ typedef DebuggerThreadSchedulerProcPtr DebuggerThreadSchedulerUPP;
 #define DisposeDebuggerThreadSchedulerUPP(upp) ((void)0)
 #define NewDebuggerThreadSchedulerProc(proc) NewDebuggerThreadSchedulerUPP(proc)
 #define DisposeDebuggerThreadSchedulerProc(proc) DisposeDebuggerThreadSchedulerUPP(proc)
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+pascal ThreadID InvokeDebuggerThreadSchedulerUPP(SchedulerInfoRecPtr schedulerInfo, DebuggerThreadSchedulerUPP userUPP) MAC_IMPORT(InvokeDebuggerThreadSchedulerUPP);
+#endif
 
 enum {
     threadTooManyReqsErr = -617,

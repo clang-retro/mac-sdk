@@ -1,8 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 # Imported by tools/import-carbon.py from clang-retro/macosx-sdk
-# headers/carbon/PrintCore/PMCore.own.yaml, which was written from the published
-# documentation of the interface. Do not edit: change macosx-sdk
-# and import again.
+# headers/carbon/PrintCore/PMCore.own.yaml
+# Do not edit: change macosx-sdk and import again.
 - typedef: {name: PMObject, type: const void *}
 - function:
     name: PMRetain
@@ -507,6 +506,12 @@
     - {name: printer, type: PMPrinter}
     - {name: creator, type: OSType *}
 - function:
+    name: PMPrinterGetDriverReleaseInfo
+    return: OSStatus
+    args:
+    - {name: printer, type: PMPrinter}
+    - {name: release, type: VersRec *}
+- function:
     name: PMPrinterGetPrinterResolutionCount
     return: OSStatus
     args:
@@ -625,6 +630,11 @@
     return: OSStatus
     args:
     - {name: creator, type: OSType *}
+- function:
+    name: PMGetDriverReleaseInfo
+    return: OSStatus
+    args:
+    - {name: release, type: VersRec *}
 - function:
     name: PMGetPrinterResolutionCount
     return: OSStatus

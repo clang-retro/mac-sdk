@@ -226,6 +226,13 @@ enum {
     kTXNUseCGContextRefMask = 1 << 6,
 };
 
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef pascal OSStatus (*TXNFindProcPtr)(const TXNMatchTextRecord *matchData, TXNDataType iDataType, TXNMatchOptions iMatchOptions, const void *iSearchTextPtr, TextEncoding encoding, TXNOffset absStartOffset, ByteCount searchTextLength, TXNOffset *oStartMatch, TXNOffset *oEndMatch, Boolean *ofound, UInt32 refCon);
+pascal TXNFindUPP NewTXNFindUPP(TXNFindProcPtr userRoutine) MAC_IMPORT(NewTXNFindUPP);
+pascal void DisposeTXNFindUPP(TXNFindUPP userUPP) MAC_IMPORT(DisposeTXNFindUPP);
+pascal OSStatus InvokeTXNFindUPP(const TXNMatchTextRecord *matchData, TXNDataType iDataType, TXNMatchOptions iMatchOptions, const void *iSearchTextPtr, TextEncoding encoding, TXNOffset absStartOffset, ByteCount searchTextLength, TXNOffset *oStartMatch, TXNOffset *oEndMatch, Boolean *ofound, UInt32 refCon, TXNFindUPP userUPP) MAC_IMPORT(InvokeTXNFindUPP);
+#endif
+
 pascal OSStatus TXNGetActionChangeCount(TXNObject iTXNObject, TXNCountOptions iOptions, ItemCount *oCount) MAC_IMPORT(TXNGetActionChangeCount);
 
 pascal OSStatus TXNClearActionChangeCount(TXNObject iTXNObject, TXNCountOptions iOptions) MAC_IMPORT(TXNClearActionChangeCount);

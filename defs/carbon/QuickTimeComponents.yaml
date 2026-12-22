@@ -1,8 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 # Imported by tools/import-carbon.py from clang-retro/macosx-sdk
-# headers/carbon/QuickTime/QuickTimeComponents.own.yaml, which was written from the published
-# documentation of the interface. Do not edit: change macosx-sdk
-# and import again.
+# headers/carbon/QuickTime/QuickTimeComponents.own.yaml
+# Do not edit: change macosx-sdk and import again.
 - funptr:
     name: MovieExportStageReachedCallbackProcPtr
     return: OSErr
@@ -102,3 +101,100 @@
     values:
     - {name: kDataCodecType, value: '''dcod'''}
 - typedef: {name: TimeCode64Counter, type: SInt64}
+- uppcalls:
+    name: DataHCompletionUPPCalls
+    return: void
+    args:
+    - {name: request, type: Ptr}
+    - {name: refcon, type: long}
+    - {name: err, type: OSErr}
+    callback: DataHCompletion
+    calls: [NewDataHCompletionUPP, DisposeDataHCompletionUPP, InvokeDataHCompletionUPP]
+    procptr: true
+    upp: false
+- uppcalls:
+    name: StartDocumentHandlerUPPCalls
+    return: ComponentResult
+    args:
+    - {name: refcon, type: long}
+    callback: StartDocumentHandler
+    calls: [NewStartDocumentHandlerUPP, DisposeStartDocumentHandlerUPP, InvokeStartDocumentHandlerUPP]
+    procptr: true
+    upp: false
+- uppcalls:
+    name: EndDocumentHandlerUPPCalls
+    return: ComponentResult
+    args:
+    - {name: refcon, type: long}
+    callback: EndDocumentHandler
+    calls: [NewEndDocumentHandlerUPP, DisposeEndDocumentHandlerUPP, InvokeEndDocumentHandlerUPP]
+    procptr: true
+    upp: false
+- uppcalls:
+    name: StartElementHandlerUPPCalls
+    return: ComponentResult
+    args:
+    - {name: name, type: const char *}
+    - {name: atts, type: const char **}
+    - {name: refcon, type: long}
+    callback: StartElementHandler
+    calls: [NewStartElementHandlerUPP, DisposeStartElementHandlerUPP, InvokeStartElementHandlerUPP]
+    procptr: true
+    upp: false
+- uppcalls:
+    name: EndElementHandlerUPPCalls
+    return: ComponentResult
+    args:
+    - {name: name, type: const char *}
+    - {name: refcon, type: long}
+    callback: EndElementHandler
+    calls: [NewEndElementHandlerUPP, DisposeEndElementHandlerUPP, InvokeEndElementHandlerUPP]
+    procptr: true
+    upp: false
+- uppcalls:
+    name: CharDataHandlerUPPCalls
+    return: ComponentResult
+    args:
+    - {name: charData, type: const char *}
+    - {name: refcon, type: long}
+    callback: CharDataHandler
+    calls: [NewCharDataHandlerUPP, DisposeCharDataHandlerUPP, InvokeCharDataHandlerUPP]
+    procptr: true
+    upp: false
+- uppcalls:
+    name: PreprocessInstructionHandlerUPPCalls
+    return: ComponentResult
+    args:
+    - {name: name, type: const char *}
+    - {name: atts, type: 'const char *const[]'}
+    - {name: refcon, type: long}
+    callback: PreprocessInstructionHandler
+    calls: [NewPreprocessInstructionHandlerUPP, DisposePreprocessInstructionHandlerUPP, InvokePreprocessInstructionHandlerUPP]
+    procptr: true
+    upp: false
+- uppcalls:
+    name: CommentHandlerUPPCalls
+    return: ComponentResult
+    args:
+    - {name: comment, type: const char *}
+    - {name: refcon, type: long}
+    callback: CommentHandler
+    calls: [NewCommentHandlerUPP, DisposeCommentHandlerUPP, InvokeCommentHandlerUPP]
+    procptr: true
+    upp: false
+- uppcalls:
+    name: TweenerDataUPPCalls
+    return: ComponentResult
+    args:
+    - {name: tr, type: struct TweenRecord *}
+    - {name: tweenData, type: void *}
+    - {name: tweenDataSize, type: long}
+    - {name: dataDescSeed, type: long}
+    - {name: dataDesc, type: Handle}
+    - {name: asyncCompletionProc, type: ICMCompletionProcRecordPtr}
+    - {name: transferProc, type: UniversalProcPtr}
+    - {name: refCon, type: void *}
+    callback: TweenerData
+    calls: [NewTweenerDataUPP, DisposeTweenerDataUPP, InvokeTweenerDataUPP]
+    procptr: true
+    upp: false

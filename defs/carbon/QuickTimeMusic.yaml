@@ -1,0 +1,132 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/QuickTime/QuickTimeMusic.own.yaml
+# Do not edit: change macosx-sdk and import again.
+- enum:
+    values:
+    - {name: kMusicComponentType, value: '''musi'''}
+    - {name: kInstrumentComponentType, value: '''inst'''}
+    - {name: kNoteAllocatorComponentType, value: '''nota'''}
+    - {name: kTunePlayerComponentType, value: '''tune'''}
+    - {name: kQTMIDIComponentType, value: '''midi'''}
+- enum:
+    values:
+    - {name: kSoftSynthComponentSubType, value: '''ss  '''}
+    - {name: kGMSynthComponentSubType, value: '''gm  '''}
+    - {name: kOMSComponentSubType, value: '''OMS '''}
+    - {name: kFMSComponentSubType, value: '''FMS '''}
+    - {name: kMIDIManagerComponentSubType, value: '''mmgr'''}
+    - {name: kOSXMIDIComponentSubType, value: '''osxm'''}
+- enum:
+    values:
+    - {name: kNoteRequestNoGM, value: 1}
+    - {name: kNoteRequestNoSynthType, value: 2}
+    - {name: kNoteRequestSynthMustMatch, value: 4}
+- enum:
+    values:
+    - {name: kSynthesizerDynamicVoice, value: 1}
+    - {name: kSynthesizerUsesMIDIPort, value: 2}
+    - {name: kSynthesizerMicrotone, value: 4}
+    - {name: kSynthesizerHasSamples, value: 8}
+    - {name: kSynthesizerMixedDrums, value: 16}
+    - {name: kSynthesizerSoftware, value: 32}
+    - {name: kSynthesizerHardware, value: 64}
+    - {name: kSynthesizerDynamicChannel, value: 128}
+    - {name: kSynthesizerHogsSystemChannel, value: 256}
+    - {name: kSynthesizerHasSystemChannel, value: 512}
+    - {name: kSynthesizerSlowSetPart, value: 1024}
+    - {name: kSynthesizerOffline, value: 2048}
+    - {name: kSynthesizerGM, value: 16384}
+    - {name: kSynthesizerDLS, value: 32768}
+    - {name: kSynthesizerSoundLocalization, value: 65536}
+- typedef: {name: InstrumentInfoRecordPtr, type: InstrumentInfoRecord*}
+- typedef: {name: QTMIDIPortListPtr, type: QTMIDIPortList*}
+- enum:
+    values:
+    - {name: kControllerModulationWheel, value: 1}
+    - {name: kControllerBreath, value: 2}
+    - {name: kControllerFoot, value: 4}
+    - {name: kControllerPortamentoTime, value: 5}
+    - {name: kControllerVolume, value: 7}
+    - {name: kControllerBalance, value: 8}
+    - {name: kControllerPan, value: 10}
+    - {name: kControllerExpression, value: 11}
+    - {name: kControllerPitchBend, value: 32}
+    - {name: kControllerAfterTouch, value: 33}
+    - {name: kControllerPartTranspose, value: 40}
+    - {name: kControllerTuneTranspose, value: 41}
+    - {name: kControllerPartVolume, value: 42}
+    - {name: kControllerTuneVolume, value: 43}
+    - {name: kControllerSustain, value: 64}
+    - {name: kControllerPortamento, value: 65}
+    - {name: kControllerSostenuto, value: 66}
+    - {name: kControllerSoftPedal, value: 67}
+    - {name: kControllerReverb, value: 91}
+    - {name: kControllerTremolo, value: 92}
+    - {name: kControllerChorus, value: 93}
+    - {name: kControllerCeleste, value: 94}
+    - {name: kControllerPhaser, value: 95}
+- enum:
+    values:
+    - {name: kTuneStartNow, value: 1}
+    - {name: kTuneDontClipNotes, value: 2}
+    - {name: kTuneExcludeEdgeNotes, value: 4}
+    - {name: kTuneQuickStart, value: 8}
+    - {name: kTuneLoopUntil, value: 16}
+    - {name: kTunePlayDifference, value: 32}
+    - {name: kTunePlayConcurrent, value: 64}
+    - {name: kTuneStartNewMaster, value: 16384}
+- enum:
+    values:
+    - {name: kTuneStopFade, value: 1}
+    - {name: kTuneStopSustain, value: 2}
+    - {name: kTuneStopInstant, value: 4}
+    - {name: kTuneStopReleaseChannels, value: 8}
+- struct:
+    name: GCInstrumentData
+    members:
+    - {name: tone, type: ToneDescription}
+    - {name: knobCount, type: long}
+    - {name: knob, type: 'long[1]'}
+- uppcalls:
+    name: MusicMIDISendUPPCalls
+    return: ComponentResult
+    args:
+    - {name: ci, type: ComponentInstance}
+    - {name: refCon, type: long}
+    - {name: mmp, type: MusicMIDIPacket *}
+    callback: MusicMIDISend
+    calls: [NewMusicMIDISendUPP, DisposeMusicMIDISendUPP, InvokeMusicMIDISendUPP]
+    procptr: false
+    upp: false
+- uppcalls:
+    name: MusicMIDIReadHookUPPCalls
+    return: ComponentResult
+    args:
+    - {name: mp, type: MusicMIDIPacket *}
+    - {name: myRefCon, type: long}
+    callback: MusicMIDIReadHook
+    calls: [NewMusicMIDIReadHookUPP, DisposeMusicMIDIReadHookUPP, InvokeMusicMIDIReadHookUPP]
+    procptr: true
+    upp: false
+- uppcalls:
+    name: MusicOfflineDataUPPCalls
+    return: ComponentResult
+    args:
+    - {name: SoundData, type: Ptr}
+    - {name: numBytes, type: long}
+    - {name: myRefCon, type: long}
+    callback: MusicOfflineData
+    calls: [NewMusicOfflineDataUPP, DisposeMusicOfflineDataUPP, InvokeMusicOfflineDataUPP]
+    procptr: true
+    upp: false
+- uppcalls:
+    name: TuneCallBackUPPCalls
+    return: void
+    args:
+    - {name: status, type: const TuneStatus *}
+    - {name: refCon, type: long}
+    callback: TuneCallBack
+    calls: [NewTuneCallBackUPP, DisposeTuneCallBackUPP, InvokeTuneCallBackUPP]
+    procptr: true
+    upp: false

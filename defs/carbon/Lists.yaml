@@ -1,8 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 # Imported by tools/import-carbon.py from clang-retro/macosx-sdk
-# headers/carbon/HIToolbox/Lists.own.yaml, which was written from the published
-# documentation of the interface. Do not edit: change macosx-sdk
-# and import again.
+# headers/carbon/HIToolbox/Lists.own.yaml
+# Do not edit: change macosx-sdk and import again.
 - typedef: {name: ListRef, type: ListHandle}
 - typedef: {name: ListBounds, type: Rect}
 - typedef: {name: ListDefType, type: UInt32}
@@ -54,6 +53,11 @@
     args:
     - {name: list, type: ListHandle}
     - {name: view, type: Rect *}
+- function:
+    name: GetListPort
+    return: CGrafPtr
+    args:
+    - {name: list, type: ListHandle}
 - function:
     name: GetListCellIndent
     return: Point *
@@ -151,6 +155,12 @@
     args:
     - {name: list, type: ListHandle}
     - {name: view, type: const Rect *}
+- function:
+    name: SetListPort
+    return: void
+    args:
+    - {name: list, type: ListHandle}
+    - {name: port, type: CGrafPtr}
 - function:
     name: SetListCellIndent
     return: void

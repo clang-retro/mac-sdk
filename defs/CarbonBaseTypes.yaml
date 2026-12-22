@@ -1,0 +1,53 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# The basic types that the CarbonLib calls of Mac OS X use: the Quartz
+# (Core Graphics) types that pass through CarbonLib, the process ID and
+# the version resource. Written from the published documentation of the
+# interface. Core Graphics is a Mac OS X library: on Mac OS 9, the calls
+# that take these types return an error or do nothing.
+- api: carbon
+  typedef: {name: CGFloat, type: float}
+- api: carbon
+  struct:
+    name: CGPoint
+    members:
+    - {name: x, type: CGFloat}
+    - {name: y, type: CGFloat}
+    size: 8
+- api: carbon
+  struct:
+    name: CGSize
+    members:
+    - {name: width, type: CGFloat}
+    - {name: height, type: CGFloat}
+    size: 8
+- api: carbon
+  struct:
+    name: CGRect
+    members:
+    - {name: origin, type: CGPoint}
+    - {name: size, type: CGSize}
+    size: 16
+- api: carbon
+  typedef: {name: CGContextRef, type: struct CGContext*}
+- api: carbon
+  typedef: {name: CGImageRef, type: struct CGImage*}
+# The process ID of Mac OS X (int, as in the C library's sys/types.h,
+# which uses the same guard).
+- api: carbon
+  verbatim: |
+    #ifndef _PID_T_DECLARED
+    typedef int pid_t;
+    #define _PID_T_DECLARED
+    #endif
+# A 'vers' resource.
+- struct:
+    name: VersRec
+    members:
+    - {name: numericVersion, type: NumVersion}
+    - {name: countryCode, type: short}
+    - {name: shortVersion, type: Str255}
+    - {name: reallyLongVersion, type: Str255}
+    size: 518
+- typedef: {name: VersRecPtr, type: VersRec*}
+- typedef: {name: VersRecHndl, type: VersRecPtr*}
+- typedef: {name: StyleParameter, type: short}

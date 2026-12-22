@@ -56,6 +56,7 @@
 #include "mv/ToolboxUtil.h"
 #include "mv/CStringGlue.h"
 #include "mv/CTBUtilities.h"
+#include "mv/CarbonBaseTypes.h"
 #include "mv/CarbonEventErrors.h"
 #include "mv/CodeFragments.h"
 #include "mv/ColorPicker.h"
@@ -138,6 +139,7 @@
 #include "mv/VideoServices.h"
 #include "mv/carbon/AEDataModel.h"
 #include "mv/carbon/AEHelpers.h"
+#include "mv/carbon/AEInteraction.h"
 #include "mv/carbon/AEObjects.h"
 #include "mv/carbon/ASDebugging.h"
 #include "mv/carbon/ATSTypes.h"
@@ -151,6 +153,7 @@
 #include "mv/carbon/CarbonEventsCore.h"
 #include "mv/carbon/Menus.h"
 #include "mv/carbon/CarbonEvents.h"
+#include "mv/carbon/CodeFragments.h"
 #include "mv/carbon/Collections.h"
 #include "mv/carbon/ColorPicker.h"
 #include "mv/carbon/Components.h"
@@ -170,6 +173,7 @@
 #include "mv/carbon/HITextUtils.h"
 #include "mv/carbon/HTMLRendering.h"
 #include "mv/carbon/IBCarbonRuntime.h"
+#include "mv/carbon/Icons.h"
 #include "mv/carbon/IconsCore.h"
 #include "mv/carbon/ImageCodec.h"
 #include "mv/carbon/ImageCompression.h"
@@ -195,12 +199,15 @@
 #include "mv/carbon/PMDefinitions.h"
 #include "mv/carbon/PMApplication.h"
 #include "mv/carbon/PMCore.h"
+#include "mv/carbon/Power.h"
 #include "mv/carbon/Processes.h"
 #include "mv/carbon/QuickTimeComponents.h"
+#include "mv/carbon/QuickTimeMusic.h"
 #include "mv/carbon/QuickTimeStreaming.h"
 #include "mv/carbon/QuickTimeVR.h"
 #include "mv/carbon/Quickdraw.h"
 #include "mv/carbon/Resources.h"
+#include "mv/carbon/SCSI.h"
 #include "mv/carbon/Scrap.h"
 #include "mv/carbon/Sound.h"
 #include "mv/carbon/SpeechRecognition.h"
@@ -208,10 +215,14 @@
 #include "mv/carbon/TSMTE.h"
 #include "mv/carbon/TextEdit.h"
 #include "mv/carbon/TextServices.h"
+#include "mv/carbon/Timer.h"
 #include "mv/carbon/TypeSelect.h"
 #include "mv/carbon/fp.h"
 #if TARGET_API_MAC_CARBON
 #include <CoreFoundation/CoreFoundation.h>
+#include <ImageCapture/ImageCapture.h>
+#include <DVComponentGlue/IsochronousDataHandler.h>
+#include <DVComponentGlue/DeviceControl.h>
 #endif
 
 #ifdef __cplusplus

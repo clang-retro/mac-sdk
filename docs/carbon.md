@@ -94,6 +94,29 @@ all of them. The names of Apple's headers (for example
   arrays, dictionaries, numbers, URLs, bundles, preferences, property
   lists, XML and plug-ins. `CFSTR` makes its strings at run time with
   `__CFStringMakeConstantString` of CarbonLib.
+- The QuickDraw port accessors (`GetPortPenSize`, `SetPortClipRegion`
+  and the others) and the calls that connect QuickDraw and Quartz
+  (`QDBeginCGContext`, `CreateCGContextForPort`). The Quartz types
+  (`CGContextRef`, `CGImageRef`, `CGRect`) are in
+  `defs/CarbonBaseTypes.yaml`.
+- Image Capture (`<ImageCapture/ImageCapture.h>`) and the FireWire video
+  components of QuickTime (`<DVComponentGlue/IsochronousDataHandler.h>`
+  and `<DVComponentGlue/DeviceControl.h>`).
+- The math calls. The C library of the SDK gives the calls of
+  `<math.h>` and `<fenv.h>`, as it does for classic programs.
+  `<fp.h>` declares the calls of MathLib that the C library does not
+  have: `rinttol`, `roundtol` and `nextafterd`. Here, `long double` is
+  `double`, so the long double forms of `<fp.h>` and `<Math64.h>` (for
+  example `relationl` and `LongDoubleToSInt64`) are macros for the
+  double forms.
+
+The headers declare all of the calls that CarbonLib 1.6 exports (see
+[Carbon completeness](carbon-completeness.md)). Some of them are for
+Mac OS X only (for example `GetProcessPID`, the Dock tile calls and
+Image Capture), and an older CarbonLib does not export them. The imports
+from CarbonLib are not weak, so the Code Fragment Manager does not
+start a program that uses such a call on Mac OS 9. CarbonLib 1.4 of
+Mac OS 9.2.1 does not have `GetProcessPID`, for example.
 
 `examples/carbon/events.c` is a Carbon Events application.
 
@@ -117,16 +140,19 @@ declared, or the link stops with an error (see above).
 
 | Files | Source | Tool |
 | --- | --- | --- |
-| `defs/carbon/*.yaml` | The clean-room Carbon definitions of clang-retro/macosx-sdk (`headers/carbon/*/*.own.yaml`, Apache-2.0 WITH LLVM-exception) | `tools/import-carbon.py` |
+| `defs/carbon/*.yaml` | The Carbon definitions of clang-retro/macosx-sdk: `headers/carbon/*/*.own.yaml` (clean-room, Apache-2.0 WITH LLVM-exception) and `headers/carbon/*/*.yaml` (from `defs/`, MIT and Apache-2.0 WITH LLVM-exception), and the `EXTRA` items of the tool | `tools/import-carbon.py` |
+| `include/ImageCapture/`, `include/DVComponentGlue/` | The clean-room C headers of clang-retro/macosx-sdk (`frameworks/`, Apache-2.0 WITH LLVM-exception) | `tools/import-frameworks.py` |
 | `include/CoreFoundation/` | CF-368.28 of the Darwin sources, with the changes of macosx-sdk (APSL 2.0) | `tools/import-cf.py` |
 | `defs/MacErrors.yaml` | The result codes of `MacErrors.h` of the Darwin sources (APSL 2.0) that `defs/` does not have | `tools/import-errors.py` |
 | `defs/CarbonEventErrors.yaml` | The result codes of the Carbon Event Manager, written from the documentation | By hand |
+| `defs/CarbonBaseTypes.yaml` | The Quartz types, `pid_t` and the `vers` resource, written from the documentation | By hand |
 
 Each tool takes a macosx-sdk checkout:
 
 ```sh
 CLANG=path/to/clang python3 tools/import-carbon.py ../macosx-sdk
 python3 tools/import-cf.py ../macosx-sdk
+python3 tools/import-frameworks.py ../macosx-sdk
 python3 tools/import-errors.py ../macosx-sdk
 ```
 
@@ -140,8 +166,15 @@ the tool again. `tools/import-carbon.py` keeps only these items:
   exports, or an item that such a header needs. The headers of Mac OS X
   only (for example the accessibility headers) thus give nothing.
 
-It does not keep the items that have an `if` condition. They are for
-releases of Mac OS X.
+It keeps an item that has an `if` condition only if the condition is
+true for Mac OS X 10.2 (the Core Foundation of CarbonLib) without
+`__LP64__`.
+
+For a callback whose UPP type the classic definitions declare, but not
+its `NewXUPP`, `DisposeXUPP` and `InvokeXUPP` calls, the tool writes an
+`uppcalls` item. `tools/gen-headers.py` declares only the calls of that
+item, and the `ProcPtr` and UPP types if no other definition declares
+them.
 
 `tools/gen-headers.py` makes `include/mv/carbon/NAME.h` from
 `defs/carbon/NAME.yaml`. Each of these headers is empty if

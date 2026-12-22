@@ -10,6 +10,7 @@
 #include <CoreFoundation/CoreFoundation.h>
 #include "../Components.h"
 #include "../MacTypes.h"
+#include "../QuickTime4.h"
 
 #pragma options align=mac68k
 /* The headers' own inline code may call newer calls behind a
@@ -41,6 +42,20 @@ typedef ImageCodecDrawBandCompleteProcPtr ImageCodecDrawBandCompleteUPP;
 #endif
 #define NewImageCodecDrawBandCompleteProc(proc) NewImageCodecDrawBandCompleteUPP(proc)
 #define DisposeImageCodecDrawBandCompleteProc(proc) DisposeImageCodecDrawBandCompleteUPP(proc)
+
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef pascal void (*ImageCodecTimeTriggerProcPtr)(void *refcon);
+pascal ImageCodecTimeTriggerUPP NewImageCodecTimeTriggerUPP(ImageCodecTimeTriggerProcPtr userRoutine) MAC_IMPORT(NewImageCodecTimeTriggerUPP);
+pascal void DisposeImageCodecTimeTriggerUPP(ImageCodecTimeTriggerUPP userUPP) MAC_IMPORT(DisposeImageCodecTimeTriggerUPP);
+pascal void InvokeImageCodecTimeTriggerUPP(void *refcon, ImageCodecTimeTriggerUPP userUPP) MAC_IMPORT(InvokeImageCodecTimeTriggerUPP);
+#endif
+
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef pascal ComponentResult (*ImageCodecMPDrawBandProcPtr)(void *refcon, ImageSubCodecDecompressRecord *drp);
+pascal ImageCodecMPDrawBandUPP NewImageCodecMPDrawBandUPP(ImageCodecMPDrawBandProcPtr userRoutine) MAC_IMPORT(NewImageCodecMPDrawBandUPP);
+pascal void DisposeImageCodecMPDrawBandUPP(ImageCodecMPDrawBandUPP userUPP) MAC_IMPORT(DisposeImageCodecMPDrawBandUPP);
+pascal ComponentResult InvokeImageCodecMPDrawBandUPP(void *refcon, ImageSubCodecDecompressRecord *drp, ImageCodecMPDrawBandUPP userUPP) MAC_IMPORT(InvokeImageCodecMPDrawBandUPP);
+#endif
 
 #ifdef __cplusplus
 }

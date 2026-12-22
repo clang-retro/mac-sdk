@@ -1,8 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 # Imported by tools/import-carbon.py from clang-retro/macosx-sdk
-# headers/carbon/HIToolbox/MacWindows.own.yaml, which was written from the published
-# documentation of the interface. Do not edit: change macosx-sdk
-# and import again.
+# headers/carbon/HIToolbox/MacWindows.own.yaml
+# Do not edit: change macosx-sdk and import again.
 - typedef: {name: WindowPartCode, type: SInt16}
 - typedef: {name: WindowGroupRef, type: struct OpaqueWindowGroupRef *}
 - typedef: {name: WindowGroupAttributes, type: UInt32}
@@ -451,6 +450,11 @@
     - {name: inOptions, type: WindowGroupContentOptions}
     - {name: outIndex, type: UInt32 *}
 - function:
+    name: GetWindowFromPort
+    return: WindowRef
+    args:
+    - {name: port, type: CGrafPtr}
+- function:
     name: GetWindowPropertyAttributes
     return: OSStatus
     args:
@@ -680,8 +684,25 @@
     - {name: inSheet, type: WindowRef}
     - {name: outParentWindow, type: WindowRef *}
 - function:
+    name: CreateQDContextForCollapsedWindowDockTile
+    return: OSStatus
+    args:
+    - {name: inWindow, type: WindowRef}
+    - {name: outContext, type: CGrafPtr *}
+- function:
+    name: ReleaseQDContextForCollapsedWindowDockTile
+    return: OSStatus
+    args:
+    - {name: inWindow, type: WindowRef}
+    - {name: inContext, type: CGrafPtr}
+- function:
     name: UpdateCollapsedWindowDockTile
     return: OSStatus
+    args:
+    - {name: inWindow, type: WindowRef}
+- function:
+    name: GetWindowStructurePort
+    return: CGrafPtr
     args:
     - {name: inWindow, type: WindowRef}
 - function:

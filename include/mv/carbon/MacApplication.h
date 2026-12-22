@@ -8,9 +8,11 @@
 #include "../../ConditionalMacros.h"
 #if TARGET_API_MAC_CARBON
 #include <CoreFoundation/CoreFoundation.h>
+#include "../CarbonBaseTypes.h"
 #include "../DriverServices.h"
 #include "../MacTypes.h"
 #include "../MenuMgr.h"
+#include "../QuickDraw.h"
 
 #pragma options align=mac68k
 /* The headers' own inline code may call newer calls behind a
@@ -56,11 +58,25 @@ enum {
 
 #define kHISymbolicHotKeyEnabled CFSTR("kHISymbolicHotKeyEnabled")
 
+pascal OSStatus SetApplicationDockTileImage(CGImageRef inImage) MAC_IMPORT(SetApplicationDockTileImage);
+
+pascal OSStatus OverlayApplicationDockTileImage(CGImageRef inImage) MAC_IMPORT(OverlayApplicationDockTileImage);
+
 pascal OSStatus RestoreApplicationDockTileImage(void) MAC_IMPORT(RestoreApplicationDockTileImage);
+
+pascal CGContextRef BeginCGContextForApplicationDockTile(void) MAC_IMPORT(BeginCGContextForApplicationDockTile);
+
+pascal void EndCGContextForApplicationDockTile(CGContextRef inContext) MAC_IMPORT(EndCGContextForApplicationDockTile);
+
+pascal CGrafPtr BeginQDContextForApplicationDockTile(void) MAC_IMPORT(BeginQDContextForApplicationDockTile);
+
+pascal void EndQDContextForApplicationDockTile(CGrafPtr inContext) MAC_IMPORT(EndQDContextForApplicationDockTile);
 
 pascal OSStatus SetApplicationDockTileMenu(MenuRef inMenu) MAC_IMPORT(SetApplicationDockTileMenu);
 
 pascal MenuRef GetApplicationDockTileMenu(void) MAC_IMPORT(GetApplicationDockTileMenu);
+
+pascal OSStatus CreateCGImageFromPixMaps(PixMapHandle inImage, PixMapHandle inMask, CGImageRef *outImage) MAC_IMPORT(CreateCGImageFromPixMaps);
 
 pascal TextEncoding GetApplicationTextEncoding(void) MAC_IMPORT(GetApplicationTextEncoding);
 

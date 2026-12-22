@@ -1008,6 +1008,9 @@ typedef ATSCubicMoveToProcPtr ATSCubicMoveToUPP;
 #define DisposeATSCubicMoveToUPP(upp) ((void)0)
 #define NewATSCubicMoveToProc(proc) NewATSCubicMoveToUPP(proc)
 #define DisposeATSCubicMoveToProc(proc) DisposeATSCubicMoveToUPP(proc)
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+pascal OSStatus InvokeATSCubicMoveToUPP(const Float32Point *pt, void *callBackDataPtr, ATSCubicMoveToUPP userUPP) MAC_IMPORT(InvokeATSCubicMoveToUPP);
+#endif
 
 typedef pascal OSStatus (*ATSCubicLineToProcPtr)(const Float32Point *pt, void *callBackDataPtr);
 typedef ATSCubicLineToProcPtr ATSCubicLineToUPP;
@@ -1015,6 +1018,9 @@ typedef ATSCubicLineToProcPtr ATSCubicLineToUPP;
 #define DisposeATSCubicLineToUPP(upp) ((void)0)
 #define NewATSCubicLineToProc(proc) NewATSCubicLineToUPP(proc)
 #define DisposeATSCubicLineToProc(proc) DisposeATSCubicLineToUPP(proc)
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+pascal OSStatus InvokeATSCubicLineToUPP(const Float32Point *pt, void *callBackDataPtr, ATSCubicLineToUPP userUPP) MAC_IMPORT(InvokeATSCubicLineToUPP);
+#endif
 
 typedef pascal OSStatus (*ATSCubicCurveToProcPtr)(const Float32Point *pt1, const Float32Point *pt2, const Float32Point *pt3, void *callBackDataPtr);
 typedef ATSCubicCurveToProcPtr ATSCubicCurveToUPP;
@@ -1022,6 +1028,9 @@ typedef ATSCubicCurveToProcPtr ATSCubicCurveToUPP;
 #define DisposeATSCubicCurveToUPP(upp) ((void)0)
 #define NewATSCubicCurveToProc(proc) NewATSCubicCurveToUPP(proc)
 #define DisposeATSCubicCurveToProc(proc) DisposeATSCubicCurveToUPP(proc)
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+pascal OSStatus InvokeATSCubicCurveToUPP(const Float32Point *pt1, const Float32Point *pt2, const Float32Point *pt3, void *callBackDataPtr, ATSCubicCurveToUPP userUPP) MAC_IMPORT(InvokeATSCubicCurveToUPP);
+#endif
 
 typedef pascal OSStatus (*ATSCubicClosePathProcPtr)(void *callBackDataPtr);
 typedef ATSCubicClosePathProcPtr ATSCubicClosePathUPP;
@@ -1029,6 +1038,9 @@ typedef ATSCubicClosePathProcPtr ATSCubicClosePathUPP;
 #define DisposeATSCubicClosePathUPP(upp) ((void)0)
 #define NewATSCubicClosePathProc(proc) NewATSCubicClosePathUPP(proc)
 #define DisposeATSCubicClosePathProc(proc) DisposeATSCubicClosePathUPP(proc)
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+pascal OSStatus InvokeATSCubicClosePathUPP(void *callBackDataPtr, ATSCubicClosePathUPP userUPP) MAC_IMPORT(InvokeATSCubicClosePathUPP);
+#endif
 
 typedef pascal OSStatus (*ATSQuadraticNewPathProcPtr)(void *callBackDataPtr);
 typedef ATSQuadraticNewPathProcPtr ATSQuadraticNewPathUPP;
@@ -1036,6 +1048,9 @@ typedef ATSQuadraticNewPathProcPtr ATSQuadraticNewPathUPP;
 #define DisposeATSQuadraticNewPathUPP(upp) ((void)0)
 #define NewATSQuadraticNewPathProc(proc) NewATSQuadraticNewPathUPP(proc)
 #define DisposeATSQuadraticNewPathProc(proc) DisposeATSQuadraticNewPathUPP(proc)
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+pascal OSStatus InvokeATSQuadraticNewPathUPP(void *callBackDataPtr, ATSQuadraticNewPathUPP userUPP) MAC_IMPORT(InvokeATSQuadraticNewPathUPP);
+#endif
 
 typedef pascal OSStatus (*ATSQuadraticLineProcPtr)(const Float32Point *pt1, const Float32Point *pt2, void *callBackDataPtr);
 typedef ATSQuadraticLineProcPtr ATSQuadraticLineUPP;
@@ -1043,6 +1058,9 @@ typedef ATSQuadraticLineProcPtr ATSQuadraticLineUPP;
 #define DisposeATSQuadraticLineUPP(upp) ((void)0)
 #define NewATSQuadraticLineProc(proc) NewATSQuadraticLineUPP(proc)
 #define DisposeATSQuadraticLineProc(proc) DisposeATSQuadraticLineUPP(proc)
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+pascal OSStatus InvokeATSQuadraticLineUPP(const Float32Point *pt1, const Float32Point *pt2, void *callBackDataPtr, ATSQuadraticLineUPP userUPP) MAC_IMPORT(InvokeATSQuadraticLineUPP);
+#endif
 
 typedef pascal OSStatus (*ATSQuadraticCurveProcPtr)(const Float32Point *pt1, const Float32Point *controlPt, const Float32Point *pt2, void *callBackDataPtr);
 typedef ATSQuadraticCurveProcPtr ATSQuadraticCurveUPP;
@@ -1050,6 +1068,9 @@ typedef ATSQuadraticCurveProcPtr ATSQuadraticCurveUPP;
 #define DisposeATSQuadraticCurveUPP(upp) ((void)0)
 #define NewATSQuadraticCurveProc(proc) NewATSQuadraticCurveUPP(proc)
 #define DisposeATSQuadraticCurveProc(proc) DisposeATSQuadraticCurveUPP(proc)
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+pascal OSStatus InvokeATSQuadraticCurveUPP(const Float32Point *pt1, const Float32Point *controlPt, const Float32Point *pt2, void *callBackDataPtr, ATSQuadraticCurveUPP userUPP) MAC_IMPORT(InvokeATSQuadraticCurveUPP);
+#endif
 
 typedef pascal OSStatus (*ATSQuadraticClosePathProcPtr)(void *callBackDataPtr);
 typedef ATSQuadraticClosePathProcPtr ATSQuadraticClosePathUPP;
@@ -1057,6 +1078,9 @@ typedef ATSQuadraticClosePathProcPtr ATSQuadraticClosePathUPP;
 #define DisposeATSQuadraticClosePathUPP(upp) ((void)0)
 #define NewATSQuadraticClosePathProc(proc) NewATSQuadraticClosePathUPP(proc)
 #define DisposeATSQuadraticClosePathProc(proc) DisposeATSQuadraticClosePathUPP(proc)
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+pascal OSStatus InvokeATSQuadraticClosePathUPP(void *callBackDataPtr, ATSQuadraticClosePathUPP userUPP) MAC_IMPORT(InvokeATSQuadraticClosePathUPP);
+#endif
 
 #if !TARGET_CPU_68K
 pascal OSStatus ATSUClearLineControls(ATSUTextLayout iLayout, UniCharArrayOffset iLineStart, ItemCount iTagCount, ATSUAttributeTag *iTag) MAC_IMPORT(ATSUClearLineControls);

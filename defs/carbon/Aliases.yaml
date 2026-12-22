@@ -1,8 +1,10 @@
-# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# SPDX-License-Identifier: MIT AND Apache-2.0 WITH LLVM-exception
 # Imported by tools/import-carbon.py from clang-retro/macosx-sdk
-# headers/carbon/CarbonCore/Aliases.own.yaml, which was written from the published
-# documentation of the interface. Do not edit: change macosx-sdk
-# and import again.
+# headers/carbon/CarbonCore/Aliases.own.yaml
+# headers/carbon/CarbonCore/Aliases.yaml
+# (the HEADER.yaml files come from Multiversal Interfaces, see
+# defs/COPYING.multiversal).
+# Do not edit: change macosx-sdk and import again.
 - funptr:
     name: FSAliasFilterProcPtr
     return: Boolean
@@ -38,6 +40,7 @@
     - {name: volumeHasPersistentFileIDs, type: Boolean}
     - {name: isDirectory, type: Boolean}
 - typedef: {name: FSAliasInfoPtr, type: FSAliasInfo*}
+- typedef: {name: AliasPtr, type: AliasRecord*}
 - function:
     name: MatchAliasNoUI
     return: OSErr
@@ -59,3 +62,14 @@
     - {name: targetIsFolder, type: Boolean *}
     - {name: wasAliased, type: Boolean *}
     - {name: mountFlags, type: unsigned long}
+- uppcalls:
+    name: AliasFilterUPPCalls
+    return: Boolean
+    args:
+    - {name: cpbPtr, type: CInfoPBPtr}
+    - {name: quitFlag, type: Boolean *}
+    - {name: myDataPtr, type: Ptr}
+    callback: AliasFilter
+    calls: [NewAliasFilterUPP, DisposeAliasFilterUPP, InvokeAliasFilterUPP]
+    procptr: true
+    upp: false

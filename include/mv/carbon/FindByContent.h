@@ -48,6 +48,13 @@ typedef FBCHitTestProcPtr FBCHitTestUPP;
 #define NewFBCHitTestProc(proc) NewFBCHitTestUPP(proc)
 #define DisposeFBCHitTestProc(proc) DisposeFBCHitTestUPP(proc)
 
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr FBCCallbackUPP;
+pascal FBCCallbackUPP NewFBCCallbackUPP(FBCCallbackProcPtr userRoutine) MAC_IMPORT(NewFBCCallbackUPP);
+pascal void DisposeFBCCallbackUPP(FBCCallbackUPP userUPP) MAC_IMPORT(DisposeFBCCallbackUPP);
+pascal Boolean InvokeFBCCallbackUPP(UInt16 phase, float percentDone, void *data, FBCCallbackUPP userUPP) MAC_IMPORT(InvokeFBCCallbackUPP);
+#endif
+
 pascal OSErr FBCDoCFStringSearch(FBCSearchSession theSession, CFStringRef queryString, const FSSpec targetDirs[], UInt32 numTargets, UInt32 maxHits, UInt32 maxHitWords) MAC_IMPORT(FBCDoCFStringSearch);
 
 pascal OSErr FBCGetHitDocumentRef(FBCSearchSession theSession, UInt32 hitNumber, FSRef *theDocument) MAC_IMPORT(FBCGetHitDocumentRef);

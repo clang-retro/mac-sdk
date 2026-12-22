@@ -65,6 +65,8 @@ pascal OSAError OSADebuggerGetPreviousCallFrame(ComponentInstance scriptingCompo
 
 pascal OSAError OSADebuggerDisposeCallFrame(ComponentInstance scriptingComponent, OSADebugCallFrameRef inCallFrame) MAC_IMPORT(OSADebuggerDisposeCallFrame);
 
+pascal OSAError OSADebuggerCountVariables(ComponentInstance scriptingComponent, OSADebugCallFrameRef inCallFrame, long *outVariableCount) MAC_IMPORT(OSADebuggerCountVariables);
+
 #ifdef __cplusplus
 }
 #endif
