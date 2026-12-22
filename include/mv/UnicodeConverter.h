@@ -79,7 +79,13 @@ enum {
 };
 
 typedef pascal OSStatus (*UnicodeToTextFallbackProcPtr)(UniChar *iSrcUniStr, ByteCount iSrcUniStrLen, ByteCount *oSrcConvLen, TextPtr oDestStr, ByteCount iDestStrLen, ByteCount *oDestConvLen, LogicalAddress iInfoPtr, ConstUnicodeMappingPtr iUnicodeMappingPtr);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr UnicodeToTextFallbackUPP;
+enum { uppUnicodeToTextFallbackProcInfo = 0x003FFFF0 };
+pascal UnicodeToTextFallbackUPP NewUnicodeToTextFallbackUPP(UnicodeToTextFallbackProcPtr userRoutine) MAC_IMPORT(NewUnicodeToTextFallbackUPP);
+pascal void DisposeUnicodeToTextFallbackUPP(UnicodeToTextFallbackUPP userUPP) MAC_IMPORT(DisposeUnicodeToTextFallbackUPP);
+pascal OSStatus InvokeUnicodeToTextFallbackUPP(UniChar *iSrcUniStr, ByteCount iSrcUniStrLen, ByteCount *oSrcConvLen, TextPtr oDestStr, ByteCount iDestStrLen, ByteCount *oDestConvLen, LogicalAddress iInfoPtr, ConstUnicodeMappingPtr iUnicodeMappingPtr, UnicodeToTextFallbackUPP userUPP) MAC_IMPORT(InvokeUnicodeToTextFallbackUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr UnicodeToTextFallbackUPP;
 enum { uppUnicodeToTextFallbackProcInfo = 0x003FFFF0 };
 #define NewUnicodeToTextFallbackUPP(proc) ((UnicodeToTextFallbackUPP)NewRoutineDescriptor((ProcPtr)(proc), uppUnicodeToTextFallbackProcInfo, GetCurrentArchitecture()))

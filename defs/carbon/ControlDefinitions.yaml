@@ -1,0 +1,441 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/HIToolbox/ControlDefinitions.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- typedef: {name: ControlBevelThickness, type: UInt16}
+- enum:
+    values:
+    - {name: kControlBevelButtonNoBevel, value: 3}
+- typedef: {name: ControlBevelButtonBehavior, type: UInt16}
+- enum:
+    values:
+    - {name: kControlBehaviorCommandMenu, value: 8192}
+- typedef: {name: ControlBevelButtonMenuBehavior, type: UInt16}
+- typedef: {name: ControlBevelButtonMenuPlacement, type: UInt16}
+- enum:
+    values:
+    - {name: kControlBevelButtonMenuOnBottom, value: 0}
+- typedef: {name: ControlSliderOrientation, type: UInt16}
+- enum:
+    values:
+    - {name: kControlSliderPointsDownOrRight, value: 0}
+    - {name: kControlSliderPointsUpOrLeft, value: 1}
+    - {name: kControlSliderDoesNotPoint, value: 2}
+- typedef: {name: ControlDisclosureTriangleOrientation, type: UInt16}
+- enum:
+    values:
+    - {name: kControlDisclosureTrianglePointDefault, value: 0}
+    - {name: kControlDisclosureTrianglePointRight, value: 1}
+    - {name: kControlDisclosureTrianglePointLeft, value: 2}
+- typedef: {name: ControlTabSize, type: UInt16}
+- enum:
+    values:
+    - {name: kControlTabSizeLarge, value: kControlSizeNormal}
+    - {name: kControlTabSizeSmall, value: kControlSizeSmall}
+    - {name: kControlTabSizeMini, value: kControlSizeMini}
+- typedef: {name: ControlTabDirection, type: UInt16}
+- enum:
+    values:
+    - {name: kControlTabDirectionNorth, value: 0}
+    - {name: kControlTabDirectionSouth, value: 1}
+    - {name: kControlTabDirectionEast, value: 2}
+    - {name: kControlTabDirectionWest, value: 3}
+- struct:
+    name: ControlTabEntry
+    members:
+    - {name: icon, type: ControlButtonContentInfo *}
+    - {name: name, type: CFStringRef}
+    - {name: enabled, type: Boolean}
+- typedef: {name: ControlPopupArrowOrientation, type: UInt16}
+- enum:
+    values:
+    - {name: kControlPopupArrowOrientationEast, value: 0}
+    - {name: kControlPopupArrowOrientationWest, value: 1}
+    - {name: kControlPopupArrowOrientationNorth, value: 2}
+    - {name: kControlPopupArrowOrientationSouth, value: 3}
+- typedef: {name: ControlPopupArrowSize, type: UInt16}
+- enum:
+    values:
+    - {name: kControlPopupArrowSizeNormal, value: 0}
+    - {name: kControlPopupArrowSizeSmall, value: 1}
+- typedef: {name: ControlClockType, type: UInt16}
+- enum:
+    values:
+    - {name: kControlClockTypeHourMinute, value: 0}
+    - {name: kControlClockTypeHourMinuteSecond, value: 1}
+    - {name: kControlClockTypeMonthDayYear, value: 2}
+    - {name: kControlClockTypeMonthYear, value: 3}
+- typedef: {name: ControlClockFlags, type: UInt32}
+- enum:
+    values:
+    - {name: kControlClockFlagsDefault, value: 0}
+    - {name: kControlClockFlagsDisplayOnly, value: 1}
+    - {name: kControlClockFlagsLive, value: 2}
+- typedef: {name: ControlPushButtonIconAlignment, type: UInt16}
+- enum:
+    values:
+    - {name: kControlPushButtonIconOnLeft, value: 6}
+    - {name: kControlPushButtonIconOnRight, value: 7}
+- typedef: {name: ControlRoundButtonSize, type: SInt16}
+- enum:
+    values:
+    - {name: kControlRoundButtonNormalSize, value: kControlSizeNormal}
+    - {name: kControlRoundButtonLargeSize, value: kControlSizeLarge}
+- enum:
+    values:
+    - {name: kControlEditUnicodeTextPostUpdateProcTag, value: '''upup'''}
+- funptr:
+    name: EditUnicodePostUpdateProcPtr
+    return: void
+    args:
+    - {name: uniText, type: UniCharArrayHandle}
+    - {name: uniTextLength, type: UniCharCount}
+    - {name: iStartOffset, type: UniCharArrayOffset}
+    - {name: iEndOffset, type: UniCharArrayOffset}
+    - {name: refcon, type: void *}
+- function:
+    name: CreateBevelButtonControl
+    return: OSStatus
+    args:
+    - {name: window, type: WindowRef}
+    - {name: boundsRect, type: const Rect *}
+    - {name: title, type: CFStringRef}
+    - {name: thickness, type: ControlBevelThickness}
+    - {name: behavior, type: ControlBevelButtonBehavior}
+    - {name: info, type: ControlButtonContentInfoPtr}
+    - {name: menuID, type: SInt16}
+    - {name: menuBehavior, type: ControlBevelButtonMenuBehavior}
+    - {name: menuPlacement, type: ControlBevelButtonMenuPlacement}
+    - {name: outControl, type: ControlRef *}
+- function:
+    name: CreateSliderControl
+    return: OSStatus
+    args:
+    - {name: window, type: WindowRef}
+    - {name: boundsRect, type: const Rect *}
+    - {name: value, type: SInt32}
+    - {name: minimum, type: SInt32}
+    - {name: maximum, type: SInt32}
+    - {name: orientation, type: ControlSliderOrientation}
+    - {name: numTickMarks, type: UInt16}
+    - {name: liveTracking, type: Boolean}
+    - {name: liveTrackingProc, type: ControlActionUPP}
+    - {name: outControl, type: ControlRef *}
+- function:
+    name: CreateDisclosureTriangleControl
+    return: OSStatus
+    args:
+    - {name: inWindow, type: WindowRef}
+    - {name: inBoundsRect, type: const Rect *}
+    - {name: inOrientation, type: ControlDisclosureTriangleOrientation}
+    - {name: inTitle, type: CFStringRef}
+    - {name: inInitialValue, type: SInt32}
+    - {name: inDrawTitle, type: Boolean}
+    - {name: inAutoToggles, type: Boolean}
+    - {name: outControl, type: ControlRef *}
+- function:
+    name: CreateProgressBarControl
+    return: OSStatus
+    args:
+    - {name: window, type: WindowRef}
+    - {name: boundsRect, type: const Rect *}
+    - {name: value, type: SInt32}
+    - {name: minimum, type: SInt32}
+    - {name: maximum, type: SInt32}
+    - {name: indeterminate, type: Boolean}
+    - {name: outControl, type: ControlRef *}
+- function:
+    name: CreateRelevanceBarControl
+    return: OSStatus
+    args:
+    - {name: window, type: WindowRef}
+    - {name: boundsRect, type: const Rect *}
+    - {name: value, type: SInt32}
+    - {name: minimum, type: SInt32}
+    - {name: maximum, type: SInt32}
+    - {name: outControl, type: ControlRef *}
+- function:
+    name: CreateLittleArrowsControl
+    return: OSStatus
+    args:
+    - {name: window, type: WindowRef}
+    - {name: boundsRect, type: const Rect *}
+    - {name: value, type: SInt32}
+    - {name: minimum, type: SInt32}
+    - {name: maximum, type: SInt32}
+    - {name: increment, type: SInt32}
+    - {name: outControl, type: ControlRef *}
+- function:
+    name: CreateChasingArrowsControl
+    return: OSStatus
+    args:
+    - {name: window, type: WindowRef}
+    - {name: boundsRect, type: const Rect *}
+    - {name: outControl, type: ControlRef *}
+- function:
+    name: CreateTabsControl
+    return: OSStatus
+    args:
+    - {name: window, type: WindowRef}
+    - {name: boundsRect, type: const Rect *}
+    - {name: size, type: ControlTabSize}
+    - {name: direction, type: ControlTabDirection}
+    - {name: numTabs, type: UInt16}
+    - {name: tabArray, type: const ControlTabEntry *}
+    - {name: outControl, type: ControlRef *}
+- function:
+    name: CreateSeparatorControl
+    return: OSStatus
+    args:
+    - {name: window, type: WindowRef}
+    - {name: boundsRect, type: const Rect *}
+    - {name: outControl, type: ControlRef *}
+- function:
+    name: CreateGroupBoxControl
+    return: OSStatus
+    args:
+    - {name: window, type: WindowRef}
+    - {name: boundsRect, type: const Rect *}
+    - {name: title, type: CFStringRef}
+    - {name: primary, type: Boolean}
+    - {name: outControl, type: ControlRef *}
+- function:
+    name: CreateCheckGroupBoxControl
+    return: OSStatus
+    args:
+    - {name: window, type: WindowRef}
+    - {name: boundsRect, type: const Rect *}
+    - {name: title, type: CFStringRef}
+    - {name: initialValue, type: SInt32}
+    - {name: primary, type: Boolean}
+    - {name: autoToggle, type: Boolean}
+    - {name: outControl, type: ControlRef *}
+- function:
+    name: CreatePopupGroupBoxControl
+    return: OSStatus
+    args:
+    - {name: window, type: WindowRef}
+    - {name: boundsRect, type: const Rect *}
+    - {name: title, type: CFStringRef}
+    - {name: primary, type: Boolean}
+    - {name: menuID, type: SInt16}
+    - {name: variableWidth, type: Boolean}
+    - {name: titleWidth, type: SInt16}
+    - {name: titleJustification, type: SInt16}
+    - {name: titleStyle, type: Style}
+    - {name: outControl, type: ControlRef *}
+- function:
+    name: CreateImageWellControl
+    return: OSStatus
+    args:
+    - {name: window, type: WindowRef}
+    - {name: boundsRect, type: const Rect *}
+    - {name: info, type: const ControlButtonContentInfo *}
+    - {name: outControl, type: ControlRef *}
+- function:
+    name: CreatePopupArrowControl
+    return: OSStatus
+    args:
+    - {name: window, type: WindowRef}
+    - {name: boundsRect, type: const Rect *}
+    - {name: orientation, type: ControlPopupArrowOrientation}
+    - {name: size, type: ControlPopupArrowSize}
+    - {name: outControl, type: ControlRef *}
+- function:
+    name: CreatePlacardControl
+    return: OSStatus
+    args:
+    - {name: window, type: WindowRef}
+    - {name: boundsRect, type: const Rect *}
+    - {name: outControl, type: ControlRef *}
+- function:
+    name: CreateClockControl
+    return: OSStatus
+    args:
+    - {name: window, type: WindowRef}
+    - {name: boundsRect, type: const Rect *}
+    - {name: clockType, type: ControlClockType}
+    - {name: clockFlags, type: ControlClockFlags}
+    - {name: outControl, type: ControlRef *}
+- function:
+    name: CreateUserPaneControl
+    return: OSStatus
+    args:
+    - {name: window, type: WindowRef}
+    - {name: boundsRect, type: const Rect *}
+    - {name: features, type: UInt32}
+    - {name: outControl, type: ControlRef *}
+- function:
+    name: CreateEditTextControl
+    return: OSStatus
+    args:
+    - {name: window, type: WindowRef}
+    - {name: boundsRect, type: const Rect *}
+    - {name: text, type: CFStringRef}
+    - {name: isPassword, type: Boolean}
+    - {name: useInlineInput, type: Boolean}
+    - {name: style, type: const ControlFontStyleRec *}
+    - {name: outControl, type: ControlRef *}
+- function:
+    name: CreateEditUnicodeTextControl
+    return: OSStatus
+    args:
+    - {name: window, type: WindowRef}
+    - {name: boundsRect, type: const Rect *}
+    - {name: text, type: CFStringRef}
+    - {name: isPassword, type: Boolean}
+    - {name: style, type: const ControlFontStyleRec *}
+    - {name: outControl, type: ControlRef *}
+- function:
+    name: CreateStaticTextControl
+    return: OSStatus
+    args:
+    - {name: window, type: WindowRef}
+    - {name: boundsRect, type: const Rect *}
+    - {name: text, type: CFStringRef}
+    - {name: style, type: const ControlFontStyleRec *}
+    - {name: outControl, type: ControlRef *}
+- function:
+    name: CreatePictureControl
+    return: OSStatus
+    args:
+    - {name: window, type: WindowRef}
+    - {name: boundsRect, type: const Rect *}
+    - {name: content, type: const ControlButtonContentInfo *}
+    - {name: dontTrack, type: Boolean}
+    - {name: outControl, type: ControlRef *}
+- function:
+    name: CreateIconControl
+    return: OSStatus
+    args:
+    - {name: inWindow, type: WindowRef}
+    - {name: inBoundsRect, type: const Rect *}
+    - {name: inIconContent, type: const ControlButtonContentInfo *}
+    - {name: inDontTrack, type: Boolean}
+    - {name: outControl, type: ControlRef *}
+- function:
+    name: CreateWindowHeaderControl
+    return: OSStatus
+    args:
+    - {name: window, type: WindowRef}
+    - {name: boundsRect, type: const Rect *}
+    - {name: isListHeader, type: Boolean}
+    - {name: outControl, type: ControlRef *}
+- function:
+    name: CreateListBoxControl
+    return: OSStatus
+    args:
+    - {name: window, type: WindowRef}
+    - {name: boundsRect, type: const Rect *}
+    - {name: autoSize, type: Boolean}
+    - {name: numRows, type: SInt16}
+    - {name: numColumns, type: SInt16}
+    - {name: horizScroll, type: Boolean}
+    - {name: vertScroll, type: Boolean}
+    - {name: cellHeight, type: SInt16}
+    - {name: cellWidth, type: SInt16}
+    - {name: hasGrowSpace, type: Boolean}
+    - {name: listDef, type: const ListDefSpec *}
+    - {name: outControl, type: ControlRef *}
+- function:
+    name: CreatePushButtonControl
+    return: OSStatus
+    args:
+    - {name: window, type: WindowRef}
+    - {name: boundsRect, type: const Rect *}
+    - {name: title, type: CFStringRef}
+    - {name: outControl, type: ControlRef *}
+- function:
+    name: CreatePushButtonWithIconControl
+    return: OSStatus
+    args:
+    - {name: window, type: WindowRef}
+    - {name: boundsRect, type: const Rect *}
+    - {name: title, type: CFStringRef}
+    - {name: icon, type: ControlButtonContentInfo *}
+    - {name: iconAlignment, type: ControlPushButtonIconAlignment}
+    - {name: outControl, type: ControlRef *}
+- function:
+    name: CreateRadioButtonControl
+    return: OSStatus
+    args:
+    - {name: window, type: WindowRef}
+    - {name: boundsRect, type: const Rect *}
+    - {name: title, type: CFStringRef}
+    - {name: initialValue, type: SInt32}
+    - {name: autoToggle, type: Boolean}
+    - {name: outControl, type: ControlRef *}
+- function:
+    name: CreateCheckBoxControl
+    return: OSStatus
+    args:
+    - {name: window, type: WindowRef}
+    - {name: boundsRect, type: const Rect *}
+    - {name: title, type: CFStringRef}
+    - {name: initialValue, type: SInt32}
+    - {name: autoToggle, type: Boolean}
+    - {name: outControl, type: ControlRef *}
+- function:
+    name: CreateScrollBarControl
+    return: OSStatus
+    args:
+    - {name: window, type: WindowRef}
+    - {name: boundsRect, type: const Rect *}
+    - {name: value, type: SInt32}
+    - {name: minimum, type: SInt32}
+    - {name: maximum, type: SInt32}
+    - {name: viewSize, type: SInt32}
+    - {name: liveTracking, type: Boolean}
+    - {name: liveTrackingProc, type: ControlActionUPP}
+    - {name: outControl, type: ControlRef *}
+- function:
+    name: CreatePopupButtonControl
+    return: OSStatus
+    args:
+    - {name: window, type: WindowRef}
+    - {name: boundsRect, type: const Rect *}
+    - {name: title, type: CFStringRef}
+    - {name: menuID, type: SInt16}
+    - {name: variableWidth, type: Boolean}
+    - {name: titleWidth, type: SInt16}
+    - {name: titleJustification, type: SInt16}
+    - {name: titleStyle, type: Style}
+    - {name: outControl, type: ControlRef *}
+- function:
+    name: CreateRadioGroupControl
+    return: OSStatus
+    args:
+    - {name: window, type: WindowRef}
+    - {name: boundsRect, type: const Rect *}
+    - {name: outControl, type: ControlRef *}
+- function:
+    name: CreateScrollingTextBoxControl
+    return: OSStatus
+    args:
+    - {name: window, type: WindowRef}
+    - {name: boundsRect, type: const Rect *}
+    - {name: contentResID, type: SInt16}
+    - {name: autoScroll, type: Boolean}
+    - {name: delayBeforeAutoScroll, type: UInt32}
+    - {name: delayBetweenAutoScroll, type: UInt32}
+    - {name: autoScrollAmount, type: UInt16}
+    - {name: outControl, type: ControlRef *}
+- function:
+    name: CreateDisclosureButtonControl
+    return: OSStatus
+    args:
+    - {name: inWindow, type: WindowRef}
+    - {name: inBoundsRect, type: const Rect *}
+    - {name: inValue, type: SInt32}
+    - {name: inAutoToggles, type: Boolean}
+    - {name: outControl, type: ControlRef *}
+- function:
+    name: CreateRoundButtonControl
+    return: OSStatus
+    args:
+    - {name: inWindow, type: WindowRef}
+    - {name: inBoundsRect, type: const Rect *}
+    - {name: inSize, type: ControlRoundButtonSize}
+    - {name: inContent, type: ControlButtonContentInfo *}
+    - {name: outControl, type: ControlRef *}

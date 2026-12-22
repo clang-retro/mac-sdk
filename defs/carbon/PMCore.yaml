@@ -1,0 +1,695 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/PrintCore/PMCore.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- typedef: {name: PMObject, type: const void *}
+- function:
+    name: PMRetain
+    return: OSStatus
+    args:
+    - {name: object, type: PMObject}
+- function:
+    name: PMRelease
+    return: OSStatus
+    args:
+    - {name: object, type: PMObject}
+- function:
+    name: PMCreateSession
+    return: OSStatus
+    args:
+    - {name: printSession, type: PMPrintSession *}
+- function:
+    name: PMSessionError
+    return: OSStatus
+    args:
+    - {name: printSession, type: PMPrintSession}
+- function:
+    name: PMSessionSetError
+    return: OSStatus
+    args:
+    - {name: printSession, type: PMPrintSession}
+    - {name: printError, type: OSStatus}
+- function:
+    name: PMSessionSetDocumentFormatGeneration
+    return: OSStatus
+    args:
+    - {name: printSession, type: PMPrintSession}
+    - {name: docFormat, type: CFStringRef}
+    - {name: graphicsContexts, type: CFArrayRef}
+    - {name: options, type: CFTypeRef}
+- function:
+    name: PMSessionGetDocumentFormatGeneration
+    return: OSStatus
+    args:
+    - {name: printSession, type: PMPrintSession}
+    - {name: docFormat, type: CFStringRef *}
+- function:
+    name: PMSessionGetGraphicsContext
+    return: OSStatus
+    args:
+    - {name: printSession, type: PMPrintSession}
+    - {name: graphicsContext, type: CFStringRef}
+    - {name: graphicsContextRef, type: void **}
+- function:
+    name: PMSessionSetIdleProc
+    return: OSStatus
+    args:
+    - {name: printSession, type: PMPrintSession}
+    - {name: idleProc, type: PMIdleUPP}
+- function:
+    name: PMSessionSetDataInSession
+    return: OSStatus
+    args:
+    - {name: printSession, type: PMPrintSession}
+    - {name: key, type: CFStringRef}
+    - {name: data, type: CFTypeRef}
+- function:
+    name: PMSessionGetDataFromSession
+    return: OSStatus
+    args:
+    - {name: printSession, type: PMPrintSession}
+    - {name: key, type: CFStringRef}
+    - {name: data, type: CFTypeRef *}
+- function:
+    name: PMSessionCreatePrinterList
+    return: OSStatus
+    args:
+    - {name: printSession, type: PMPrintSession}
+    - {name: printerList, type: CFArrayRef *}
+    - {name: currentIndex, type: CFIndex *}
+    - {name: currentPrinter, type: PMPrinter *}
+- function:
+    name: PMSessionGetCurrentPrinter
+    return: OSStatus
+    args:
+    - {name: printSession, type: PMPrintSession}
+    - {name: currentPrinter, type: PMPrinter *}
+- function:
+    name: PMSessionSetCurrentPrinter
+    return: OSStatus
+    args:
+    - {name: session, type: PMPrintSession}
+    - {name: printerName, type: CFStringRef}
+- function:
+    name: PMSessionSetDestination
+    return: OSStatus
+    args:
+    - {name: printSession, type: PMPrintSession}
+    - {name: printSettings, type: PMPrintSettings}
+    - {name: destType, type: PMDestinationType}
+    - {name: destFormat, type: CFStringRef}
+    - {name: destLocation, type: CFURLRef}
+- function:
+    name: PMSessionGetDestinationType
+    return: OSStatus
+    args:
+    - {name: printSession, type: PMPrintSession}
+    - {name: printSettings, type: PMPrintSettings}
+    - {name: destTypeP, type: PMDestinationType *}
+- function:
+    name: PMSessionCopyDestinationFormat
+    return: OSStatus
+    args:
+    - {name: printSession, type: PMPrintSession}
+    - {name: printSettings, type: PMPrintSettings}
+    - {name: destFormatP, type: CFStringRef *}
+- function:
+    name: PMSessionCopyDestinationLocation
+    return: OSStatus
+    args:
+    - {name: printSession, type: PMPrintSession}
+    - {name: printSettings, type: PMPrintSettings}
+    - {name: destLocationP, type: CFURLRef *}
+- function:
+    name: PMSessionIsDocumentFormatSupported
+    return: OSStatus
+    args:
+    - {name: printSession, type: PMPrintSession}
+    - {name: docFormat, type: CFStringRef}
+    - {name: supported, type: Boolean *}
+- function:
+    name: PMSessionGetDocumentFormatSupported
+    return: OSStatus
+    args:
+    - {name: printSession, type: PMPrintSession}
+    - {name: docFormats, type: CFArrayRef *}
+    - {name: limit, type: UInt32}
+- function:
+    name: PMSessionDefaultPrintSettings
+    return: OSStatus
+    args:
+    - {name: printSession, type: PMPrintSession}
+    - {name: printSettings, type: PMPrintSettings}
+- function:
+    name: PMSessionDefaultPageFormat
+    return: OSStatus
+    args:
+    - {name: printSession, type: PMPrintSession}
+    - {name: pageFormat, type: PMPageFormat}
+- function:
+    name: PMSessionValidatePrintSettings
+    return: OSStatus
+    args:
+    - {name: printSession, type: PMPrintSession}
+    - {name: printSettings, type: PMPrintSettings}
+    - {name: changed, type: Boolean *}
+- function:
+    name: PMSessionValidatePageFormat
+    return: OSStatus
+    args:
+    - {name: printSession, type: PMPrintSession}
+    - {name: pageFormat, type: PMPageFormat}
+    - {name: changed, type: Boolean *}
+- function:
+    name: PMSessionGeneral
+    return: OSStatus
+    args:
+    - {name: printSession, type: PMPrintSession}
+    - {name: pData, type: Ptr}
+- function:
+    name: PMSessionConvertOldPrintRecord
+    return: OSStatus
+    args:
+    - {name: printSession, type: PMPrintSession}
+    - {name: printRecordHandle, type: Handle}
+    - {name: printSettings, type: PMPrintSettings *}
+    - {name: pageFormat, type: PMPageFormat *}
+- function:
+    name: PMSessionMakeOldPrintRecord
+    return: OSStatus
+    args:
+    - {name: printSession, type: PMPrintSession}
+    - {name: printSettings, type: PMPrintSettings}
+    - {name: pageFormat, type: PMPageFormat}
+    - {name: printRecordHandle, type: Handle *}
+- function:
+    name: PMSessionEnableColorSync
+    return: OSStatus
+    args:
+    - {name: printSession, type: PMPrintSession}
+- function:
+    name: PMSessionDisableColorSync
+    return: OSStatus
+    args:
+    - {name: printSession, type: PMPrintSession}
+- function:
+    name: PMSessionPostScriptBegin
+    return: OSStatus
+    args:
+    - {name: printSession, type: PMPrintSession}
+- function:
+    name: PMSessionPostScriptEnd
+    return: OSStatus
+    args:
+    - {name: printSession, type: PMPrintSession}
+- function:
+    name: PMSessionPostScriptHandle
+    return: OSStatus
+    args:
+    - {name: printSession, type: PMPrintSession}
+    - {name: psHandle, type: Handle}
+- function:
+    name: PMSessionPostScriptData
+    return: OSStatus
+    args:
+    - {name: printSession, type: PMPrintSession}
+    - {name: psPtr, type: Ptr}
+    - {name: len, type: Size}
+- function:
+    name: PMSessionPostScriptFile
+    return: OSStatus
+    args:
+    - {name: printSession, type: PMPrintSession}
+    - {name: psFile, type: FSSpec *}
+- function:
+    name: PMSessionSetPSInjectionData
+    return: OSStatus
+    args:
+    - {name: printSession, type: PMPrintSession}
+    - {name: printSettings, type: PMPrintSettings}
+    - {name: injectionDictArray, type: CFArrayRef}
+- function:
+    name: PMCreatePageFormat
+    return: OSStatus
+    args:
+    - {name: pageFormat, type: PMPageFormat *}
+- function:
+    name: PMCreatePrintSettings
+    return: OSStatus
+    args:
+    - {name: printSettings, type: PMPrintSettings *}
+- function:
+    name: PMCopyPageFormat
+    return: OSStatus
+    args:
+    - {name: formatSrc, type: PMPageFormat}
+    - {name: formatDest, type: PMPageFormat}
+- function:
+    name: PMCopyPrintSettings
+    return: OSStatus
+    args:
+    - {name: settingSrc, type: PMPrintSettings}
+    - {name: settingDest, type: PMPrintSettings}
+- function:
+    name: PMFlattenPageFormat
+    return: OSStatus
+    args:
+    - {name: pageFormat, type: PMPageFormat}
+    - {name: flatFormat, type: Handle *}
+- function:
+    name: PMUnflattenPageFormat
+    return: OSStatus
+    args:
+    - {name: flatFormat, type: Handle}
+    - {name: pageFormat, type: PMPageFormat *}
+- function:
+    name: PMFlattenPrintSettings
+    return: OSStatus
+    args:
+    - {name: printSettings, type: PMPrintSettings}
+    - {name: flatSettings, type: Handle *}
+- function:
+    name: PMUnflattenPrintSettings
+    return: OSStatus
+    args:
+    - {name: flatSettings, type: Handle}
+    - {name: printSettings, type: PMPrintSettings *}
+- function:
+    name: PMGetAdjustedPageRect
+    return: OSStatus
+    args:
+    - {name: pageFormat, type: PMPageFormat}
+    - {name: pageRect, type: PMRect *}
+- function:
+    name: PMGetAdjustedPaperRect
+    return: OSStatus
+    args:
+    - {name: pageFormat, type: PMPageFormat}
+    - {name: paperRect, type: PMRect *}
+- function:
+    name: PMGetUnadjustedPageRect
+    return: OSStatus
+    args:
+    - {name: pageFormat, type: PMPageFormat}
+    - {name: pageRect, type: PMRect *}
+- function:
+    name: PMGetUnadjustedPaperRect
+    return: OSStatus
+    args:
+    - {name: pageFormat, type: PMPageFormat}
+    - {name: paperRect, type: PMRect *}
+- function:
+    name: PMSetAdjustedPageRect
+    return: OSStatus
+    args:
+    - {name: pageFormat, type: PMPageFormat}
+    - {name: pageRect, type: const PMRect *}
+- function:
+    name: PMSetUnadjustedPaperRect
+    return: OSStatus
+    args:
+    - {name: pageFormat, type: PMPageFormat}
+    - {name: paperRect, type: const PMRect *}
+- function:
+    name: PMGetOrientation
+    return: OSStatus
+    args:
+    - {name: pageFormat, type: PMPageFormat}
+    - {name: orientation, type: PMOrientation *}
+- function:
+    name: PMSetOrientation
+    return: OSStatus
+    args:
+    - {name: pageFormat, type: PMPageFormat}
+    - {name: orientation, type: PMOrientation}
+    - {name: lock, type: Boolean}
+- function:
+    name: PMGetPhysicalPaperSize
+    return: OSStatus
+    args:
+    - {name: pageFormat, type: PMPageFormat}
+    - {name: paperSize, type: PMRect *}
+- function:
+    name: PMSetPhysicalPaperSize
+    return: OSStatus
+    args:
+    - {name: pageFormat, type: PMPageFormat}
+    - {name: paperSize, type: const PMRect *}
+- function:
+    name: PMGetPhysicalPageSize
+    return: OSStatus
+    args:
+    - {name: pageFormat, type: PMPageFormat}
+    - {name: pageSize, type: PMRect *}
+- function:
+    name: PMGetScale
+    return: OSStatus
+    args:
+    - {name: pageFormat, type: PMPageFormat}
+    - {name: scale, type: double *}
+- function:
+    name: PMSetScale
+    return: OSStatus
+    args:
+    - {name: pageFormat, type: PMPageFormat}
+    - {name: scale, type: double}
+- function:
+    name: PMGetResolution
+    return: OSStatus
+    args:
+    - {name: pageFormat, type: PMPageFormat}
+    - {name: res, type: PMResolution *}
+- function:
+    name: PMSetResolution
+    return: OSStatus
+    args:
+    - {name: pageFormat, type: PMPageFormat}
+    - {name: res, type: const PMResolution *}
+- function:
+    name: PMGetPageFormatExtendedData
+    return: OSStatus
+    args:
+    - {name: pageFormat, type: PMPageFormat}
+    - {name: dataID, type: OSType}
+    - {name: size, type: UInt32 *}
+    - {name: extendedData, type: void *}
+- function:
+    name: PMSetPageFormatExtendedData
+    return: OSStatus
+    args:
+    - {name: pageFormat, type: PMPageFormat}
+    - {name: dataID, type: OSType}
+    - {name: size, type: UInt32}
+    - {name: extendedData, type: void *}
+- function:
+    name: PMGetPrintSettingsExtendedData
+    return: OSStatus
+    args:
+    - {name: printSettings, type: PMPrintSettings}
+    - {name: dataID, type: OSType}
+    - {name: size, type: UInt32 *}
+    - {name: extendedData, type: void *}
+- function:
+    name: PMSetPrintSettingsExtendedData
+    return: OSStatus
+    args:
+    - {name: printSettings, type: PMPrintSettings}
+    - {name: dataID, type: OSType}
+    - {name: size, type: UInt32}
+    - {name: extendedData, type: void *}
+- function:
+    name: PMGetCopies
+    return: OSStatus
+    args:
+    - {name: printSettings, type: PMPrintSettings}
+    - {name: copies, type: UInt32 *}
+- function:
+    name: PMSetCopies
+    return: OSStatus
+    args:
+    - {name: printSettings, type: PMPrintSettings}
+    - {name: copies, type: UInt32}
+    - {name: lock, type: Boolean}
+- function:
+    name: PMGetFirstPage
+    return: OSStatus
+    args:
+    - {name: printSettings, type: PMPrintSettings}
+    - {name: first, type: UInt32 *}
+- function:
+    name: PMSetFirstPage
+    return: OSStatus
+    args:
+    - {name: printSettings, type: PMPrintSettings}
+    - {name: first, type: UInt32}
+    - {name: lock, type: Boolean}
+- function:
+    name: PMGetLastPage
+    return: OSStatus
+    args:
+    - {name: printSettings, type: PMPrintSettings}
+    - {name: last, type: UInt32 *}
+- function:
+    name: PMSetLastPage
+    return: OSStatus
+    args:
+    - {name: printSettings, type: PMPrintSettings}
+    - {name: last, type: UInt32}
+    - {name: lock, type: Boolean}
+- function:
+    name: PMGetPageRange
+    return: OSStatus
+    args:
+    - {name: printSettings, type: PMPrintSettings}
+    - {name: minPage, type: UInt32 *}
+    - {name: maxPage, type: UInt32 *}
+- function:
+    name: PMSetPageRange
+    return: OSStatus
+    args:
+    - {name: printSettings, type: PMPrintSettings}
+    - {name: minPage, type: UInt32}
+    - {name: maxPage, type: UInt32}
+- function:
+    name: PMGetColorMode
+    return: OSStatus
+    args:
+    - {name: printSettings, type: PMPrintSettings}
+    - {name: colorMode, type: PMColorMode *}
+- function:
+    name: PMSetColorMode
+    return: OSStatus
+    args:
+    - {name: printSettings, type: PMPrintSettings}
+    - {name: colorMode, type: PMColorMode}
+- function:
+    name: PMGetJobNameCFString
+    return: OSStatus
+    args:
+    - {name: printSettings, type: PMPrintSettings}
+    - {name: name, type: CFStringRef *}
+- function:
+    name: PMSetJobNameCFString
+    return: OSStatus
+    args:
+    - {name: printSettings, type: PMPrintSettings}
+    - {name: name, type: CFStringRef}
+- function:
+    name: PMGetJobName
+    return: OSStatus
+    args:
+    - {name: printSettings, type: PMPrintSettings}
+    - {name: name, type: StringPtr}
+- function:
+    name: PMSetJobName
+    return: OSStatus
+    args:
+    - {name: printSettings, type: PMPrintSettings}
+    - {name: name, type: StringPtr}
+- function:
+    name: PMPrinterGetDescriptionURL
+    return: OSStatus
+    args:
+    - {name: printer, type: PMPrinter}
+    - {name: descriptionType, type: CFStringRef}
+    - {name: fileURL, type: CFURLRef *}
+- function:
+    name: PMPrinterGetLanguageInfo
+    return: OSStatus
+    args:
+    - {name: printer, type: PMPrinter}
+    - {name: info, type: PMLanguageInfo *}
+- function:
+    name: PMPrinterGetDriverCreator
+    return: OSStatus
+    args:
+    - {name: printer, type: PMPrinter}
+    - {name: creator, type: OSType *}
+- function:
+    name: PMPrinterGetPrinterResolutionCount
+    return: OSStatus
+    args:
+    - {name: printer, type: PMPrinter}
+    - {name: countP, type: UInt32 *}
+- function:
+    name: PMPrinterGetPrinterResolution
+    return: OSStatus
+    args:
+    - {name: printer, type: PMPrinter}
+    - {name: tag, type: PMTag}
+    - {name: res, type: PMResolution *}
+- function:
+    name: PMPrinterGetIndexedPrinterResolution
+    return: OSStatus
+    args:
+    - {name: printer, type: PMPrinter}
+    - {name: index, type: UInt32}
+    - {name: res, type: PMResolution *}
+- function:
+    name: PMGetGrafPtr
+    return: OSStatus
+    args:
+    - {name: printContext, type: PMPrintContext}
+    - {name: grafPort, type: GrafPtr *}
+- function:
+    name: PMBegin
+    return: OSStatus
+    args: []
+- function:
+    name: PMEnd
+    return: OSStatus
+    args: []
+- function:
+    name: PMError
+    return: OSStatus
+    args: []
+- function:
+    name: PMSetError
+    return: OSStatus
+    args:
+    - {name: printError, type: OSStatus}
+- function:
+    name: PMNewPageFormat
+    return: OSStatus
+    args:
+    - {name: pageFormat, type: PMPageFormat *}
+- function:
+    name: PMDisposePageFormat
+    return: OSStatus
+    args:
+    - {name: pageFormat, type: PMPageFormat}
+- function:
+    name: PMNewPrintSettings
+    return: OSStatus
+    args:
+    - {name: printSettings, type: PMPrintSettings *}
+- function:
+    name: PMDisposePrintSettings
+    return: OSStatus
+    args:
+    - {name: printSettings, type: PMPrintSettings}
+- function:
+    name: PMDefaultPageFormat
+    return: OSStatus
+    args:
+    - {name: pageFormat, type: PMPageFormat}
+- function:
+    name: PMDefaultPrintSettings
+    return: OSStatus
+    args:
+    - {name: printSettings, type: PMPrintSettings}
+- function:
+    name: PMValidatePageFormat
+    return: OSStatus
+    args:
+    - {name: pageFormat, type: PMPageFormat}
+    - {name: result, type: Boolean *}
+- function:
+    name: PMValidatePrintSettings
+    return: OSStatus
+    args:
+    - {name: printSettings, type: PMPrintSettings}
+    - {name: result, type: Boolean *}
+- function:
+    name: PMGeneral
+    return: OSStatus
+    args:
+    - {name: pData, type: Ptr}
+- function:
+    name: PMConvertOldPrintRecord
+    return: OSStatus
+    args:
+    - {name: printRecordHandle, type: Handle}
+    - {name: printSettings, type: PMPrintSettings *}
+    - {name: pageFormat, type: PMPageFormat *}
+- function:
+    name: PMMakeOldPrintRecord
+    return: OSStatus
+    args:
+    - {name: printSettings, type: PMPrintSettings}
+    - {name: pageFormat, type: PMPageFormat}
+    - {name: printRecordHandle, type: Handle *}
+- function:
+    name: PMIsPostScriptDriver
+    return: OSStatus
+    args:
+    - {name: isPostScript, type: Boolean *}
+- function:
+    name: PMGetLanguageInfo
+    return: OSStatus
+    args:
+    - {name: info, type: PMLanguageInfo *}
+- function:
+    name: PMGetDriverCreator
+    return: OSStatus
+    args:
+    - {name: creator, type: OSType *}
+- function:
+    name: PMGetPrinterResolutionCount
+    return: OSStatus
+    args:
+    - {name: count, type: UInt32 *}
+- function:
+    name: PMGetPrinterResolution
+    return: OSStatus
+    args:
+    - {name: tag, type: PMTag}
+    - {name: res, type: PMResolution *}
+- function:
+    name: PMGetIndexedPrinterResolution
+    return: OSStatus
+    args:
+    - {name: index, type: UInt32}
+    - {name: res, type: PMResolution *}
+- function:
+    name: PMEnableColorSync
+    return: OSStatus
+    args: []
+- function:
+    name: PMDisableColorSync
+    return: OSStatus
+    args: []
+- function:
+    name: PMPostScriptBegin
+    return: OSStatus
+    args: []
+- function:
+    name: PMPostScriptEnd
+    return: OSStatus
+    args: []
+- function:
+    name: PMPostScriptHandle
+    return: OSStatus
+    args:
+    - {name: psHandle, type: Handle}
+- function:
+    name: PMPostScriptData
+    return: OSStatus
+    args:
+    - {name: psPtr, type: Ptr}
+    - {name: len, type: Size}
+- function:
+    name: PMPostScriptFile
+    return: OSStatus
+    args:
+    - {name: psFile, type: FSSpec *}
+- function:
+    name: PMSetIdleProc
+    return: OSStatus
+    args:
+    - {name: idleProc, type: PMIdleUPP}
+- function:
+    name: PMGetDestination
+    return: OSStatus
+    args:
+    - {name: printSettings, type: PMPrintSettings}
+    - {name: destType, type: PMDestinationType *}
+    - {name: fileURL, type: CFURLRef *}
+- function:
+    name: PMSetProfile
+    return: OSStatus
+    args:
+    - {name: printSettings, type: PMPrintSettings}
+    - {name: tag, type: PMTag}
+    - {name: profile, type: const CMProfileLocation *}

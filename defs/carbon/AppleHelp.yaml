@@ -1,0 +1,43 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/Help/AppleHelp.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- enum:
+    values:
+    - {name: kAHInternalErr, value: -10790}
+    - {name: kAHInternetConfigPrefErr, value: -10791}
+- typedef: {name: AHTOCType, type: SInt16}
+- enum:
+    values:
+    - {name: kAHInternalHelpTOC, value: 0}
+    - {name: kAHApplicationHelpTOC, value: 1}
+- function:
+    name: AHSearch
+    return: OSStatus
+    args:
+    - {name: bookname, type: CFStringRef}
+    - {name: query, type: CFStringRef}
+- function:
+    name: AHGotoMainTOC
+    return: OSStatus
+    args:
+    - {name: toctype, type: AHTOCType}
+- function:
+    name: AHGotoPage
+    return: OSStatus
+    args:
+    - {name: bookname, type: CFStringRef}
+    - {name: path, type: CFStringRef}
+    - {name: anchor, type: CFStringRef}
+- function:
+    name: AHLookupAnchor
+    return: OSStatus
+    args:
+    - {name: bookname, type: CFStringRef}
+    - {name: anchor, type: CFStringRef}
+- function:
+    name: AHRegisterHelpBook
+    return: OSStatus
+    args:
+    - {name: appBundleRef, type: const FSRef *}

@@ -54,7 +54,13 @@ enum {
 };
 
 typedef pascal Boolean (*HRWasURLVisitedProcPtr)(const char *url, void *refCon);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr HRWasURLVisitedUPP;
+enum { uppHRWasURLVisitedProcInfo = 0x000003D0 };
+pascal HRWasURLVisitedUPP NewHRWasURLVisitedUPP(HRWasURLVisitedProcPtr userRoutine) MAC_IMPORT(NewHRWasURLVisitedUPP);
+pascal void DisposeHRWasURLVisitedUPP(HRWasURLVisitedUPP userUPP) MAC_IMPORT(DisposeHRWasURLVisitedUPP);
+pascal Boolean InvokeHRWasURLVisitedUPP(const char *url, void *refCon, HRWasURLVisitedUPP userUPP) MAC_IMPORT(InvokeHRWasURLVisitedUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr HRWasURLVisitedUPP;
 enum { uppHRWasURLVisitedProcInfo = 0x000003D0 };
 #define NewHRWasURLVisitedUPP(proc) ((HRWasURLVisitedUPP)NewRoutineDescriptor((ProcPtr)(proc), uppHRWasURLVisitedProcInfo, GetCurrentArchitecture()))
@@ -68,7 +74,13 @@ typedef HRWasURLVisitedProcPtr HRWasURLVisitedUPP;
 #define DisposeHRWasURLVisitedProc(proc) DisposeHRWasURLVisitedUPP(proc)
 
 typedef pascal OSStatus (*HRNewURLProcPtr)(const char *url, const char *targetFrame, Boolean addToHistory, void *refCon);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr HRNewURLUPP;
+enum { uppHRNewURLProcInfo = 0x000037F0 };
+pascal HRNewURLUPP NewHRNewURLUPP(HRNewURLProcPtr userRoutine) MAC_IMPORT(NewHRNewURLUPP);
+pascal void DisposeHRNewURLUPP(HRNewURLUPP userUPP) MAC_IMPORT(DisposeHRNewURLUPP);
+pascal OSStatus InvokeHRNewURLUPP(const char *url, const char *targetFrame, Boolean addToHistory, void *refCon, HRNewURLUPP userUPP) MAC_IMPORT(InvokeHRNewURLUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr HRNewURLUPP;
 enum { uppHRNewURLProcInfo = 0x000037F0 };
 #define NewHRNewURLUPP(proc) ((HRNewURLUPP)NewRoutineDescriptor((ProcPtr)(proc), uppHRNewURLProcInfo, GetCurrentArchitecture()))
@@ -82,7 +94,13 @@ typedef HRNewURLProcPtr HRNewURLUPP;
 #define DisposeHRNewURLProc(proc) DisposeHRNewURLUPP(proc)
 
 typedef pascal OSStatus (*HRURLToFSSpecProcPtr)(const char *rootURL, const char *linkURL, FSSpec *fsspec, URLSourceType urlSourceType, void *refCon);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr HRURLToFSSpecUPP;
+enum { uppHRURLToFSSpecProcInfo = 0x0000EFF0 };
+pascal HRURLToFSSpecUPP NewHRURLToFSSpecUPP(HRURLToFSSpecProcPtr userRoutine) MAC_IMPORT(NewHRURLToFSSpecUPP);
+pascal void DisposeHRURLToFSSpecUPP(HRURLToFSSpecUPP userUPP) MAC_IMPORT(DisposeHRURLToFSSpecUPP);
+pascal OSStatus InvokeHRURLToFSSpecUPP(const char *rootURL, const char *linkURL, FSSpec *fsspec, URLSourceType urlSourceType, void *refCon, HRURLToFSSpecUPP userUPP) MAC_IMPORT(InvokeHRURLToFSSpecUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr HRURLToFSSpecUPP;
 enum { uppHRURLToFSSpecProcInfo = 0x0000EFF0 };
 #define NewHRURLToFSSpecUPP(proc) ((HRURLToFSSpecUPP)NewRoutineDescriptor((ProcPtr)(proc), uppHRURLToFSSpecProcInfo, GetCurrentArchitecture()))

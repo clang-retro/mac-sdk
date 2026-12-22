@@ -194,7 +194,13 @@ struct MovieExportGetDataParams {
 };
 
 typedef pascal OSErr (*ICMProgressProcPtr)(INTEGER arg0, Fixed arg1, long arg2);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr ICMProgressUPP;
+enum { uppICMProgressProcInfo = 0x00000FA0 };
+pascal ICMProgressUPP NewICMProgressUPP(ICMProgressProcPtr userRoutine) MAC_IMPORT(NewICMProgressUPP);
+pascal void DisposeICMProgressUPP(ICMProgressUPP userUPP) MAC_IMPORT(DisposeICMProgressUPP);
+pascal OSErr InvokeICMProgressUPP(INTEGER arg0, Fixed arg1, long arg2, ICMProgressUPP userUPP) MAC_IMPORT(InvokeICMProgressUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr ICMProgressUPP;
 enum { uppICMProgressProcInfo = 0x00000FA0 };
 #define NewICMProgressUPP(proc) ((ICMProgressUPP)NewRoutineDescriptor((ProcPtr)(proc), uppICMProgressProcInfo, GetCurrentArchitecture()))
@@ -208,7 +214,13 @@ typedef ICMProgressProcPtr ICMProgressUPP;
 #define DisposeICMProgressProc(proc) DisposeICMProgressUPP(proc)
 
 typedef pascal void (*ICMCompletionProcPtr)(OSErr arg0, INTEGER arg1, long arg2);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr ICMCompletionUPP;
+enum { uppICMCompletionProcInfo = 0x00000E80 };
+pascal ICMCompletionUPP NewICMCompletionUPP(ICMCompletionProcPtr userRoutine) MAC_IMPORT(NewICMCompletionUPP);
+pascal void DisposeICMCompletionUPP(ICMCompletionUPP userUPP) MAC_IMPORT(DisposeICMCompletionUPP);
+pascal void InvokeICMCompletionUPP(OSErr arg0, INTEGER arg1, long arg2, ICMCompletionUPP userUPP) MAC_IMPORT(InvokeICMCompletionUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr ICMCompletionUPP;
 enum { uppICMCompletionProcInfo = 0x00000E80 };
 #define NewICMCompletionUPP(proc) ((ICMCompletionUPP)NewRoutineDescriptor((ProcPtr)(proc), uppICMCompletionProcInfo, GetCurrentArchitecture()))
@@ -222,7 +234,13 @@ typedef ICMCompletionProcPtr ICMCompletionUPP;
 #define DisposeICMCompletionProc(proc) DisposeICMCompletionUPP(proc)
 
 typedef pascal OSErr (*GetMovieProcPtr)(long arg0, long arg1, void *arg2, void *arg3);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr GetMovieUPP;
+enum { uppGetMovieProcInfo = 0x00003FE0 };
+pascal GetMovieUPP NewGetMovieUPP(GetMovieProcPtr userRoutine) MAC_IMPORT(NewGetMovieUPP);
+pascal void DisposeGetMovieUPP(GetMovieUPP userUPP) MAC_IMPORT(DisposeGetMovieUPP);
+pascal OSErr InvokeGetMovieUPP(long arg0, long arg1, void *arg2, void *arg3, GetMovieUPP userUPP) MAC_IMPORT(InvokeGetMovieUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr GetMovieUPP;
 enum { uppGetMovieProcInfo = 0x00003FE0 };
 #define NewGetMovieUPP(proc) ((GetMovieUPP)NewRoutineDescriptor((ProcPtr)(proc), uppGetMovieProcInfo, GetCurrentArchitecture()))
@@ -236,7 +254,13 @@ typedef GetMovieProcPtr GetMovieUPP;
 #define DisposeGetMovieProc(proc) DisposeGetMovieUPP(proc)
 
 typedef pascal OSErr (*MovieDrawingCompleteProcPtr)(Movie arg0, long arg1);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr MovieDrawingCompleteUPP;
+enum { uppMovieDrawingCompleteProcInfo = 0x000003E0 };
+pascal MovieDrawingCompleteUPP NewMovieDrawingCompleteUPP(MovieDrawingCompleteProcPtr userRoutine) MAC_IMPORT(NewMovieDrawingCompleteUPP);
+pascal void DisposeMovieDrawingCompleteUPP(MovieDrawingCompleteUPP userUPP) MAC_IMPORT(DisposeMovieDrawingCompleteUPP);
+pascal OSErr InvokeMovieDrawingCompleteUPP(Movie arg0, long arg1, MovieDrawingCompleteUPP userUPP) MAC_IMPORT(InvokeMovieDrawingCompleteUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr MovieDrawingCompleteUPP;
 enum { uppMovieDrawingCompleteProcInfo = 0x000003E0 };
 #define NewMovieDrawingCompleteUPP(proc) ((MovieDrawingCompleteUPP)NewRoutineDescriptor((ProcPtr)(proc), uppMovieDrawingCompleteProcInfo, GetCurrentArchitecture()))
@@ -250,7 +274,13 @@ typedef MovieDrawingCompleteProcPtr MovieDrawingCompleteUPP;
 #define DisposeMovieDrawingCompleteProc(proc) DisposeMovieDrawingCompleteUPP(proc)
 
 typedef pascal OSErr (*MovieExportGetDataProcPtr)(void *arg0, MovieExportGetDataParams *arg1);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr MovieExportGetDataUPP;
+enum { uppMovieExportGetDataProcInfo = 0x000003E0 };
+pascal MovieExportGetDataUPP NewMovieExportGetDataUPP(MovieExportGetDataProcPtr userRoutine) MAC_IMPORT(NewMovieExportGetDataUPP);
+pascal void DisposeMovieExportGetDataUPP(MovieExportGetDataUPP userUPP) MAC_IMPORT(DisposeMovieExportGetDataUPP);
+pascal OSErr InvokeMovieExportGetDataUPP(void *arg0, MovieExportGetDataParams *arg1, MovieExportGetDataUPP userUPP) MAC_IMPORT(InvokeMovieExportGetDataUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr MovieExportGetDataUPP;
 enum { uppMovieExportGetDataProcInfo = 0x000003E0 };
 #define NewMovieExportGetDataUPP(proc) ((MovieExportGetDataUPP)NewRoutineDescriptor((ProcPtr)(proc), uppMovieExportGetDataProcInfo, GetCurrentArchitecture()))
@@ -264,7 +294,13 @@ typedef MovieExportGetDataProcPtr MovieExportGetDataUPP;
 #define DisposeMovieExportGetDataProc(proc) DisposeMovieExportGetDataUPP(proc)
 
 typedef pascal OSErr (*MovieExportGetPropertyProcPtr)(void *arg0, long arg1, OSType arg2, void *arg3);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr MovieExportGetPropertyUPP;
+enum { uppMovieExportGetPropertyProcInfo = 0x00003FE0 };
+pascal MovieExportGetPropertyUPP NewMovieExportGetPropertyUPP(MovieExportGetPropertyProcPtr userRoutine) MAC_IMPORT(NewMovieExportGetPropertyUPP);
+pascal void DisposeMovieExportGetPropertyUPP(MovieExportGetPropertyUPP userUPP) MAC_IMPORT(DisposeMovieExportGetPropertyUPP);
+pascal OSErr InvokeMovieExportGetPropertyUPP(void *arg0, long arg1, OSType arg2, void *arg3, MovieExportGetPropertyUPP userUPP) MAC_IMPORT(InvokeMovieExportGetPropertyUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr MovieExportGetPropertyUPP;
 enum { uppMovieExportGetPropertyProcInfo = 0x00003FE0 };
 #define NewMovieExportGetPropertyUPP(proc) ((MovieExportGetPropertyUPP)NewRoutineDescriptor((ProcPtr)(proc), uppMovieExportGetPropertyProcInfo, GetCurrentArchitecture()))
@@ -278,7 +314,13 @@ typedef MovieExportGetPropertyProcPtr MovieExportGetPropertyUPP;
 #define DisposeMovieExportGetPropertyProc(proc) DisposeMovieExportGetPropertyUPP(proc)
 
 typedef pascal void (*TunePlayCallBackProcPtr)(unsigned long *arg0, long arg1, long arg2);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr TunePlayCallBackUPP;
+enum { uppTunePlayCallBackProcInfo = 0x00000FC0 };
+pascal TunePlayCallBackUPP NewTunePlayCallBackUPP(TunePlayCallBackProcPtr userRoutine) MAC_IMPORT(NewTunePlayCallBackUPP);
+pascal void DisposeTunePlayCallBackUPP(TunePlayCallBackUPP userUPP) MAC_IMPORT(DisposeTunePlayCallBackUPP);
+pascal void InvokeTunePlayCallBackUPP(unsigned long *arg0, long arg1, long arg2, TunePlayCallBackUPP userUPP) MAC_IMPORT(InvokeTunePlayCallBackUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr TunePlayCallBackUPP;
 enum { uppTunePlayCallBackProcInfo = 0x00000FC0 };
 #define NewTunePlayCallBackUPP(proc) ((TunePlayCallBackUPP)NewRoutineDescriptor((ProcPtr)(proc), uppTunePlayCallBackProcInfo, GetCurrentArchitecture()))
@@ -306,7 +348,13 @@ typedef BackBufferImagingProcPtr BackBufferImagingUPP;
 #define DisposeBackBufferImagingProc(proc) DisposeBackBufferImagingUPP(proc)
 
 typedef pascal OSErr (*QTVRMouseOverHotSpotProcPtr)(QTVRInstance arg0, UInt32 arg1, UInt32 arg2, SInt32 arg3);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr QTVRMouseOverHotSpotUPP;
+enum { uppQTVRMouseOverHotSpotProcInfo = 0x00003FE0 };
+pascal QTVRMouseOverHotSpotUPP NewQTVRMouseOverHotSpotUPP(QTVRMouseOverHotSpotProcPtr userRoutine) MAC_IMPORT(NewQTVRMouseOverHotSpotUPP);
+pascal void DisposeQTVRMouseOverHotSpotUPP(QTVRMouseOverHotSpotUPP userUPP) MAC_IMPORT(DisposeQTVRMouseOverHotSpotUPP);
+pascal OSErr InvokeQTVRMouseOverHotSpotUPP(QTVRInstance arg0, UInt32 arg1, UInt32 arg2, SInt32 arg3, QTVRMouseOverHotSpotUPP userUPP) MAC_IMPORT(InvokeQTVRMouseOverHotSpotUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr QTVRMouseOverHotSpotUPP;
 enum { uppQTVRMouseOverHotSpotProcInfo = 0x00003FE0 };
 #define NewQTVRMouseOverHotSpotUPP(proc) ((QTVRMouseOverHotSpotUPP)NewRoutineDescriptor((ProcPtr)(proc), uppQTVRMouseOverHotSpotProcInfo, GetCurrentArchitecture()))
@@ -739,7 +787,13 @@ struct QTVRInterceptRecord {
 typedef QTVRInterceptRecord *QTVRInterceptPtr;
 
 typedef pascal OSErr (*QTVREnteringNodeProcPtr)(QTVRInstance arg0, UInt32 arg1, SInt32 arg2);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr QTVREnteringNodeUPP;
+enum { uppQTVREnteringNodeProcInfo = 0x00000FE0 };
+pascal QTVREnteringNodeUPP NewQTVREnteringNodeUPP(QTVREnteringNodeProcPtr userRoutine) MAC_IMPORT(NewQTVREnteringNodeUPP);
+pascal void DisposeQTVREnteringNodeUPP(QTVREnteringNodeUPP userUPP) MAC_IMPORT(DisposeQTVREnteringNodeUPP);
+pascal OSErr InvokeQTVREnteringNodeUPP(QTVRInstance arg0, UInt32 arg1, SInt32 arg2, QTVREnteringNodeUPP userUPP) MAC_IMPORT(InvokeQTVREnteringNodeUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr QTVREnteringNodeUPP;
 enum { uppQTVREnteringNodeProcInfo = 0x00000FE0 };
 #define NewQTVREnteringNodeUPP(proc) ((QTVREnteringNodeUPP)NewRoutineDescriptor((ProcPtr)(proc), uppQTVREnteringNodeProcInfo, GetCurrentArchitecture()))
@@ -753,7 +807,13 @@ typedef QTVREnteringNodeProcPtr QTVREnteringNodeUPP;
 #define DisposeQTVREnteringNodeProc(proc) DisposeQTVREnteringNodeUPP(proc)
 
 typedef pascal OSErr (*QTVRLeavingNodeProcPtr)(QTVRInstance arg0, UInt32 arg1, UInt32 arg2, Boolean *arg3, SInt32 arg4);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr QTVRLeavingNodeUPP;
+enum { uppQTVRLeavingNodeProcInfo = 0x0000FFE0 };
+pascal QTVRLeavingNodeUPP NewQTVRLeavingNodeUPP(QTVRLeavingNodeProcPtr userRoutine) MAC_IMPORT(NewQTVRLeavingNodeUPP);
+pascal void DisposeQTVRLeavingNodeUPP(QTVRLeavingNodeUPP userUPP) MAC_IMPORT(DisposeQTVRLeavingNodeUPP);
+pascal OSErr InvokeQTVRLeavingNodeUPP(QTVRInstance arg0, UInt32 arg1, UInt32 arg2, Boolean *arg3, SInt32 arg4, QTVRLeavingNodeUPP userUPP) MAC_IMPORT(InvokeQTVRLeavingNodeUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr QTVRLeavingNodeUPP;
 enum { uppQTVRLeavingNodeProcInfo = 0x0000FFE0 };
 #define NewQTVRLeavingNodeUPP(proc) ((QTVRLeavingNodeUPP)NewRoutineDescriptor((ProcPtr)(proc), uppQTVRLeavingNodeProcInfo, GetCurrentArchitecture()))
@@ -781,7 +841,13 @@ typedef ImagingCompleteProcPtr ImagingCompleteUPP;
 #define DisposeImagingCompleteProc(proc) DisposeImagingCompleteUPP(proc)
 
 typedef pascal void (*QTVRInterceptProcPtr)(QTVRInstance arg0, QTVRInterceptPtr arg1, SInt32 arg2, Boolean *arg3);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr QTVRInterceptUPP;
+enum { uppQTVRInterceptProcInfo = 0x00003FC0 };
+pascal QTVRInterceptUPP NewQTVRInterceptUPP(QTVRInterceptProcPtr userRoutine) MAC_IMPORT(NewQTVRInterceptUPP);
+pascal void DisposeQTVRInterceptUPP(QTVRInterceptUPP userUPP) MAC_IMPORT(DisposeQTVRInterceptUPP);
+pascal void InvokeQTVRInterceptUPP(QTVRInstance arg0, QTVRInterceptPtr arg1, SInt32 arg2, Boolean *arg3, QTVRInterceptUPP userUPP) MAC_IMPORT(InvokeQTVRInterceptUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr QTVRInterceptUPP;
 enum { uppQTVRInterceptProcInfo = 0x00003FC0 };
 #define NewQTVRInterceptUPP(proc) ((QTVRInterceptUPP)NewRoutineDescriptor((ProcPtr)(proc), uppQTVRInterceptProcInfo, GetCurrentArchitecture()))

@@ -149,7 +149,13 @@ struct FontInfo {
 };
 
 typedef pascal void (*QDTextProcPtr)(INTEGER bc, Ptr textb, Point num, Point den);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr QDTextUPP;
+enum { uppQDTextProcInfo = 0x00003F80 };
+pascal QDTextUPP NewQDTextUPP(QDTextProcPtr userRoutine) MAC_IMPORT(NewQDTextUPP);
+pascal void DisposeQDTextUPP(QDTextUPP userUPP) MAC_IMPORT(DisposeQDTextUPP);
+pascal void InvokeQDTextUPP(INTEGER bc, Ptr textb, Point num, Point den, QDTextUPP userUPP) MAC_IMPORT(InvokeQDTextUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr QDTextUPP;
 enum { uppQDTextProcInfo = 0x00003F80 };
 #define NewQDTextUPP(proc) ((QDTextUPP)NewRoutineDescriptor((ProcPtr)(proc), uppQDTextProcInfo, GetCurrentArchitecture()))
@@ -163,7 +169,13 @@ typedef QDTextProcPtr QDTextUPP;
 #define DisposeQDTextProc(proc) DisposeQDTextUPP(proc)
 
 typedef pascal void (*QDLineProcPtr)(Point drawto);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr QDLineUPP;
+enum { uppQDLineProcInfo = 0x000000C0 };
+pascal QDLineUPP NewQDLineUPP(QDLineProcPtr userRoutine) MAC_IMPORT(NewQDLineUPP);
+pascal void DisposeQDLineUPP(QDLineUPP userUPP) MAC_IMPORT(DisposeQDLineUPP);
+pascal void InvokeQDLineUPP(Point drawto, QDLineUPP userUPP) MAC_IMPORT(InvokeQDLineUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr QDLineUPP;
 enum { uppQDLineProcInfo = 0x000000C0 };
 #define NewQDLineUPP(proc) ((QDLineUPP)NewRoutineDescriptor((ProcPtr)(proc), uppQDLineProcInfo, GetCurrentArchitecture()))
@@ -177,7 +189,13 @@ typedef QDLineProcPtr QDLineUPP;
 #define DisposeQDLineProc(proc) DisposeQDLineUPP(proc)
 
 typedef pascal void (*QDRectProcPtr)(GrafVerb verb, const Rect *rp);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr QDRectUPP;
+enum { uppQDRectProcInfo = 0x00000340 };
+pascal QDRectUPP NewQDRectUPP(QDRectProcPtr userRoutine) MAC_IMPORT(NewQDRectUPP);
+pascal void DisposeQDRectUPP(QDRectUPP userUPP) MAC_IMPORT(DisposeQDRectUPP);
+pascal void InvokeQDRectUPP(GrafVerb verb, const Rect *rp, QDRectUPP userUPP) MAC_IMPORT(InvokeQDRectUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr QDRectUPP;
 enum { uppQDRectProcInfo = 0x00000340 };
 #define NewQDRectUPP(proc) ((QDRectUPP)NewRoutineDescriptor((ProcPtr)(proc), uppQDRectProcInfo, GetCurrentArchitecture()))
@@ -191,7 +209,13 @@ typedef QDRectProcPtr QDRectUPP;
 #define DisposeQDRectProc(proc) DisposeQDRectUPP(proc)
 
 typedef pascal void (*QDRRectProcPtr)(GrafVerb verb, const Rect *rp, INTEGER ow, INTEGER oh);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr QDRRectUPP;
+enum { uppQDRRectProcInfo = 0x00002B40 };
+pascal QDRRectUPP NewQDRRectUPP(QDRRectProcPtr userRoutine) MAC_IMPORT(NewQDRRectUPP);
+pascal void DisposeQDRRectUPP(QDRRectUPP userUPP) MAC_IMPORT(DisposeQDRRectUPP);
+pascal void InvokeQDRRectUPP(GrafVerb verb, const Rect *rp, INTEGER ow, INTEGER oh, QDRRectUPP userUPP) MAC_IMPORT(InvokeQDRRectUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr QDRRectUPP;
 enum { uppQDRRectProcInfo = 0x00002B40 };
 #define NewQDRRectUPP(proc) ((QDRRectUPP)NewRoutineDescriptor((ProcPtr)(proc), uppQDRRectProcInfo, GetCurrentArchitecture()))
@@ -205,7 +229,13 @@ typedef QDRRectProcPtr QDRRectUPP;
 #define DisposeQDRRectProc(proc) DisposeQDRRectUPP(proc)
 
 typedef pascal void (*QDOvalProcPtr)(GrafVerb verb, const Rect *rp);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr QDOvalUPP;
+enum { uppQDOvalProcInfo = 0x00000340 };
+pascal QDOvalUPP NewQDOvalUPP(QDOvalProcPtr userRoutine) MAC_IMPORT(NewQDOvalUPP);
+pascal void DisposeQDOvalUPP(QDOvalUPP userUPP) MAC_IMPORT(DisposeQDOvalUPP);
+pascal void InvokeQDOvalUPP(GrafVerb verb, const Rect *rp, QDOvalUPP userUPP) MAC_IMPORT(InvokeQDOvalUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr QDOvalUPP;
 enum { uppQDOvalProcInfo = 0x00000340 };
 #define NewQDOvalUPP(proc) ((QDOvalUPP)NewRoutineDescriptor((ProcPtr)(proc), uppQDOvalProcInfo, GetCurrentArchitecture()))
@@ -219,7 +249,13 @@ typedef QDOvalProcPtr QDOvalUPP;
 #define DisposeQDOvalProc(proc) DisposeQDOvalUPP(proc)
 
 typedef pascal void (*QDArcProcPtr)(GrafVerb verb, const Rect *rp, INTEGER ang, INTEGER arc);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr QDArcUPP;
+enum { uppQDArcProcInfo = 0x00002B40 };
+pascal QDArcUPP NewQDArcUPP(QDArcProcPtr userRoutine) MAC_IMPORT(NewQDArcUPP);
+pascal void DisposeQDArcUPP(QDArcUPP userUPP) MAC_IMPORT(DisposeQDArcUPP);
+pascal void InvokeQDArcUPP(GrafVerb verb, const Rect *rp, INTEGER ang, INTEGER arc, QDArcUPP userUPP) MAC_IMPORT(InvokeQDArcUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr QDArcUPP;
 enum { uppQDArcProcInfo = 0x00002B40 };
 #define NewQDArcUPP(proc) ((QDArcUPP)NewRoutineDescriptor((ProcPtr)(proc), uppQDArcProcInfo, GetCurrentArchitecture()))
@@ -233,7 +269,13 @@ typedef QDArcProcPtr QDArcUPP;
 #define DisposeQDArcProc(proc) DisposeQDArcUPP(proc)
 
 typedef pascal void (*QDPolyProcPtr)(GrafVerb verb, PolyHandle poly);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr QDPolyUPP;
+enum { uppQDPolyProcInfo = 0x00000340 };
+pascal QDPolyUPP NewQDPolyUPP(QDPolyProcPtr userRoutine) MAC_IMPORT(NewQDPolyUPP);
+pascal void DisposeQDPolyUPP(QDPolyUPP userUPP) MAC_IMPORT(DisposeQDPolyUPP);
+pascal void InvokeQDPolyUPP(GrafVerb verb, PolyHandle poly, QDPolyUPP userUPP) MAC_IMPORT(InvokeQDPolyUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr QDPolyUPP;
 enum { uppQDPolyProcInfo = 0x00000340 };
 #define NewQDPolyUPP(proc) ((QDPolyUPP)NewRoutineDescriptor((ProcPtr)(proc), uppQDPolyProcInfo, GetCurrentArchitecture()))
@@ -247,7 +289,13 @@ typedef QDPolyProcPtr QDPolyUPP;
 #define DisposeQDPolyProc(proc) DisposeQDPolyUPP(proc)
 
 typedef pascal void (*QDRgnProcPtr)(GrafVerb verb, RgnHandle rgn);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr QDRgnUPP;
+enum { uppQDRgnProcInfo = 0x00000340 };
+pascal QDRgnUPP NewQDRgnUPP(QDRgnProcPtr userRoutine) MAC_IMPORT(NewQDRgnUPP);
+pascal void DisposeQDRgnUPP(QDRgnUPP userUPP) MAC_IMPORT(DisposeQDRgnUPP);
+pascal void InvokeQDRgnUPP(GrafVerb verb, RgnHandle rgn, QDRgnUPP userUPP) MAC_IMPORT(InvokeQDRgnUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr QDRgnUPP;
 enum { uppQDRgnProcInfo = 0x00000340 };
 #define NewQDRgnUPP(proc) ((QDRgnUPP)NewRoutineDescriptor((ProcPtr)(proc), uppQDRgnProcInfo, GetCurrentArchitecture()))
@@ -261,7 +309,13 @@ typedef QDRgnProcPtr QDRgnUPP;
 #define DisposeQDRgnProc(proc) DisposeQDRgnUPP(proc)
 
 typedef pascal void (*QDBitsProcPtr)(const BitMap *srcb, const Rect *srcr, const Rect *dstr, INTEGER mod, RgnHandle mask);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr QDBitsUPP;
+enum { uppQDBitsProcInfo = 0x0000EFC0 };
+pascal QDBitsUPP NewQDBitsUPP(QDBitsProcPtr userRoutine) MAC_IMPORT(NewQDBitsUPP);
+pascal void DisposeQDBitsUPP(QDBitsUPP userUPP) MAC_IMPORT(DisposeQDBitsUPP);
+pascal void InvokeQDBitsUPP(const BitMap *srcb, const Rect *srcr, const Rect *dstr, INTEGER mod, RgnHandle mask, QDBitsUPP userUPP) MAC_IMPORT(InvokeQDBitsUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr QDBitsUPP;
 enum { uppQDBitsProcInfo = 0x0000EFC0 };
 #define NewQDBitsUPP(proc) ((QDBitsUPP)NewRoutineDescriptor((ProcPtr)(proc), uppQDBitsProcInfo, GetCurrentArchitecture()))
@@ -275,7 +329,13 @@ typedef QDBitsProcPtr QDBitsUPP;
 #define DisposeQDBitsProc(proc) DisposeQDBitsUPP(proc)
 
 typedef pascal void (*QDCommentProcPtr)(INTEGER kind, INTEGER size, Handle data);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr QDCommentUPP;
+enum { uppQDCommentProcInfo = 0x00000E80 };
+pascal QDCommentUPP NewQDCommentUPP(QDCommentProcPtr userRoutine) MAC_IMPORT(NewQDCommentUPP);
+pascal void DisposeQDCommentUPP(QDCommentUPP userUPP) MAC_IMPORT(DisposeQDCommentUPP);
+pascal void InvokeQDCommentUPP(INTEGER kind, INTEGER size, Handle data, QDCommentUPP userUPP) MAC_IMPORT(InvokeQDCommentUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr QDCommentUPP;
 enum { uppQDCommentProcInfo = 0x00000E80 };
 #define NewQDCommentUPP(proc) ((QDCommentUPP)NewRoutineDescriptor((ProcPtr)(proc), uppQDCommentProcInfo, GetCurrentArchitecture()))
@@ -303,7 +363,13 @@ typedef QDTexMeasProcPtr QDTexMeasUPP;
 #define DisposeQDTexMeasProc(proc) DisposeQDTexMeasUPP(proc)
 
 typedef pascal void (*QDGetPicProcPtr)(void *data, INTEGER bc);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr QDGetPicUPP;
+enum { uppQDGetPicProcInfo = 0x000002C0 };
+pascal QDGetPicUPP NewQDGetPicUPP(QDGetPicProcPtr userRoutine) MAC_IMPORT(NewQDGetPicUPP);
+pascal void DisposeQDGetPicUPP(QDGetPicUPP userUPP) MAC_IMPORT(DisposeQDGetPicUPP);
+pascal void InvokeQDGetPicUPP(void *data, INTEGER bc, QDGetPicUPP userUPP) MAC_IMPORT(InvokeQDGetPicUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr QDGetPicUPP;
 enum { uppQDGetPicProcInfo = 0x000002C0 };
 #define NewQDGetPicUPP(proc) ((QDGetPicUPP)NewRoutineDescriptor((ProcPtr)(proc), uppQDGetPicProcInfo, GetCurrentArchitecture()))
@@ -317,7 +383,13 @@ typedef QDGetPicProcPtr QDGetPicUPP;
 #define DisposeQDGetPicProc(proc) DisposeQDGetPicUPP(proc)
 
 typedef pascal void (*QDPutPicProcPtr)(const void *data, INTEGER bc);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr QDPutPicUPP;
+enum { uppQDPutPicProcInfo = 0x000002C0 };
+pascal QDPutPicUPP NewQDPutPicUPP(QDPutPicProcPtr userRoutine) MAC_IMPORT(NewQDPutPicUPP);
+pascal void DisposeQDPutPicUPP(QDPutPicUPP userUPP) MAC_IMPORT(DisposeQDPutPicUPP);
+pascal void InvokeQDPutPicUPP(const void *data, INTEGER bc, QDPutPicUPP userUPP) MAC_IMPORT(InvokeQDPutPicUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr QDPutPicUPP;
 enum { uppQDPutPicProcInfo = 0x000002C0 };
 #define NewQDPutPicUPP(proc) ((QDPutPicUPP)NewRoutineDescriptor((ProcPtr)(proc), uppQDPutPicProcInfo, GetCurrentArchitecture()))

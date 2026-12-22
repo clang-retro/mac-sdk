@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/CarbonCore/Collections.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- function:
+    name: RetainCollection
+    return: OSStatus
+    args:
+    - {name: c, type: Collection}
+- function:
+    name: ReleaseCollection
+    return: OSStatus
+    args:
+    - {name: c, type: Collection}
+- function:
+    name: GetCollectionRetainCount
+    return: ItemCount
+    args:
+    - {name: c, type: Collection}

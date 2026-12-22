@@ -19,7 +19,8 @@ def words_by_function():
     """Map function name -> list of 68k code words, from the headers."""
     out = {}
     inc = os.path.join(ROOT, "include", "mv")
-    for f in sorted(os.listdir(inc)):
+    # The Carbon-only headers (mv/carbon/) have no 68k code.
+    for f in sorted(f for f in os.listdir(inc) if f.endswith(".h")):
         text = re.sub(r"MAC_SINCE(?:_GESTALT)?\([^()]*\) |MAC_COLOR_QD ", "", open(os.path.join(inc, f)).read())
         for m in re.finditer(r"\b(\w+)\([^;{\n]*\)\s*M68K_INLINE\(([^)]*)\);", text):
             out[m.group(1)] = [int(w, 16) for w in m.group(2).split(",")]

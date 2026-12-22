@@ -1,0 +1,203 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/HIToolbox/Controls.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- typedef: {name: ControlSize, type: UInt16}
+- enum:
+    values:
+    - {name: kControlSizeNormal, value: 0}
+    - {name: kControlSizeSmall, value: 1}
+    - {name: kControlSizeLarge, value: 2}
+    - {name: kControlSizeMini, value: 3}
+    - {name: kControlSizeAuto, value: 65535}
+- struct:
+    name: ControlKind
+    size: 8
+    members:
+    - {name: signature, type: OSType}
+    - {name: kind, type: OSType}
+- enum:
+    values:
+    - {name: kControlKindSignatureApple, value: '''appl'''}
+- struct:
+    name: ControlBackgroundRec
+    members:
+    - {name: depth, type: SInt16}
+    - {name: colorDevice, type: Boolean}
+- typedef: {name: ControlBackgroundPtr, type: ControlBackgroundRec *}
+- typedef: {name: ControlDefType, type: UInt32}
+- enum:
+    values:
+    - {name: kControlDefProcPtr, value: 0}
+    - {name: kControlDefObjectClass, value: 1}
+- struct:
+    name: ControlDefSpec
+    members:
+    - {name: defType, type: ControlDefType}
+    - name: u
+      union:
+      - {name: defProc, type: ControlDefUPP}
+      - {name: classRef, type: void *}
+- funptr:
+    name: ControlCNTLToCollectionProcPtr
+    return: OSStatus
+    args:
+    - {name: bounds, type: const Rect *}
+    - {name: value, type: SInt16}
+    - {name: visible, type: Boolean}
+    - {name: max, type: SInt16}
+    - {name: min, type: SInt16}
+    - {name: procID, type: SInt16}
+    - {name: refCon, type: SInt32}
+    - {name: title, type: ConstStr255Param}
+    - {name: collection, type: Collection}
+- funptr:
+    name: ControlEditTextValidationProcPtr
+    return: void
+    args:
+    - {name: control, type: ControlRef}
+- funptr:
+    name: ControlUserPaneBackgroundProcPtr
+    return: void
+    args:
+    - {name: control, type: ControlRef}
+    - {name: info, type: ControlBackgroundPtr}
+- function:
+    name: CreateCustomControl
+    return: OSStatus
+    args:
+    - {name: owningWindow, type: WindowRef}
+    - {name: contBounds, type: const Rect *}
+    - {name: def, type: const ControlDefSpec *}
+    - {name: initData, type: Collection}
+    - {name: outControl, type: ControlRef *}
+- function:
+    name: RegisterControlDefinition
+    return: OSStatus
+    args:
+    - {name: inCDEFResID, type: SInt16}
+    - {name: inControlDef, type: const ControlDefSpec *}
+    - {name: inConversionProc, type: ControlCNTLToCollectionUPP}
+- function:
+    name: IsControlHilited
+    return: Boolean
+    args:
+    - {name: control, type: ControlRef}
+- function:
+    name: GetControlHilite
+    return: UInt16
+    args:
+    - {name: control, type: ControlRef}
+- function:
+    name: EnableControl
+    return: OSStatus
+    args:
+    - {name: inControl, type: ControlRef}
+- function:
+    name: DisableControl
+    return: OSStatus
+    args:
+    - {name: inControl, type: ControlRef}
+- function:
+    name: IsControlEnabled
+    return: Boolean
+    args:
+    - {name: inControl, type: ControlRef}
+- function:
+    name: SetControlTitleWithCFString
+    return: OSStatus
+    args:
+    - {name: inControl, type: ControlRef}
+    - {name: inString, type: CFStringRef}
+- function:
+    name: CopyControlTitleAsCFString
+    return: OSStatus
+    args:
+    - {name: inControl, type: ControlRef}
+    - {name: outString, type: CFStringRef *}
+- function:
+    name: GetControlBounds
+    return: Rect *
+    args:
+    - {name: control, type: ControlRef}
+    - {name: bounds, type: Rect *}
+- function:
+    name: SetControlBounds
+    return: void
+    args:
+    - {name: control, type: ControlRef}
+    - {name: bounds, type: const Rect *}
+- function:
+    name: GetControlOwner
+    return: WindowRef
+    args:
+    - {name: control, type: ControlRef}
+- function:
+    name: GetControlDataHandle
+    return: Handle
+    args:
+    - {name: control, type: ControlRef}
+- function:
+    name: SetControlDataHandle
+    return: void
+    args:
+    - {name: control, type: ControlRef}
+    - {name: dataHandle, type: Handle}
+- function:
+    name: GetControlCommandID
+    return: OSStatus
+    args:
+    - {name: inControl, type: ControlRef}
+    - {name: outCommandID, type: UInt32 *}
+- function:
+    name: SetControlCommandID
+    return: OSStatus
+    args:
+    - {name: inControl, type: ControlRef}
+    - {name: inCommandID, type: UInt32}
+- function:
+    name: GetControlKind
+    return: OSStatus
+    args:
+    - {name: inControl, type: ControlRef}
+    - {name: outControlKind, type: ControlKind *}
+- function:
+    name: GetControlPropertyAttributes
+    return: OSStatus
+    args:
+    - {name: control, type: ControlRef}
+    - {name: propertyCreator, type: OSType}
+    - {name: propertyTag, type: OSType}
+    - {name: attributes, type: UInt32 *}
+- function:
+    name: ChangeControlPropertyAttributes
+    return: OSStatus
+    args:
+    - {name: control, type: ControlRef}
+    - {name: propertyCreator, type: OSType}
+    - {name: propertyTag, type: OSType}
+    - {name: attributesToSet, type: UInt32}
+    - {name: attributesToClear, type: UInt32}
+- function:
+    name: GetControlPopupMenuHandle
+    return: MenuRef
+    args:
+    - {name: control, type: ControlRef}
+- function:
+    name: SetControlPopupMenuHandle
+    return: void
+    args:
+    - {name: control, type: ControlRef}
+    - {name: popupMenu, type: MenuRef}
+- function:
+    name: GetControlPopupMenuID
+    return: short
+    args:
+    - {name: control, type: ControlRef}
+- function:
+    name: SetControlPopupMenuID
+    return: void
+    args:
+    - {name: control, type: ControlRef}
+    - {name: menuID, type: short}

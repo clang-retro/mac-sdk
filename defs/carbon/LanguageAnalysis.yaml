@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/LangAnalysis/LanguageAnalysis.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- typedef: {name: LAPropertyKey, type: AEKeyword}
+- typedef: {name: LAPropertyType, type: DescType}
+- enum:
+    values:
+    - {name: kLAMorphemesArrayVersion, value: 0}
+- enum:
+    values:
+    - {name: kLAEndOfSourceTextMask, value: 1}
+- enum:
+    values:
+    - {name: keyAEMorphemePartOfSpeechCode, value: '''lamc'''}
+    - {name: keyAEMorphemeTextRange, value: '''lamt'''}
+- enum:
+    values:
+    - {name: kLADefaultEdge, value: 0}
+    - {name: kLAFreeEdge, value: 1}
+    - {name: kLAIncompleteEdge, value: 2}
+- enum:
+    values:
+    - {name: kLAAllMorphemes, value: 0}
+- function:
+    name: LAAddNewWord
+    return: OSStatus
+    args:
+    - {name: environ, type: LAEnvironmentRef}
+    - {name: dictionary, type: const FSSpec *}
+    - {name: dataList, type: const AEDesc *}

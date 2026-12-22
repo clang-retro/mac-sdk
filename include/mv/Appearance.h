@@ -545,7 +545,13 @@ enum {
 };
 
 typedef pascal void (*MenuTitleDrawingProcPtr)(const Rect *inBounds, SInt16 inDepth, Boolean inIsColorDevice, SInt32 inUserData);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr MenuTitleDrawingUPP;
+enum { uppMenuTitleDrawingProcInfo = 0x000036C0 };
+pascal MenuTitleDrawingUPP NewMenuTitleDrawingUPP(MenuTitleDrawingProcPtr userRoutine) MAC_IMPORT(NewMenuTitleDrawingUPP);
+pascal void DisposeMenuTitleDrawingUPP(MenuTitleDrawingUPP userUPP) MAC_IMPORT(DisposeMenuTitleDrawingUPP);
+pascal void InvokeMenuTitleDrawingUPP(const Rect *inBounds, SInt16 inDepth, Boolean inIsColorDevice, SInt32 inUserData, MenuTitleDrawingUPP userUPP) MAC_IMPORT(InvokeMenuTitleDrawingUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr MenuTitleDrawingUPP;
 enum { uppMenuTitleDrawingProcInfo = 0x000036C0 };
 #define NewMenuTitleDrawingUPP(proc) ((MenuTitleDrawingUPP)NewRoutineDescriptor((ProcPtr)(proc), uppMenuTitleDrawingProcInfo, GetCurrentArchitecture()))
@@ -559,7 +565,13 @@ typedef MenuTitleDrawingProcPtr MenuTitleDrawingUPP;
 #define DisposeMenuTitleDrawingProc(proc) DisposeMenuTitleDrawingUPP(proc)
 
 typedef pascal void (*MenuItemDrawingProcPtr)(const Rect *inBounds, SInt16 inDepth, Boolean inIsColorDevice, SInt32 inUserData);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr MenuItemDrawingUPP;
+enum { uppMenuItemDrawingProcInfo = 0x000036C0 };
+pascal MenuItemDrawingUPP NewMenuItemDrawingUPP(MenuItemDrawingProcPtr userRoutine) MAC_IMPORT(NewMenuItemDrawingUPP);
+pascal void DisposeMenuItemDrawingUPP(MenuItemDrawingUPP userUPP) MAC_IMPORT(DisposeMenuItemDrawingUPP);
+pascal void InvokeMenuItemDrawingUPP(const Rect *inBounds, SInt16 inDepth, Boolean inIsColorDevice, SInt32 inUserData, MenuItemDrawingUPP userUPP) MAC_IMPORT(InvokeMenuItemDrawingUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr MenuItemDrawingUPP;
 enum { uppMenuItemDrawingProcInfo = 0x000036C0 };
 #define NewMenuItemDrawingUPP(proc) ((MenuItemDrawingUPP)NewRoutineDescriptor((ProcPtr)(proc), uppMenuItemDrawingProcInfo, GetCurrentArchitecture()))
@@ -573,7 +585,13 @@ typedef MenuItemDrawingProcPtr MenuItemDrawingUPP;
 #define DisposeMenuItemDrawingProc(proc) DisposeMenuItemDrawingUPP(proc)
 
 typedef pascal void (*ThemeTabTitleDrawProcPtr)(const Rect *bounds, ThemeTabStyle style, ThemeTabDirection direction, SInt16 depth, Boolean isColorDev, UInt32 userData);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr ThemeTabTitleDrawUPP;
+enum { uppThemeTabTitleDrawProcInfo = 0x00036AC0 };
+pascal ThemeTabTitleDrawUPP NewThemeTabTitleDrawUPP(ThemeTabTitleDrawProcPtr userRoutine) MAC_IMPORT(NewThemeTabTitleDrawUPP);
+pascal void DisposeThemeTabTitleDrawUPP(ThemeTabTitleDrawUPP userUPP) MAC_IMPORT(DisposeThemeTabTitleDrawUPP);
+pascal void InvokeThemeTabTitleDrawUPP(const Rect *bounds, ThemeTabStyle style, ThemeTabDirection direction, SInt16 depth, Boolean isColorDev, UInt32 userData, ThemeTabTitleDrawUPP userUPP) MAC_IMPORT(InvokeThemeTabTitleDrawUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr ThemeTabTitleDrawUPP;
 enum { uppThemeTabTitleDrawProcInfo = 0x00036AC0 };
 #define NewThemeTabTitleDrawUPP(proc) ((ThemeTabTitleDrawUPP)NewRoutineDescriptor((ProcPtr)(proc), uppThemeTabTitleDrawProcInfo, GetCurrentArchitecture()))
@@ -587,7 +605,13 @@ typedef ThemeTabTitleDrawProcPtr ThemeTabTitleDrawUPP;
 #define DisposeThemeTabTitleDrawProc(proc) DisposeThemeTabTitleDrawUPP(proc)
 
 typedef pascal void (*ThemeEraseProcPtr)(const Rect *bounds, UInt32 eraseData, SInt16 depth, Boolean isColorDev);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr ThemeEraseUPP;
+enum { uppThemeEraseProcInfo = 0x00001BC0 };
+pascal ThemeEraseUPP NewThemeEraseUPP(ThemeEraseProcPtr userRoutine) MAC_IMPORT(NewThemeEraseUPP);
+pascal void DisposeThemeEraseUPP(ThemeEraseUPP userUPP) MAC_IMPORT(DisposeThemeEraseUPP);
+pascal void InvokeThemeEraseUPP(const Rect *bounds, UInt32 eraseData, SInt16 depth, Boolean isColorDev, ThemeEraseUPP userUPP) MAC_IMPORT(InvokeThemeEraseUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr ThemeEraseUPP;
 enum { uppThemeEraseProcInfo = 0x00001BC0 };
 #define NewThemeEraseUPP(proc) ((ThemeEraseUPP)NewRoutineDescriptor((ProcPtr)(proc), uppThemeEraseProcInfo, GetCurrentArchitecture()))
@@ -601,7 +625,13 @@ typedef ThemeEraseProcPtr ThemeEraseUPP;
 #define DisposeThemeEraseProc(proc) DisposeThemeEraseUPP(proc)
 
 typedef pascal void (*ThemeButtonDrawProcPtr)(const Rect *bounds, ThemeButtonKind kind, const ThemeButtonDrawInfo *info, UInt32 userData, SInt16 depth, Boolean isColorDev);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr ThemeButtonDrawUPP;
+enum { uppThemeButtonDrawProcInfo = 0x0001BEC0 };
+pascal ThemeButtonDrawUPP NewThemeButtonDrawUPP(ThemeButtonDrawProcPtr userRoutine) MAC_IMPORT(NewThemeButtonDrawUPP);
+pascal void DisposeThemeButtonDrawUPP(ThemeButtonDrawUPP userUPP) MAC_IMPORT(DisposeThemeButtonDrawUPP);
+pascal void InvokeThemeButtonDrawUPP(const Rect *bounds, ThemeButtonKind kind, const ThemeButtonDrawInfo *info, UInt32 userData, SInt16 depth, Boolean isColorDev, ThemeButtonDrawUPP userUPP) MAC_IMPORT(InvokeThemeButtonDrawUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr ThemeButtonDrawUPP;
 enum { uppThemeButtonDrawProcInfo = 0x0001BEC0 };
 #define NewThemeButtonDrawUPP(proc) ((ThemeButtonDrawUPP)NewRoutineDescriptor((ProcPtr)(proc), uppThemeButtonDrawProcInfo, GetCurrentArchitecture()))
@@ -615,7 +645,13 @@ typedef ThemeButtonDrawProcPtr ThemeButtonDrawUPP;
 #define DisposeThemeButtonDrawProc(proc) DisposeThemeButtonDrawUPP(proc)
 
 typedef pascal void (*WindowTitleDrawingProcPtr)(const Rect *bounds, SInt16 depth, Boolean colorDevice, UInt32 userData);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr WindowTitleDrawingUPP;
+enum { uppWindowTitleDrawingProcInfo = 0x000036C0 };
+pascal WindowTitleDrawingUPP NewWindowTitleDrawingUPP(WindowTitleDrawingProcPtr userRoutine) MAC_IMPORT(NewWindowTitleDrawingUPP);
+pascal void DisposeWindowTitleDrawingUPP(WindowTitleDrawingUPP userUPP) MAC_IMPORT(DisposeWindowTitleDrawingUPP);
+pascal void InvokeWindowTitleDrawingUPP(const Rect *bounds, SInt16 depth, Boolean colorDevice, UInt32 userData, WindowTitleDrawingUPP userUPP) MAC_IMPORT(InvokeWindowTitleDrawingUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr WindowTitleDrawingUPP;
 enum { uppWindowTitleDrawingProcInfo = 0x000036C0 };
 #define NewWindowTitleDrawingUPP(proc) ((WindowTitleDrawingUPP)NewRoutineDescriptor((ProcPtr)(proc), uppWindowTitleDrawingProcInfo, GetCurrentArchitecture()))
@@ -629,7 +665,13 @@ typedef WindowTitleDrawingProcPtr WindowTitleDrawingUPP;
 #define DisposeWindowTitleDrawingProc(proc) DisposeWindowTitleDrawingUPP(proc)
 
 typedef pascal Boolean (*ThemeIteratorProcPtr)(ConstStr255Param inFileName, SInt16 resID, Collection inThemeSettings, void *inUserData);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr ThemeIteratorUPP;
+enum { uppThemeIteratorProcInfo = 0x00003ED0 };
+pascal ThemeIteratorUPP NewThemeIteratorUPP(ThemeIteratorProcPtr userRoutine) MAC_IMPORT(NewThemeIteratorUPP);
+pascal void DisposeThemeIteratorUPP(ThemeIteratorUPP userUPP) MAC_IMPORT(DisposeThemeIteratorUPP);
+pascal Boolean InvokeThemeIteratorUPP(ConstStr255Param inFileName, SInt16 resID, Collection inThemeSettings, void *inUserData, ThemeIteratorUPP userUPP) MAC_IMPORT(InvokeThemeIteratorUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr ThemeIteratorUPP;
 enum { uppThemeIteratorProcInfo = 0x00003ED0 };
 #define NewThemeIteratorUPP(proc) ((ThemeIteratorUPP)NewRoutineDescriptor((ProcPtr)(proc), uppThemeIteratorProcInfo, GetCurrentArchitecture()))
@@ -644,7 +686,13 @@ typedef ThemeIteratorProcPtr ThemeIteratorUPP;
 
 // Draws a window's content (Mac OS 8.5). It is here, not in the Window Manager, because GDHandle comes from Color QuickDraw.
 typedef pascal OSStatus (*WindowPaintProcPtr)(GDHandle device, GrafPtr qdContext, WindowRef window, RgnHandle inClientPaintRgn, RgnHandle outSystemPaintRgn, void *refCon);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr WindowPaintUPP;
+enum { uppWindowPaintProcInfo = 0x0003FFF0 };
+pascal WindowPaintUPP NewWindowPaintUPP(WindowPaintProcPtr userRoutine) MAC_IMPORT(NewWindowPaintUPP);
+pascal void DisposeWindowPaintUPP(WindowPaintUPP userUPP) MAC_IMPORT(DisposeWindowPaintUPP);
+pascal OSStatus InvokeWindowPaintUPP(GDHandle device, GrafPtr qdContext, WindowRef window, RgnHandle inClientPaintRgn, RgnHandle outSystemPaintRgn, void *refCon, WindowPaintUPP userUPP) MAC_IMPORT(InvokeWindowPaintUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr WindowPaintUPP;
 enum { uppWindowPaintProcInfo = 0x0003FFF0 };
 #define NewWindowPaintUPP(proc) ((WindowPaintUPP)NewRoutineDescriptor((ProcPtr)(proc), uppWindowPaintProcInfo, GetCurrentArchitecture()))

@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/CarbonCore/MacMemory.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- funptr:
+    name: PurgeProcPtr
+    return: void
+    args:
+    - {name: blockToPurge, type: Handle}
+- function:
+    name: IsHeapValid
+    return: Boolean
+    args: []
+- function:
+    name: IsHandleValid
+    return: Boolean
+    args:
+    - {name: h, type: Handle}
+- function:
+    name: IsPointerValid
+    return: Boolean
+    args:
+    - {name: p, type: Ptr}
+- function:
+    name: CheckAllHeaps
+    return: Boolean
+    args: []
+- function:
+    name: MoreMasterPointers
+    return: void
+    args:
+    - {name: inCount, type: UInt32}
+- function:
+    name: GetGrowZone
+    return: GrowZoneUPP
+    args: []

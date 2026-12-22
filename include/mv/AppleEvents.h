@@ -150,7 +150,13 @@ typedef ProcPtr IdleUPP;
 typedef ProcPtr EventFilterUPP;
 
 typedef pascal OSErr (*AEEventHandlerProcPtr)(const AppleEvent *evt, AppleEvent *reply, long refcon);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr AEEventHandlerUPP;
+enum { uppAEEventHandlerProcInfo = 0x00000FE0 };
+pascal AEEventHandlerUPP NewAEEventHandlerUPP(AEEventHandlerProcPtr userRoutine) MAC_IMPORT(NewAEEventHandlerUPP);
+pascal void DisposeAEEventHandlerUPP(AEEventHandlerUPP userUPP) MAC_IMPORT(DisposeAEEventHandlerUPP);
+pascal OSErr InvokeAEEventHandlerUPP(const AppleEvent *evt, AppleEvent *reply, long refcon, AEEventHandlerUPP userUPP) MAC_IMPORT(InvokeAEEventHandlerUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr AEEventHandlerUPP;
 enum { uppAEEventHandlerProcInfo = 0x00000FE0 };
 #define NewAEEventHandlerUPP(proc) ((AEEventHandlerUPP)NewRoutineDescriptor((ProcPtr)(proc), uppAEEventHandlerProcInfo, GetCurrentArchitecture()))
@@ -164,7 +170,13 @@ typedef AEEventHandlerProcPtr AEEventHandlerUPP;
 #define DisposeAEEventHandlerProc(proc) DisposeAEEventHandlerUPP(proc)
 
 typedef pascal OSErr (*AECoercePtrProcPtr)(DescType data_type, Ptr data, Size data_size, DescType to_type, long refcon, AEDesc *desc_out);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr AECoercePtrUPP;
+enum { uppAECoercePtrProcInfo = 0x0003FFE0 };
+pascal AECoercePtrUPP NewAECoercePtrUPP(AECoercePtrProcPtr userRoutine) MAC_IMPORT(NewAECoercePtrUPP);
+pascal void DisposeAECoercePtrUPP(AECoercePtrUPP userUPP) MAC_IMPORT(DisposeAECoercePtrUPP);
+pascal OSErr InvokeAECoercePtrUPP(DescType data_type, Ptr data, Size data_size, DescType to_type, long refcon, AEDesc *desc_out, AECoercePtrUPP userUPP) MAC_IMPORT(InvokeAECoercePtrUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr AECoercePtrUPP;
 enum { uppAECoercePtrProcInfo = 0x0003FFE0 };
 #define NewAECoercePtrUPP(proc) ((AECoercePtrUPP)NewRoutineDescriptor((ProcPtr)(proc), uppAECoercePtrProcInfo, GetCurrentArchitecture()))
@@ -178,7 +190,13 @@ typedef AECoercePtrProcPtr AECoercePtrUPP;
 #define DisposeAECoercePtrProc(proc) DisposeAECoercePtrUPP(proc)
 
 typedef pascal OSErr (*AECoerceDescProcPtr)(AEDesc *desc, DescType to_type, long refcon, AEDesc *desc_out);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr AECoerceDescUPP;
+enum { uppAECoerceDescProcInfo = 0x00003FE0 };
+pascal AECoerceDescUPP NewAECoerceDescUPP(AECoerceDescProcPtr userRoutine) MAC_IMPORT(NewAECoerceDescUPP);
+pascal void DisposeAECoerceDescUPP(AECoerceDescUPP userUPP) MAC_IMPORT(DisposeAECoerceDescUPP);
+pascal OSErr InvokeAECoerceDescUPP(AEDesc *desc, DescType to_type, long refcon, AEDesc *desc_out, AECoerceDescUPP userUPP) MAC_IMPORT(InvokeAECoerceDescUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr AECoerceDescUPP;
 enum { uppAECoerceDescProcInfo = 0x00003FE0 };
 #define NewAECoerceDescUPP(proc) ((AECoerceDescUPP)NewRoutineDescriptor((ProcPtr)(proc), uppAECoerceDescProcInfo, GetCurrentArchitecture()))

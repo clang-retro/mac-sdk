@@ -207,7 +207,7 @@ def sdk_calls():
     where = {}
     inc = os.path.join(ROOT, "include", "mv")
     import re
-    for f in sorted(os.listdir(inc)):
+    for f in sorted(f for f in os.listdir(inc) if f.endswith(".h")):
         for mm in re.finditer(r"\b(\w+)\s*\(", re.sub(r"MAC_SINCE(?:_GESTALT)?\([^()]*\) |MAC_COLOR_QD ", "", open(os.path.join(inc, f)).read())):
             where.setdefault(mm.group(1), f[:-2])
     return calls, where, m

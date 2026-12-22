@@ -1,0 +1,91 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/HIServices/Processes.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- enum:
+    values:
+    - {name: launchNoFileFlags, value: 2048}
+    - {name: launchUseMinimum, value: 1024}
+    - {name: launchDontSwitch, value: 512}
+    - {name: launchAllow24Bit, value: 256}
+    - {name: launchInhibitDaemon, value: 128}
+- struct:
+    name: AppParameters
+    members:
+    - name: theMsgEvent
+      struct:
+      - {name: what, type: UInt16}
+      - {name: message, type: UInt32}
+      - {name: when, type: UInt32}
+      - {name: where, type: Point}
+      - {name: modifiers, type: UInt16}
+    - {name: eventRefCon, type: UInt32}
+    - {name: messageLength, type: UInt32}
+- typedef: {name: LaunchPBPtr, type: LaunchParamBlockRec*}
+- enum:
+    values:
+    - {name: modeReserved, value: 16777216}
+    - {name: modeControlPanel, value: 524288}
+    - {name: modeLaunchDontSwitch, value: 262144}
+    - {name: modeDisplayManagerAware, value: 4}
+- typedef: {name: ProcessInfoRecPtr, type: ProcessInfoRec*}
+- struct:
+    name: ProcessInfoExtendedRec
+    size: 68
+    members:
+    - {name: processInfoLength, type: UInt32}
+    - {name: processName, type: StringPtr}
+    - {name: processNumber, type: ProcessSerialNumber}
+    - {name: processType, type: UInt32}
+    - {name: processSignature, type: OSType}
+    - {name: processMode, type: UInt32}
+    - {name: processLocation, type: Ptr}
+    - {name: processSize, type: UInt32}
+    - {name: processFreeMem, type: UInt32}
+    - {name: processLauncher, type: ProcessSerialNumber}
+    - {name: processLaunchDate, type: UInt32}
+    - {name: processActiveTime, type: UInt32}
+    - {name: processAppSpec, type: FSSpecPtr}
+    - {name: processTempMemTotal, type: UInt32}
+    - {name: processPurgeableTempMemTotal, type: UInt32}
+- typedef: {name: ProcessInfoExtendedRecPtr, type: ProcessInfoExtendedRec*}
+- struct:
+    name: SizeResourceRec
+    size: 10
+    members:
+    - {name: flags, type: UInt16}
+    - {name: preferredHeapSize, type: UInt32}
+    - {name: minimumHeapSize, type: UInt32}
+- typedef: {name: SizeResourceRecPtr, type: SizeResourceRec*}
+- typedef: {name: SizeResourceRecHandle, type: SizeResourceRecPtr*}
+- typedef: {name: ProcessApplicationTransformState, type: UInt32}
+- enum:
+    values:
+    - {name: kProcessTransformToForegroundApplication, value: 1}
+- enum:
+    values:
+    - {name: kSetFrontProcessFrontWindowOnly, value: 1 << 0}
+- function:
+    name: GetProcessBundleLocation
+    return: OSStatus
+    args:
+    - {name: psn, type: const ProcessSerialNumber *}
+    - {name: location, type: FSRef *}
+- function:
+    name: CopyProcessName
+    return: OSStatus
+    args:
+    - {name: psn, type: const ProcessSerialNumber *}
+    - {name: name, type: CFStringRef *}
+- function:
+    name: IsProcessVisible
+    return: Boolean
+    args:
+    - {name: psn, type: const ProcessSerialNumber *}
+- function:
+    name: ShowHideProcess
+    return: OSErr
+    args:
+    - {name: psn, type: const ProcessSerialNumber *}
+    - {name: visible, type: Boolean}

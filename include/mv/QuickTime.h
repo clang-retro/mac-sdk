@@ -182,7 +182,13 @@ typedef ProgressProcPtr ProgressUPP;
 #define DisposeProgressProc(proc) DisposeProgressUPP(proc)
 
 typedef pascal void (*StdPixProcPtr)(PixMap*, Rect*, MatrixRecord*, INTEGER, RgnHandle, PixMap*, Rect*, INTEGER);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr StdPixUPP;
+enum { uppStdPixProcInfo = 0x002FEFC0 };
+pascal StdPixUPP NewStdPixUPP(StdPixProcPtr userRoutine) MAC_IMPORT(NewStdPixUPP);
+pascal void DisposeStdPixUPP(StdPixUPP userUPP) MAC_IMPORT(DisposeStdPixUPP);
+pascal void InvokeStdPixUPP(PixMap *arg0, Rect *arg1, MatrixRecord *arg2, INTEGER arg3, RgnHandle arg4, PixMap *arg5, Rect *arg6, INTEGER arg7, StdPixUPP userUPP) MAC_IMPORT(InvokeStdPixUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr StdPixUPP;
 enum { uppStdPixProcInfo = 0x002FEFC0 };
 #define NewStdPixUPP(proc) ((StdPixUPP)NewRoutineDescriptor((ProcPtr)(proc), uppStdPixProcInfo, GetCurrentArchitecture()))
@@ -656,7 +662,13 @@ enum {
 };
 
 typedef pascal OSErr (*MovieRgnCoverProcPtr)(Movie, RgnHandle, long);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr MovieRgnCoverUPP;
+enum { uppMovieRgnCoverProcInfo = 0x00000FE0 };
+pascal MovieRgnCoverUPP NewMovieRgnCoverUPP(MovieRgnCoverProcPtr userRoutine) MAC_IMPORT(NewMovieRgnCoverUPP);
+pascal void DisposeMovieRgnCoverUPP(MovieRgnCoverUPP userUPP) MAC_IMPORT(DisposeMovieRgnCoverUPP);
+pascal OSErr InvokeMovieRgnCoverUPP(Movie arg0, RgnHandle arg1, long arg2, MovieRgnCoverUPP userUPP) MAC_IMPORT(InvokeMovieRgnCoverUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr MovieRgnCoverUPP;
 enum { uppMovieRgnCoverProcInfo = 0x00000FE0 };
 #define NewMovieRgnCoverUPP(proc) ((MovieRgnCoverUPP)NewRoutineDescriptor((ProcPtr)(proc), uppMovieRgnCoverProcInfo, GetCurrentArchitecture()))
@@ -672,7 +684,13 @@ typedef MovieRgnCoverProcPtr MovieRgnCoverUPP;
 typedef MovieRgnCoverProcPtr MovieRgnCoverProc;
 
 typedef pascal OSErr (*MovieProgressProcPtr)(Movie, INTEGER, INTEGER, Fixed, long);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr MovieProgressUPP;
+enum { uppMovieProgressProcInfo = 0x0000FAE0 };
+pascal MovieProgressUPP NewMovieProgressUPP(MovieProgressProcPtr userRoutine) MAC_IMPORT(NewMovieProgressUPP);
+pascal void DisposeMovieProgressUPP(MovieProgressUPP userUPP) MAC_IMPORT(DisposeMovieProgressUPP);
+pascal OSErr InvokeMovieProgressUPP(Movie arg0, INTEGER arg1, INTEGER arg2, Fixed arg3, long arg4, MovieProgressUPP userUPP) MAC_IMPORT(InvokeMovieProgressUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr MovieProgressUPP;
 enum { uppMovieProgressProcInfo = 0x0000FAE0 };
 #define NewMovieProgressUPP(proc) ((MovieProgressUPP)NewRoutineDescriptor((ProcPtr)(proc), uppMovieProgressProcInfo, GetCurrentArchitecture()))
@@ -768,7 +786,13 @@ enum {
 typedef uint16_t QTCallBackType;
 
 typedef pascal void (*QTCallBackProcPtr)(QTCallBack, long);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr QTCallBackUPP;
+enum { uppQTCallBackProcInfo = 0x000003C0 };
+pascal QTCallBackUPP NewQTCallBackUPP(QTCallBackProcPtr userRoutine) MAC_IMPORT(NewQTCallBackUPP);
+pascal void DisposeQTCallBackUPP(QTCallBackUPP userUPP) MAC_IMPORT(DisposeQTCallBackUPP);
+pascal void InvokeQTCallBackUPP(QTCallBack arg0, long arg1, QTCallBackUPP userUPP) MAC_IMPORT(InvokeQTCallBackUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr QTCallBackUPP;
 enum { uppQTCallBackProcInfo = 0x000003C0 };
 #define NewQTCallBackUPP(proc) ((QTCallBackUPP)NewRoutineDescriptor((ProcPtr)(proc), uppQTCallBackProcInfo, GetCurrentArchitecture()))
@@ -805,7 +829,13 @@ enum {
 };
 
 typedef pascal Boolean (*MoviePreviewCallOutProcPtr)(long);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr MoviePreviewCallOutUPP;
+enum { uppMoviePreviewCallOutProcInfo = 0x000000D0 };
+pascal MoviePreviewCallOutUPP NewMoviePreviewCallOutUPP(MoviePreviewCallOutProcPtr userRoutine) MAC_IMPORT(NewMoviePreviewCallOutUPP);
+pascal void DisposeMoviePreviewCallOutUPP(MoviePreviewCallOutUPP userUPP) MAC_IMPORT(DisposeMoviePreviewCallOutUPP);
+pascal Boolean InvokeMoviePreviewCallOutUPP(long arg0, MoviePreviewCallOutUPP userUPP) MAC_IMPORT(InvokeMoviePreviewCallOutUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr MoviePreviewCallOutUPP;
 enum { uppMoviePreviewCallOutProcInfo = 0x000000D0 };
 #define NewMoviePreviewCallOutUPP(proc) ((MoviePreviewCallOutUPP)NewRoutineDescriptor((ProcPtr)(proc), uppMoviePreviewCallOutProcInfo, GetCurrentArchitecture()))
@@ -1313,7 +1343,13 @@ enum {
 };
 
 typedef pascal OSErr (*TextMediaProcPtr)(Handle, Movie, INTEGER*, long);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr TextMediaUPP;
+enum { uppTextMediaProcInfo = 0x00003FE0 };
+pascal TextMediaUPP NewTextMediaUPP(TextMediaProcPtr userRoutine) MAC_IMPORT(NewTextMediaUPP);
+pascal void DisposeTextMediaUPP(TextMediaUPP userUPP) MAC_IMPORT(DisposeTextMediaUPP);
+pascal OSErr InvokeTextMediaUPP(Handle arg0, Movie arg1, INTEGER *arg2, long arg3, TextMediaUPP userUPP) MAC_IMPORT(InvokeTextMediaUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr TextMediaUPP;
 enum { uppTextMediaProcInfo = 0x00003FE0 };
 #define NewTextMediaUPP(proc) ((TextMediaUPP)NewRoutineDescriptor((ProcPtr)(proc), uppTextMediaProcInfo, GetCurrentArchitecture()))
@@ -1488,7 +1524,13 @@ enum {
 typedef unsigned long mcFlags;
 
 typedef pascal Boolean (*MCActionFilterProcPtr)(MovieController, INTEGER*, void*);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr MCActionFilterUPP;
+enum { uppMCActionFilterProcInfo = 0x00000FD0 };
+pascal MCActionFilterUPP NewMCActionFilterUPP(MCActionFilterProcPtr userRoutine) MAC_IMPORT(NewMCActionFilterUPP);
+pascal void DisposeMCActionFilterUPP(MCActionFilterUPP userUPP) MAC_IMPORT(DisposeMCActionFilterUPP);
+pascal Boolean InvokeMCActionFilterUPP(MovieController arg0, INTEGER *arg1, void *arg2, MCActionFilterUPP userUPP) MAC_IMPORT(InvokeMCActionFilterUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr MCActionFilterUPP;
 enum { uppMCActionFilterProcInfo = 0x00000FD0 };
 #define NewMCActionFilterUPP(proc) ((MCActionFilterUPP)NewRoutineDescriptor((ProcPtr)(proc), uppMCActionFilterProcInfo, GetCurrentArchitecture()))
@@ -1608,7 +1650,13 @@ MAC_SINCE_GESTALT(0x0710, "7.1", "'qtim'") pascal ComponentResult MCSetUpEditMen
 MAC_SINCE_GESTALT(0x0710, "7.1", "'qtim'") pascal ComponentResult MCGetMenuString(MovieController mc, long modifiers, INTEGER item, uint8_t *aString) MAC_IMPORT(MCGetMenuString) M68K_INLINE(0x2F3C, 0x000A, 0x002C, 0x7000, 0xA82A);
 
 typedef pascal Boolean (*MCActionFilterWithRefConProcPtr)(MovieController, INTEGER, void*, long);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr MCActionFilterWithRefConUPP;
+enum { uppMCActionFilterWithRefConProcInfo = 0x00003ED0 };
+pascal MCActionFilterWithRefConUPP NewMCActionFilterWithRefConUPP(MCActionFilterWithRefConProcPtr userRoutine) MAC_IMPORT(NewMCActionFilterWithRefConUPP);
+pascal void DisposeMCActionFilterWithRefConUPP(MCActionFilterWithRefConUPP userUPP) MAC_IMPORT(DisposeMCActionFilterWithRefConUPP);
+pascal Boolean InvokeMCActionFilterWithRefConUPP(MovieController arg0, INTEGER arg1, void *arg2, long arg3, MCActionFilterWithRefConUPP userUPP) MAC_IMPORT(InvokeMCActionFilterWithRefConUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr MCActionFilterWithRefConUPP;
 enum { uppMCActionFilterWithRefConProcInfo = 0x00003ED0 };
 #define NewMCActionFilterWithRefConUPP(proc) ((MCActionFilterWithRefConUPP)NewRoutineDescriptor((ProcPtr)(proc), uppMCActionFilterWithRefConProcInfo, GetCurrentArchitecture()))
@@ -1826,7 +1874,13 @@ enum {
 };
 
 typedef pascal OSErr (*SGDataProcPtr)(SGChannel, Ptr, long, long*, long, TimeValue, INTEGER, long);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr SGDataUPP;
+enum { uppSGDataProcInfo = 0x003BFFE0 };
+pascal SGDataUPP NewSGDataUPP(SGDataProcPtr userRoutine) MAC_IMPORT(NewSGDataUPP);
+pascal void DisposeSGDataUPP(SGDataUPP userUPP) MAC_IMPORT(DisposeSGDataUPP);
+pascal OSErr InvokeSGDataUPP(SGChannel arg0, Ptr arg1, long arg2, long *arg3, long arg4, TimeValue arg5, INTEGER arg6, long arg7, SGDataUPP userUPP) MAC_IMPORT(InvokeSGDataUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr SGDataUPP;
 enum { uppSGDataProcInfo = 0x003BFFE0 };
 #define NewSGDataUPP(proc) ((SGDataUPP)NewRoutineDescriptor((ProcPtr)(proc), uppSGDataProcInfo, GetCurrentArchitecture()))
@@ -1880,7 +1934,13 @@ enum {
 };
 
 typedef pascal Boolean (*SGModalFilterProcPtr)(DialogPtr, EventRecord*, INTEGER*, long);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr SGModalFilterUPP;
+enum { uppSGModalFilterProcInfo = 0x00003FD0 };
+pascal SGModalFilterUPP NewSGModalFilterUPP(SGModalFilterProcPtr userRoutine) MAC_IMPORT(NewSGModalFilterUPP);
+pascal void DisposeSGModalFilterUPP(SGModalFilterUPP userUPP) MAC_IMPORT(DisposeSGModalFilterUPP);
+pascal Boolean InvokeSGModalFilterUPP(DialogPtr arg0, EventRecord *arg1, INTEGER *arg2, long arg3, SGModalFilterUPP userUPP) MAC_IMPORT(InvokeSGModalFilterUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr SGModalFilterUPP;
 enum { uppSGModalFilterProcInfo = 0x00003FD0 };
 #define NewSGModalFilterUPP(proc) ((SGModalFilterUPP)NewRoutineDescriptor((ProcPtr)(proc), uppSGModalFilterProcInfo, GetCurrentArchitecture()))
@@ -2459,7 +2519,13 @@ typedef VdigBufferRecList *VdigBufferRecListPtr;
 typedef VdigBufferRecList **VdigBufferRecListHandle;
 
 typedef pascal void (*VdigIntProcPtr)(long, long);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr VdigIntUPP;
+enum { uppVdigIntProcInfo = 0x000003C0 };
+pascal VdigIntUPP NewVdigIntUPP(VdigIntProcPtr userRoutine) MAC_IMPORT(NewVdigIntUPP);
+pascal void DisposeVdigIntUPP(VdigIntUPP userUPP) MAC_IMPORT(DisposeVdigIntUPP);
+pascal void InvokeVdigIntUPP(long arg0, long arg1, VdigIntUPP userUPP) MAC_IMPORT(InvokeVdigIntUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr VdigIntUPP;
 enum { uppVdigIntProcInfo = 0x000003C0 };
 #define NewVdigIntUPP(proc) ((VdigIntUPP)NewRoutineDescriptor((ProcPtr)(proc), uppVdigIntProcInfo, GetCurrentArchitecture()))
@@ -2742,7 +2808,13 @@ enum {
 };
 
 typedef pascal Boolean (*SCModalFilterProcPtr)(DialogPtr, EventRecord*, INTEGER*, long);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr SCModalFilterUPP;
+enum { uppSCModalFilterProcInfo = 0x00003FD0 };
+pascal SCModalFilterUPP NewSCModalFilterUPP(SCModalFilterProcPtr userRoutine) MAC_IMPORT(NewSCModalFilterUPP);
+pascal void DisposeSCModalFilterUPP(SCModalFilterUPP userUPP) MAC_IMPORT(DisposeSCModalFilterUPP);
+pascal Boolean InvokeSCModalFilterUPP(DialogPtr arg0, EventRecord *arg1, INTEGER *arg2, long arg3, SCModalFilterUPP userUPP) MAC_IMPORT(InvokeSCModalFilterUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr SCModalFilterUPP;
 enum { uppSCModalFilterProcInfo = 0x00003FD0 };
 #define NewSCModalFilterUPP(proc) ((SCModalFilterUPP)NewRoutineDescriptor((ProcPtr)(proc), uppSCModalFilterProcInfo, GetCurrentArchitecture()))
@@ -2756,7 +2828,13 @@ typedef SCModalFilterProcPtr SCModalFilterUPP;
 #define DisposeSCModalFilterProc(proc) DisposeSCModalFilterUPP(proc)
 
 typedef pascal INTEGER (*SCModalHookProcPtr)(DialogPtr, INTEGER, void*, long);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr SCModalHookUPP;
+enum { uppSCModalHookProcInfo = 0x00003EE0 };
+pascal SCModalHookUPP NewSCModalHookUPP(SCModalHookProcPtr userRoutine) MAC_IMPORT(NewSCModalHookUPP);
+pascal void DisposeSCModalHookUPP(SCModalHookUPP userUPP) MAC_IMPORT(DisposeSCModalHookUPP);
+pascal INTEGER InvokeSCModalHookUPP(DialogPtr arg0, INTEGER arg1, void *arg2, long arg3, SCModalHookUPP userUPP) MAC_IMPORT(InvokeSCModalHookUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr SCModalHookUPP;
 enum { uppSCModalHookProcInfo = 0x00003EE0 };
 #define NewSCModalHookUPP(proc) ((SCModalHookUPP)NewRoutineDescriptor((ProcPtr)(proc), uppSCModalHookProcInfo, GetCurrentArchitecture()))

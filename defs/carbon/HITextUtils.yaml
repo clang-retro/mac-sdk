@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/HIToolbox/HITextUtils.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- function:
+    name: GetTextAndEncodingFromCFString
+    return: OSStatus
+    args:
+    - {name: inString, type: CFStringRef}
+    - {name: outText, type: BytePtr}
+    - {name: inTextMaxLength, type: ByteCount}
+    - {name: outTextLength, type: ByteCount *}
+    - {name: outEncoding, type: TextEncoding *}

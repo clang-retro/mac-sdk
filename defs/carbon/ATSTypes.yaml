@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/ATS/ATSTypes.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- typedef: {name: ATSOptionFlags, type: OptionBits}
+- typedef: {name: ATSGeneration, type: UInt32}
+- typedef: {name: ATSFontContainerRef, type: UInt32}
+- typedef: {name: ATSFontFamilyRef, type: UInt32}
+- typedef: {name: ATSFontRef, type: UInt32}
+- struct:
+    name: ATSFontMetrics
+    size: 60
+    members:
+    - {name: version, type: UInt32}
+    - {name: ascent, type: Float32, lp64: CGFloat}
+    - {name: descent, type: Float32, lp64: CGFloat}
+    - {name: leading, type: Float32, lp64: CGFloat}
+    - {name: avgAdvanceWidth, type: Float32, lp64: CGFloat}
+    - {name: maxAdvanceWidth, type: Float32, lp64: CGFloat}
+    - {name: minLeftSideBearing, type: Float32, lp64: CGFloat}
+    - {name: minRightSideBearing, type: Float32, lp64: CGFloat}
+    - {name: stemWidth, type: Float32, lp64: CGFloat}
+    - {name: stemHeight, type: Float32, lp64: CGFloat}
+    - {name: capHeight, type: Float32, lp64: CGFloat}
+    - {name: xHeight, type: Float32, lp64: CGFloat}
+    - {name: italicAngle, type: Float32, lp64: CGFloat}
+    - {name: underlinePosition, type: Float32, lp64: CGFloat}
+    - {name: underlineThickness, type: Float32, lp64: CGFloat}

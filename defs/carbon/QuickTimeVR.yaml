@@ -1,0 +1,61 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/QuickTime/QuickTimeVR.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- enum:
+    values:
+    - {name: kQTVRDegrees, value: '0'}
+    - {name: kQTVRRadians, value: '1'}
+- enum:
+    values:
+    - {name: kQTVRRight, value: '0'}
+    - {name: kQTVRUpRight, value: '45'}
+    - {name: kQTVRUp, value: '90'}
+    - {name: kQTVRUpLeft, value: '135'}
+    - {name: kQTVRLeft, value: '180'}
+    - {name: kQTVRDownLeft, value: '225'}
+    - {name: kQTVRDown, value: '270'}
+    - {name: kQTVRDownRight, value: '315'}
+- enum:
+    values:
+    - {name: kQTVRCurrentMode, value: '0'}
+    - {name: kQTVRStatic, value: '1'}
+    - {name: kQTVRMotion, value: '2'}
+    - {name: kQTVRAllModes, value: '100'}
+- enum:
+    values:
+    - {name: kQTVRPanoramaType, value: '''pano'''}
+    - {name: kQTVRObjectType, value: '''obje'''}
+- struct:
+    name: QTVRCursorRecord
+    members:
+    - {name: theType, type: UInt16}
+    - {name: rsrcID, type: SInt16}
+    - {name: handle, type: Handle}
+    size: 8
+- struct:
+    name: QTVRAreaOfInterest
+    members:
+    - {name: panAngle, type: float}
+    - {name: tiltAngle, type: float}
+    - {name: width, type: float}
+    - {name: height, type: float}
+    - {name: flags, type: UInt32}
+    size: 20
+- funptr:
+    name: QTVRImagingCompleteProcPtr
+    return: OSErr
+    args:
+    - {name: qtvr, type: QTVRInstance}
+    - {name: refCon, type: SInt32}
+- funptr:
+    name: QTVRBackBufferImagingProcPtr
+    return: OSErr
+    args:
+    - {name: qtvr, type: QTVRInstance}
+    - {name: drawRect, type: Rect *}
+    - {name: areaIndex, type: UInt16}
+    - {name: flagsIn, type: UInt32}
+    - {name: flagsOut, type: UInt32 *}
+    - {name: refCon, type: SInt32}

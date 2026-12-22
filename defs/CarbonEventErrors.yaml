@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# The result codes of the Carbon Event Manager (CarbonLib 1.1 and later),
+# written from the published documentation of the interface. MacErrors.h
+# of the Darwin sources (tools/import-errors.py) does not have them.
+- enum:
+    values:
+    - {name: eventAlreadyPostedErr, value: -9860}
+    - {name: eventTargetBusyErr, value: -9861}
+    - {name: eventClassInvalidErr, value: -9862}
+    - {name: eventClassIncorrectErr, value: -9864}
+    - {name: eventHandlerAlreadyInstalledErr, value: -9866}
+    - {name: eventInternalErr, value: -9868}
+    - {name: eventKindIncorrectErr, value: -9869}
+    - {name: eventParameterNotFoundErr, value: -9870}
+    - {name: eventNotHandledErr, value: -9874}
+    - {name: eventLoopTimedOutErr, value: -9875}
+    - {name: eventLoopQuitErr, value: -9876}
+    - {name: eventNotInQueueErr, value: -9877}
+    - {name: eventHotKeyExistsErr, value: -9878}
+    - {name: eventHotKeyInvalidErr, value: -9879}

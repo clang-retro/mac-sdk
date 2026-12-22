@@ -1,0 +1,67 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/HIToolbox/TSMTE.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- enum:
+    values:
+    - {name: kTSMTESignature, value: '''tmTE'''}
+    - {name: kTSMTEDialog, value: '''tmDI'''}
+- enum:
+    values:
+    - {name: kTSMTEAutoScroll, value: 1}
+- funptr:
+    name: TSMTEPreUpdateProcPtr
+    return: void
+    args:
+    - {name: textH, type: TEHandle}
+    - {name: refCon, type: long}
+- funptr:
+    name: TSMTEPostUpdateProcPtr
+    return: void
+    args:
+    - {name: textH, type: TEHandle}
+    - {name: fixLen, type: long}
+    - {name: inputAreaStart, type: long}
+    - {name: inputAreaEnd, type: long}
+    - {name: pinStart, type: long}
+    - {name: pinEnd, type: long}
+    - {name: refCon, type: long}
+- struct:
+    name: TSMTERec
+    members:
+    - {name: textH, type: TEHandle}
+    - {name: preUpdateProc, type: TSMTEPreUpdateUPP}
+    - {name: postUpdateProc, type: TSMTEPostUpdateUPP}
+    - {name: updateFlag, type: long}
+    - {name: refCon, type: long}
+    size: 20
+- typedef: {name: TSMTERecPtr, type: TSMTERec *}
+- typedef: {name: TSMTERecHandle, type: TSMTERecPtr *}
+- function:
+    name: IsTSMTEDialog
+    return: Boolean
+    args:
+    - {name: dialog, type: DialogRef}
+- function:
+    name: GetTSMTEDialogDocumentID
+    return: TSMDocumentID
+    args:
+    - {name: dialog, type: DialogRef}
+- function:
+    name: GetTSMTEDialogTSMTERecHandle
+    return: TSMTERecHandle
+    args:
+    - {name: dialog, type: DialogRef}
+- function:
+    name: SetTSMTEDialogDocumentID
+    return: void
+    args:
+    - {name: dialog, type: DialogRef}
+    - {name: documentID, type: TSMDocumentID}
+- function:
+    name: SetTSMTEDialogTSMTERecHandle
+    return: void
+    args:
+    - {name: dialog, type: DialogRef}
+    - {name: tsmteRecHandle, type: TSMTERecHandle}

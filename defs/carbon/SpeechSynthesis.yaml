@@ -1,0 +1,135 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/SpeechSynthesis/SpeechSynthesis.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- enum:
+    values:
+    - {name: kTextToSpeechSynthType, value: '''ttsc'''}
+    - {name: kTextToSpeechVoiceType, value: '''ttvd'''}
+    - {name: kTextToSpeechVoiceFileType, value: '''ttvf'''}
+    - {name: kTextToSpeechVoiceBundleType, value: '''ttvb'''}
+- enum:
+    values:
+    - {name: kNoEndingProsody, value: 1}
+    - {name: kNoSpeechInterrupt, value: 2}
+    - {name: kPreflightThenPause, value: 4}
+- enum:
+    values:
+    - {name: kImmediate, value: 0}
+    - {name: kEndOfWord, value: 1}
+    - {name: kEndOfSentence, value: 2}
+- enum:
+    values:
+    - {name: soStatus, value: '''stat'''}
+    - {name: soErrors, value: '''erro'''}
+    - {name: soInputMode, value: '''inpt'''}
+    - {name: soCharacterMode, value: '''char'''}
+    - {name: soNumberMode, value: '''nmbr'''}
+    - {name: soRate, value: '''rate'''}
+    - {name: soPitchBase, value: '''pbas'''}
+    - {name: soPitchMod, value: '''pmod'''}
+    - {name: soVolume, value: '''volm'''}
+    - {name: soSynthType, value: '''vers'''}
+    - {name: soRecentSync, value: '''sync'''}
+    - {name: soPhonemeSymbols, value: '''phsy'''}
+    - {name: soCurrentVoice, value: '''cvox'''}
+    - {name: soCommandDelimiter, value: '''dlim'''}
+    - {name: soReset, value: '''rset'''}
+    - {name: soCurrentA5, value: '''myA5'''}
+    - {name: soRefCon, value: '''refc'''}
+    - {name: soTextDoneCallBack, value: '''tdcb'''}
+    - {name: soSpeechDoneCallBack, value: '''sdcb'''}
+    - {name: soSyncCallBack, value: '''sycb'''}
+    - {name: soErrorCallBack, value: '''ercb'''}
+    - {name: soPhonemeCallBack, value: '''phcb'''}
+    - {name: soWordCallBack, value: '''wdcb'''}
+    - {name: soSynthExtension, value: '''xtnd'''}
+    - {name: soSoundOutput, value: '''sndo'''}
+    - {name: soOutputToFileWithCFURL, value: '''opaf'''}
+- enum:
+    values:
+    - {name: modeText, value: '''TEXT'''}
+    - {name: modePhonemes, value: '''PHON'''}
+    - {name: modeNormal, value: '''NORM'''}
+    - {name: modeLiteral, value: '''LTRL'''}
+- enum:
+    values:
+    - {name: soVoiceDescription, value: '''info'''}
+    - {name: soVoiceFile, value: '''fref'''}
+- enum:
+    values:
+    - {name: kNeuter, value: 0}
+    - {name: kMale, value: 1}
+    - {name: kFemale, value: 2}
+- struct:
+    name: SpeechErrorInfo
+    size: 14
+    members:
+    - {name: count, type: SInt16}
+    - {name: oldest, type: OSErr}
+    - {name: oldPos, type: SInt32, lp64: long}
+    - {name: newest, type: OSErr}
+    - {name: newPos, type: SInt32, lp64: long}
+- struct:
+    name: SpeechVersionInfo
+    size: 20
+    members:
+    - {name: synthType, type: OSType}
+    - {name: synthSubType, type: OSType}
+    - {name: synthManufacturer, type: OSType}
+    - {name: synthFlags, type: SInt32}
+    - {name: synthVersion, type: NumVersion}
+- funptr:
+    name: SpeechTextDoneProcPtr
+    return: void
+    args:
+    - {name: chan, type: SpeechChannel}
+    - {name: refCon, type: long}
+    - {name: nextBuf, type: const void **}
+    - {name: byteLen, type: unsigned long *}
+    - {name: controlFlags, type: long *}
+- funptr:
+    name: SpeechDoneProcPtr
+    return: void
+    args:
+    - {name: chan, type: SpeechChannel}
+    - {name: refCon, type: long}
+- funptr:
+    name: SpeechSyncProcPtr
+    return: void
+    args:
+    - {name: chan, type: SpeechChannel}
+    - {name: refCon, type: long}
+    - {name: syncMessage, type: OSType}
+- funptr:
+    name: SpeechErrorProcPtr
+    return: void
+    args:
+    - {name: chan, type: SpeechChannel}
+    - {name: refCon, type: long}
+    - {name: theError, type: OSErr}
+    - {name: bytePos, type: long}
+- funptr:
+    name: SpeechPhonemeProcPtr
+    return: void
+    args:
+    - {name: chan, type: SpeechChannel}
+    - {name: refCon, type: long}
+    - {name: phonemeOpcode, type: short}
+- funptr:
+    name: SpeechWordProcPtr
+    return: void
+    args:
+    - {name: chan, type: SpeechChannel}
+    - {name: refCon, type: long}
+    - {name: wordPos, type: unsigned long}
+    - {name: wordLen, type: unsigned short}
+- funptr:
+    name: SpeechWordCFProcPtr
+    return: void
+    args:
+    - {name: chan, type: SpeechChannel}
+    - {name: refCon, type: long}
+    - {name: aString, type: CFStringRef}
+    - {name: wordRange, type: CFRange}

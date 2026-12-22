@@ -327,7 +327,13 @@ MAC_SINCE(0x0700, "7.0") pascal void InvalMenuBar(void) MAC_IMPORT(InvalMenuBar)
 typedef MenuHandle MenuRef;
 
 typedef pascal void (*MenuDefProcPtr)(INTEGER message, MenuRef theMenu, Rect *menuRect, Point hitPt, INTEGER *whichItem);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr MenuDefUPP;
+enum { uppMenuDefProcInfo = 0x0000FF80 };
+pascal MenuDefUPP NewMenuDefUPP(MenuDefProcPtr userRoutine) MAC_IMPORT(NewMenuDefUPP);
+pascal void DisposeMenuDefUPP(MenuDefUPP userUPP) MAC_IMPORT(DisposeMenuDefUPP);
+pascal void InvokeMenuDefUPP(INTEGER message, MenuRef theMenu, Rect *menuRect, Point hitPt, INTEGER *whichItem, MenuDefUPP userUPP) MAC_IMPORT(InvokeMenuDefUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr MenuDefUPP;
 enum { uppMenuDefProcInfo = 0x0000FF80 };
 #define NewMenuDefUPP(proc) ((MenuDefUPP)NewRoutineDescriptor((ProcPtr)(proc), uppMenuDefProcInfo, GetCurrentArchitecture()))

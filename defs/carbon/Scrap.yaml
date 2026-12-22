@@ -1,0 +1,118 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/HIToolbox/Scrap.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- typedef: {name: ScrapRef, type: struct OpaqueScrapRef *}
+- define: {name: kScrapRefNone, value: ((ScrapRef)NULL)}
+- define: {name: kScrapClipboardScrap, value: CFSTR("com.apple.scrap.clipboard")}
+- define: {name: kScrapFindScrap, value: CFSTR("com.apple.scrap.find")}
+- enum:
+    values:
+    - {name: kScrapGetNamedScrap, value: 0}
+    - {name: kScrapClearNamedScrap, value: 1 << 0}
+- typedef: {name: ScrapFlavorType, type: FourCharCode}
+- enum:
+    values:
+    - {name: kScrapFlavorTypePicture, value: '''PICT'''}
+    - {name: kScrapFlavorTypeText, value: '''TEXT'''}
+    - {name: kScrapFlavorTypeTextStyle, value: '''styl'''}
+    - {name: kScrapFlavorTypeMovie, value: '''moov'''}
+    - {name: kScrapFlavorTypeSound, value: '''snd '''}
+    - {name: kScrapFlavorTypeUnicode, value: '''utxt'''}
+    - {name: kScrapFlavorTypeUnicodeStyle, value: '''ustl'''}
+- typedef: {name: ScrapFlavorFlags, type: UInt32}
+- enum:
+    values:
+    - {name: kScrapFlavorMaskNone, value: 0}
+    - {name: kScrapFlavorMaskSenderOnly, value: 1}
+    - {name: kScrapFlavorMaskTranslated, value: 2}
+- struct:
+    name: ScrapFlavorInfo
+    size: 8
+    members:
+    - {name: flavorType, type: ScrapFlavorType}
+    - {name: flavorFlags, type: ScrapFlavorFlags}
+- funptr:
+    name: ScrapPromiseKeeperProcPtr
+    return: OSStatus
+    args:
+    - {name: scrap, type: ScrapRef}
+    - {name: flavorType, type: ScrapFlavorType}
+    - {name: userData, type: void *}
+- function:
+    name: GetScrapByName
+    return: OSStatus
+    args:
+    - {name: name, type: CFStringRef}
+    - {name: options, type: OptionBits}
+    - {name: scrap, type: ScrapRef *}
+- function:
+    name: GetCurrentScrap
+    return: OSStatus
+    args:
+    - {name: scrap, type: ScrapRef *}
+- function:
+    name: GetScrapFlavorFlags
+    return: OSStatus
+    args:
+    - {name: scrap, type: ScrapRef}
+    - {name: flavorType, type: ScrapFlavorType}
+    - {name: flavorFlags, type: ScrapFlavorFlags *}
+- function:
+    name: GetScrapFlavorSize
+    return: OSStatus
+    args:
+    - {name: scrap, type: ScrapRef}
+    - {name: flavorType, type: ScrapFlavorType}
+    - {name: byteCount, type: Size *}
+- function:
+    name: GetScrapFlavorData
+    return: OSStatus
+    args:
+    - {name: scrap, type: ScrapRef}
+    - {name: flavorType, type: ScrapFlavorType}
+    - {name: byteCount, type: Size *}
+    - {name: destination, type: void *}
+- function:
+    name: ClearCurrentScrap
+    return: OSStatus
+    args: []
+- function:
+    name: ClearScrap
+    return: OSStatus
+    args:
+    - {name: inOutScrap, type: ScrapRef *}
+- function:
+    name: PutScrapFlavor
+    return: OSStatus
+    args:
+    - {name: scrap, type: ScrapRef}
+    - {name: flavorType, type: ScrapFlavorType}
+    - {name: flavorFlags, type: ScrapFlavorFlags}
+    - {name: flavorSize, type: Size}
+    - {name: flavorData, type: const void *}
+- function:
+    name: SetScrapPromiseKeeper
+    return: OSStatus
+    args:
+    - {name: scrap, type: ScrapRef}
+    - {name: upp, type: ScrapPromiseKeeperUPP}
+    - {name: userData, type: const void *}
+- function:
+    name: GetScrapFlavorCount
+    return: OSStatus
+    args:
+    - {name: scrap, type: ScrapRef}
+    - {name: infoCount, type: UInt32 *}
+- function:
+    name: GetScrapFlavorInfoList
+    return: OSStatus
+    args:
+    - {name: scrap, type: ScrapRef}
+    - {name: infoCount, type: UInt32 *}
+    - {name: info, type: 'ScrapFlavorInfo[]'}
+- function:
+    name: CallInScrapPromises
+    return: OSStatus
+    args: []

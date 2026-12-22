@@ -20,11 +20,13 @@
  * Apple's application glue passes 3 to InitOpenTransportPriv, and 0
  * for the utilities only.
  *
- * On 68k, ot68k.c implements the same calls over MacTCP.
+ * On 68k, ot68k.c implements the same calls over MacTCP. A Carbon
+ * program has none of this: CarbonLib exports the "InContext" forms of
+ * these calls, and the headers give the public names as macros for them.
  *
  * Copyright (C) clang-retro contributors.
  * SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception */
-#if defined(__powerpc__)
+#if defined(__powerpc__) && !TARGET_API_MAC_CARBON
 #include <Gestalt.h>
 #include <MixedMode.h>
 #include <Multiverse.h>

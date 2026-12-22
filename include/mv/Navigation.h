@@ -195,7 +195,13 @@ struct NavTypeList {
 typedef NavTypeList **NavTypeListHandle;
 
 typedef pascal void (*NavEventProcPtr)(NavEventCallbackMessage callBackSelector, NavCBRecPtr callbackParms, void *callBackUD);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr NavEventUPP;
+enum { uppNavEventProcInfo = 0x00000FC0 };
+pascal NavEventUPP NewNavEventUPP(NavEventProcPtr userRoutine) MAC_IMPORT(NewNavEventUPP);
+pascal void DisposeNavEventUPP(NavEventUPP userUPP) MAC_IMPORT(DisposeNavEventUPP);
+pascal void InvokeNavEventUPP(NavEventCallbackMessage callBackSelector, NavCBRecPtr callbackParms, void *callBackUD, NavEventUPP userUPP) MAC_IMPORT(InvokeNavEventUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr NavEventUPP;
 enum { uppNavEventProcInfo = 0x00000FC0 };
 #define NewNavEventUPP(proc) ((NavEventUPP)NewRoutineDescriptor((ProcPtr)(proc), uppNavEventProcInfo, GetCurrentArchitecture()))
@@ -209,7 +215,13 @@ typedef NavEventProcPtr NavEventUPP;
 #define DisposeNavEventProc(proc) DisposeNavEventUPP(proc)
 
 typedef pascal void (*NavPreviewProcPtr)(NavCBRecPtr callbackParms, void *callBackUD);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr NavPreviewUPP;
+enum { uppNavPreviewProcInfo = 0x000003C0 };
+pascal NavPreviewUPP NewNavPreviewUPP(NavPreviewProcPtr userRoutine) MAC_IMPORT(NewNavPreviewUPP);
+pascal void DisposeNavPreviewUPP(NavPreviewUPP userUPP) MAC_IMPORT(DisposeNavPreviewUPP);
+pascal void InvokeNavPreviewUPP(NavCBRecPtr callbackParms, void *callBackUD, NavPreviewUPP userUPP) MAC_IMPORT(InvokeNavPreviewUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr NavPreviewUPP;
 enum { uppNavPreviewProcInfo = 0x000003C0 };
 #define NewNavPreviewUPP(proc) ((NavPreviewUPP)NewRoutineDescriptor((ProcPtr)(proc), uppNavPreviewProcInfo, GetCurrentArchitecture()))
@@ -223,7 +235,13 @@ typedef NavPreviewProcPtr NavPreviewUPP;
 #define DisposeNavPreviewProc(proc) DisposeNavPreviewUPP(proc)
 
 typedef pascal void (*NavObjectFilterProcPtr)(AEDesc *theItem, void *info, void *callBackUD, NavFilterModes filterMode);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr NavObjectFilterUPP;
+enum { uppNavObjectFilterProcInfo = 0x00003FC0 };
+pascal NavObjectFilterUPP NewNavObjectFilterUPP(NavObjectFilterProcPtr userRoutine) MAC_IMPORT(NewNavObjectFilterUPP);
+pascal void DisposeNavObjectFilterUPP(NavObjectFilterUPP userUPP) MAC_IMPORT(DisposeNavObjectFilterUPP);
+pascal void InvokeNavObjectFilterUPP(AEDesc *theItem, void *info, void *callBackUD, NavFilterModes filterMode, NavObjectFilterUPP userUPP) MAC_IMPORT(InvokeNavObjectFilterUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr NavObjectFilterUPP;
 enum { uppNavObjectFilterProcInfo = 0x00003FC0 };
 #define NewNavObjectFilterUPP(proc) ((NavObjectFilterUPP)NewRoutineDescriptor((ProcPtr)(proc), uppNavObjectFilterProcInfo, GetCurrentArchitecture()))

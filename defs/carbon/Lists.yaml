@@ -1,0 +1,201 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/HIToolbox/Lists.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- typedef: {name: ListRef, type: ListHandle}
+- typedef: {name: ListBounds, type: Rect}
+- typedef: {name: ListDefType, type: UInt32}
+- enum:
+    values:
+    - {name: kListDefProcPtr, value: 0}
+    - {name: kListDefUserProcType, value: 0}
+    - {name: kListDefStandardTextType, value: 1}
+    - {name: kListDefStandardIconType, value: 2}
+- struct:
+    name: ListDefSpec
+    members:
+    - {name: defType, type: ListDefType}
+    - name: u
+      union:
+      - {name: userProc, type: ListDefUPP}
+- typedef: {name: ListDefSpecPtr, type: ListDefSpec *}
+- funptr:
+    name: ListSearchProcPtr
+    return: short
+    args:
+    - {name: aPtr, type: Ptr}
+    - {name: bPtr, type: Ptr}
+    - {name: aLen, type: short}
+    - {name: bLen, type: short}
+- function:
+    name: CreateCustomList
+    return: OSStatus
+    args:
+    - {name: rView, type: const Rect *}
+    - {name: dataBounds, type: const ListBounds *}
+    - {name: cellSize, type: Point}
+    - {name: theSpec, type: const ListDefSpec *}
+    - {name: theWindow, type: WindowRef}
+    - {name: drawIt, type: Boolean}
+    - {name: hasGrow, type: Boolean}
+    - {name: scrollHoriz, type: Boolean}
+    - {name: scrollVert, type: Boolean}
+    - {name: outList, type: ListHandle *}
+- function:
+    name: RegisterListDefinition
+    return: OSStatus
+    args:
+    - {name: inResID, type: SInt16}
+    - {name: inDefSpec, type: ListDefSpecPtr}
+- function:
+    name: GetListViewBounds
+    return: Rect *
+    args:
+    - {name: list, type: ListHandle}
+    - {name: view, type: Rect *}
+- function:
+    name: GetListCellIndent
+    return: Point *
+    args:
+    - {name: list, type: ListHandle}
+    - {name: indent, type: Point *}
+- function:
+    name: GetListCellSize
+    return: Point *
+    args:
+    - {name: list, type: ListHandle}
+    - {name: size, type: Point *}
+- function:
+    name: GetListVisibleCells
+    return: ListBounds *
+    args:
+    - {name: list, type: ListHandle}
+    - {name: visible, type: ListBounds *}
+- function:
+    name: GetListVerticalScrollBar
+    return: ControlRef
+    args:
+    - {name: list, type: ListHandle}
+- function:
+    name: GetListHorizontalScrollBar
+    return: ControlRef
+    args:
+    - {name: list, type: ListHandle}
+- function:
+    name: GetListActive
+    return: Boolean
+    args:
+    - {name: list, type: ListHandle}
+- function:
+    name: GetListClickTime
+    return: SInt32
+    args:
+    - {name: list, type: ListHandle}
+- function:
+    name: GetListClickLocation
+    return: Point *
+    args:
+    - {name: list, type: ListHandle}
+    - {name: click, type: Point *}
+- function:
+    name: GetListMouseLocation
+    return: Point *
+    args:
+    - {name: list, type: ListHandle}
+    - {name: mouse, type: Point *}
+- function:
+    name: GetListClickLoop
+    return: ListClickLoopUPP
+    args:
+    - {name: list, type: ListHandle}
+- function:
+    name: GetListRefCon
+    return: SInt32
+    args:
+    - {name: list, type: ListHandle}
+- function:
+    name: GetListDefinition
+    return: Handle
+    args:
+    - {name: list, type: ListHandle}
+- function:
+    name: GetListUserHandle
+    return: Handle
+    args:
+    - {name: list, type: ListHandle}
+- function:
+    name: GetListDataBounds
+    return: ListBounds *
+    args:
+    - {name: list, type: ListHandle}
+    - {name: bounds, type: ListBounds *}
+- function:
+    name: GetListDataHandle
+    return: DataHandle
+    args:
+    - {name: list, type: ListHandle}
+- function:
+    name: GetListFlags
+    return: OptionBits
+    args:
+    - {name: list, type: ListHandle}
+- function:
+    name: GetListSelectionFlags
+    return: OptionBits
+    args:
+    - {name: list, type: ListHandle}
+- function:
+    name: SetListViewBounds
+    return: void
+    args:
+    - {name: list, type: ListHandle}
+    - {name: view, type: const Rect *}
+- function:
+    name: SetListCellIndent
+    return: void
+    args:
+    - {name: list, type: ListHandle}
+    - {name: indent, type: Point *}
+- function:
+    name: SetListClickTime
+    return: void
+    args:
+    - {name: list, type: ListHandle}
+    - {name: time, type: SInt32}
+- function:
+    name: SetListClickLoop
+    return: void
+    args:
+    - {name: list, type: ListHandle}
+    - {name: clickLoop, type: ListClickLoopUPP}
+- function:
+    name: SetListLastClick
+    return: void
+    args:
+    - {name: list, type: ListHandle}
+    - {name: lastClick, type: Cell *}
+- function:
+    name: SetListRefCon
+    return: void
+    args:
+    - {name: list, type: ListHandle}
+    - {name: refCon, type: SInt32}
+- function:
+    name: SetListUserHandle
+    return: void
+    args:
+    - {name: list, type: ListHandle}
+    - {name: userHandle, type: Handle}
+- function:
+    name: SetListFlags
+    return: void
+    args:
+    - {name: list, type: ListHandle}
+    - {name: listFlags, type: OptionBits}
+- function:
+    name: SetListSelectionFlags
+    return: void
+    args:
+    - {name: list, type: ListHandle}
+    - {name: selectionFlags, type: OptionBits}

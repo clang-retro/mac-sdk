@@ -36,11 +36,22 @@ GROUPS = [
 ]
 
 
+def mv_headers():
+    """Give the paths of the classic headers in include/mv/. The Carbon-only
+    headers of include/mv/carbon/ are not part of InterfaceLib."""
+    inc = os.path.join(ROOT, "include", "mv")
+    return [os.path.join(inc, f) for f in sorted(os.listdir(inc)) if f.endswith(".h")]
+
+
+def mv_text(path):
+    """Give the text of the header path without the availability marks."""
+    return re.sub(r"MAC_SINCE(?:_GESTALT)?\([^()]*\) |MAC_COLOR_QD ", "", open(path).read())
+
+
 def declared_names():
     names = set()
-    inc = os.path.join(ROOT, "include", "mv")
-    for f in os.listdir(inc):
-        t = re.sub(r"MAC_SINCE(?:_GESTALT)?\([^()]*\) |MAC_COLOR_QD ", "", open(os.path.join(inc, f)).read())
+    for path in mv_headers():
+        t = mv_text(path)
         names.update(re.findall(r"\b([A-Za-z_]\w*)\s*\(", t))
         names.update(re.findall(r"^#define (\w+)", t, re.M))
         names.update(re.findall(r"\b(\w+)\s*(?:=[^,;]*)?[,;]", t))
@@ -48,10 +59,9 @@ def declared_names():
 
 
 def has_68k_code():
-    inc = os.path.join(ROOT, "include", "mv")
     out = set()
-    for f in os.listdir(inc):
-        t = re.sub(r"MAC_SINCE(?:_GESTALT)?\([^()]*\) |MAC_COLOR_QD ", "", open(os.path.join(inc, f)).read())
+    for path in mv_headers():
+        t = mv_text(path)
         out.update(re.findall(r"\b(\w+)\([^;{\n]*\)\s*M68K_INLINE\(", t))
         out.update(re.findall(r"__always_inline__\)\) [^(]*?\b(\w+)\(", t))
         out.update(re.findall(r"^#define (\w+)\(", t, re.M))
@@ -98,9 +108,7 @@ def main():
               "LibraryManager.h"):
         libc_glue |= set(re.findall(r"\b(\w+)\(", open(os.path.join(ROOT, "include", "mv", f)).read()))
     in_libc = [n for n in glue if n in libc_glue]
-    funcs = set(re.findall(r"\b(\w+)\(", "".join(
-        re.sub(r"MAC_SINCE(?:_GESTALT)?\([^()]*\) |MAC_COLOR_QD ", "", open(os.path.join(ROOT, "include", "mv", f)).read())
-        for f in os.listdir(os.path.join(ROOT, "include", "mv")))))
+    funcs = set(re.findall(r"\b(\w+)\(", "".join(mv_text(p) for p in mv_headers())))
 
     pct = 100 * (len(exports) - len(missing)) / len(exports)
     out = ["# Coverage", "",

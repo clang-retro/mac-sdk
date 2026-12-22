@@ -41,6 +41,18 @@ for t in m68k-apple-macos powerpc-apple-macos9; do
   done
   echo "$t: ok"
 done
+# Carbon programs (PowerPC only): the Carbon-only headers (mv/carbon/) and
+# Core Foundation.
+for lang in c c++; do
+  $CLANG --target=powerpc-apple-macos9 -x $lang -fsyntax-only -Wall -Werror \
+    -DTARGET_API_MAC_CARBON=1 -Iinclude -isystem tests/libc tests/all.c
+done
+$CLANG --target=powerpc-apple-macos9 -x c++ -std=c++26 -fsyntax-only -Werror \
+  -DTARGET_API_MAC_CARBON=1 -Iinclude -isystem tests/libc tests/all.c
+# The record sizes of defs/carbon/.
+python3 tests/defsizes.py --carbon > "$SIZES"
+$CLANG --target=powerpc-apple-macos9 -fsyntax-only -DTARGET_API_MAC_CARBON=1 -Iinclude -x c "$SIZES"
+echo "carbon headers: ok"
 # The vecLib vector calls (vBasicOps.h, vBigNum.h, vectorOps.h, vfp.h)
 # need AltiVec.
 for lang in c c++; do
@@ -52,6 +64,11 @@ trap 'rm -rf "$SIZES" "$INLINES" "$BLOCKS" "$APPS"' EXIT
 for ex in examples/*.c; do
   CLANG="$CLANG" python3 tools/macapp.py -o "$APPS/$(basename "$ex" .c).bin" \
     -- -Wall -Werror "$ex" >/dev/null
+done
+# The Carbon-only examples link only to CarbonLib.
+for ex in examples/carbon/*.c; do
+  CLANG="$CLANG" python3 tools/macapp.py --carbon --no-libc \
+    -o "$APPS/$(basename "$ex" .c)-carbon.bin" -- -Wall -Werror "$ex" >/dev/null
 done
 echo "examples: linked"
 # Debug information: peflink.py discards the DWARF sections of the XCOFF
@@ -173,6 +190,11 @@ if [ -n "$LLVM_SRC" ] && [ -n "$PICOLIBC_SRC" ]; then
   CLANG="$CLANG" python3 tools/macapp.py --carbon --lib "$APPS/lib" \
     --console window -o "$APPS/console-carbon.bin" -- -Wall -Werror \
     tests/console.c >/dev/null
+  # Core Foundation and Carbon events: the link checks that CarbonLib
+  # exports each call. (The simulator has no Core Foundation; the test runs
+  # on Mac OS X, see docs/tests.md.)
+  CLANG="$CLANG" python3 tools/macapp.py --carbon --lib "$APPS/lib" \
+    -o "$APPS/carbon.bin" -- -Wall -Werror tests/carbon.c >/dev/null
   if python3 -c "import unicorn" 2>/dev/null; then
     for c in 68000 68020; do
       python3 tools/sim68k.py --cpu $c --os --files --exit-anywhere --input "typed\nline\n" \

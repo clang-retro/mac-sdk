@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/QD/FontSync.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- function:
+    name: FNSProfileCreateWithFSRef
+    return: OSStatus
+    args:
+    - {name: iParentDirectory, type: const FSRef *}
+    - {name: iNameLength, type: UniCharCount}
+    - {name: iName, type: const UniChar *}
+    - {name: iCreator, type: FourCharCode}
+    - {name: iEstNumRefs, type: ItemCount}
+    - {name: iDesiredVersion, type: FNSObjectVersion}
+    - {name: oProfile, type: FNSFontProfile *}
+- function:
+    name: FNSProfileOpenWithFSRef
+    return: OSStatus
+    args:
+    - {name: iFile, type: const FSRef *}
+    - {name: iOpenForWrite, type: Boolean}
+    - {name: oProfile, type: FNSFontProfile *}

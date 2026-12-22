@@ -45,7 +45,13 @@ enum {
 };
 
 typedef pascal OSErr (*CollectionFlattenProcPtr)(SInt32 size, void *data, void *refCon);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr CollectionFlattenUPP;
+enum { uppCollectionFlattenProcInfo = 0x00000FE0 };
+pascal CollectionFlattenUPP NewCollectionFlattenUPP(CollectionFlattenProcPtr userRoutine) MAC_IMPORT(NewCollectionFlattenUPP);
+pascal void DisposeCollectionFlattenUPP(CollectionFlattenUPP userUPP) MAC_IMPORT(DisposeCollectionFlattenUPP);
+pascal OSErr InvokeCollectionFlattenUPP(SInt32 size, void *data, void *refCon, CollectionFlattenUPP userUPP) MAC_IMPORT(InvokeCollectionFlattenUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr CollectionFlattenUPP;
 enum { uppCollectionFlattenProcInfo = 0x00000FE0 };
 #define NewCollectionFlattenUPP(proc) ((CollectionFlattenUPP)NewRoutineDescriptor((ProcPtr)(proc), uppCollectionFlattenProcInfo, GetCurrentArchitecture()))
@@ -59,7 +65,13 @@ typedef CollectionFlattenProcPtr CollectionFlattenUPP;
 #define DisposeCollectionFlattenProc(proc) DisposeCollectionFlattenUPP(proc)
 
 typedef pascal OSErr (*CollectionExceptionProcPtr)(Collection c, OSErr status);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr CollectionExceptionUPP;
+enum { uppCollectionExceptionProcInfo = 0x000002E0 };
+pascal CollectionExceptionUPP NewCollectionExceptionUPP(CollectionExceptionProcPtr userRoutine) MAC_IMPORT(NewCollectionExceptionUPP);
+pascal void DisposeCollectionExceptionUPP(CollectionExceptionUPP userUPP) MAC_IMPORT(DisposeCollectionExceptionUPP);
+pascal OSErr InvokeCollectionExceptionUPP(Collection c, OSErr status, CollectionExceptionUPP userUPP) MAC_IMPORT(InvokeCollectionExceptionUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr CollectionExceptionUPP;
 enum { uppCollectionExceptionProcInfo = 0x000002E0 };
 #define NewCollectionExceptionUPP(proc) ((CollectionExceptionUPP)NewRoutineDescriptor((ProcPtr)(proc), uppCollectionExceptionProcInfo, GetCurrentArchitecture()))

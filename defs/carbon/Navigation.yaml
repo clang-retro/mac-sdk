@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/NavigationServices/Navigation.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- enum:
+    values:
+    - {name: kNavDialogCreationOptionsVersion, value: 0}
+- struct:
+    name: NavDialogCreationOptions
+    members:
+    - {name: version, type: UInt16}
+    - {name: optionFlags, type: NavDialogOptionFlags}
+    - {name: location, type: Point}
+    - {name: clientName, type: CFStringRef}
+    - {name: windowTitle, type: CFStringRef}
+    - {name: actionButtonLabel, type: CFStringRef}
+    - {name: cancelButtonLabel, type: CFStringRef}
+    - {name: saveFileName, type: CFStringRef}
+    - {name: message, type: CFStringRef}
+    - {name: preferenceKey, type: UInt32}
+    - {name: popupExtension, type: CFArrayRef}
+    - {name: modality, type: WindowModality}
+    - {name: parentWindow, type: WindowRef}
+    - {name: reserved, type: 'char[16]'}
+    size: 66
+- function:
+    name: NavGetDefaultDialogCreationOptions
+    return: OSStatus
+    args:
+    - {name: outOptions, type: NavDialogCreationOptions *}

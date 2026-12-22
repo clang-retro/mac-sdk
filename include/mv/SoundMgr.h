@@ -417,7 +417,13 @@ typedef SoundComponentData *SoundComponentDataPtr;
 typedef struct OpaqueSoundConverter *SoundConverter;
 
 typedef pascal Boolean (*SoundConverterFillBufferDataProcPtr)(SoundComponentDataPtr *data, void *refCon);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr SoundConverterFillBufferDataUPP;
+enum { uppSoundConverterFillBufferDataProcInfo = 0x000003D0 };
+pascal SoundConverterFillBufferDataUPP NewSoundConverterFillBufferDataUPP(SoundConverterFillBufferDataProcPtr userRoutine) MAC_IMPORT(NewSoundConverterFillBufferDataUPP);
+pascal void DisposeSoundConverterFillBufferDataUPP(SoundConverterFillBufferDataUPP userUPP) MAC_IMPORT(DisposeSoundConverterFillBufferDataUPP);
+pascal Boolean InvokeSoundConverterFillBufferDataUPP(SoundComponentDataPtr *data, void *refCon, SoundConverterFillBufferDataUPP userUPP) MAC_IMPORT(InvokeSoundConverterFillBufferDataUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr SoundConverterFillBufferDataUPP;
 enum { uppSoundConverterFillBufferDataProcInfo = 0x000003D0 };
 #define NewSoundConverterFillBufferDataUPP(proc) ((SoundConverterFillBufferDataUPP)NewRoutineDescriptor((ProcPtr)(proc), uppSoundConverterFillBufferDataProcInfo, GetCurrentArchitecture()))
@@ -605,7 +611,13 @@ enum {
 typedef struct SoundParamBlock *SoundParamBlockPtr;
 
 typedef pascal Boolean (*SoundParamProcPtr)(SoundParamBlockPtr *pb);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr SoundParamUPP;
+enum { uppSoundParamProcInfo = 0x000000D0 };
+pascal SoundParamUPP NewSoundParamUPP(SoundParamProcPtr userRoutine) MAC_IMPORT(NewSoundParamUPP);
+pascal void DisposeSoundParamUPP(SoundParamUPP userUPP) MAC_IMPORT(DisposeSoundParamUPP);
+pascal Boolean InvokeSoundParamUPP(SoundParamBlockPtr *pb, SoundParamUPP userUPP) MAC_IMPORT(InvokeSoundParamUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr SoundParamUPP;
 enum { uppSoundParamProcInfo = 0x000000D0 };
 #define NewSoundParamUPP(proc) ((SoundParamUPP)NewRoutineDescriptor((ProcPtr)(proc), uppSoundParamProcInfo, GetCurrentArchitecture()))

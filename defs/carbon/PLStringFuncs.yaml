@@ -1,0 +1,85 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/CarbonCore/PLStringFuncs.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- function:
+    name: PLstrcmp
+    return: short
+    args:
+    - {name: str1, type: ConstStr255Param}
+    - {name: str2, type: ConstStr255Param}
+- function:
+    name: PLstrncmp
+    return: short
+    args:
+    - {name: str1, type: ConstStr255Param}
+    - {name: str2, type: ConstStr255Param}
+    - {name: num, type: short}
+- function:
+    name: PLstrcpy
+    return: StringPtr
+    args:
+    - {name: str1, type: StringPtr}
+    - {name: str2, type: ConstStr255Param}
+- function:
+    name: PLstrncpy
+    return: StringPtr
+    args:
+    - {name: str1, type: StringPtr}
+    - {name: str2, type: ConstStr255Param}
+    - {name: num, type: short}
+- function:
+    name: PLstrcat
+    return: StringPtr
+    args:
+    - {name: str1, type: StringPtr}
+    - {name: str2, type: ConstStr255Param}
+- function:
+    name: PLstrncat
+    return: StringPtr
+    args:
+    - {name: str1, type: StringPtr}
+    - {name: str2, type: ConstStr255Param}
+    - {name: num, type: short}
+- function:
+    name: PLstrchr
+    return: Ptr
+    args:
+    - {name: str1, type: ConstStr255Param}
+    - {name: ch1, type: short}
+- function:
+    name: PLstrrchr
+    return: Ptr
+    args:
+    - {name: str1, type: ConstStr255Param}
+    - {name: ch1, type: short}
+- function:
+    name: PLstrpbrk
+    return: Ptr
+    args:
+    - {name: str1, type: ConstStr255Param}
+    - {name: str2, type: ConstStr255Param}
+- function:
+    name: PLstrspn
+    return: short
+    args:
+    - {name: str1, type: ConstStr255Param}
+    - {name: str2, type: ConstStr255Param}
+- function:
+    name: PLstrstr
+    return: Ptr
+    args:
+    - {name: str1, type: ConstStr255Param}
+    - {name: str2, type: ConstStr255Param}
+- function:
+    name: PLstrlen
+    return: short
+    args:
+    - {name: str, type: ConstStr255Param}
+- function:
+    name: PLpos
+    return: short
+    args:
+    - {name: str1, type: ConstStr255Param}
+    - {name: str2, type: ConstStr255Param}

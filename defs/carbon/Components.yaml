@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/CarbonCore/Components.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- typedef: {name: CSComponentsThreadMode, type: UInt32}
+- enum:
+    values:
+    - {name: kCSAcceptAllComponentsMode, value: 0}
+    - {name: kCSAcceptThreadSafeComponentsOnlyMode, value: 1}
+- function:
+    name: NewComponentFunctionUPP
+    return: ComponentFunctionUPP
+    args:
+    - {name: userRoutine, type: ProcPtr}
+    - {name: procInfo, type: ProcInfoType}
+- function:
+    name: DisposeComponentFunctionUPP
+    return: void
+    args:
+    - {name: userUPP, type: ComponentFunctionUPP}
+- function:
+    name: CallComponentDispatch
+    return: ComponentResult
+    args:
+    - {name: cp, type: ComponentParameters *}

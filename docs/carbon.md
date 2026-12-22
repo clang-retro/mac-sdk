@@ -50,6 +50,82 @@ programs, so one source can make both. Refer to `examples/carbon.c`.
 Mac OS X keeps what the program draws in a buffer. Call
 `QDFlushPortBuffer` to show it before the program waits for an event.
 
+## The Carbon interfaces
+
+With `TARGET_API_MAC_CARBON=1`, the headers also declare the interfaces
+that only Carbon has. Include `<Carbon.h>` or `<Carbon/Carbon.h>` to get
+all of them. The names of Apple's headers (for example
+`<CarbonEvents.h>`, `<MacWindows.h>` and `<Navigation.h>`) also work.
+
+- The Carbon Event Manager: `RunApplicationEventLoop`,
+  `InstallEventHandler`, `InstallEventLoopTimer`, `CreateEvent`,
+  `GetEventParameter` and the other calls.
+- Navigation Services 3: `NavCreateGetFileDialog` and the other dialog
+  calls.
+- The window, menu, control and dialog calls of CarbonLib, the Data
+  Browser, the Help Manager, the Scrap Manager of Carbon, the Carbon
+  Printing Manager (`PMCore.h`, `PMApplication.h`) and Apple Type
+  Services (`ATSFont.h`).
+- Core Foundation (`<CoreFoundation/CoreFoundation.h>`): strings,
+  arrays, dictionaries, numbers, URLs, bundles, preferences, property
+  lists, XML and plug-ins. `CFSTR` makes its strings at run time with
+  `__CFStringMakeConstantString` of CarbonLib.
+
+`examples/carbon/events.c` is a Carbon Events application.
+
+### Callbacks
+
+A Carbon program makes a UPP with `NewXUPP` and releases it with
+`DisposeXUPP`. With `TARGET_API_MAC_CARBON=1`, these are calls to
+CarbonLib, and `InvokeXUPP` calls the routine of a UPP. CarbonLib does
+not export `NewRoutineDescriptor`, so the classic macros do not operate.
+
+### Calls that CarbonLib does not export
+
+The Core Foundation headers declare the interface of Mac OS X 10.2.
+CarbonLib does not export some of these calls (for example the stream
+calls of `CFPropertyList.h`). Each of them has the `unavailable`
+attribute. The compiler stops with "CarbonLib does not export it" if a
+program uses one. A Toolbox call that CarbonLib does not export is not
+declared, or the link stops with an error (see above).
+
+### Where the declarations come from
+
+| Files | Source | Tool |
+| --- | --- | --- |
+| `defs/carbon/*.yaml` | The clean-room Carbon definitions of clang-retro/macosx-sdk (`headers/carbon/*/*.own.yaml`, Apache-2.0 WITH LLVM-exception) | `tools/import-carbon.py` |
+| `include/CoreFoundation/` | CF-368.28 of the Darwin sources, with the changes of macosx-sdk (APSL 2.0) | `tools/import-cf.py` |
+| `defs/MacErrors.yaml` | The result codes of `MacErrors.h` of the Darwin sources (APSL 2.0) that `defs/` does not have | `tools/import-errors.py` |
+| `defs/CarbonEventErrors.yaml` | The result codes of the Carbon Event Manager, written from the documentation | By hand |
+
+Each tool takes a macosx-sdk checkout:
+
+```sh
+CLANG=path/to/clang python3 tools/import-carbon.py ../macosx-sdk
+python3 tools/import-cf.py ../macosx-sdk
+python3 tools/import-errors.py ../macosx-sdk
+```
+
+Do not edit the files that a tool writes. Change macosx-sdk, then run
+the tool again. `tools/import-carbon.py` keeps only these items:
+
+- A function or a variable that CarbonLib exports.
+- An item that the classic definitions (`defs/*.yaml`) do not declare.
+- An item that uses only declared names.
+- An item of a header that has at least one call that CarbonLib
+  exports, or an item that such a header needs. The headers of Mac OS X
+  only (for example the accessibility headers) thus give nothing.
+
+It does not keep the items that have an `if` condition. They are for
+releases of Mac OS X.
+
+`tools/gen-headers.py` makes `include/mv/carbon/NAME.h` from
+`defs/carbon/NAME.yaml`. Each of these headers is empty if
+`TARGET_API_MAC_CARBON` is 0. If a definition file that we keep by hand
+declares a name after the import, `tools/gen-headers.py` removes the
+imported item with that name. `defs/MacErrors.yaml` does the same
+(its line "Gives way to the other definition files" sets this).
+
 ## Low memory
 
 Mac OS X has no low-memory globals. A program that reads or writes an
@@ -91,6 +167,11 @@ These parts of the C library are not available to a Carbon program:
 - TCP/IP sockets and the name resolver. They use MacTCP and the classic
   Open Transport calls. The link stops with an error if a Carbon program
   uses them.
+- The Open Transport client calls of the C library (`ot.c` and
+  `otatalk.c`). A Carbon program calls the Open Transport calls of
+  CarbonLib directly. With `TARGET_API_MAC_CARBON=1`, the headers give
+  `InitOpenTransport`, `OTOpenEndpoint` and the other classic names as
+  macros for the "InContext" calls of CarbonLib.
 - The Shared Library Manager (ASLM). `ASLMPresent` gives false.
 - The exit status for the emulators. A Carbon program does not write it.
 
@@ -120,9 +201,17 @@ window test (`tests/console.c`) as Carbon programs in
 `tools/simppc.py`. The simulator knows the Carbon functions that the C
 library calls.
 
-We also ran `tests/libc.c` as a Carbon application on Mac OS X 10.4 for
-PowerPC in QEMU (`qemu-system-ppc -M mac99,via=pmu`). All of its checks
-passed. To run a Carbon application from a shell on Mac OS X, put the
+`tests/run.sh` also links `tests/carbon.c` (Core Foundation and Carbon
+events) and `examples/carbon/events.c`. The link makes sure that
+CarbonLib exports each call. The simulator does not have Core
+Foundation, so it does not run them.
+
+We ran `tests/libc.c` and `tests/carbon.c` as Carbon applications on
+Mac OS X 10.4 for PowerPC in QEMU (`qemu-system-ppc -M mac99,via=pmu`),
+with `tests/qemu-run.sh` of clang-retro/macosx-sdk. All of their checks
+passed. The test runner of that image starts before a user logs in, so
+it has no window server. Thus we could not show the window of
+`examples/carbon/events.c` there. To run a Carbon application from a shell on Mac OS X, put the
 data fork and the resource fork in place, then start it with
 `LaunchCFMApp`:
 

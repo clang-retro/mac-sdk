@@ -1,0 +1,71 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/CarbonCore/Folders.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- typedef: {name: FNMessage, type: UInt32}
+- enum:
+    values:
+    - {name: kFNDirectoryModifiedMessage, value: 1}
+- typedef: {name: FNSubscriptionRef, type: struct OpaqueFNSubscriptionRef*}
+- enum:
+    values:
+    - {name: kFNNoImplicitAllSubscription, value: 1 << 0}
+    - {name: kFNNotifyInBackground, value: 1 << 1}
+- funptr:
+    name: FNSubscriptionProcPtr
+    return: void
+    args:
+    - {name: message, type: FNMessage}
+    - {name: flags, type: OptionBits}
+    - {name: refcon, type: void *}
+    - {name: subscription, type: FNSubscriptionRef}
+- function:
+    name: FNNotify
+    return: OSStatus
+    args:
+    - {name: ref, type: const FSRef *}
+    - {name: message, type: FNMessage}
+    - {name: flags, type: OptionBits}
+- function:
+    name: FNNotifyByPath
+    return: OSStatus
+    args:
+    - {name: path, type: const UInt8 *}
+    - {name: message, type: FNMessage}
+    - {name: flags, type: OptionBits}
+- function:
+    name: FNNotifyAll
+    return: OSStatus
+    args:
+    - {name: message, type: FNMessage}
+    - {name: flags, type: OptionBits}
+- function:
+    name: FNSubscribe
+    return: OSStatus
+    args:
+    - {name: directoryRef, type: const FSRef *}
+    - {name: callback, type: FNSubscriptionUPP}
+    - {name: refcon, type: void *}
+    - {name: flags, type: OptionBits}
+    - {name: subscription, type: FNSubscriptionRef *}
+- function:
+    name: FNSubscribeByPath
+    return: OSStatus
+    args:
+    - {name: directoryPath, type: const UInt8 *}
+    - {name: callback, type: FNSubscriptionUPP}
+    - {name: refcon, type: void *}
+    - {name: flags, type: OptionBits}
+    - {name: subscription, type: FNSubscriptionRef *}
+- function:
+    name: FNUnsubscribe
+    return: OSStatus
+    args:
+    - {name: subscription, type: FNSubscriptionRef}
+- function:
+    name: FNGetDirectoryForSubscription
+    return: OSStatus
+    args:
+    - {name: subscription, type: FNSubscriptionRef}
+    - {name: ref, type: FSRef *}

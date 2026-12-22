@@ -5,11 +5,12 @@
  * which take the address of the program's client record (see ot.c). The
  * other AppleTalk calls (OTATalkGetMyZone, OTSetNBPName, ...) go
  * directly to that library. This file is separate from ot.c, so that
- * only a program that opens AppleTalk services imports from it.
+ * only a program that opens AppleTalk services imports from it. A
+ * Carbon program uses the "InContext" calls of CarbonLib instead.
  *
  * Copyright (C) clang-retro contributors.
  * SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception */
-#if defined(__powerpc__)
+#if defined(__powerpc__) && !TARGET_API_MAC_CARBON
 #include <Multiverse.h>
 #include <OpenTransport.h>
 #include <OpenTptAppleTalk.h>

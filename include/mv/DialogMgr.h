@@ -134,7 +134,13 @@ typedef SoundProcPtr SoundUPP;
 #define DisposeSoundProc(proc) DisposeSoundUPP(proc)
 
 typedef pascal Boolean (*ModalFilterProcPtr)(DialogPtr theDialog, EventRecord *theEvent, INTEGER *itemHit);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr ModalFilterUPP;
+enum { uppModalFilterProcInfo = 0x00000FD0 };
+pascal ModalFilterUPP NewModalFilterUPP(ModalFilterProcPtr userRoutine) MAC_IMPORT(NewModalFilterUPP);
+pascal void DisposeModalFilterUPP(ModalFilterUPP userUPP) MAC_IMPORT(DisposeModalFilterUPP);
+pascal Boolean InvokeModalFilterUPP(DialogPtr theDialog, EventRecord *theEvent, INTEGER *itemHit, ModalFilterUPP userUPP) MAC_IMPORT(InvokeModalFilterUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr ModalFilterUPP;
 enum { uppModalFilterProcInfo = 0x00000FD0 };
 #define NewModalFilterUPP(proc) ((ModalFilterUPP)NewRoutineDescriptor((ProcPtr)(proc), uppModalFilterProcInfo, GetCurrentArchitecture()))
@@ -148,7 +154,13 @@ typedef ModalFilterProcPtr ModalFilterUPP;
 #define DisposeModalFilterProc(proc) DisposeModalFilterUPP(proc)
 
 typedef pascal Boolean (*ModalFilterYDProcPtr)(DialogPtr theDialog, EventRecord *theEvent, INTEGER *itemHit, void *yourDataPtr);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr ModalFilterYDUPP;
+enum { uppModalFilterYDProcInfo = 0x00003FD0 };
+pascal ModalFilterYDUPP NewModalFilterYDUPP(ModalFilterYDProcPtr userRoutine) MAC_IMPORT(NewModalFilterYDUPP);
+pascal void DisposeModalFilterYDUPP(ModalFilterYDUPP userUPP) MAC_IMPORT(DisposeModalFilterYDUPP);
+pascal Boolean InvokeModalFilterYDUPP(DialogPtr theDialog, EventRecord *theEvent, INTEGER *itemHit, void *yourDataPtr, ModalFilterYDUPP userUPP) MAC_IMPORT(InvokeModalFilterYDUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr ModalFilterYDUPP;
 enum { uppModalFilterYDProcInfo = 0x00003FD0 };
 #define NewModalFilterYDUPP(proc) ((ModalFilterYDUPP)NewRoutineDescriptor((ProcPtr)(proc), uppModalFilterYDProcInfo, GetCurrentArchitecture()))
@@ -162,7 +174,13 @@ typedef ModalFilterYDProcPtr ModalFilterYDUPP;
 #define DisposeModalFilterYDProc(proc) DisposeModalFilterYDUPP(proc)
 
 typedef pascal void (*UserItemProcPtr)(DialogPtr theDialog, INTEGER itemNo);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr UserItemUPP;
+enum { uppUserItemProcInfo = 0x000002C0 };
+pascal UserItemUPP NewUserItemUPP(UserItemProcPtr userRoutine) MAC_IMPORT(NewUserItemUPP);
+pascal void DisposeUserItemUPP(UserItemUPP userUPP) MAC_IMPORT(DisposeUserItemUPP);
+pascal void InvokeUserItemUPP(DialogPtr theDialog, INTEGER itemNo, UserItemUPP userUPP) MAC_IMPORT(InvokeUserItemUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr UserItemUPP;
 enum { uppUserItemProcInfo = 0x000002C0 };
 #define NewUserItemUPP(proc) ((UserItemUPP)NewRoutineDescriptor((ProcPtr)(proc), uppUserItemProcInfo, GetCurrentArchitecture()))

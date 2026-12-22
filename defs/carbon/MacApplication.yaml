@@ -1,0 +1,56 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/HIToolbox/MacApplication.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- typedef: {name: SystemUIMode, type: UInt32}
+- enum:
+    values:
+    - {name: kUIModeNormal, value: 0}
+    - {name: kUIModeContentSuppressed, value: 1}
+    - {name: kUIModeContentHidden, value: 2}
+    - {name: kUIModeAllHidden, value: 3}
+    - {name: kUIModeAllSuppressed, value: 4}
+- typedef: {name: SystemUIOptions, type: OptionBits}
+- enum:
+    values:
+    - {name: kUIOptionAutoShowMenuBar, value: 1 << 0}
+    - {name: kUIOptionDisableAppleMenu, value: 1 << 2}
+    - {name: kUIOptionDisableProcessSwitch, value: 1 << 3}
+    - {name: kUIOptionDisableForceQuit, value: 1 << 4}
+    - {name: kUIOptionDisableSessionTerminate, value: 1 << 5}
+    - {name: kUIOptionDisableHide, value: 1 << 6}
+- enum:
+    values:
+    - {name: kHIHotKeyModeAllEnabled, value: 0}
+    - {name: kHIHotKeyModeAllDisabled, value: 1 << 0}
+    - {name: kHIHotKeyModeAllDisabledExceptUniversalAccess, value: 1 << 1}
+- define: {name: kHISymbolicHotKeyCode, value: CFSTR("kHISymbolicHotKeyCode")}
+- define: {name: kHISymbolicHotKeyModifiers, value: CFSTR("kHISymbolicHotKeyModifiers")}
+- define: {name: kHISymbolicHotKeyEnabled, value: CFSTR("kHISymbolicHotKeyEnabled")}
+- function:
+    name: RestoreApplicationDockTileImage
+    return: OSStatus
+    args: []
+- function:
+    name: SetApplicationDockTileMenu
+    return: OSStatus
+    args:
+    - {name: inMenu, type: MenuRef}
+- function:
+    name: GetApplicationDockTileMenu
+    return: MenuRef
+    args: []
+- function:
+    name: GetApplicationTextEncoding
+    return: TextEncoding
+    args: []
+- function:
+    name: GetApplicationScript
+    return: ScriptCode
+    args: []
+- function:
+    name: CreateTypeStringWithOSType
+    return: CFStringRef
+    args:
+    - {name: inType, type: OSType}

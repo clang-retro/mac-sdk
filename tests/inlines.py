@@ -11,7 +11,8 @@ root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "include",
 names = []
 pat = re.compile(r"static __inline__ (?:__attribute__\(\(__always_inline__\)\) )?"
                  r"[^(]*?\b(\w+)\(")
-for f in sorted(os.listdir(root)):
+# The Carbon-only headers (mv/carbon/) have no 68k code.
+for f in sorted(f for f in os.listdir(root) if f.endswith(".h")):
     stack = []
     for line in open(os.path.join(root, f)):
         if line.startswith("#if"):

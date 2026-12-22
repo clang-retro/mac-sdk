@@ -1,0 +1,110 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/OSServices/OpenTransport.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- typedef: {name: OTTimerTask, type: long}
+- define: {name: InitOpenTransport(), value: 'InitOpenTransportInContext(kInitOTForApplicationMask, NULL)'}
+- define: {name: CloseOpenTransport(), value: CloseOpenTransportInContext(NULL)}
+- define: {name: 'OTOpenEndpoint(config, oflag, info, err)', value: 'OTOpenEndpointInContext(config, oflag,
+      info, err, NULL)'}
+- define: {name: 'OTAsyncOpenEndpoint(config, oflag, info, proc, contextPtr)', value: 'OTAsyncOpenEndpointInContext(config,
+      oflag, info, proc, contextPtr, NULL)'}
+- define: {name: 'OTOpenMapper(config, oflag, err)', value: 'OTOpenMapperInContext(config, oflag, err,
+      NULL)'}
+- define: {name: 'OTAsyncOpenMapper(config, oflag, proc, contextPtr)', value: 'OTAsyncOpenMapperInContext(config,
+      oflag, proc, contextPtr, NULL)'}
+- define: {name: 'OTAlloc(ref, structType, fields, err)', value: 'OTAllocInContext(ref, structType, fields,
+      err, NULL)'}
+- define: {name: OTAllocMem(s), value: 'OTAllocMemInContext(s, NULL)'}
+- define: {name: 'OTCreateTimerTask(proc, arg)', value: 'OTCreateTimerTaskInContext(proc, arg, NULL)'}
+- define: {name: 'OTCreateDeferredTask(proc, arg)', value: 'OTCreateDeferredTaskInContext(proc, arg, NULL)'}
+- typedef: {name: OTSlotNumber, type: UInt16}
+- function:
+    name: InitOpenTransportInContext
+    return: OSStatus
+    args:
+    - {name: flags, type: OTInitializationFlags}
+    - {name: outClientContext, type: OTClientContextPtr *}
+- function:
+    name: CloseOpenTransportInContext
+    return: void
+    args:
+    - {name: clientContext, type: OTClientContextPtr}
+- function:
+    name: OTRegisterAsClientInContext
+    return: OSStatus
+    args:
+    - {name: name, type: OTClientName}
+    - {name: proc, type: OTNotifyUPP}
+    - {name: clientContext, type: OTClientContextPtr}
+- function:
+    name: OTUnregisterAsClientInContext
+    return: OSStatus
+    args:
+    - {name: clientContext, type: OTClientContextPtr}
+- function:
+    name: OTOpenEndpointInContext
+    return: EndpointRef
+    args:
+    - {name: config, type: OTConfigurationRef}
+    - {name: oflag, type: OTOpenFlags}
+    - {name: info, type: TEndpointInfo *}
+    - {name: err, type: OSStatus *}
+    - {name: clientContext, type: OTClientContextPtr}
+- function:
+    name: OTAsyncOpenEndpointInContext
+    return: OSStatus
+    args:
+    - {name: config, type: OTConfigurationRef}
+    - {name: oflag, type: OTOpenFlags}
+    - {name: info, type: TEndpointInfo *}
+    - {name: upp, type: OTNotifyUPP}
+    - {name: contextPtr, type: void *}
+    - {name: clientContext, type: OTClientContextPtr}
+- function:
+    name: OTOpenMapperInContext
+    return: MapperRef
+    args:
+    - {name: config, type: OTConfigurationRef}
+    - {name: oflag, type: OTOpenFlags}
+    - {name: err, type: OSStatus *}
+    - {name: clientContext, type: OTClientContextPtr}
+- function:
+    name: OTAsyncOpenMapperInContext
+    return: OSStatus
+    args:
+    - {name: config, type: OTConfigurationRef}
+    - {name: oflag, type: OTOpenFlags}
+    - {name: upp, type: OTNotifyUPP}
+    - {name: contextPtr, type: void *}
+    - {name: clientContext, type: OTClientContextPtr}
+- function:
+    name: OTAllocInContext
+    return: void *
+    args:
+    - {name: ref, type: EndpointRef}
+    - {name: structType, type: OTStructType}
+    - {name: fields, type: UInt32}
+    - {name: err, type: OSStatus *}
+    - {name: clientContext, type: OTClientContextPtr}
+- function:
+    name: OTAllocMemInContext
+    return: void *
+    args:
+    - {name: size, type: OTByteCount}
+    - {name: clientContext, type: OTClientContextPtr}
+- function:
+    name: OTCreateTimerTaskInContext
+    return: OTTimerTask
+    args:
+    - {name: upp, type: OTProcessUPP}
+    - {name: arg, type: void *}
+    - {name: clientContext, type: OTClientContextPtr}
+- function:
+    name: OTCreateDeferredTaskInContext
+    return: long
+    args:
+    - {name: upp, type: OTProcessUPP}
+    - {name: arg, type: void *}
+    - {name: clientContext, type: OTClientContextPtr}

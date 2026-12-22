@@ -124,7 +124,13 @@ struct ComponentParameters {
 };
 
 typedef pascal ComponentResult (*ComponentRoutineProcPtr)(ComponentParameters *cp, Handle componentStorage);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr ComponentRoutineUPP;
+enum { uppComponentRoutineProcInfo = 0x000003F0 };
+pascal ComponentRoutineUPP NewComponentRoutineUPP(ComponentRoutineProcPtr userRoutine) MAC_IMPORT(NewComponentRoutineUPP);
+pascal void DisposeComponentRoutineUPP(ComponentRoutineUPP userUPP) MAC_IMPORT(DisposeComponentRoutineUPP);
+pascal ComponentResult InvokeComponentRoutineUPP(ComponentParameters *cp, Handle componentStorage, ComponentRoutineUPP userUPP) MAC_IMPORT(InvokeComponentRoutineUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr ComponentRoutineUPP;
 enum { uppComponentRoutineProcInfo = 0x000003F0 };
 #define NewComponentRoutineUPP(proc) ((ComponentRoutineUPP)NewRoutineDescriptor((ProcPtr)(proc), uppComponentRoutineProcInfo, GetCurrentArchitecture()))
@@ -138,7 +144,13 @@ typedef ComponentRoutineProcPtr ComponentRoutineUPP;
 #define DisposeComponentRoutineProc(proc) DisposeComponentRoutineUPP(proc)
 
 typedef pascal OSErr (*GetMissingComponentResourceProcPtr)(Component c, OSType resType, INTEGER resID, void *refCon, Handle *resource);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr GetMissingComponentResourceUPP;
+enum { uppGetMissingComponentResourceProcInfo = 0x0000FBE0 };
+pascal GetMissingComponentResourceUPP NewGetMissingComponentResourceUPP(GetMissingComponentResourceProcPtr userRoutine) MAC_IMPORT(NewGetMissingComponentResourceUPP);
+pascal void DisposeGetMissingComponentResourceUPP(GetMissingComponentResourceUPP userUPP) MAC_IMPORT(DisposeGetMissingComponentResourceUPP);
+pascal OSErr InvokeGetMissingComponentResourceUPP(Component c, OSType resType, INTEGER resID, void *refCon, Handle *resource, GetMissingComponentResourceUPP userUPP) MAC_IMPORT(InvokeGetMissingComponentResourceUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr GetMissingComponentResourceUPP;
 enum { uppGetMissingComponentResourceProcInfo = 0x0000FBE0 };
 #define NewGetMissingComponentResourceUPP(proc) ((GetMissingComponentResourceUPP)NewRoutineDescriptor((ProcPtr)(proc), uppGetMissingComponentResourceProcInfo, GetCurrentArchitecture()))
@@ -152,7 +164,13 @@ typedef GetMissingComponentResourceProcPtr GetMissingComponentResourceUPP;
 #define DisposeGetMissingComponentResourceProc(proc) DisposeGetMissingComponentResourceUPP(proc)
 
 typedef pascal ComponentResult (*ComponentMPWorkFunctionProcPtr)(void *globalRefCon, void *header);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr ComponentMPWorkFunctionUPP;
+enum { uppComponentMPWorkFunctionProcInfo = 0x000003F0 };
+pascal ComponentMPWorkFunctionUPP NewComponentMPWorkFunctionUPP(ComponentMPWorkFunctionProcPtr userRoutine) MAC_IMPORT(NewComponentMPWorkFunctionUPP);
+pascal void DisposeComponentMPWorkFunctionUPP(ComponentMPWorkFunctionUPP userUPP) MAC_IMPORT(DisposeComponentMPWorkFunctionUPP);
+pascal ComponentResult InvokeComponentMPWorkFunctionUPP(void *globalRefCon, void *header, ComponentMPWorkFunctionUPP userUPP) MAC_IMPORT(InvokeComponentMPWorkFunctionUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr ComponentMPWorkFunctionUPP;
 enum { uppComponentMPWorkFunctionProcInfo = 0x000003F0 };
 #define NewComponentMPWorkFunctionUPP(proc) ((ComponentMPWorkFunctionUPP)NewRoutineDescriptor((ProcPtr)(proc), uppComponentMPWorkFunctionProcInfo, GetCurrentArchitecture()))

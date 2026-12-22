@@ -27,7 +27,13 @@ typedef DataArray *DataPtr;
 typedef DataPtr *DataHandle;
 
 typedef pascal Boolean (*ListClickLoopProcPtr)(void);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr ListClickLoopUPP;
+enum { uppListClickLoopProcInfo = 0x00000010 };
+pascal ListClickLoopUPP NewListClickLoopUPP(ListClickLoopProcPtr userRoutine) MAC_IMPORT(NewListClickLoopUPP);
+pascal void DisposeListClickLoopUPP(ListClickLoopUPP userUPP) MAC_IMPORT(DisposeListClickLoopUPP);
+pascal Boolean InvokeListClickLoopUPP(ListClickLoopUPP userUPP) MAC_IMPORT(InvokeListClickLoopUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr ListClickLoopUPP;
 enum { uppListClickLoopProcInfo = 0x00000010 };
 #define NewListClickLoopUPP(proc) ((ListClickLoopUPP)NewRoutineDescriptor((ProcPtr)(proc), uppListClickLoopProcInfo, GetCurrentArchitecture()))
@@ -72,7 +78,13 @@ typedef ListRec *ListPtr;
 typedef ListPtr *ListHandle;
 
 typedef pascal void (*ListDefProcPtr)(INTEGER lMessage, Boolean lSelect, Rect *lRect, Cell lCell, INTEGER lDataOffset, INTEGER lDataLen, ListHandle lHandle);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr ListDefUPP;
+enum { uppListDefProcInfo = 0x000EBD80 };
+pascal ListDefUPP NewListDefUPP(ListDefProcPtr userRoutine) MAC_IMPORT(NewListDefUPP);
+pascal void DisposeListDefUPP(ListDefUPP userUPP) MAC_IMPORT(DisposeListDefUPP);
+pascal void InvokeListDefUPP(INTEGER lMessage, Boolean lSelect, Rect *lRect, Cell lCell, INTEGER lDataOffset, INTEGER lDataLen, ListHandle lHandle, ListDefUPP userUPP) MAC_IMPORT(InvokeListDefUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr ListDefUPP;
 enum { uppListDefProcInfo = 0x000EBD80 };
 #define NewListDefUPP(proc) ((ListDefUPP)NewRoutineDescriptor((ProcPtr)(proc), uppListDefProcInfo, GetCurrentArchitecture()))

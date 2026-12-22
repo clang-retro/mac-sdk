@@ -1,0 +1,43 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/QD/Fonts.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- function:
+    name: FMGetATSFontRefFromFont
+    return: ATSFontRef
+    args:
+    - {name: iFont, type: FMFont}
+- function:
+    name: FMGetATSFontFamilyRefFromFontFamily
+    return: ATSFontFamilyRef
+    args:
+    - {name: iFamily, type: FMFontFamily}
+- function:
+    name: FMGetFontFromATSFontRef
+    return: FMFont
+    args:
+    - {name: iFont, type: ATSFontRef}
+- function:
+    name: FMGetFontFamilyFromATSFontFamilyRef
+    return: FMFontFamily
+    args:
+    - {name: iFamily, type: ATSFontFamilyRef}
+- function:
+    name: FMGetFontContainerFromFontFamilyInstance
+    return: OSStatus
+    args:
+    - {name: iFontFamily, type: FMFontFamily}
+    - {name: iStyle, type: FMFontStyle}
+    - {name: iFontSize, type: FMFontSize}
+    - {name: oFontContainer, type: FSSpec *}
+- function:
+    name: FMGetFontFamilyResource
+    return: OSStatus
+    args:
+    - {name: iFontFamily, type: FMFontFamily}
+    - {name: iFontStyle, type: FMFontStyle}
+    - {name: iFontSize, type: FMFontSize}
+    - {name: iBufferSize, type: ByteCount}
+    - {name: ioBuffer, type: void *}
+    - {name: oSize, type: ByteCount *}

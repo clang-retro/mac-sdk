@@ -230,7 +230,13 @@ typedef SInt8 SoundMixerByte;
 typedef struct HDQueueElement HDQueueElement;
 
 typedef pascal void (*HDSpindownProcPtr)(HDQueueElement *theElement);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr HDSpindownUPP;
+enum { uppHDSpindownProcInfo = 0x000000C0 };
+pascal HDSpindownUPP NewHDSpindownUPP(HDSpindownProcPtr userRoutine) MAC_IMPORT(NewHDSpindownUPP);
+pascal void DisposeHDSpindownUPP(HDSpindownUPP userUPP) MAC_IMPORT(DisposeHDSpindownUPP);
+pascal void InvokeHDSpindownUPP(HDQueueElement *theElement, HDSpindownUPP userUPP) MAC_IMPORT(InvokeHDSpindownUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr HDSpindownUPP;
 enum { uppHDSpindownProcInfo = 0x000000C0 };
 #define NewHDSpindownUPP(proc) ((HDSpindownUPP)NewRoutineDescriptor((ProcPtr)(proc), uppHDSpindownProcInfo, GetCurrentArchitecture()))
@@ -255,7 +261,13 @@ struct HDQueueElement {
 typedef struct PMgrQueueElement PMgrQueueElement;
 
 typedef pascal void (*PMgrStateChangeProcPtr)(PMgrQueueElement *theElement, SInt32 stateBits);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr PMgrStateChangeUPP;
+enum { uppPMgrStateChangeProcInfo = 0x000003C0 };
+pascal PMgrStateChangeUPP NewPMgrStateChangeUPP(PMgrStateChangeProcPtr userRoutine) MAC_IMPORT(NewPMgrStateChangeUPP);
+pascal void DisposePMgrStateChangeUPP(PMgrStateChangeUPP userUPP) MAC_IMPORT(DisposePMgrStateChangeUPP);
+pascal void InvokePMgrStateChangeUPP(PMgrQueueElement *theElement, SInt32 stateBits, PMgrStateChangeUPP userUPP) MAC_IMPORT(InvokePMgrStateChangeUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr PMgrStateChangeUPP;
 enum { uppPMgrStateChangeProcInfo = 0x000003C0 };
 #define NewPMgrStateChangeUPP(proc) ((PMgrStateChangeUPP)NewRoutineDescriptor((ProcPtr)(proc), uppPMgrStateChangeProcInfo, GetCurrentArchitecture()))

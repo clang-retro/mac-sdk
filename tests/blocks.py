@@ -16,7 +16,7 @@ pat = re.compile(r"static __inline__ __attribute__\(\(__always_inline__\)\) "
                  r" _pb = \{ (0x[0-9A-F]+)")
 print("#include <Multiverse.h>")
 seen = 0
-for f in sorted(os.listdir(root)):
+for f in sorted(f for f in os.listdir(root) if f.endswith(".h")):
     for ret, name, params, fields, sel in pat.findall(re.sub(r"MAC_SINCE(?:_GESTALT)?\([^()]*\) |MAC_COLOR_QD ", "", open(os.path.join(root, f)).read())):
         r = rom.get(name)
         if r is None:

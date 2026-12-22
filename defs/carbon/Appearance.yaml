@@ -1,0 +1,78 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/HIToolbox/Appearance.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- typedef: {name: ThemeMetric, type: UInt32}
+- enum:
+    values:
+    - {name: kThemeMetricScrollBarWidth, value: 0}
+    - {name: kThemeMetricSmallScrollBarWidth, value: 1}
+    - {name: kThemeMetricCheckBoxHeight, value: 2}
+    - {name: kThemeMetricRadioButtonHeight, value: 3}
+    - {name: kThemeMetricEditTextWhitespace, value: 4}
+    - {name: kThemeMetricEditTextFrameOutset, value: 5}
+    - {name: kThemeMetricListBoxFrameOutset, value: 6}
+    - {name: kThemeMetricFocusRectOutset, value: 7}
+    - {name: kThemeMetricImageWellThickness, value: 8}
+    - {name: kThemeMetricScrollBarOverlap, value: 9}
+    - {name: kThemeMetricLargeTabHeight, value: 10}
+    - {name: kThemeMetricLargeTabCapsWidth, value: 11}
+    - {name: kThemeMetricTabFrameOverlap, value: 12}
+    - {name: kThemeMetricTabIndentOrStyle, value: 13}
+    - {name: kThemeMetricTabOverlap, value: 14}
+    - {name: kThemeMetricSmallTabHeight, value: 15}
+    - {name: kThemeMetricSmallTabCapsWidth, value: 16}
+    - {name: kThemeMetricDisclosureButtonHeight, value: 17}
+    - {name: kThemeMetricRoundButtonSize, value: 18}
+    - {name: kThemeMetricPushButtonHeight, value: 19}
+    - {name: kThemeMetricListHeaderHeight, value: 20}
+- function:
+    name: GetThemeMetric
+    return: OSStatus
+    args:
+    - {name: inMetric, type: ThemeMetric}
+    - {name: outMetric, type: SInt32 *}
+- function:
+    name: CopyThemeIdentifier
+    return: OSStatus
+    args:
+    - {name: outIdentifier, type: CFStringRef *}
+- function:
+    name: DrawThemeTextBox
+    return: OSStatus
+    args:
+    - {name: inString, type: CFStringRef}
+    - {name: inFontID, type: ThemeFontID}
+    - {name: inState, type: ThemeDrawState}
+    - {name: inWrapToWidth, type: Boolean}
+    - {name: inBoundingBox, type: const Rect *}
+    - {name: inJust, type: SInt16}
+    - {name: inContext, type: void *}
+- function:
+    name: TruncateThemeText
+    return: OSStatus
+    args:
+    - {name: inString, type: CFMutableStringRef}
+    - {name: inFontID, type: ThemeFontID}
+    - {name: inState, type: ThemeDrawState}
+    - {name: inPixelWidthLimit, type: SInt16}
+    - {name: inTruncWhere, type: TruncCode}
+    - {name: outTruncated, type: Boolean *}
+- function:
+    name: GetThemeTextDimensions
+    return: OSStatus
+    args:
+    - {name: inString, type: CFStringRef}
+    - {name: inFontID, type: ThemeFontID}
+    - {name: inState, type: ThemeDrawState}
+    - {name: inWrapToWidth, type: Boolean}
+    - {name: ioBounds, type: Point *}
+    - {name: outBaseline, type: SInt16 *}
+- function:
+    name: GetThemeTextShadowOutset
+    return: OSStatus
+    args:
+    - {name: inFontID, type: ThemeFontID}
+    - {name: inState, type: ThemeDrawState}
+    - {name: outOutset, type: Rect *}

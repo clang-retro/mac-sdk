@@ -1,0 +1,112 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/HIToolbox/Dialogs.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- typedef: {name: DialogItemIndexZeroBased, type: SInt16}
+- struct:
+    name: AlertStdCFStringAlertParamRec
+    members:
+    - {name: version, type: UInt32}
+    - {name: movable, type: Boolean}
+    - {name: helpButton, type: Boolean}
+    - {name: defaultText, type: CFStringRef}
+    - {name: cancelText, type: CFStringRef}
+    - {name: otherText, type: CFStringRef}
+    - {name: defaultButton, type: SInt16}
+    - {name: cancelButton, type: SInt16}
+    - {name: position, type: UInt16}
+    - {name: flags, type: OptionBits}
+- typedef: {name: AlertStdCFStringAlertParamPtr, type: AlertStdCFStringAlertParamRec *}
+- enum:
+    values:
+    - {name: kStdCFStringAlertVersionOne, value: 1}
+    - {name: kStdCFStringAlertVersionTwo, value: 2}
+- enum:
+    values:
+    - {name: kStdAlertDoNotDisposeSheet, value: 1 << 0}
+    - {name: kStdAlertDoNotAnimateOnDefault, value: 1 << 1}
+    - {name: kStdAlertDoNotAnimateOnCancel, value: 1 << 2}
+    - {name: kStdAlertDoNotAnimateOnOther, value: 1 << 3}
+- function:
+    name: GetStandardAlertDefaultParams
+    return: OSStatus
+    args:
+    - {name: param, type: AlertStdCFStringAlertParamPtr}
+    - {name: version, type: UInt32}
+- function:
+    name: CreateStandardAlert
+    return: OSStatus
+    args:
+    - {name: alertType, type: AlertType}
+    - {name: error, type: CFStringRef}
+    - {name: explanation, type: CFStringRef}
+    - {name: param, type: const AlertStdCFStringAlertParamRec *}
+    - {name: outAlert, type: DialogRef *}
+- function:
+    name: RunStandardAlert
+    return: OSStatus
+    args:
+    - {name: inAlert, type: DialogRef}
+    - {name: filterProc, type: ModalFilterUPP}
+    - {name: outItemHit, type: DialogItemIndex *}
+- function:
+    name: InsertDialogItem
+    return: OSStatus
+    args:
+    - {name: theDialog, type: DialogRef}
+    - {name: afterItem, type: DialogItemIndex}
+    - {name: itemType, type: DialogItemType}
+    - {name: itemHandle, type: Handle}
+    - {name: box, type: const Rect *}
+- function:
+    name: RemoveDialogItems
+    return: OSStatus
+    args:
+    - {name: theDialog, type: DialogRef}
+    - {name: itemNo, type: DialogItemIndex}
+    - {name: amountToRemove, type: DialogItemIndex}
+    - {name: disposeItemData, type: Boolean}
+- function:
+    name: GetDialogDefaultItem
+    return: SInt16
+    args:
+    - {name: dialog, type: DialogRef}
+- function:
+    name: GetDialogCancelItem
+    return: SInt16
+    args:
+    - {name: dialog, type: DialogRef}
+- function:
+    name: GetDialogKeyboardFocusItem
+    return: SInt16
+    args:
+    - {name: dialog, type: DialogRef}
+- function:
+    name: GetDialogTextEditHandle
+    return: TEHandle
+    args:
+    - {name: dialog, type: DialogRef}
+- function:
+    name: SetPortDialogPort
+    return: void
+    args:
+    - {name: dialog, type: DialogRef}
+- function:
+    name: GetDialogWindow
+    return: WindowRef
+    args:
+    - {name: dialog, type: DialogRef}
+- function:
+    name: GetDialogFromWindow
+    return: DialogRef
+    args:
+    - {name: window, type: WindowRef}
+- function:
+    name: GetParamText
+    return: void
+    args:
+    - {name: param0, type: StringPtr}
+    - {name: param1, type: StringPtr}
+    - {name: param2, type: StringPtr}
+    - {name: param3, type: StringPtr}

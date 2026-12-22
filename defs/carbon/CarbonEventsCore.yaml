@@ -1,0 +1,344 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/HIToolbox/CarbonEventsCore.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- typedef: {name: EventTime, type: double}
+- typedef: {name: EventTimeout, type: EventTime}
+- typedef: {name: EventTimerInterval, type: EventTime}
+- define: {name: kEventDurationSecond, value: ((EventTime)1.0)}
+- define: {name: kEventDurationMillisecond, value: ((EventTime)(kEventDurationSecond / 1000))}
+- define: {name: kEventDurationMicrosecond, value: ((EventTime)(kEventDurationSecond / 1000000))}
+- define: {name: kEventDurationNanosecond, value: ((EventTime)(kEventDurationSecond / 1000000000))}
+- define: {name: kEventDurationMinute, value: ((EventTime)(kEventDurationSecond * 60))}
+- define: {name: kEventDurationHour, value: ((EventTime)(kEventDurationMinute * 60))}
+- define: {name: kEventDurationDay, value: ((EventTime)(kEventDurationHour * 24))}
+- define: {name: kEventDurationNoWait, value: ((EventTime)0.0)}
+- define: {name: kEventDurationForever, value: ((EventTime)(-1.0))}
+- define: {name: TicksToEventTime(t), value: ((EventTime)((t) / 60.0))}
+- define: {name: EventTimeToTicks(t), value: ((UInt32)(((t) * 60) + 0.5))}
+- typedef: {name: EventParamName, type: OSType}
+- typedef: {name: EventParamType, type: OSType}
+- typedef: {name: EventLoopRef, type: struct OpaqueEventLoopRef *}
+- typedef: {name: EventQueueRef, type: struct OpaqueEventQueueRef *}
+- typedef: {name: EventRef, type: struct OpaqueEventRef *}
+- typedef: {name: EventLoopTimerRef, type: struct __EventLoopTimer *}
+- typedef: {name: EventHandlerRef, type: struct OpaqueEventHandlerRef *}
+- typedef: {name: EventHandlerCallRef, type: struct OpaqueEventHandlerCallRef *}
+- typedef: {name: EventTargetRef, type: struct OpaqueEventTargetRef *}
+- typedef: {name: EventHotKeyRef, type: struct OpaqueEventHotKeyRef *}
+- typedef: {name: EventAttributes, type: UInt32}
+- enum:
+    values:
+    - {name: kEventAttributeNone, value: 0}
+    - {name: kEventAttributeUserEvent, value: 1 << 0}
+    - {name: kEventAttributeMonitored, value: 1 << 3}
+- typedef: {name: EventPriority, type: SInt16}
+- enum:
+    values:
+    - {name: kEventPriorityLow, value: 0}
+    - {name: kEventPriorityStandard, value: 1}
+    - {name: kEventPriorityHigh, value: 2}
+- enum:
+    values:
+    - {name: kEventLeaveInQueue, value: 'false'}
+    - {name: kEventRemoveFromQueue, value: 'true'}
+- struct:
+    name: EventTypeSpec
+    size: 8
+    members:
+    - {name: eventClass, type: UInt32}
+    - {name: eventKind, type: UInt32}
+- struct:
+    name: EventHotKeyID
+    size: 8
+    members:
+    - {name: signature, type: OSType}
+    - {name: id, type: UInt32}
+- funptr:
+    name: EventHandlerProcPtr
+    return: OSStatus
+    args:
+    - {name: inHandlerCallRef, type: EventHandlerCallRef}
+    - {name: inEvent, type: EventRef}
+    - {name: inUserData, type: void *}
+- funptr:
+    name: EventLoopTimerProcPtr
+    return: void
+    args:
+    - {name: inTimer, type: EventLoopTimerRef}
+    - {name: inUserData, type: void *}
+- typedef: {name: EventLoopIdleTimerMessage, type: UInt16}
+- enum:
+    values:
+    - {name: kEventLoopIdleTimerStarted, value: 1}
+    - {name: kEventLoopIdleTimerIdling, value: 2}
+    - {name: kEventLoopIdleTimerStopped, value: 3}
+- funptr:
+    name: EventLoopIdleTimerProcPtr
+    return: void
+    args:
+    - {name: inTimer, type: EventLoopTimerRef}
+    - {name: inState, type: EventLoopIdleTimerMessage}
+    - {name: inUserData, type: void *}
+- funptr:
+    name: EventComparatorProcPtr
+    return: Boolean
+    args:
+    - {name: inEvent, type: EventRef}
+    - {name: inCompareData, type: void *}
+- enum:
+    values:
+    - {name: kEventTargetDontPropagate, value: 1 << 0}
+    - {name: kEventTargetSendToAllHandlers, value: 1 << 1}
+- function:
+    name: GetCurrentEventLoop
+    return: EventLoopRef
+    args: []
+- function:
+    name: GetMainEventLoop
+    return: EventLoopRef
+    args: []
+- function:
+    name: RunCurrentEventLoop
+    return: OSStatus
+    args:
+    - {name: inTimeout, type: EventTimeout}
+- function:
+    name: QuitEventLoop
+    return: OSStatus
+    args:
+    - {name: inEventLoop, type: EventLoopRef}
+- function:
+    name: GetCFRunLoopFromEventLoop
+    return: CFTypeRef
+    args:
+    - {name: inEventLoop, type: EventLoopRef}
+- function:
+    name: ReceiveNextEvent
+    return: OSStatus
+    args:
+    - {name: inNumTypes, type: ItemCount}
+    - {name: inList, type: const EventTypeSpec *}
+    - {name: inTimeout, type: EventTimeout}
+    - {name: inPullEvent, type: Boolean}
+    - {name: outEvent, type: EventRef *}
+- function:
+    name: CreateEvent
+    return: OSStatus
+    args:
+    - {name: inAllocator, type: CFAllocatorRef}
+    - {name: inClassID, type: UInt32}
+    - {name: inKind, type: UInt32}
+    - {name: inWhen, type: EventTime}
+    - {name: inAttributes, type: EventAttributes}
+    - {name: outEvent, type: EventRef *}
+- function:
+    name: CopyEvent
+    return: EventRef
+    args:
+    - {name: inOther, type: EventRef}
+- function:
+    name: RetainEvent
+    return: EventRef
+    args:
+    - {name: inEvent, type: EventRef}
+- function:
+    name: GetEventRetainCount
+    return: ItemCount
+    args:
+    - {name: inEvent, type: EventRef}
+- function:
+    name: ReleaseEvent
+    return: void
+    args:
+    - {name: inEvent, type: EventRef}
+- function:
+    name: SetEventParameter
+    return: OSStatus
+    args:
+    - {name: inEvent, type: EventRef}
+    - {name: inName, type: EventParamName}
+    - {name: inType, type: EventParamType}
+    - {name: inSize, type: UInt32}
+    - {name: inDataPtr, type: const void *}
+- function:
+    name: GetEventParameter
+    return: OSStatus
+    args:
+    - {name: inEvent, type: EventRef}
+    - {name: inName, type: EventParamName}
+    - {name: inDesiredType, type: EventParamType}
+    - {name: outActualType, type: EventParamType *}
+    - {name: inBufferSize, type: UInt32}
+    - {name: outActualSize, type: UInt32 *}
+    - {name: outData, type: void *}
+- function:
+    name: GetEventClass
+    return: UInt32
+    args:
+    - {name: inEvent, type: EventRef}
+- function:
+    name: GetEventKind
+    return: UInt32
+    args:
+    - {name: inEvent, type: EventRef}
+- function:
+    name: GetEventTime
+    return: EventTime
+    args:
+    - {name: inEvent, type: EventRef}
+- function:
+    name: SetEventTime
+    return: OSStatus
+    args:
+    - {name: inEvent, type: EventRef}
+    - {name: inTime, type: EventTime}
+- function:
+    name: GetCurrentEventQueue
+    return: EventQueueRef
+    args: []
+- function:
+    name: GetMainEventQueue
+    return: EventQueueRef
+    args: []
+- function:
+    name: PostEventToQueue
+    return: OSStatus
+    args:
+    - {name: inQueue, type: EventQueueRef}
+    - {name: inEvent, type: EventRef}
+    - {name: inPriority, type: EventPriority}
+- function:
+    name: FlushEventsMatchingListFromQueue
+    return: OSStatus
+    args:
+    - {name: inQueue, type: EventQueueRef}
+    - {name: inNumTypes, type: ItemCount}
+    - {name: inList, type: const EventTypeSpec *}
+- function:
+    name: FlushSpecificEventsFromQueue
+    return: OSStatus
+    args:
+    - {name: inQueue, type: EventQueueRef}
+    - {name: inComparator, type: EventComparatorUPP}
+    - {name: inCompareData, type: void *}
+- function:
+    name: FlushEventQueue
+    return: OSStatus
+    args:
+    - {name: inQueue, type: EventQueueRef}
+- function:
+    name: FindSpecificEventInQueue
+    return: EventRef
+    args:
+    - {name: inQueue, type: EventQueueRef}
+    - {name: inComparator, type: EventComparatorUPP}
+    - {name: inCompareData, type: void *}
+- function:
+    name: GetNumEventsInQueue
+    return: ItemCount
+    args:
+    - {name: inQueue, type: EventQueueRef}
+- function:
+    name: RemoveEventFromQueue
+    return: OSStatus
+    args:
+    - {name: inQueue, type: EventQueueRef}
+    - {name: inEvent, type: EventRef}
+- function:
+    name: IsEventInQueue
+    return: Boolean
+    args:
+    - {name: inQueue, type: EventQueueRef}
+    - {name: inEvent, type: EventRef}
+- function:
+    name: GetCurrentKeyModifiers
+    return: UInt32
+    args: []
+- function:
+    name: GetCurrentEventTime
+    return: EventTime
+    args: []
+- function:
+    name: InstallEventLoopTimer
+    return: OSStatus
+    args:
+    - {name: inEventLoop, type: EventLoopRef}
+    - {name: inFireDelay, type: EventTimerInterval}
+    - {name: inInterval, type: EventTimerInterval}
+    - {name: inTimerProc, type: EventLoopTimerUPP}
+    - {name: inTimerData, type: void *}
+    - {name: outTimer, type: EventLoopTimerRef *}
+- function:
+    name: RemoveEventLoopTimer
+    return: OSStatus
+    args:
+    - {name: inTimer, type: EventLoopTimerRef}
+- function:
+    name: SetEventLoopTimerNextFireTime
+    return: OSStatus
+    args:
+    - {name: inTimer, type: EventLoopTimerRef}
+    - {name: inNextFire, type: EventTimerInterval}
+- function:
+    name: InstallEventHandler
+    return: OSStatus
+    args:
+    - {name: inTarget, type: EventTargetRef}
+    - {name: inHandler, type: EventHandlerUPP}
+    - {name: inNumTypes, type: ItemCount}
+    - {name: inList, type: const EventTypeSpec *}
+    - {name: inUserData, type: void *}
+    - {name: outRef, type: EventHandlerRef *}
+- function:
+    name: InstallStandardEventHandler
+    return: OSStatus
+    args:
+    - {name: inTarget, type: EventTargetRef}
+- function:
+    name: RemoveEventHandler
+    return: OSStatus
+    args:
+    - {name: inHandlerRef, type: EventHandlerRef}
+- function:
+    name: AddEventTypesToHandler
+    return: OSStatus
+    args:
+    - {name: inHandlerRef, type: EventHandlerRef}
+    - {name: inNumTypes, type: ItemCount}
+    - {name: inList, type: const EventTypeSpec *}
+- function:
+    name: RemoveEventTypesFromHandler
+    return: OSStatus
+    args:
+    - {name: inHandlerRef, type: EventHandlerRef}
+    - {name: inNumTypes, type: ItemCount}
+    - {name: inList, type: const EventTypeSpec *}
+- function:
+    name: CallNextEventHandler
+    return: OSStatus
+    args:
+    - {name: inCallRef, type: EventHandlerCallRef}
+    - {name: inEvent, type: EventRef}
+- function:
+    name: SendEventToEventTarget
+    return: OSStatus
+    args:
+    - {name: inEvent, type: EventRef}
+    - {name: inTarget, type: EventTargetRef}
+- function:
+    name: RegisterEventHotKey
+    return: OSStatus
+    args:
+    - {name: inHotKeyCode, type: UInt32}
+    - {name: inHotKeyModifiers, type: UInt32}
+    - {name: inHotKeyID, type: EventHotKeyID}
+    - {name: inTarget, type: EventTargetRef}
+    - {name: inOptions, type: OptionBits}
+    - {name: outRef, type: EventHotKeyRef *}
+- function:
+    name: UnregisterEventHotKey
+    return: OSStatus
+    args:
+    - {name: inHotKey, type: EventHotKeyRef}

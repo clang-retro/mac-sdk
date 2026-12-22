@@ -153,7 +153,13 @@ struct PromiseHFSFlavor {
 };
 
 typedef pascal OSErr (*DragTrackingHandlerProcPtr)(DragTrackingMessage message, WindowRef theWindow, void *handlerRefCon, DragRef theDrag);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr DragTrackingHandlerUPP;
+enum { uppDragTrackingHandlerProcInfo = 0x00003FA0 };
+pascal DragTrackingHandlerUPP NewDragTrackingHandlerUPP(DragTrackingHandlerProcPtr userRoutine) MAC_IMPORT(NewDragTrackingHandlerUPP);
+pascal void DisposeDragTrackingHandlerUPP(DragTrackingHandlerUPP userUPP) MAC_IMPORT(DisposeDragTrackingHandlerUPP);
+pascal OSErr InvokeDragTrackingHandlerUPP(DragTrackingMessage message, WindowRef theWindow, void *handlerRefCon, DragRef theDrag, DragTrackingHandlerUPP userUPP) MAC_IMPORT(InvokeDragTrackingHandlerUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr DragTrackingHandlerUPP;
 enum { uppDragTrackingHandlerProcInfo = 0x00003FA0 };
 #define NewDragTrackingHandlerUPP(proc) ((DragTrackingHandlerUPP)NewRoutineDescriptor((ProcPtr)(proc), uppDragTrackingHandlerProcInfo, GetCurrentArchitecture()))
@@ -167,7 +173,13 @@ typedef DragTrackingHandlerProcPtr DragTrackingHandlerUPP;
 #define DisposeDragTrackingHandlerProc(proc) DisposeDragTrackingHandlerUPP(proc)
 
 typedef pascal OSErr (*DragReceiveHandlerProcPtr)(WindowRef theWindow, void *handlerRefCon, DragRef theDrag);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr DragReceiveHandlerUPP;
+enum { uppDragReceiveHandlerProcInfo = 0x00000FE0 };
+pascal DragReceiveHandlerUPP NewDragReceiveHandlerUPP(DragReceiveHandlerProcPtr userRoutine) MAC_IMPORT(NewDragReceiveHandlerUPP);
+pascal void DisposeDragReceiveHandlerUPP(DragReceiveHandlerUPP userUPP) MAC_IMPORT(DisposeDragReceiveHandlerUPP);
+pascal OSErr InvokeDragReceiveHandlerUPP(WindowRef theWindow, void *handlerRefCon, DragRef theDrag, DragReceiveHandlerUPP userUPP) MAC_IMPORT(InvokeDragReceiveHandlerUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr DragReceiveHandlerUPP;
 enum { uppDragReceiveHandlerProcInfo = 0x00000FE0 };
 #define NewDragReceiveHandlerUPP(proc) ((DragReceiveHandlerUPP)NewRoutineDescriptor((ProcPtr)(proc), uppDragReceiveHandlerProcInfo, GetCurrentArchitecture()))
@@ -181,7 +193,13 @@ typedef DragReceiveHandlerProcPtr DragReceiveHandlerUPP;
 #define DisposeDragReceiveHandlerProc(proc) DisposeDragReceiveHandlerUPP(proc)
 
 typedef pascal OSErr (*DragSendDataProcPtr)(FlavorType theType, void *dragSendRefCon, DragItemRef theItemRef, DragRef theDrag);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr DragSendDataUPP;
+enum { uppDragSendDataProcInfo = 0x00003FE0 };
+pascal DragSendDataUPP NewDragSendDataUPP(DragSendDataProcPtr userRoutine) MAC_IMPORT(NewDragSendDataUPP);
+pascal void DisposeDragSendDataUPP(DragSendDataUPP userUPP) MAC_IMPORT(DisposeDragSendDataUPP);
+pascal OSErr InvokeDragSendDataUPP(FlavorType theType, void *dragSendRefCon, DragItemRef theItemRef, DragRef theDrag, DragSendDataUPP userUPP) MAC_IMPORT(InvokeDragSendDataUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr DragSendDataUPP;
 enum { uppDragSendDataProcInfo = 0x00003FE0 };
 #define NewDragSendDataUPP(proc) ((DragSendDataUPP)NewRoutineDescriptor((ProcPtr)(proc), uppDragSendDataProcInfo, GetCurrentArchitecture()))
@@ -195,7 +213,13 @@ typedef DragSendDataProcPtr DragSendDataUPP;
 #define DisposeDragSendDataProc(proc) DisposeDragSendDataUPP(proc)
 
 typedef pascal OSErr (*DragInputProcPtr)(Point *mouse, INTEGER *modifiers, void *dragInputRefCon, DragRef theDrag);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr DragInputUPP;
+enum { uppDragInputProcInfo = 0x00003FE0 };
+pascal DragInputUPP NewDragInputUPP(DragInputProcPtr userRoutine) MAC_IMPORT(NewDragInputUPP);
+pascal void DisposeDragInputUPP(DragInputUPP userUPP) MAC_IMPORT(DisposeDragInputUPP);
+pascal OSErr InvokeDragInputUPP(Point *mouse, INTEGER *modifiers, void *dragInputRefCon, DragRef theDrag, DragInputUPP userUPP) MAC_IMPORT(InvokeDragInputUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr DragInputUPP;
 enum { uppDragInputProcInfo = 0x00003FE0 };
 #define NewDragInputUPP(proc) ((DragInputUPP)NewRoutineDescriptor((ProcPtr)(proc), uppDragInputProcInfo, GetCurrentArchitecture()))
@@ -209,7 +233,13 @@ typedef DragInputProcPtr DragInputUPP;
 #define DisposeDragInputProc(proc) DisposeDragInputUPP(proc)
 
 typedef pascal OSErr (*DragDrawingProcPtr)(DragRegionMessage message, RgnHandle showRegion, Point showOrigin, RgnHandle hideRegion, Point hideOrigin, void *dragDrawingRefCon, DragRef theDrag);
-#if TARGET_RT_MAC_CFM
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef UniversalProcPtr DragDrawingUPP;
+enum { uppDragDrawingProcInfo = 0x000FFFA0 };
+pascal DragDrawingUPP NewDragDrawingUPP(DragDrawingProcPtr userRoutine) MAC_IMPORT(NewDragDrawingUPP);
+pascal void DisposeDragDrawingUPP(DragDrawingUPP userUPP) MAC_IMPORT(DisposeDragDrawingUPP);
+pascal OSErr InvokeDragDrawingUPP(DragRegionMessage message, RgnHandle showRegion, Point showOrigin, RgnHandle hideRegion, Point hideOrigin, void *dragDrawingRefCon, DragRef theDrag, DragDrawingUPP userUPP) MAC_IMPORT(InvokeDragDrawingUPP);
+#elif TARGET_RT_MAC_CFM
 typedef UniversalProcPtr DragDrawingUPP;
 enum { uppDragDrawingProcInfo = 0x000FFFA0 };
 #define NewDragDrawingUPP(proc) ((DragDrawingUPP)NewRoutineDescriptor((ProcPtr)(proc), uppDragDrawingProcInfo, GetCurrentArchitecture()))

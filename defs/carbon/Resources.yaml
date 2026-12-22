@@ -1,0 +1,47 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/CarbonCore/Resources.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- funptr:
+    name: ResErrProcPtr
+    return: void
+    args:
+    - {name: thErr, type: OSErr}
+- typedef: {name: RsrcChainLocation, type: SInt16}
+- enum:
+    values:
+    - {name: kRsrcChainBelowSystemMap, value: 0}
+    - {name: kRsrcChainBelowApplicationMap, value: 1}
+    - {name: kRsrcChainAboveApplicationMap, value: 2}
+    - {name: kRsrcChainAboveAllMaps, value: 4}
+- typedef: {name: ResFileRefNum, type: SInt16}
+- function:
+    name: InsertResourceFile
+    return: OSErr
+    args:
+    - {name: refNum, type: SInt16}
+    - {name: where, type: RsrcChainLocation}
+- function:
+    name: DetachResourceFile
+    return: OSErr
+    args:
+    - {name: refNum, type: SInt16}
+- function:
+    name: FSpOpenOrphanResFile
+    return: OSErr
+    args:
+    - {name: spec, type: const FSSpec *}
+    - {name: permission, type: SignedByte}
+    - {name: refNum, type: SInt16 *}
+- function:
+    name: GetTopResourceFile
+    return: OSErr
+    args:
+    - {name: refNum, type: SInt16 *}
+- function:
+    name: GetNextResourceFile
+    return: OSErr
+    args:
+    - {name: curRefNum, type: SInt16}
+    - {name: nextRefNum, type: SInt16 *}

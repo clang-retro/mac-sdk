@@ -1,0 +1,61 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/CarbonCore/Aliases.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- funptr:
+    name: FSAliasFilterProcPtr
+    return: Boolean
+    args:
+    - {name: ref, type: const FSRef *}
+    - {name: quitFlag, type: Boolean *}
+    - {name: myDataPtr, type: Ptr}
+- typedef: {name: FSAliasInfoBitmap, type: UInt32}
+- enum:
+    values:
+    - {name: kFSAliasInfoNone, value: 0}
+    - {name: kFSAliasInfoVolumeCreateDate, value: 1}
+    - {name: kFSAliasInfoTargetCreateDate, value: 2}
+    - {name: kFSAliasInfoFinderInfo, value: 4}
+    - {name: kFSAliasInfoIsDirectory, value: 8}
+    - {name: kFSAliasInfoIDs, value: 16}
+    - {name: kFSAliasInfoFSInfo, value: 32}
+    - {name: kFSAliasInfoVolumeFlags, value: 64}
+- struct:
+    name: FSAliasInfo
+    members:
+    - {name: volumeCreateDate, type: UTCDateTime}
+    - {name: targetCreateDate, type: UTCDateTime}
+    - {name: fileType, type: OSType}
+    - {name: fileCreator, type: OSType}
+    - {name: parentDirID, type: UInt32}
+    - {name: nodeID, type: UInt32}
+    - {name: filesystemID, type: UInt16}
+    - {name: signature, type: UInt16}
+    - {name: volumeIsBootVolume, type: Boolean}
+    - {name: volumeIsAutomounted, type: Boolean}
+    - {name: volumeIsEjectable, type: Boolean}
+    - {name: volumeHasPersistentFileIDs, type: Boolean}
+    - {name: isDirectory, type: Boolean}
+- typedef: {name: FSAliasInfoPtr, type: FSAliasInfo*}
+- function:
+    name: MatchAliasNoUI
+    return: OSErr
+    args:
+    - {name: fromFile, type: const FSSpec *}
+    - {name: rulesMask, type: unsigned long}
+    - {name: alias, type: AliasHandle}
+    - {name: aliasCount, type: short *}
+    - {name: aliasList, type: FSSpecArrayPtr}
+    - {name: needsUpdate, type: Boolean *}
+    - {name: aliasFilter, type: AliasFilterUPP}
+    - {name: yourDataPtr, type: void *}
+- function:
+    name: ResolveAliasFileWithMountFlagsNoUI
+    return: OSErr
+    args:
+    - {name: theSpec, type: FSSpec *}
+    - {name: resolveAliasChains, type: Boolean}
+    - {name: targetIsFolder, type: Boolean *}
+    - {name: wasAliased, type: Boolean *}
+    - {name: mountFlags, type: unsigned long}

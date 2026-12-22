@@ -1,0 +1,93 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/SpeechRecognition/SpeechRecognition.own.yaml, which was written from the published
+# documentation of the interface. Do not edit: change macosx-sdk
+# and import again.
+- enum:
+    values:
+    - {name: kSRLiveDesktopSpeechSource, value: '''dklv'''}
+    - {name: kSRCanned22kHzSpeechSource, value: '''ca22'''}
+- enum:
+    values:
+    - {name: kAESpeechSuite, value: '''sprc'''}
+    - {name: kAESpeechDone, value: '''srsd'''}
+    - {name: kAESpeechDetected, value: '''srbd'''}
+    - {name: keySRRecognizer, value: '''krec'''}
+    - {name: keySRSpeechResult, value: '''kspr'''}
+    - {name: keySRSpeechStatus, value: '''ksst'''}
+    - {name: typeSRRecognizer, value: '''trec'''}
+    - {name: typeSRSpeechResult, value: '''tspr'''}
+- enum:
+    values:
+    - {name: kSRNotificationParam, value: '''noti'''}
+    - {name: kSRCallBackParam, value: '''call'''}
+    - {name: kSRSearchStatusParam, value: '''stat'''}
+    - {name: kSRAutoFinishingParam, value: '''afin'''}
+    - {name: kSRForegroundOnly, value: '''fgon'''}
+    - {name: kSRBlockBackground, value: '''blbg'''}
+    - {name: kSRBlockModally, value: '''blmd'''}
+    - {name: kSRWantsResultTextDrawn, value: '''txfb'''}
+    - {name: kSRWantsAutoFBGestures, value: '''dfbr'''}
+    - {name: kSRSoundInVolume, value: '''volu'''}
+    - {name: kSRReadAudioFSSpec, value: '''aurd'''}
+    - {name: kSRCancelOnSoundOut, value: '''caso'''}
+    - {name: kSRSpeedVsAccuracyParam, value: '''sped'''}
+- enum:
+    values:
+    - {name: kSRUseToggleListen, value: 0}
+    - {name: kSRUsePushToTalk, value: 1}
+- enum:
+    values:
+    - {name: kSRListenKeyMode, value: '''lkmd'''}
+    - {name: kSRListenKeyCombo, value: '''lkey'''}
+    - {name: kSRListenKeyName, value: '''lnam'''}
+    - {name: kSRKeyWord, value: '''kwrd'''}
+    - {name: kSRKeyExpected, value: '''kexp'''}
+- enum:
+    values:
+    - {name: kSRTEXTFormat, value: '''TEXT'''}
+    - {name: kSRPhraseFormat, value: '''lmph'''}
+    - {name: kSRPathFormat, value: '''lmpt'''}
+    - {name: kSRLanguageModelFormat, value: '''lmfm'''}
+- enum:
+    values:
+    - {name: kSRSpelling, value: '''spel'''}
+    - {name: kSRLMObjType, value: '''lmtp'''}
+    - {name: kSRRefCon, value: '''refc'''}
+    - {name: kSROptional, value: '''optl'''}
+    - {name: kSREnabled, value: '''enbl'''}
+    - {name: kSRRepeatable, value: '''rptb'''}
+    - {name: kSRRejectable, value: '''rjbl'''}
+    - {name: kSRRejectionLevel, value: '''rjct'''}
+- enum:
+    values:
+    - {name: kSRLanguageModelType, value: '''lmob'''}
+    - {name: kSRPathType, value: '''path'''}
+    - {name: kSRPhraseType, value: '''phra'''}
+    - {name: kSRWordType, value: '''word'''}
+- enum:
+    values:
+    - {name: kSRDefaultRejectionLevel, value: 50}
+- typedef: {name: SRSpeedSetting, type: unsigned short}
+- typedef: {name: SRRejectionLevel, type: unsigned short}
+- struct:
+    name: SRCallBackStruct
+    members:
+    - {name: what, type: long, lp64: SInt32}
+    - {name: message, type: long}
+    - {name: instance, type: SRRecognizer}
+    - {name: status, type: OSErr}
+    - {name: flags, type: short}
+    - {name: refCon, type: long}
+    size: 20
+- funptr:
+    name: SRCallBackProcPtr
+    return: void
+    args:
+    - {name: param, type: SRCallBackStruct *}
+- struct:
+    name: SRCallBackParam
+    members:
+    - {name: callBack, type: SRCallBackUPP}
+    - {name: refCon, type: long}
+    size: 8
