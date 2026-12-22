@@ -1,7 +1,12 @@
 /* Checks the Carbon-only interfaces of a Carbon application (macapp.py
    --carbon): Core Foundation, Carbon events and the event loop timer.
    It needs no window, so it also runs with no window server. It prints
-   "ok NAME" for each check and "all ok" at the end. */
+   "ok NAME" for each check and "all ok" at the end.
+
+   The timer check runs first, before the first output. On Mac OS 9,
+   the console window (macapp.py --console window) can open before the
+   check, and then CarbonLib 1.4 stops RunCurrentEventLoop at once and
+   ignores the QuitEventLoop of the timer. */
 #include <Carbon.h>
 #include <stdio.h>
 #include <string.h>
@@ -35,7 +40,16 @@ int main(void) {
   EventRef e;
   UInt32 param = 0;
   EventLoopTimerRef timer;
+  OSStatus installed;
   int fired = 0;
+
+  /* The timer check: its results are printed below. */
+  installed = InstallEventLoopTimer(GetCurrentEventLoop(), kEventDurationMillisecond * 100, 0,
+                                    NewEventLoopTimerUPP(fire), &fired, &timer);
+  if (installed == noErr) {
+    RunCurrentEventLoop(kEventDurationSecond * 5);
+    RemoveEventLoopTimer(timer);
+  }
 
   s = CFStringCreateWithFormat(NULL, NULL, CFSTR("%s-%d"), "carbon", 42);
   check(s && CFStringGetCString(s, buf, sizeof buf, kCFStringEncodingMacRoman) &&
@@ -63,12 +77,8 @@ int main(void) {
   check(GetEventClass(e) == 'test' && GetEventKind(e) == 1, "GetEventClass and Kind");
   ReleaseEvent(e);
 
-  check(InstallEventLoopTimer(GetCurrentEventLoop(), kEventDurationMillisecond * 100, 0,
-                              NewEventLoopTimerUPP(fire), &fired, &timer) == noErr,
-        "InstallEventLoopTimer");
-  RunCurrentEventLoop(kEventDurationSecond * 5);
+  check(installed == noErr, "InstallEventLoopTimer");
   check(fired == 1, "event loop timer");
-  RemoveEventLoopTimer(timer);
 
   printf(failures ? "%d FAILED\n" : "all ok\n", failures);
   return failures != 0;

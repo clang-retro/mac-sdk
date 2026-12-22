@@ -70,6 +70,16 @@ for ex in examples/carbon/*.c; do
   CLANG="$CLANG" python3 tools/macapp.py --carbon --no-libc \
     -o "$APPS/$(basename "$ex" .c)-carbon.bin" -- -Wall -Werror "$ex" >/dev/null
 done
+# A Carbon application has the 'carb' resource and acceptSuspendResumeEvents
+# in its SIZE resource (CarbonLib on Mac OS 9 does not start without it).
+python3 - "$APPS/events-carbon.bin" <<'PY'
+import sys
+sys.path.insert(0, "tools/link")
+from macres import read_macbinary, read_resource_fork
+res = read_resource_fork(read_macbinary(open(sys.argv[1], "rb").read())[4])
+size = [b for t, _, b in res if t == b"SIZE"][0]
+assert size[0] & 0x40 and any(t == b"carb" for t, _, _ in res), size.hex()
+PY
 echo "examples: linked"
 # Debug information: peflink.py discards the DWARF sections of the XCOFF
 # objects, so a PowerPC build with -g gives the same PEF as one without.

@@ -283,10 +283,11 @@ C++. See [docs/cxx.md](cxx.md).
 - `tools/qemu/boot-q800.sh` boots System 7.6.1 or Mac OS 8.1 on QEMU's
   `q800` from a copy of the install CD with the application on it (you
   supply a Quadra 800 ROM image). `tools/qemu/boot.sh` boots Mac OS 9 on
-  QEMU's `mac99` with a transfer disk. Mac OS 9.2.1 booted from its
-  install CD (`-boot d`) does not mount a disk that `hformat` made,
-  since it has no partition map; put that image in the second CD drive
-  instead, from the monitor: `change ide1-cd0 xfer.img raw`. And `tools/qemu/mon.py` takes
+  QEMU's `mac99` with a transfer disk. Mac OS 9.2.1 does not mount a
+  disk that `hformat` made as a hard disk, since it has no partition
+  map, so `boot.sh` puts that image in the second CD drive. To put a
+  new image in that drive, eject the disk in the Finder, then give the
+  monitor command `change cd1 xfer2.img raw`. And `tools/qemu/mon.py` takes
   screenshots and clicks through the QEMU monitor. `tools/qemu/nettest.py`
   runs a network test on Mac OS in QEMU and collects its report (see
   docs/opentransport.md).
