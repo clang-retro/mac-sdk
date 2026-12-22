@@ -63,48 +63,91 @@ enum {
 };
 
 // ResourceMgr IMI-115 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetTopMapHndl() (*(Handle *)0x00000A50)
 #define LMSetTopMapHndl(val) ((*(Handle *)0x00000A50) = (val))
+#endif
 
 // ResourceMgr IMI-114 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetSysMapHndl() (*(Handle *)0x00000A54)
 #define LMSetSysMapHndl(val) ((*(Handle *)0x00000A54) = (val))
+#endif
 
 // ResourceMgr IMI-114 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+INTEGER LMGetSysMap(void) MAC_IMPORT(LMGetSysMap);
+void LMSetSysMap(INTEGER value) MAC_IMPORT(LMSetSysMap);
+#else
 #define LMGetSysMap() (*(INTEGER *)0x00000A58)
 #define LMSetSysMap(val) ((*(INTEGER *)0x00000A58) = (val))
+#endif
 
 // ResourceMgr IMI-117 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetCurMap() (*(INTEGER *)0x00000A5A)
 #define LMSetCurMap(val) ((*(INTEGER *)0x00000A5A) = (val))
+#endif
 
 // ResourceMgr ToolEqu.a (false);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetresreadonly() (*(INTEGER *)0x00000A5C)
 #define LMSetresreadonly(val) ((*(INTEGER *)0x00000A5C) = (val))
+#endif
 
 // ResourceMgr IMI-118 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+Boolean LMGetResLoad(void) MAC_IMPORT(LMGetResLoad);
+void LMSetResLoad(Boolean value) MAC_IMPORT(LMSetResLoad);
+#else
 #define LMGetResLoad() (*(Boolean *)0x00000A5E)
 #define LMSetResLoad(val) ((*(Boolean *)0x00000A5E) = (val))
+#endif
 
 // ResourceMgr IMI-118 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+INTEGER LMGetResErr(void) MAC_IMPORT(LMGetResErr);
+void LMSetResErr(INTEGER value) MAC_IMPORT(LMSetResErr);
+#else
 #define LMGetResErr() (*(INTEGER *)0x00000A60)
 #define LMSetResErr(val) ((*(INTEGER *)0x00000A60) = (val))
+#endif
 
 // ResourceMgr IMI-116 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetResErrProc() (*(ProcPtr *)0x00000AF2)
 #define LMSetResErrProc(val) ((*(ProcPtr *)0x00000AF2) = (val))
+#endif
 
 // ResourceMgr IMI-114 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+Byte *LMGetSysResName(void) MAC_IMPORT(LMGetSysResName);
+void LMSetSysResName(const Byte *value) MAC_IMPORT(LMSetSysResName);
+#else
 #define LMGetSysResName() ((Byte *)0x00000AD8)
 #define LMSetSysResName(val) BlockMoveData((const void *)(val), (void *)0x00000AD8, sizeof(Byte[20]))
+#endif
 
 // ResourceMgr IMIV-19 (false);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetRomMapInsert() (*(Byte *)0x00000B9E)
 #define LMSetRomMapInsert(val) ((*(Byte *)0x00000B9E) = (val))
+#endif
 
 // ResourceMgr IMIV-19 (false);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+Byte LMGetTmpResLoad(void) MAC_IMPORT(LMGetTmpResLoad);
+void LMSetTmpResLoad(Byte value) MAC_IMPORT(LMSetTmpResLoad);
+#else
 #define LMGetTmpResLoad() (*(Byte *)0x00000B9F)
 #define LMSetTmpResLoad(val) ((*(Byte *)0x00000B9F) = (val))
+#endif
 
 enum { _ResourceDispatch = 0xA822 };
 

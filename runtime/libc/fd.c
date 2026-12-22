@@ -68,8 +68,9 @@ static size_t fork_suffix(const char *path, int *rsrc) {
    gives a folder descriptor (at.c); O_DIRECTORY opens only a folder. */
 int open(const char *path, int flags, ...) {
   Str255 name;
-  ParamBlockRec pb;
   OSErr err;
+  short ref;
+  SInt8 perm;
   int fd, acc = flags & O_ACCMODE, rsrc;
   char file[PATH_MAX];
   size_t len = fork_suffix(path, &rsrc);
@@ -116,24 +117,34 @@ int open(const char *path, int flags, ...) {
       return fail(err);
     }
   }
-  pb.ioParam.ioCompletion = 0;
-  pb.ioParam.ioNamePtr = name;
-  pb.ioParam.ioVRefNum = 0;
-  pb.ioParam.ioVersNum = 0;
-  pb.ioParam.ioPermssn = acc == O_RDONLY ? fsRdPerm
-                         : acc == O_WRONLY ? fsWrPerm : fsRdWrPerm;
-  pb.ioParam.ioMisc = 0;
-  err = rsrc ? PBOpenRFSync(&pb) : PBOpenSync(&pb);
+  perm = acc == O_RDONLY ? fsRdPerm : acc == O_WRONLY ? fsWrPerm : fsRdWrPerm;
+#if TARGET_API_MAC_CARBON
+  /* Carbon has no PBOpen: the HFS calls with folder ID 0 do the same. */
+  err = rsrc ? HOpenRF(0, 0, name, perm, &ref) : HOpenDF(0, 0, name, perm, &ref);
+#else
+  {
+    /* PBOpen, which also opens files on MFS volumes (64K ROM). */
+    ParamBlockRec pb;
+    pb.ioParam.ioCompletion = 0;
+    pb.ioParam.ioNamePtr = name;
+    pb.ioParam.ioVRefNum = 0;
+    pb.ioParam.ioVersNum = 0;
+    pb.ioParam.ioPermssn = perm;
+    pb.ioParam.ioMisc = 0;
+    err = rsrc ? PBOpenRFSync(&pb) : PBOpenSync(&pb);
+    ref = pb.ioParam.ioRefNum;
+  }
+#endif
   if (err != noErr)
     return fail(err);
   if ((flags & O_TRUNC) && acc != O_RDONLY) {
-    err = SetEOF(pb.ioParam.ioRefNum, 0);
+    err = SetEOF(ref, 0);
     if (err != noErr) {
-      FSClose(pb.ioParam.ioRefNum);
+      FSClose(ref);
       return fail(err);
     }
   }
-  fds[fd].ref = pb.ioParam.ioRefNum;
+  fds[fd].ref = ref;
   fds[fd].flags = flags;
   fds[fd].used = 1;
   return fd;

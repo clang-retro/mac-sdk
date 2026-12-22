@@ -40,6 +40,7 @@ static OSErr folder_id(const unsigned char *path, unsigned len, long *dir) {
   } else {
     pb.dirInfo.ioNamePtr = NULL;
     pb.dirInfo.ioFDirIndex = -1;
+    __mac_current_folder(&pb.dirInfo.ioVRefNum, &pb.dirInfo.ioDrDirID);
   }
   err = PBGetCatInfoSync(&pb);
   if (err == noErr && !(pb.dirInfo.ioFlAttrib & 0x10))
@@ -65,11 +66,21 @@ static int fail(OSErr err) {
   return -1;
 }
 
+/* Puts the last part of the Mac path path (the name after its last
+   ":") in out. Rename takes a name, not a path, as the new name; Mac OS
+   X refuses a path there. */
+static void leaf_name(const unsigned char *path, unsigned at, Str255 out) {
+  unsigned i;
+  out[0] = (unsigned char)(path[0] - at);
+  for (i = 1; i <= out[0]; i++)
+    out[i] = path[at + i];
+}
+
 /* Within a folder this is the File Manager's Rename. Into another folder
    it is Rename and CatMove (HFS volumes; EXDEV across volumes). As in
    POSIX, a file already at the new path is replaced. */
 static int move_name(const char *from, const char *to) {
-  Str255 a, b, mid;
+  Str255 a, b, mid, name;
   OSErr err;
   long dir;
   unsigned i, sa = 0, sb = 0, same;
@@ -84,12 +95,13 @@ static int move_name(const char *from, const char *to) {
   same = sa == sb;
   for (i = 1; same && i <= sa; i++)
     same = a[i] == b[i];
+  leaf_name(b, sb, name);
   if (same) {
-    err = Rename(a, 0, b);
+    err = Rename(a, 0, name);
     if (err == dupFNErr) {
       err = FSDelete(b, 0);
       if (err == noErr)
-        err = Rename(a, 0, b);
+        err = Rename(a, 0, name);
     }
     return err == noErr ? 0 : fail(err);
   }
@@ -113,14 +125,16 @@ static int move_name(const char *from, const char *to) {
   for (i = 1; same && i <= a[0] - sa; i++)
     same = a[sa + i] == b[sb + i];
   if (!same) {
-    err = Rename(a, 0, mid);
+    err = Rename(a, 0, name);
     if (err != noErr)
       return fail(err);
   }
   err = move(mid, dir);
   if (err != noErr) {
-    if (!same)
-      Rename(mid, 0, a);
+    if (!same) {
+      leaf_name(a, sa, name);
+      Rename(mid, 0, name);
+    }
     return fail(err);
   }
   return 0;

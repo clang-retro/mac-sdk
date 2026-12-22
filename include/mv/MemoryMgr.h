@@ -78,104 +78,207 @@ struct Zone {
 typedef Zone *THz;
 
 // MemoryMgr IMII-19 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+Ptr LMGetMemTop(void) MAC_IMPORT(LMGetMemTop);
+void LMSetMemTop(Ptr value) MAC_IMPORT(LMSetMemTop);
+#else
 #define LMGetMemTop() (*(Ptr *)0x00000108)
 #define LMSetMemTop(val) ((*(Ptr *)0x00000108) = (val))
+#endif
 
 // MemoryMgr IMII-19 (true-b);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+Ptr LMGetBufPtr(void) MAC_IMPORT(LMGetBufPtr);
+void LMSetBufPtr(Ptr value) MAC_IMPORT(LMSetBufPtr);
+#else
 #define LMGetBufPtr() (*(Ptr *)0x0000010C)
 #define LMSetBufPtr(val) ((*(Ptr *)0x0000010C) = (val))
+#endif
 
 // MemoryMgr IMII-19 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+Ptr LMGetHeapEnd(void) MAC_IMPORT(LMGetHeapEnd);
+void LMSetHeapEnd(Ptr value) MAC_IMPORT(LMSetHeapEnd);
+#else
 #define LMGetHeapEnd() (*(Ptr *)0x00000114)
 #define LMSetHeapEnd(val) ((*(Ptr *)0x00000114) = (val))
+#endif
 
 // MemoryMgr IMII-31 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetTheZone() (*(THz *)0x00000118)
 #define LMSetTheZone(val) ((*(THz *)0x00000118) = (val))
+#endif
 
 // MemoryMgr IMII-19 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetApplLimit() (*(Ptr *)0x00000130)
 #define LMSetApplLimit(val) ((*(Ptr *)0x00000130) = (val))
+#endif
 
 // MemoryMgr IMIV-80 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+INTEGER LMGetMemErr(void) MAC_IMPORT(LMGetMemErr);
+void LMSetMemErr(INTEGER value) MAC_IMPORT(LMSetMemErr);
+#else
 #define LMGetMemErr() (*(INTEGER *)0x00000220)
 #define LMSetMemErr(val) ((*(INTEGER *)0x00000220) = (val))
+#endif
 
 // MemoryMgr IMII-19 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+THz LMGetSysZone(void) MAC_IMPORT(LMGetSysZone);
+void LMSetSysZone(THz value) MAC_IMPORT(LMSetSysZone);
+#else
 #define LMGetSysZone() (*(THz *)0x000002A6)
 #define LMSetSysZone(val) ((*(THz *)0x000002A6) = (val))
+#endif
 
 // MemoryMgr IMII-19 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+THz LMGetApplZone(void) MAC_IMPORT(LMGetApplZone);
+void LMSetApplZone(THz value) MAC_IMPORT(LMSetApplZone);
+#else
 #define LMGetApplZone() (*(THz *)0x000002AA)
 #define LMSetApplZone(val) ((*(THz *)0x000002AA) = (val))
+#endif
 
 // MemoryMgr IMIV-236 (true-b);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetROMBase() (*(Ptr *)0x000002AE)
 #define LMSetROMBase(val) ((*(Ptr *)0x000002AE) = (val))
+#endif
 
 // MemoryMgr IMI-87 (false);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetRAMBase() (*(Ptr *)0x000002B2)
 #define LMSetRAMBase(val) ((*(Ptr *)0x000002B2) = (val))
+#endif
 
 // MemoryMgr SysEqu.a (true-b);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetheapcheck() (*(Ptr *)0x00000316)
 #define LMSetheapcheck(val) ((*(Ptr *)0x00000316) = (val))
+#endif
 
 // MemoryMgr IMI-85 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetLo3Bytes() (*(LONGINT *)0x0000031A)
 #define LMSetLo3Bytes(val) ((*(LONGINT *)0x0000031A) = (val))
+#endif
 
 // MemoryMgr IMII-17 (true-b);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+LONGINT LMGetMinStack(void) MAC_IMPORT(LMGetMinStack);
+void LMSetMinStack(LONGINT value) MAC_IMPORT(LMSetMinStack);
+#else
 #define LMGetMinStack() (*(LONGINT *)0x0000031E)
 #define LMSetMinStack(val) ((*(LONGINT *)0x0000031E) = (val))
+#endif
 
 // MemoryMgr IMII-17 (true-b);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+LONGINT LMGetDefltStack(void) MAC_IMPORT(LMGetDefltStack);
+void LMSetDefltStack(LONGINT value) MAC_IMPORT(LMSetDefltStack);
+#else
 #define LMGetDefltStack() (*(LONGINT *)0x00000322)
 #define LMSetDefltStack(val) ((*(LONGINT *)0x00000322) = (val))
+#endif
 
 // MemoryMgr IMI-43 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+Handle LMGetGZRootHnd(void) MAC_IMPORT(LMGetGZRootHnd);
+void LMSetGZRootHnd(Handle value) MAC_IMPORT(LMSetGZRootHnd);
+#else
 #define LMGetGZRootHnd() (*(Handle *)0x00000328)
 #define LMSetGZRootHnd(val) ((*(Handle *)0x00000328) = (val))
+#endif
 
 // MemoryMgr LowMem.h (false);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+Handle LMGetGZMoveHnd(void) MAC_IMPORT(LMGetGZMoveHnd);
+void LMSetGZMoveHnd(Handle value) MAC_IMPORT(LMSetGZMoveHnd);
+#else
 #define LMGetGZMoveHnd() (*(Handle *)0x00000330)
 #define LMSetGZMoveHnd(val) ((*(Handle *)0x00000330) = (val))
+#endif
 
 // MemoryMgr ThinkC (true-b);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetIAZNotify() (*(ProcPtr *)0x0000033C)
 #define LMSetIAZNotify(val) ((*(ProcPtr *)0x0000033C) = (val))
+#endif
 
 // MemoryMgr IMI-95 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetCurrentA5() (*(Ptr *)0x00000904)
 #define LMSetCurrentA5(val) ((*(Ptr *)0x00000904) = (val))
+#endif
 
 // MemoryMgr IMII-19 (true-b);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+Ptr LMGetCurStackBase(void) MAC_IMPORT(LMGetCurStackBase);
+void LMSetCurStackBase(Ptr value) MAC_IMPORT(LMSetCurStackBase);
+#else
 #define LMGetCurStackBase() (*(Ptr *)0x00000908)
 #define LMSetCurStackBase(val) ((*(Ptr *)0x00000908) = (val))
+#endif
 
 // MemoryMgr IMI-85 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetScratch20() ((Byte *)0x000001E4)
 #define LMSetScratch20(val) BlockMoveData((const void *)(val), (void *)0x000001E4, sizeof(Byte[20]))
+#endif
 
 // MemoryMgr IMI-85 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+Byte *LMGetToolScratch(void) MAC_IMPORT(LMGetToolScratch);
+void LMSetToolScratch(const Byte *value) MAC_IMPORT(LMSetToolScratch);
+#else
 #define LMGetToolScratch() ((Byte *)0x000009CE)
 #define LMSetToolScratch(val) BlockMoveData((const void *)(val), (void *)0x000009CE, sizeof(Byte[8]))
+#endif
 
 // MemoryMgr IMI-85 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetScratch8() ((Byte *)0x000009FA)
 #define LMSetScratch8(val) BlockMoveData((const void *)(val), (void *)0x000009FA, sizeof(Byte[8]))
+#endif
 
 // MemoryMgr IMI-85 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+LONGINT LMGetOneOne(void) MAC_IMPORT(LMGetOneOne);
+void LMSetOneOne(LONGINT value) MAC_IMPORT(LMSetOneOne);
+#else
 #define LMGetOneOne() (*(LONGINT *)0x00000A02)
 #define LMSetOneOne(val) ((*(LONGINT *)0x00000A02) = (val))
+#endif
 
 // MemoryMgr IMI-85 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+LONGINT LMGetMinusOne(void) MAC_IMPORT(LMGetMinusOne);
+void LMSetMinusOne(LONGINT value) MAC_IMPORT(LMSetMinusOne);
+#else
 #define LMGetMinusOne() (*(LONGINT *)0x00000A06)
 #define LMSetMinusOne(val) ((*(LONGINT *)0x00000A06) = (val))
+#endif
 
 // MemoryMgr IMI-85 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetApplScratch() ((Byte *)0x00000A78)
 #define LMSetApplScratch(val) BlockMoveData((const void *)(val), (void *)0x00000A78, sizeof(Byte[12]))
+#endif
 
 enum { _NewEmptyHandle = 0xA166 };
 #if TARGET_CPU_68K
@@ -542,7 +645,11 @@ MAC_SINCE(0x0070, "0.7") static __inline__ __attribute__((__always_inline__)) vo
 MAC_SINCE(0x0070, "0.7") pascal void PurgeSpaceSys(Size *totalp, Size *contigp) MAC_IMPORT(PurgeSpaceSys);
 #endif
 
+#if !TARGET_API_MAC_CARBON || TARGET_CPU_68K
 #define MemError() (*(INTEGER *)0x0220)
+#else
+pascal OSErr MemError(void) MAC_IMPORT(MemError);
+#endif
 
 enum { _HGetState = 0xA069 };
 #if TARGET_CPU_68K

@@ -34,34 +34,63 @@ struct AppFile {
 };
 
 // SegmentLdr SysEqu.a (true-b);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetloadtrap() (*(Byte *)0x0000012D)
 #define LMSetloadtrap(val) ((*(Byte *)0x0000012D) = (val))
+#endif
 
 // SegmentLdr IMII-59 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+Byte *LMGetFinderName(void) MAC_IMPORT(LMGetFinderName);
+void LMSetFinderName(const Byte *value) MAC_IMPORT(LMSetFinderName);
+#else
 #define LMGetFinderName() ((Byte *)0x000002E0)
 #define LMSetFinderName(val) BlockMoveData((const void *)(val), (void *)0x000002E0, sizeof(Byte[16]))
+#endif
 
 // SegmentLdr IMII-58 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+INTEGER LMGetCurApRefNum(void) MAC_IMPORT(LMGetCurApRefNum);
+void LMSetCurApRefNum(INTEGER value) MAC_IMPORT(LMSetCurApRefNum);
+#else
 #define LMGetCurApRefNum() (*(INTEGER *)0x00000900)
 #define LMSetCurApRefNum(val) ((*(INTEGER *)0x00000900) = (val))
+#endif
 
 // * NOTE: IMIII says CurApName is 32 bytes long, but it looks to me like
 //  * it is really 34 bytes long.
 // SegmentLdr IMII-58 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+Byte *LMGetCurApName(void) MAC_IMPORT(LMGetCurApName);
+void LMSetCurApName(const Byte *value) MAC_IMPORT(LMSetCurApName);
+#else
 #define LMGetCurApName() ((Byte *)0x00000910)
 #define LMSetCurApName(val) BlockMoveData((const void *)(val), (void *)0x00000910, sizeof(Byte[34]))
+#endif
 
 // SegmentLdr IMII-62 (true-b);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetCurJTOffset() (*(INTEGER *)0x00000934)
 #define LMSetCurJTOffset(val) ((*(INTEGER *)0x00000934) = (val))
+#endif
 
 // SegmentLdr IMII-60 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+INTEGER LMGetCurPageOption(void) MAC_IMPORT(LMGetCurPageOption);
+void LMSetCurPageOption(INTEGER value) MAC_IMPORT(LMSetCurPageOption);
+#else
 #define LMGetCurPageOption() (*(INTEGER *)0x00000936)
 #define LMSetCurPageOption(val) ((*(INTEGER *)0x00000936) = (val))
+#endif
 
 // SegmentLdr IMII-57 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetAppParmHandle() (*(Handle *)0x00000AEC)
 #define LMSetAppParmHandle(val) ((*(Handle *)0x00000AEC) = (val))
+#endif
 
 #if TARGET_CPU_68K
 static __inline__ void CountAppFiles(INTEGER *messagep, INTEGER *countp);

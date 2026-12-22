@@ -90,8 +90,11 @@ struct EventRecord {
 
 // was LONGINT KeypadMap[2];
 // EventMgr SysEqu.a (true-b);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetKeyMap() ((uint8_t *)0x00000174)
 #define LMSetKeyMap(val) BlockMoveData((const void *)(val), (void *)0x00000174, sizeof(uint8_t[16]))
+#endif
 
 // A set of event kinds, one bit each (everyEvent and friends).
 typedef UInt16 EventMask;
@@ -119,6 +122,12 @@ enum {
     kSpaceCharCode = 32,
     kDeleteCharCode = 127,
 };
+
+#if TARGET_API_MAC_CARBON
+#if !TARGET_CPU_68K
+pascal void GetGlobalMouse(Point *globalMouse) MAC_IMPORT(GetGlobalMouse);
+#endif
+#endif
 
 #ifdef __cplusplus
 }

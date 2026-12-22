@@ -541,9 +541,15 @@ void __mac_wait(void) {
   yield();
   now = TickCount();
   if (now != last) {
+#if TARGET_API_MAC_CARBON
+    /* CarbonLib starts QuickDraw and the Event Manager itself. */
+    int started = 1;
+#else
     long *a5 = *(long **)0x904;
+    int started = a5 && *a5;
+#endif
     last = now;
-    if (a5 && *a5) {
+    if (started) {
       EventRecord ev;
       int saved = errno;
       EventAvail(0, &ev);

@@ -181,9 +181,16 @@ static void add_state(struct sha256 *c) {
   s.us = __mac_microseconds();
   s.ticks = TickCount();
   GetDateTime(&s.date);
+#if TARGET_API_MAC_CARBON
+  /* Mac OS X has no low memory: the calls that read the same state. */
+  GetGlobalMouse(&s.mouse);
+  s.button = Button();
+  GetKeys((void *)s.keys);
+#else
   s.mouse = LMGetRawMouseLocation();
   s.button = LMGetMouseButtonState();
   memcpy(s.keys, (const void *)0x174, sizeof s.keys);   /* KeyMap */
+#endif
   s.stack = &s;
   sha256_add(c, &s, sizeof s);
 }
@@ -197,9 +204,15 @@ static void add_run(struct sha256 *c) {
   } s;
   s.global = pool;
   s.code = (const void *)(uintptr_t)&add_run;
+#if TARGET_API_MAC_CARBON
+  s.zone = (uint32_t)(uintptr_t)LMGetApplZone();
+  s.heap_end = (uint32_t)(uintptr_t)LMGetHeapEnd();
+  s.stack_base = (uint32_t)(uintptr_t)LMGetCurStackBase();
+#else
   s.zone = *(const uint32_t *)0x2AA;        /* ApplZone */
   s.heap_end = *(const uint32_t *)0x114;    /* HeapEnd */
   s.stack_base = *(const uint32_t *)0x908;  /* CurStackBase */
+#endif
   sha256_add(c, &s, sizeof s);
 }
 

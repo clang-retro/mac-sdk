@@ -177,12 +177,17 @@ static void *method(void *object, int offset) {
   return *(void **)(*(char **)object + offset);
 }
 
-/* Gives ASLM's global record, or NULL when the system has none. */
+/* Gives ASLM's global record, or NULL when the system has none. A
+   Carbon program has no ASLM: Mac OS X has neither ASLM nor low memory. */
 static char *find_root(void) {
+#if TARGET_API_MAC_CARBON
+  return NULL;
+#else
   char *em = *(char **)0x2B6; /* ExpandMem */
   if (!em || GetPtrSize(em) < 0x110)
     return NULL;
   return *(char **)(em + 0x10C);
+#endif
 }
 
 /* Gives true when ASLM is installed. Loads ASLM when it is installed
@@ -223,8 +228,10 @@ OSErr InitLibraryManager(size_t poolSize, int zoneType, int memType) {
     return rc ? (OSErr)rc : kASLMNotPresentErr;
   }
   /* Apple's glue does this for an application (A5 is CurrentA5). */
+#if !TARGET_API_MAC_CARBON
   if (current_a5() == *(long *)0x904)
     *(long *)(__aslm_root + ROOT_CLEAR) = 0;
+#endif
   if (!exit_set) {
     exit_set = 1;
     atexit(CleanupLibraryManager);

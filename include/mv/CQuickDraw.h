@@ -301,20 +301,40 @@ enum {
 };
 
 // QuickDraw IMV (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+GDHandle LMGetTheGDevice(void) MAC_IMPORT(LMGetTheGDevice);
+void LMSetTheGDevice(GDHandle value) MAC_IMPORT(LMSetTheGDevice);
+#else
 #define LMGetTheGDevice() (*(GDHandle *)0x00000CC8)
 #define LMSetTheGDevice(val) ((*(GDHandle *)0x00000CC8) = (val))
+#endif
 
 // QuickDraw IMV (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+GDHandle LMGetMainDevice(void) MAC_IMPORT(LMGetMainDevice);
+void LMSetMainDevice(GDHandle value) MAC_IMPORT(LMSetMainDevice);
+#else
 #define LMGetMainDevice() (*(GDHandle *)0x000008A4)
 #define LMSetMainDevice(val) ((*(GDHandle *)0x000008A4) = (val))
+#endif
 
 // QuickDraw IMV (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+GDHandle LMGetDeviceList(void) MAC_IMPORT(LMGetDeviceList);
+void LMSetDeviceList(GDHandle value) MAC_IMPORT(LMSetDeviceList);
+#else
 #define LMGetDeviceList() (*(GDHandle *)0x000008A8)
 #define LMSetDeviceList(val) ((*(GDHandle *)0x000008A8) = (val))
+#endif
 
 // QuickDraw IMV-62 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+RGBColor LMGetHiliteRGB(void) MAC_IMPORT(LMGetHiliteRGB);
+void LMSetHiliteRGB(RGBColor value) MAC_IMPORT(LMSetHiliteRGB);
+#else
 #define LMGetHiliteRGB() (*(RGBColor *)0x00000DA0)
 #define LMSetHiliteRGB(val) ((*(RGBColor *)0x00000DA0) = (val))
+#endif
 
 // D0W? D0<0xFF> ###
 enum { _PaletteDispatch = 0xAAA2 };

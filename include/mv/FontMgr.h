@@ -228,68 +228,132 @@ typedef WidthTable *WidthTablePtr;
 typedef WidthTablePtr *WidthTableHandle;
 
 // FontMgr Private.a (true-b);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetJSwapFont() (*(ProcPtr *)0x000008E0)
 #define LMSetJSwapFont(val) ((*(ProcPtr *)0x000008E0) = (val))
+#endif
 
 // FontMgr IMIV-42 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+Handle LMGetWidthListHand(void) MAC_IMPORT(LMGetWidthListHand);
+void LMSetWidthListHand(Handle value) MAC_IMPORT(LMSetWidthListHand);
+#else
 #define LMGetWidthListHand() (*(Handle *)0x000008E4)
 #define LMSetWidthListHand(val) ((*(Handle *)0x000008E4) = (val))
+#endif
 
 // FontMgr IMI-233 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetROMFont0() (*(Handle *)0x00000980)
 #define LMSetROMFont0(val) ((*(Handle *)0x00000980) = (val))
+#endif
 
 // FontMgr IMIV-31 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+INTEGER LMGetApFontID(void) MAC_IMPORT(LMGetApFontID);
+void LMSetApFontID(INTEGER value) MAC_IMPORT(LMSetApFontID);
+#else
 #define LMGetApFontID() (*(INTEGER *)0x00000984)
 #define LMSetApFontID(val) ((*(INTEGER *)0x00000984) = (val))
+#endif
 
 // FontMgr ToolEqu.a (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetROMlib_myfmi() (*(FMInput *)0x00000988)
 #define LMSetROMlib_myfmi(val) ((*(FMInput *)0x00000988) = (val))
+#endif
 
 // FontMgr Private.a (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetROMlib_fmo() (*(FMOutput *)0x00000998)
 #define LMSetROMlib_fmo(val) ((*(FMOutput *)0x00000998) = (val))
+#endif
 
 // FontMgr IMI-222 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetFScaleDisable() (*(Byte *)0x00000A63)
 #define LMSetFScaleDisable(val) ((*(Byte *)0x00000A63) = (val))
+#endif
 
 // FontMgr IMIV-42 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+WidthTablePtr LMGetWidthPtr(void) MAC_IMPORT(LMGetWidthPtr);
+void LMSetWidthPtr(WidthTablePtr value) MAC_IMPORT(LMSetWidthPtr);
+#else
 #define LMGetWidthPtr() (*(WidthTablePtr *)0x00000B10)
 #define LMSetWidthPtr(val) ((*(WidthTablePtr *)0x00000B10) = (val))
+#endif
 
 // FontMgr IMIV-42 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+WidthTableHandle LMGetWidthTabHandle(void) MAC_IMPORT(LMGetWidthTabHandle);
+void LMSetWidthTabHandle(WidthTableHandle value) MAC_IMPORT(LMSetWidthTabHandle);
+#else
 #define LMGetWidthTabHandle() (*(WidthTableHandle *)0x00000B2A)
 #define LMSetWidthTabHandle(val) ((*(WidthTableHandle *)0x00000B2A) = (val))
+#endif
 
 // FontMgr IMIV-42 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+LONGINT LMGetIntlSpec(void) MAC_IMPORT(LMGetIntlSpec);
+void LMSetIntlSpec(LONGINT value) MAC_IMPORT(LMSetIntlSpec);
+#else
 #define LMGetIntlSpec() (*(LONGINT *)0x00000BA0)
 #define LMSetIntlSpec(val) ((*(LONGINT *)0x00000BA0) = (val))
+#endif
 
 // FontMgr IMIV-31 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+INTEGER LMGetSysFontFam(void) MAC_IMPORT(LMGetSysFontFam);
+void LMSetSysFontFam(INTEGER value) MAC_IMPORT(LMSetSysFontFam);
+#else
 #define LMGetSysFontFam() (*(INTEGER *)0x00000BA6)
 #define LMSetSysFontFam(val) ((*(INTEGER *)0x00000BA6) = (val))
+#endif
 
 // FontMgr IMIV-31 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetSysFontSiz() (*(INTEGER *)0x00000BA8)
 #define LMSetSysFontSiz(val) ((*(INTEGER *)0x00000BA8) = (val))
+#endif
 
 // FontMgr IMIV-36 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+FamRecHandle LMGetLastFOND(void) MAC_IMPORT(LMGetLastFOND);
+void LMSetLastFOND(FamRecHandle value) MAC_IMPORT(LMSetLastFOND);
+#else
 #define LMGetLastFOND() (*(FamRecHandle *)0x00000BC2)
 #define LMSetLastFOND(val) ((*(FamRecHandle *)0x00000BC2) = (val))
+#endif
 
 // FontMgr ToolEqu.a (true-b);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetfondid() (*(INTEGER *)0x00000BC6)
 #define LMSetfondid(val) ((*(INTEGER *)0x00000BC6) = (val))
+#endif
 
 // FontMgr IMIV-32 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+Byte LMGetFractEnable(void) MAC_IMPORT(LMGetFractEnable);
+void LMSetFractEnable(Byte value) MAC_IMPORT(LMSetFractEnable);
+#else
 #define LMGetFractEnable() (*(Byte *)0x00000BF4)
 #define LMSetFractEnable(val) ((*(Byte *)0x00000BF4) = (val))
+#endif
 
 // FontMgr IMV-182 (false);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetSynListHandle() (*(Handle *)0x00000D32)
 #define LMSetSynListHandle(val) ((*(Handle *)0x00000D32) = (val))
+#endif
 
 enum { _FontDispatch = 0xA854 };
 

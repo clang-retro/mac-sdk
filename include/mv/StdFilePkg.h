@@ -56,12 +56,18 @@ struct SFReply {
 typedef OSType SFTypeList[4];
 
 // StdFilePkg IMIV-72 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetSFSaveDisk() (*(INTEGER *)0x00000214)
 #define LMSetSFSaveDisk(val) ((*(INTEGER *)0x00000214) = (val))
+#endif
 
 // StdFilePkg IMIV-72 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetCurDirStore() (*(LONGINT *)0x00000398)
 #define LMSetCurDirStore(val) ((*(LONGINT *)0x00000398) = (val))
+#endif
 
 typedef struct StandardFileReply StandardFileReply;
 struct StandardFileReply {

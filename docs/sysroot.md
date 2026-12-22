@@ -59,6 +59,7 @@ Then link the objects with `$S/tools/macapp.py --cpu 68k` or
 | `include/` | The Toolbox headers (`Multiverse.h`, `Quickdraw.h`, ...), with MacTCP, Open Transport, the Shared Library Manager, QuickTime, OpenGL and Carbon accessors |
 | `lib/include/` | The headers of picolibc (the C library), of libc++ (`c++/v1/`) and of libstdc++ (`c++/15.2.0/`) |
 | `lib/m68k/`, `lib/ppc/` | `libmacrt.a` (the compiler-rt builtins and soft float), `libc.a` (picolibc), `libmacos.a` (the Mac layer: files, sockets, threads, Open Transport, the Shared Library Manager client), `libmacconsole.a` (the console window), `libc++.a`, `libc++abi.a`, `libunwind.a`, `libstdc++.a`, `libsupc++.a` |
+| `lib/ppc-carbon/` | `libmacos.a` and `libmacconsole.a` for Carbon applications (`macapp.py --carbon`), built with `TARGET_API_MAC_CARBON=1` |
 | `tools/macapp.py` | The compiler and linker driver |
 | `tools/link/` | The linkers (`codelink.py` for 68k, `peflink.py` for PowerPC, `fatlink.py`), the start code, and the index of the shared library imports |
 | `tools/sim68k.py`, `tools/simppc.py` | CPU emulators that run small programs (they need the `unicorn` Python package) |

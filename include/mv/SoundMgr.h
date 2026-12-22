@@ -169,8 +169,11 @@ enum {
 };
 
 // SoundDvr MPW (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetSoundActive() (*(Byte *)0x0000027E)
 #define LMSetSoundActive(val) ((*(Byte *)0x0000027E) = (val))
+#endif
 
 enum {
     soundactiveoff = 0,

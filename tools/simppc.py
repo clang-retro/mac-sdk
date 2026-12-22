@@ -454,6 +454,11 @@ def main():
         uc.mem_write(arg(0), struct.pack(">I", screen.port))
 
     def wait_next_event():
+        # With --keys, the typed keys, as GetNextEvent gives them (the
+        # console window of a Carbon program calls WaitNextEvent).
+        if a.keys:
+            next_event()
+            return
         state["ticks"] += 1
         ret(screen.wait_event(arg(1), state["ticks"]))
 
@@ -490,6 +495,72 @@ def main():
         "HUnlock": lambda: uc.mem_write(0x220, bytes(2)),
         "TempNewHandle": temp_new_handle,
     })
+    # The calls of a Carbon program (macapp.py --carbon) that the classic
+    # calls above do not cover: the File Manager calls with a folder ID
+    # (the fakes know only folder 0) and the Carbon accessors.
+    def get32(addr):
+        """Give the long word at addr."""
+        return struct.unpack(">I", bytes(uc.mem_read(addr, 4)))[0]
+
+    def h_call(word, name, vol, extra=()):
+        """Make File Manager call word on the file name of folder 0 of the
+        volume vol; extra adds more (offset, format, value) fields."""
+        return file_call(word, [(18, ">I", name), (22, ">h", vol)] + list(extra))
+
+    def h_create():
+        # HCreate(vRefNum, dirID, name, creator, type).
+        err = h_call(0xA008, arg(2), sarg(0))
+        if err == 0:
+            os_.types[os_.name(arg(2))] = struct.pack(">II", arg(4), arg(3))
+        ret(err)
+
+    def h_open(word):
+        # HOpenDF / HOpenRF(vRefNum, dirID, name, permission, &refNum).
+        err = h_call(word, arg(2), sarg(0), [(27, ">b", sarg(3))])
+        uc.mem_write(arg(4), bytes(uc.mem_read(SCRATCH + 24, 2)))
+        ret(err)
+
+    def region_bounds():
+        # GetRegionBounds(rgn, &rect): the rgnBBox of the region.
+        rgn = struct.unpack(">I", bytes(uc.mem_read(arg(0), 4)))[0]
+        uc.mem_write(arg(1), bytes(uc.mem_read(rgn + 2, 8)))
+
+    def screen_bits():
+        # GetQDGlobalsScreenBits(&bitmap): baseAddr, rowBytes, bounds.
+        uc.mem_write(arg(0), struct.pack(">Ihhhhh", 0, screen.WIDTH // 8, 0, 0,
+                                         screen.HEIGHT, screen.WIDTH))
+        ret(arg(0))
+
+    funcs.update({
+        "HCreate": h_create,
+        "HOpenDF": lambda: h_open(0xA000),
+        "HOpenRF": lambda: h_open(0xA00A),
+        "HDelete": lambda: ret(h_call(0xA009, arg(2), sarg(0))),
+        "HRename": lambda: ret(h_call(0xA00B, arg(2), sarg(0),
+                                      [(28, ">I", arg(3))])),
+        # PBHGetVol: the fakes know the current folder as volume 0 and
+        # folder 0 (ioWDVRefNum and ioWDDirID).
+        "PBHGetVolSync": lambda: (uc.mem_write(arg(0) + 32, bytes(2)),
+                                  uc.mem_write(arg(0) + 48, bytes(4)), ret(0)),
+        "SetPortWindowPort": lambda: setattr(screen, "port", arg(0)),
+        "GetWindowPort": lambda: ret(arg(0)),
+        "QDFlushPortBuffer": lambda: ret(0),
+        "GetRegionBounds": region_bounds,
+        "GetQDGlobalsScreenBits": screen_bits,
+        # The low-memory accessors that CarbonLib exports: the fakes keep
+        # the globals at their classic addresses.
+        "LMGetCurApName": lambda: ret(0x910),
+        "LMGetApplZone": lambda: ret(get32(0x2AA)),
+        "LMGetHeapEnd": lambda: ret(get32(0x114)),
+        "LMGetCurStackBase": lambda: ret(get32(0x908)),
+        # The calls that classic programs make inline from low memory.
+        "GetDateTime": lambda: uc.mem_write(arg(0), bytes(uc.mem_read(0x20C, 4))),
+        "MemError": lambda: ret(struct.unpack(">h", bytes(uc.mem_read(0x220, 2)))[0]),
+        "GetGlobalMouse": lambda: uc.mem_write(arg(0), bytes(4)),
+        "Button": lambda: ret(0),
+        "GetKeys": lambda: uc.mem_write(arg(0), bytes(16)),
+    })
+
     def open_driver():
         if pstring(arg(0)) != ".IPP":
             ret(-35)                            # nsvErr

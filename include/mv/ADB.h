@@ -31,12 +31,22 @@ struct ADBSetInfoBlock {
 };
 
 // QuickDraw IMV-367 (false);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+Byte LMGetKbdLast(void) MAC_IMPORT(LMGetKbdLast);
+void LMSetKbdLast(Byte value) MAC_IMPORT(LMSetKbdLast);
+#else
 #define LMGetKbdLast() (*(Byte *)0x00000218)
 #define LMSetKbdLast(val) ((*(Byte *)0x00000218) = (val))
+#endif
 
 // QuickDraw IMV-367 (false);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+Byte LMGetKbdType(void) MAC_IMPORT(LMGetKbdType);
+void LMSetKbdType(Byte value) MAC_IMPORT(LMSetKbdType);
+#else
 #define LMGetKbdType() (*(Byte *)0x0000021E)
 #define LMSetKbdType(val) ((*(Byte *)0x0000021E) = (val))
+#endif
 
 enum { _ADBReInit = 0xA07B };
 MAC_SINCE(0x0500, "5.0") MAC_COLOR_QD pascal void ADBReInit(void) MAC_IMPORT(ADBReInit) M68K_INLINE(0xA07B);

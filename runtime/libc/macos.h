@@ -11,6 +11,35 @@
 #include <dirent.h>
 #include <Files.h>
 
+#if TARGET_API_MAC_CARBON
+/* Carbon does not have the File Manager calls that take a working
+   directory (Create, FSOpen, FSDelete, Rename). The HFS calls with
+   folder ID 0 do the same work: the name is relative to the volume or
+   working directory vol (0: the current folder). */
+#define Create(name, vol, creator, type) HCreate((vol), 0, (name), (creator), (type))
+#define FSOpen(name, vol, ref) HOpenDF((vol), 0, (name), fsCurPerm, (ref))
+#define FSDelete(name, vol) HDelete((vol), 0, (name))
+#define Rename(old, vol, new) HRename((vol), 0, (old), (new))
+#endif
+
+/* Puts the volume and the folder ID of the current folder in *vol and
+   *dir when both are 0. GetCatInfo of folder ID 0 with index -1 (the
+   folder itself) finds the current folder on the classic Mac OS, but
+   not on Mac OS X, so a Carbon program asks PBHGetVol for the folder ID.
+   A classic program keeps 0 and 0, which also work on MFS volumes. */
+static inline void __mac_current_folder(short *vol, long *dir) {
+#if TARGET_API_MAC_CARBON
+  WDPBRec wd = {0};
+  if (*vol == 0 && *dir == 0 && PBHGetVolSync(&wd) == noErr) {
+    *vol = wd.ioWDVRefNum;
+    *dir = wd.ioWDDirID;
+  }
+#else
+  (void)vol;
+  (void)dir;
+#endif
+}
+
 /* errno for a File Manager or Memory Manager result. */
 int __mac_errno(OSErr err);
 

@@ -147,6 +147,7 @@ char *__mac_folder_path(short vol, long dir, char *buf, size_t size) {
   OSErr err;
   unsigned i;
   path[--at] = 0;
+  __mac_current_folder(&vol, &dir);
   for (;;) {
     memset(&pb, 0, sizeof pb);
     pb.dirInfo.ioNamePtr = name;

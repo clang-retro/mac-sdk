@@ -33,12 +33,18 @@ struct VBLTask {
 typedef VBLTask *VBLTaskPtr;
 
 // VRetraceMgr IMII-352 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetVBLQueue() (*(QHdr *)0x00000160)
 #define LMSetVBLQueue(val) ((*(QHdr *)0x00000160) = (val))
+#endif
 
 // VRetraceMgr IMV (false);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetJVBLTask() (*(ProcPtr *)0x00000D28)
 #define LMSetJVBLTask(val) ((*(ProcPtr *)0x00000D28) = (val))
+#endif
 
 enum { _VInstall = 0xA033 };
 #if TARGET_CPU_68K

@@ -26,8 +26,11 @@ enum {
 };
 
 // PackageMgr ThinkC (true-b);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetAppPacks() ((Handle *)0x00000AB8)
 #define LMSetAppPacks(val) BlockMoveData((const void *)(val), (void *)0x00000AB8, sizeof(Handle[8]))
+#endif
 
 enum { _InitPack = 0xA9E5 };
 pascal void InitPack(INTEGER packid) MAC_IMPORT(InitPack) M68K_INLINE(0xA9E5);

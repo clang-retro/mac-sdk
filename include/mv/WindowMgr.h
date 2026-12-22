@@ -185,76 +185,130 @@ typedef WindowDefProcPtr WindowDefUPP;
 #define DisposeWindowDefProc(proc) DisposeWindowDefUPP(proc)
 
 // WindowMgr IMI-274 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetWindowList() (*(WindowPeek *)0x000009D6)
 #define LMSetWindowList(val) ((*(WindowPeek *)0x000009D6) = (val))
+#endif
 
 // WindowMgr IMI-297 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetSaveUpdate() (*(INTEGER *)0x000009DA)
 #define LMSetSaveUpdate(val) ((*(INTEGER *)0x000009DA) = (val))
+#endif
 
 // WindowMgr IMI-297 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetPaintWhite() (*(INTEGER *)0x000009DC)
 #define LMSetPaintWhite(val) ((*(INTEGER *)0x000009DC) = (val))
+#endif
 
 // WindowMgr IMI-282 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetWMgrPort() (*(GrafPtr *)0x000009DE)
 #define LMSetWMgrPort(val) ((*(GrafPtr *)0x000009DE) = (val))
+#endif
 
 // QuickDraw IMV-205 (false);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetWMgrCPort() (*(CGrafPtr *)0x00000D2C)
 #define LMSetWMgrCPort(val) ((*(CGrafPtr *)0x00000D2C) = (val))
+#endif
 
 // WindowMgr IMI-296 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetOldStructure() (*(RgnHandle *)0x000009E6)
 #define LMSetOldStructure(val) ((*(RgnHandle *)0x000009E6) = (val))
+#endif
 
 // WindowMgr IMI-296 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetOldContent() (*(RgnHandle *)0x000009EA)
 #define LMSetOldContent(val) ((*(RgnHandle *)0x000009EA) = (val))
+#endif
 
 // WindowMgr IMI-282 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetGrayRgn() (*(RgnHandle *)0x000009EE)
 #define LMSetGrayRgn(val) ((*(RgnHandle *)0x000009EE) = (val))
+#endif
 
 // WindowMgr IMI-293 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetSaveVisRgn() (*(RgnHandle *)0x000009F2)
 #define LMSetSaveVisRgn(val) ((*(RgnHandle *)0x000009F2) = (val))
+#endif
 
 // WindowMgr IMI-324 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetDragHook() (*(ProcPtr *)0x000009F6)
 #define LMSetDragHook(val) ((*(ProcPtr *)0x000009F6) = (val))
+#endif
 
 // WindowMgr IMI-324 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetDragPattern() (*(Pattern *)0x00000A34)
 #define LMSetDragPattern(val) ((*(Pattern *)0x00000A34) = (val))
+#endif
 
 // WindowMgr IMI-282 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetDeskPattern() (*(Pattern *)0x00000A3C)
 #define LMSetDeskPattern(val) ((*(Pattern *)0x00000A3C) = (val))
+#endif
 
 // WindowMgr IMI-280 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetCurActivate() (*(WindowPtr *)0x00000A64)
 #define LMSetCurActivate(val) ((*(WindowPtr *)0x00000A64) = (val))
+#endif
 
 // WindowMgr IMI-280 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetCurDeactive() (*(WindowPtr *)0x00000A68)
 #define LMSetCurDeactive(val) ((*(WindowPtr *)0x00000A68) = (val))
+#endif
 
 // WindowMgr IMI-282 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetDeskHook() (*(ProcPtr *)0x00000A6C)
 #define LMSetDeskHook(val) ((*(ProcPtr *)0x00000A6C) = (val))
+#endif
 
 // WindowMgr IMI-287 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetGhostWindow() (*(WindowPtr *)0x00000A84)
 #define LMSetGhostWindow(val) ((*(WindowPtr *)0x00000A84) = (val))
+#endif
 
 // WindowMgr IMV-200 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetAuxWinHead() (*(AuxWinHandle *)0x00000CD0)
 #define LMSetAuxWinHead(val) ((*(AuxWinHandle *)0x00000CD0) = (val))
+#endif
 
 // WindowMgr SysEqua.a (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetDeskCPat() (*(PixPatHandle *)0x00000CD8)
 #define LMSetDeskCPat(val) ((*(PixPatHandle *)0x00000CD8) = (val))
+#endif
 
 #if TARGET_CPU_68K
 #define GetGrayRgn() (LMGetGrayRgn())

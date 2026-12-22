@@ -176,28 +176,46 @@ typedef UserItemProcPtr UserItemUPP;
 #define DisposeUserItemProc(proc) DisposeUserItemUPP(proc)
 
 // DialogMgr IMI-411 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetResumeProc() (*(ProcPtr *)0x00000A8C)
 #define LMSetResumeProc(val) ((*(ProcPtr *)0x00000A8C) = (val))
+#endif
 
 // DialogMgr IMI-423 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetANumber() (*(INTEGER *)0x00000A98)
 #define LMSetANumber(val) ((*(INTEGER *)0x00000A98) = (val))
+#endif
 
 // DialogMgr IMI-423 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetACount() (*(INTEGER *)0x00000A9A)
 #define LMSetACount(val) ((*(INTEGER *)0x00000A9A) = (val))
+#endif
 
 // DialogMgr IMI-411 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetDABeeper() (*(SoundUPP *)0x00000A9C)
 #define LMSetDABeeper(val) ((*(SoundUPP *)0x00000A9C) = (val))
+#endif
 
 // DialogMgr IMI-421 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetDAStrings() ((Handle *)0x00000AA0)
 #define LMSetDAStrings(val) BlockMoveData((const void *)(val), (void *)0x00000AA0, sizeof(Handle[4]))
+#endif
 
 // DialogMgr IMI-412 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetDlgFont() (*(INTEGER *)0x00000AFA)
 #define LMSetDlgFont(val) ((*(INTEGER *)0x00000AFA) = (val))
+#endif
 
 enum { _DialogDispatch = 0xAA68 };
 

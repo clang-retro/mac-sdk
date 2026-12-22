@@ -10,7 +10,8 @@
 #                 is taken from the same directory
 #   PICOLIBC_SRC  a clang-retro/picolibc checkout
 #   OUT           where to put include/ (picolibc's headers) and
-#                 m68k/ and ppc/ (libc.a, libmacos.a) (default: lib/ in
+#                 m68k/, ppc/ (libc.a, libmacos.a) and ppc-carbon/
+#                 (libmacos.a for Carbon programs) (default: lib/ in
 #                 the SDK, where tools/macapp.py looks)
 #
 # Needs meson and ninja. Build the runtime library (runtime/build.sh) too:
@@ -27,6 +28,30 @@ mkdir -p "$out"
 out=$(cd "$out" && pwd)
 work=$(mktemp -d "${TMPDIR:-/tmp}/maclibc.XXXXXX")
 trap 'rm -rf "$work"' EXIT
+
+# build_layer DIR DEFINES: compile runtime/libc/*.c into
+# OUT/DIR/libmacos.a and runtime/libc/window/*.c into
+# OUT/DIR/libmacconsole.a for $target, with the C preprocessor flags
+# DEFINES. One archive member per file; each function and each variable
+# has its own section, so the linkers keep only the ones that a program
+# uses.
+build_layer() {
+  mkdir -p "$out/$1"
+  for part in macos:libc macconsole:libc/window; do
+    name=${part%%:*}
+    obj="$work/$name-$1"
+    mkdir -p "$obj"
+    for f in "$here/${part#*:}"/*.c; do
+      "$CLANG" --target=$target $mflags $2 -O2 -ffreestanding -ffunction-sections \
+        -fdata-sections -Wall -Wextra -Werror \
+        -isystem "$out/include" -I "$sdk/include" \
+        -c "$f" -o "$obj/$(basename "$f" .c).o"
+    done
+    lib=$out/$1/lib$name.a
+    rm -f "$lib"
+    "$bindir/llvm-ar" rcs "$lib" "$obj"/*.o
+  done
+}
 
 for cpu in m68k ppc; do
   case $cpu in
@@ -78,27 +103,17 @@ EOF
     cp -R "$here"/libc/include/. "$out/include/"
   fi
 
-  # The Mac layer, one archive member per file. Each function and each
-  # variable has its own section, so the linkers keep only the ones that
-  # a program uses.
-  mkdir -p "$work/macos-$cpu"
-  for f in "$here"/libc/*.c; do
-    "$CLANG" --target=$target $mflags -O2 -ffreestanding -ffunction-sections -fdata-sections -Wall -Wextra -Werror \
-      -isystem "$out/include" -I "$sdk/include" \
-      -c "$f" -o "$work/macos-$cpu/$(basename "$f" .c).o"
-  done
-  rm -f "$out/$cpu/libmacos.a"
-  "$bindir/llvm-ar" rcs "$out/$cpu/libmacos.a" "$work/macos-$cpu"/*.o
-
-  # The console window, which tools/macapp.py --console window links
-  # before libmacos.a in place of its console file.
-  mkdir -p "$work/window-$cpu"
-  for f in "$here"/libc/window/*.c; do
-    "$CLANG" --target=$target $mflags -O2 -ffreestanding -ffunction-sections -fdata-sections -Wall -Wextra -Werror \
-      -isystem "$out/include" -I "$sdk/include" \
-      -c "$f" -o "$work/window-$cpu/$(basename "$f" .c).o"
-  done
-  rm -f "$out/$cpu/libmacconsole.a"
-  "$bindir/llvm-ar" rcs "$out/$cpu/libmacconsole.a" "$work/window-$cpu"/*.o
-  echo "$cpu: $out/$cpu/libc.a, libmacos.a and libmacconsole.a"
+  # The Mac layer (libmacos.a) and the console window (libmacconsole.a,
+  # which tools/macapp.py --console window links before libmacos.a in
+  # place of its console file). On PowerPC they are built two times: for
+  # classic programs (ppc/) and for Carbon programs (ppc-carbon/,
+  # TARGET_API_MAC_CARBON=1), which may call only what CarbonLib exports.
+  # Carbon programs use the C library (libc.a) of ppc/.
+  build_layer "$cpu" ""
+  if [ $cpu = ppc ]; then
+    build_layer ppc-carbon "-DTARGET_API_MAC_CARBON=1"
+  fi
+  carbon=
+  [ $cpu = ppc ] && carbon=" (and ppc-carbon/)"
+  echo "$cpu: $out/$cpu/libc.a, libmacos.a and libmacconsole.a$carbon"
 done
