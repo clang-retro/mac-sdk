@@ -56,6 +56,15 @@ The headers include `<stdio.h>`, `<inttypes.h>`, `<math.h>` and
 compiles without a C library, so `tests/libc/` has small stand-ins for
 the first three.
 
+`include/QD3DExtra/` has our own declarations of 31 calls that Apple's
+QuickDraw 3D library exports and softqd3d does not have: the draw region
+calls (`Q3XDrawRegion_Start`, ...), the UNIX storage calls, the custom
+attribute and element class calls, and `Q3View_SubmitWriteData`. We
+wrote them from "3D Graphics Programming with QuickDraw 3D 1.5.4". The
+matching `QD3D*.h` header includes them after the Quesa header. They are
+declared for PowerPC only. A program that calls them must link against
+Apple's library on the Mac, because softqd3d does not have them.
+
 There are no headers for `QD3DAcceleration.h` (the RAVE driver API) and
 `QD3DWinViewer.h` (Windows only).
 
