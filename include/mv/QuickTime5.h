@@ -1559,6 +1559,14 @@ pascal Boolean QTSStatHelperNext(QTSStatHelper inStatHelper, QTSStatHelperNextPa
 pascal OSErr QTSStatHelperResetIter(QTSStatHelper inStatHelper) MAC_IMPORT(QTSStatHelperResetIter);
 #endif
 
+#if !TARGET_CPU_68K
+pascal OSErr QTVRGetViewParameter(QTVRInstance qtvr, UInt32 viewParameter, void *value, UInt32 flagsIn, UInt32 *flagsOut) MAC_IMPORT(QTVRGetViewParameter);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSErr QTVRSetViewParameter(QTVRInstance qtvr, UInt32 viewParameter, void *value, UInt32 flagsIn) MAC_IMPORT(QTVRSetViewParameter);
+#endif
+
 #ifdef __cplusplus
 }
 #endif
