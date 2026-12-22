@@ -333,6 +333,146 @@ OSStatus HIDSetUsageValueArray(HIDReportType reportType, HIDUsage usagePage, UIn
 OSStatus HIDUsageListDifference(HIDUsage *previousUsageList, HIDUsage *currentUsageList, HIDUsage *breakUsageList, HIDUsage *makeUsageList, HIDUsage usageListsLength) MAC_IMPORT(HIDUsageListDifference);
 #endif
 
+typedef struct HIDCapabilities HIDCapabilities;
+struct HIDCapabilities {
+    HIDUsage usage;
+    HIDUsage usagePage;
+    ByteCount inputReportByteLength;
+    ByteCount outputReportByteLength;
+    ByteCount featureReportByteLength;
+    UInt32 numberCollectionNodes;
+    UInt32 numberInputButtonCaps;
+    UInt32 numberInputValueCaps;
+    UInt32 numberOutputButtonCaps;
+    UInt32 numberOutputValueCaps;
+    UInt32 numberFeatureButtonCaps;
+    UInt32 numberFeatureValueCaps;
+};
+
+typedef HIDCapabilities *HIDCapabilitiesPtr;
+
+typedef struct HIDButtonCapabilities HIDButtonCapabilities;
+struct HIDButtonCapabilities {
+    HIDUsage usagePage;
+    UInt32 reportID;
+    UInt32 bitField;
+    UInt32 collection;
+    HIDUsage collectionUsage;
+    HIDUsage collectionUsagePage;
+    Boolean isRange;
+    Boolean isStringRange;
+    Boolean isDesignatorRange;
+    Boolean isAbsolute;
+    SInt32 unitExponent;
+    SInt32 units;
+    UInt32 reserved;
+    UInt32 pbVersion;
+union {
+struct {
+    HIDUsage usageMin;
+    HIDUsage usageMax;
+    UInt32 stringMin;
+    UInt32 stringMax;
+    UInt32 designatorMin;
+    UInt32 designatorMax;
+} range;
+struct {
+    HIDUsage usage;
+    HIDUsage reserved1;
+    UInt32 stringIndex;
+    UInt32 reserved2;
+    UInt32 designatorIndex;
+    UInt32 reserved3;
+} notRange;
+} u;
+};
+
+typedef HIDButtonCapabilities *HIDButtonCapabilitiesPtr;
+
+typedef struct HIDValueCapabilities HIDValueCapabilities;
+struct HIDValueCapabilities {
+    HIDUsage usagePage;
+    UInt32 reportID;
+    UInt32 bitField;
+    UInt32 collection;
+    HIDUsage collectionUsage;
+    HIDUsage collectionUsagePage;
+    Boolean isRange;
+    Boolean isStringRange;
+    Boolean isDesignatorRange;
+    Boolean isAbsolute;
+    UInt32 bitSize;
+    UInt32 reportCount;
+    SInt32 logicalMin;
+    SInt32 logicalMax;
+    SInt32 physicalMin;
+    SInt32 physicalMax;
+    SInt32 unitExponent;
+    SInt32 units;
+    UInt32 reserved;
+    UInt32 pbVersion;
+union {
+struct {
+    HIDUsage usageMin;
+    HIDUsage usageMax;
+    UInt32 stringMin;
+    UInt32 stringMax;
+    UInt32 designatorMin;
+    UInt32 designatorMax;
+} range;
+struct {
+    HIDUsage usage;
+    HIDUsage reserved1;
+    UInt32 stringIndex;
+    UInt32 reserved2;
+    UInt32 designatorIndex;
+    UInt32 reserved3;
+} notRange;
+} u;
+};
+
+typedef HIDValueCapabilities *HIDValueCapabilitiesPtr;
+
+#if !TARGET_CPU_68K
+OSStatus HIDGetButtonCapabilities(HIDReportType reportType, HIDButtonCapabilitiesPtr buttonCaps, UInt32 *buttonCapsSize, HIDPreparsedDataRef preparsedDataRef) MAC_IMPORT(HIDGetButtonCapabilities);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus HIDGetCapabilities(HIDPreparsedDataRef preparsedDataRef, HIDCapabilitiesPtr capabilities) MAC_IMPORT(HIDGetCapabilities);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus HIDGetSpecificButtonCapabilities(HIDReportType reportType, HIDUsage usagePage, UInt32 collection, HIDUsage usage, HIDButtonCapabilitiesPtr buttonCaps, UInt32 *buttonCapsSize, HIDPreparsedDataRef preparsedDataRef) MAC_IMPORT(HIDGetSpecificButtonCapabilities);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus HIDGetSpecificValueCapabilities(HIDReportType reportType, HIDUsage usagePage, UInt32 collection, HIDUsage usage, HIDValueCapabilitiesPtr valueCaps, UInt32 *valueCapsSize, HIDPreparsedDataRef preparsedDataRef) MAC_IMPORT(HIDGetSpecificValueCapabilities);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus HIDGetValueCapabilities(HIDReportType reportType, HIDValueCapabilitiesPtr valueCaps, UInt32 *valueCapsSize, HIDPreparsedDataRef preparsedDataRef) MAC_IMPORT(HIDGetValueCapabilities);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus HIDGetButtonsOnPage(HIDReportType reportType, HIDUsage usagePage, UInt32 collection, HIDUsage *usageList, UInt32 *usageListSize, HIDPreparsedDataRef preparsedDataRef, void *report, ByteCount reportLength) MAC_IMPORT(HIDGetButtonsOnPage);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus HIDGetNextButtonInfo(HIDReportType reportType, HIDUsage usagePage, HIDUsage usage, UInt32 *collection, UInt8 *reportID, HIDPreparsedDataRef preparsedDataRef) MAC_IMPORT(HIDGetNextButtonInfo);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus HIDGetNextUsageValueInfo(HIDReportType reportType, HIDUsage usagePage, HIDUsage usage, UInt32 *collection, UInt8 *reportID, HIDPreparsedDataRef preparsedDataRef) MAC_IMPORT(HIDGetNextUsageValueInfo);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus HIDGetReportLength(HIDReportType reportType, UInt8 reportID, ByteCount *reportLength, HIDPreparsedDataRef preparsedDataRef) MAC_IMPORT(HIDGetReportLength);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus HIDInitReport(HIDReportType reportType, UInt8 reportID, HIDPreparsedDataRef preparsedDataRef, void *report, ByteCount reportLength) MAC_IMPORT(HIDInitReport);
+#endif
+
 #ifdef __cplusplus
 }
 #endif

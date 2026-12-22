@@ -4,8 +4,9 @@
 # Written for clang-retro from the "Debugger Services" part of the Carbon
 # reference on the December 2000 Developer CD. No Apple header text is
 # reproduced. The calls are in DebugLib, a shared library, and are for
-# PowerPC only (m68k: none). The reference does not give dprintf and
-# vdprintf in a usable form, so this file does not declare them.
+# PowerPC only (m68k: none). The reference marks dprintf and vdprintf
+# "Under Evaluation", and gives their prototypes; they use the C calling
+# convention.
 
 - enum:
     values:
@@ -160,3 +161,24 @@
     return: UInt32
     m68k: none
 
+# ####
+
+- function:
+    name: dprintf
+    return: void
+    args:
+    - {name: format, type: 'const char*'}
+    - {type: '...'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: vdprintf
+    return: void
+    args:
+    - {name: format, type: 'const char*'}
+    - {name: va_args_list, type: 'char*'}
+    callconv: C
+    m68k: none

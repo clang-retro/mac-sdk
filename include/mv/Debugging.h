@@ -107,6 +107,14 @@ pascal OSStatus SetDebugOptionValue(OSType componentSignature, SInt32 optionSele
 pascal UInt32 TaskLevel(void) MAC_IMPORT(TaskLevel);
 #endif
 
+#if !TARGET_CPU_68K
+void dprintf(const char *format, ...) MAC_IMPORT(dprintf);
+#endif
+
+#if !TARGET_CPU_68K
+void vdprintf(const char *format, char *va_args_list) MAC_IMPORT(vdprintf);
+#endif
+
 #ifdef __cplusplus
 }
 #endif

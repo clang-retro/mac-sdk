@@ -61,6 +61,10 @@ STANDALONE = {
     # Quesa's QuesaRenderer.h declares the RAVE vendor, engine and
     # texture filter constants itself, as Apple's QD3D 1.6 headers did.
     "RAVE": ["RAVE", "RAVESystem"],
+    # dprintf and vdprintf have the names of the POSIX calls of the C
+    # library (with other arguments), so Debugging.h is only for programs
+    # that include it, as Apple's Universal Interfaces had it.
+    "Debugging": ["Debugging"],
     # vecLib: short names such as conv, vadd and dotpr.
     "vDSP": ["vDSP"],
     "vBLAS": ["vBLAS"],
@@ -76,7 +80,7 @@ STANDALONE = {
 # one includes the whole set.
 APPLE_NAMES = [
     "AppleEvents", "Aliases", "CodeFragments", "Components", "CursorDevices", "DatabaseAccess",
-    "ConditionalMacros", "Connections", "CommResources", "CTBUtilities", "Displays", "ADSP", "ENET", "FileTransfers", "Terminals", "AppleTalk", "Dictionary", "LanguageAnalysis", "Debugging", "AVLTree", "PCCard", "FileSigning", "LocationManager", "MIDI", "Power", "PPCToolbox", "SCSI", "Slots", "TextServices",
+    "ConditionalMacros", "Connections", "CommResources", "CTBUtilities", "Displays", "ADSP", "ENET", "FileTransfers", "Terminals", "AppleTalk", "Dictionary", "LanguageAnalysis", "AVLTree", "PCCard", "FileSigning", "LocationManager", "MIDI", "Power", "PPCToolbox", "SCSI", "Slots", "TextServices",
     "Appearance", "Collections", "ControlDefinitions", "ContextualMenu", "Controls", "ControlStrip", "Devices", "Dialogs", "DiskInit", "Drag", "DriverServices", "Multiprocessing", "Threads", "TextCommon", "TextEncodingConverter", "UnicodeConverter", "URLAccess", "Keychain", "DateTimeUtils", "MacLocales", "UnicodeUtilities", "HTMLRendering", "SpeechRecognition",
     "OSA", "OSAComp", "OSAGeneric", "AppleScript", "DrawSprocket", "InputSprocket",
     "Movies", "ImageCompression", "QuickTimeComponents", "MediaHandler", "ImageCodec", "MoviesFormat",

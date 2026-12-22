@@ -1,3 +1,7 @@
+/* The Java headers come first, so that <JManager.h> also declares the
+   calls that take JNI and JRI types (tests/libc/ has stand-ins). */
+#include <jni.h>
+#include <jri.h>
 #include <Multiverse.h>
 #include <AddressXlation.h>
 #include <OpenTransport.h>
@@ -14,6 +18,7 @@
 #include <NetSprocket.h>
 #include <SoundSprocket.h>
 #include <RAVE.h>
+#include <Debugging.h>
 #include <vDSP.h>
 #include <vBLAS.h>
 #include <vecLibTypes.h>

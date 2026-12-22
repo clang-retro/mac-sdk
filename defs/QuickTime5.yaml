@@ -3925,3 +3925,28 @@
     args:
     - {name: inStatHelper, type: QTSStatHelper}
     m68k: none
+
+# ####
+
+- function:
+    name: QTVRGetViewParameter
+    return: OSErr
+    args:
+    - {name: qtvr, type: QTVRInstance}
+    - {name: viewParameter, type: UInt32}
+    - {name: value, type: void*}
+    - {name: flagsIn, type: UInt32}
+    - {name: flagsOut, type: UInt32*}
+    m68k: none
+
+# ####
+
+- function:
+    name: QTVRSetViewParameter
+    return: OSErr
+    args:
+    - {name: qtvr, type: QTVRInstance}
+    - {name: viewParameter, type: UInt32}
+    - {name: value, type: void*}
+    - {name: flagsIn, type: UInt32}
+    m68k: none

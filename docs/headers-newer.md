@@ -108,7 +108,10 @@ text calls (`JMGetTextLength`, `JMGetTextBytes`, `JMCopyTextRef`, ...),
 and the frame and menu calls. Some calls use JNI or JRI types. These
 types come from the Java headers (`<jni.h>`, `<jri.h>`), which are not
 part of this SDK. Thus the header declares these calls only when the
-program includes `<jni.h>` or `<jri.h>` before `<JManager.h>`.
+program includes `<jni.h>` or `<jri.h>` before `<JManager.h>`. `tests/all.c`
+includes small stand-ins for these two headers (in `tests/libc/`), so
+the tests compile these calls and the completeness count includes
+them.
 
 `JMFrameCallbacks` has the eight fields of JManager 2.1 (32 bytes).
 Universal Interfaces 3.4 adds more fields, which the books do not
@@ -322,8 +325,16 @@ local check against Universal Interfaces 3.4 found no differences in
 the calls and the structures. Universal Interfaces 3.4 has the version 3
 dispatch table, which adds two entries, and does not have
 `kHIDGetInfo_GetIndexedString`. The header keeps the version 2 form of
-the document. The calls of HID Library 2 (`HIDGetCapabilities`,
-`HIDInitReport`, ...) are not in the document, so they are not declared.
+the document.
+
+The calls of HID Library 2 (`HIDGetCapabilities`, `HIDInitReport`, ...)
+are not in the USB document. We wrote them from the documentation
+comments of `IOHIDDescriptorParser.h` in Apple's open-source Darwin
+releases, which describe the same calls. In `HIDButtonCapabilities` and
+`HIDValueCapabilities`, Mac OS has a reserved field where Darwin has
+`startBit`. The size is the same. A local check against Universal
+Interfaces 3.4 found no differences. `HIDGetHIDLibVersion` is not
+declared, because no document gives it.
 
 - Mac OS 9 still runs 68k applications in its emulator, and the
   PowerPC glue in 9.2.1's InterfaceLib and its other libraries still
@@ -439,6 +450,9 @@ calls. The reference gives an older layout for
 `QTScheduledBandwidthRecord`, without the `prerollDuration` field. Thus
 the header declares it without fields. The calls that use pointers to it
 are declared.
+
+The reference gives the prototypes of `QTVRGetViewParameter` and
+`QTVRSetViewParameter`, but not what they do. They are declared.
 
 The reference does not document `DataHGetInfo`, `RTPMPGetSettings` and
 `RTPMPSetSettings`, so they are not declared.
@@ -828,9 +842,12 @@ support.
 
 - `<Debugging.h>` is a new header. It declares the Debugger Services
   calls of DebugLib (`DebugAssert`, `NewDebugComponent`, `TaskLevel`,
-  ...), their callbacks and their constants. The reference does not
-  give `dprintf` and `vdprintf` in a usable form, so the header does not
-  declare them.
+  ...), their callbacks and their constants. It also declares
+  `dprintf` and `vdprintf`, which the reference marks "Under
+  Evaluation". They use the C calling convention. These two names are
+  also POSIX calls of the C library, with other arguments. Thus
+  `Multiverse.h` does not include `<Debugging.h>`: a program includes it
+  by its name.
 - Display Manager: the gamma, make and model, display list and profile
   list calls (`DMGetGammaByAVID`, `DMNewDisplayList`, ...), with
   `GammaTbl`, `DMMakeAndModelRec`, `DisplayListEntryRec`,
