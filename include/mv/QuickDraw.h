@@ -81,14 +81,20 @@ typedef enum {
 typedef SignedByte Style;
 
 typedef struct Region Region;
+#if !OPAQUE_TOOLBOX_STRUCTS
 struct Region {
     INTEGER rgnSize;
     Rect rgnBBox;
 };
+#endif
 
 typedef Region *RgnPtr;
 
+#if OPAQUE_TOOLBOX_STRUCTS
+typedef struct OpaqueRgnHandle *RgnHandle;
+#else
 typedef RgnPtr *RgnHandle;
+#endif
 
 typedef struct BitMap BitMap;
 struct BitMap {
@@ -422,6 +428,7 @@ struct QDProcs {
 typedef QDProcs *QDProcsPtr;
 
 typedef struct GrafPort GrafPort;
+#if !OPAQUE_TOOLBOX_STRUCTS
 struct GrafPort {
     INTEGER device;
     BitMap portBits;
@@ -450,8 +457,13 @@ struct GrafPort {
     Handle polySave;
     QDProcsPtr grafProcs;
 };
+#endif
 
+#if OPAQUE_TOOLBOX_STRUCTS
+typedef struct OpaqueGrafPtr *GrafPtr;
+#else
 typedef GrafPort *GrafPtr;
+#endif
 
 typedef struct Picture Picture;
 struct Picture {
@@ -612,6 +624,7 @@ typedef PixPat *PixPatPtr;
 typedef PixPatPtr *PixPatHandle;
 
 typedef struct CGrafPort CGrafPort;
+#if !OPAQUE_TOOLBOX_STRUCTS
 struct CGrafPort {
     INTEGER device;
     PixMapHandle portPixMap;
@@ -646,6 +659,7 @@ struct CGrafPort {
     Handle polySave;
     CQDProcsPtr grafProcs;
 };
+#endif
 
 #if !TARGET_API_MAC_CARBON
 typedef CGrafPort *CGrafPtr;

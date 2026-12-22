@@ -48,6 +48,7 @@ enum {
 };
 
 typedef struct DialogRecord DialogRecord;
+#if !OPAQUE_TOOLBOX_STRUCTS
 struct DialogRecord {
     WindowRecord window;
     Handle items;
@@ -56,12 +57,21 @@ struct DialogRecord {
     INTEGER editOpen;
     INTEGER aDefItem;
 };
+#endif
 
 typedef DialogRecord *DialogPeek;
 
+#if OPAQUE_TOOLBOX_STRUCTS
+typedef struct OpaqueDialogPtr *CDialogPtr;
+#else
 typedef CWindowPtr CDialogPtr;
+#endif
 
+#if OPAQUE_TOOLBOX_STRUCTS
+typedef struct OpaqueDialogPtr *DialogPtr;
+#else
 typedef WindowPtr DialogPtr;
+#endif
 
 typedef struct DialogTemplate DialogTemplate;
 struct DialogTemplate {

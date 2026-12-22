@@ -123,6 +123,7 @@ typedef ControlActionProcPtr ControlActionUPP;
 #define DisposeControlActionProc(proc) DisposeControlActionUPP(proc)
 
 typedef struct ControlRecord ControlRecord;
+#if !OPAQUE_TOOLBOX_STRUCTS
 struct ControlRecord {
     ControlHandle nextControl;
     WindowPtr contrlOwner;
@@ -138,6 +139,7 @@ struct ControlRecord {
     LONGINT contrlRfCon;
     Str255 contrlTitle;
 };
+#endif
 
 typedef struct CtlCTab CtlCTab;
 struct CtlCTab {

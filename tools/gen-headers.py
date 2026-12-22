@@ -77,6 +77,28 @@ STANDALONE = {
     "vfp": ["vfp"],
 }
 
+# The Toolbox types that are opaque for Carbon programs, and the C type of
+# each one with OPAQUE_TOOLBOX_STRUCTS (Carbon on PowerPC). A Carbon program reads the records
+# with accessor functions (GetWindowPort, GetPortBounds, ...).
+OPAQUE_TYPES = {
+    "GrafPtr": "struct OpaqueGrafPtr *",
+    "GWorldPtr": "CGrafPtr",
+    "WindowPtr": "struct OpaqueWindowPtr *",
+    "CWindowPtr": "WindowPtr",
+    "DialogPtr": "struct OpaqueDialogPtr *",
+    "CDialogPtr": "struct OpaqueDialogPtr *",
+    "ControlHandle": "struct OpaqueControlRef *",
+    "MenuHandle": "struct OpaqueMenuRef *",
+    "RgnHandle": "struct OpaqueRgnHandle *",
+}
+
+# The records whose fields Carbon hides. The struct name stays, so that
+# pointers to it still compile, but the fields and the size do not.
+OPAQUE_RECORDS = {"GrafPort", "CGrafPort", "WindowRecord", "CWindowRecord",
+                  "DialogRecord", "Region", "ControlRecord", "MenuInfo",
+                  # The classic Printing Manager records hold a port and a dialog.
+                  "TPrPort", "TPrDlg"}
+
 # The umbrella headers of the Carbon SDK. Each one includes the whole set.
 CARBON_UMBRELLAS = {"Carbon", "CarbonCore", "HIToolbox", "ApplicationServices",
                     "CoreServices"}
@@ -325,7 +347,15 @@ class Generator:
         out.append(f"}} {v['name']};" if v.get("name") else "};")
 
     def typedef(self, v, out):
-        out.append("typedef " + decl(v["type"], v["name"]) + ";")
+        line = "typedef " + decl(v["type"], v["name"]) + ";"
+        opaque = OPAQUE_TYPES.get(v["name"])
+        if opaque and not self.api:
+            # Carbon hides the record: the type is a pointer to an
+            # opaque struct, as in Apple's Carbon headers.
+            out += ["#if OPAQUE_TOOLBOX_STRUCTS", f"typedef {decl(opaque, v['name'])};",
+                    "#else", line, "#endif"]
+        else:
+            out.append(line)
         sz = self.size_of(v["type"])
         if sz is not None:
             self.sizes[v["name"]] = sz
@@ -338,6 +368,10 @@ class Generator:
             out.append(f"typedef {kind} {name} {name};")
         if v.get("members") is None:
             return
+        # Carbon keeps the name of a hidden record but not its fields.
+        hidden = name in OPAQUE_RECORDS and not self.api
+        if hidden:
+            out.append("#if !OPAQUE_TOOLBOX_STRUCTS")
         power = v.get("align") == "power"
         if power:
             out.append("#pragma options align=power")
@@ -346,6 +380,8 @@ class Generator:
         out.append("};")
         if power:
             out.append("#pragma options align=reset")
+        if hidden:
+            out.append("#endif")
 
     def lowmem(self, v, out):
         """Write LMGetX and LMSetX for the low-memory global v.
@@ -871,6 +907,12 @@ CONDITIONAL_MACROS = """\
 #define TARGET_RT_LITTLE_ENDIAN 0
 #ifndef TARGET_API_MAC_CARBON
 #  define TARGET_API_MAC_CARBON 0
+#endif
+/* A Carbon program on PowerPC sees the Toolbox records (windows, ports,
+   dialogs, controls, menus, regions) only as opaque pointers. The Carbon
+   mode on 68k (accessor functions as inline glue) keeps them visible. */
+#ifndef OPAQUE_TOOLBOX_STRUCTS
+#  define OPAQUE_TOOLBOX_STRUCTS (TARGET_API_MAC_CARBON && !TARGET_CPU_68K)
 #endif
 #ifndef TARGET_API_MAC_OS8
 #  define TARGET_API_MAC_OS8 (!TARGET_API_MAC_CARBON)

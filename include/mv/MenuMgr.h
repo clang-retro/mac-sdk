@@ -35,6 +35,7 @@ enum {
 };
 
 typedef struct MenuInfo MenuInfo;
+#if !OPAQUE_TOOLBOX_STRUCTS
 struct MenuInfo {
     INTEGER menuID;
     INTEGER menuWidth;
@@ -43,10 +44,15 @@ struct MenuInfo {
     LONGINT enableFlags;
     Str255 menuData;
 };
+#endif
 
 typedef MenuInfo *MenuPtr;
 
+#if OPAQUE_TOOLBOX_STRUCTS
+typedef struct OpaqueMenuRef *MenuHandle;
+#else
 typedef MenuPtr *MenuHandle;
+#endif
 
 typedef struct MCEntry MCEntry;
 struct MCEntry {

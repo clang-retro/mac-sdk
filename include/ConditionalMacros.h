@@ -32,6 +32,12 @@
 #ifndef TARGET_API_MAC_CARBON
 #  define TARGET_API_MAC_CARBON 0
 #endif
+/* A Carbon program on PowerPC sees the Toolbox records (windows, ports,
+   dialogs, controls, menus, regions) only as opaque pointers. The Carbon
+   mode on 68k (accessor functions as inline glue) keeps them visible. */
+#ifndef OPAQUE_TOOLBOX_STRUCTS
+#  define OPAQUE_TOOLBOX_STRUCTS (TARGET_API_MAC_CARBON && !TARGET_CPU_68K)
+#endif
 #ifndef TARGET_API_MAC_OS8
 #  define TARGET_API_MAC_OS8 (!TARGET_API_MAC_CARBON)
 #endif

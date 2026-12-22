@@ -47,6 +47,27 @@ functions, for example `GetQDGlobalsScreenBits` and `GetPortBounds`.
 `<CarbonAccessors.h>` gives the same accessor functions to classic
 programs, so one source can make both. Refer to `examples/carbon.c`.
 
+The Toolbox records are opaque, as in Apple's Carbon headers.
+`OPAQUE_TOOLBOX_STRUCTS` is 1 when `TARGET_API_MAC_CARBON` is 1 on
+PowerPC. Then:
+
+| Type | Carbon type |
+| --- | --- |
+| `GrafPtr`, `CGrafPtr`, `GWorldPtr` | `struct OpaqueGrafPtr *` |
+| `WindowPtr`, `WindowRef`, `CWindowPtr` | `struct OpaqueWindowPtr *` |
+| `DialogPtr`, `DialogRef`, `CDialogPtr` | `struct OpaqueDialogPtr *` |
+| `ControlHandle`, `ControlRef` | `struct OpaqueControlRef *` |
+| `MenuHandle`, `MenuRef` | `struct OpaqueMenuRef *` |
+| `RgnHandle` | `struct OpaqueRgnHandle *` |
+
+The fields of `GrafPort`, `CGrafPort`, `WindowRecord`, `CWindowRecord`,
+`DialogRecord`, `Region`, `ControlRecord`, `MenuInfo`, `TPrPort` and
+`TPrDlg` are not declared. A window, a dialog and a port are different
+types: use `GetWindowPort`, `GetDialogWindow`, `GetDialogPort` and
+`SetPortWindowPort` to go from one to the other. The Carbon mode for
+68k (`TARGET_API_MAC_CARBON=1` with the 68k accessor glue) keeps the
+records visible.
+
 Mac OS X keeps what the program draws in a buffer. Call
 `QDFlushPortBuffer` to show it before the program waits for an event.
 
