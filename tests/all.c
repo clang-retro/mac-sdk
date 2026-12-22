@@ -18,6 +18,7 @@
 #include <NetSprocket.h>
 #include <SoundSprocket.h>
 #include <RAVE.h>
+#include <Debugging.h>
 #include <vDSP.h>
 #include <vBLAS.h>
 #include <vecLibTypes.h>

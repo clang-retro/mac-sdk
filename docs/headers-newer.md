@@ -844,7 +844,10 @@ support.
   calls of DebugLib (`DebugAssert`, `NewDebugComponent`, `TaskLevel`,
   ...), their callbacks and their constants. It also declares
   `dprintf` and `vdprintf`, which the reference marks "Under
-  Evaluation". They use the C calling convention.
+  Evaluation". They use the C calling convention. These two names are
+  also POSIX calls of the C library, with other arguments. Thus
+  `Multiverse.h` does not include `<Debugging.h>`: a program includes it
+  by its name.
 - Display Manager: the gamma, make and model, display list and profile
   list calls (`DMGetGammaByAVID`, `DMNewDisplayList`, ...), with
   `GammaTbl`, `DMMakeAndModelRec`, `DisplayListEntryRec`,
