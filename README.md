@@ -3,7 +3,7 @@
 [![built with clang-retro](https://clang-retro.github.io/assets/brand/badges/built-with.svg)](https://clang-retro.github.io/)
 [![target: Mac OS](https://clang-retro.github.io/assets/brand/badges/macos.svg)](https://clang-retro.github.io/mac-sdk/)
 
-Completeness: 95% ([how we measure](docs/completeness.md))
+Completeness: 96% ([how we measure](docs/completeness.md))
 
 Carbon completeness: 94% ([how we measure](docs/carbon-completeness.md))
 

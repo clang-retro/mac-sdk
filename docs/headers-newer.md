@@ -494,6 +494,14 @@ values are the same, with these differences from RAVE 1.6:
   `QABigMemoryNew`, `QARegisterEngineWithRefCon`, ...) are not in the
   book, so they are not declared.
 
+
+The RAVE 1.6 calls `QARegisterEngineWithRefCon`,
+`QAGetCurrentEngineRefCon`, `QAAccessTexture`, `QAAccessTextureEnd`,
+`QAAccessBitmap` and `QAAccessBitmapEnd` come from "RAVE 1.6
+Specification" (QuickDraw 3D 1.6 SDK). The specification does not
+define `TQAPixelBuffer`, so it is an incomplete record. The other RAVE
+1.6 calls (`QAInit`, `QAExit`, `QABigMemoryNew`, the draw notification
+calls, ...) are not in the specification, so they are not declared.
 ## Sound components
 
 `<Sound.h>` declares the calls that a sound component and an audio

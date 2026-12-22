@@ -828,6 +828,32 @@ TQAError QARegisterDrawMethod(TQADrawContext *drawContext, TQADrawMethodTag meth
 #define QAGetNoticeMethod(drawContext,method,completionCallBack,refCon) (drawContext)->getNoticeMethod (drawContext, method, completionCallBack, refCon)
 #define QASetNoticeMethod(drawContext,method,completionCallBack,refCon) (drawContext)->setNoticeMethod (drawContext, method, completionCallBack, refCon)
 
+typedef struct TQAPixelBuffer TQAPixelBuffer;
+
+#if !TARGET_CPU_68K
+TQAError QARegisterEngineWithRefCon(TQAEngineGetMethod engineGetMethod, long refCon) MAC_IMPORT(QARegisterEngineWithRefCon);
+#endif
+
+#if !TARGET_CPU_68K
+long QAGetCurrentEngineRefCon(void) MAC_IMPORT(QAGetCurrentEngineRefCon);
+#endif
+
+#if !TARGET_CPU_68K
+TQAError QAAccessTexture(const TQAEngine *engine, TQATexture *texture, long mipmapLevel, long flags, TQAPixelBuffer *buffer) MAC_IMPORT(QAAccessTexture);
+#endif
+
+#if !TARGET_CPU_68K
+TQAError QAAccessTextureEnd(const TQAEngine *engine, TQATexture *texture, const TQARect *dirtyRect) MAC_IMPORT(QAAccessTextureEnd);
+#endif
+
+#if !TARGET_CPU_68K
+TQAError QAAccessBitmap(const TQAEngine *engine, TQABitmap *bitmap, long flags, TQAPixelBuffer *buffer) MAC_IMPORT(QAAccessBitmap);
+#endif
+
+#if !TARGET_CPU_68K
+TQAError QAAccessBitmapEnd(const TQAEngine *engine, TQABitmap *bitmap, const TQARect *dirtyRect) MAC_IMPORT(QAAccessBitmapEnd);
+#endif
+
 #ifdef __cplusplus
 }
 #endif

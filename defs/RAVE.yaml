@@ -4,7 +4,9 @@
 # Written for clang-retro from "3D Graphics Programming with QuickDraw
 # 3D 1.5.4" (Apple, 1997), chapter "QuickDraw 3D RAVE", section
 # "Summary of QuickDraw 3D RAVE". It declares RAVE 1.1 for the Mac OS
-# platform. The calls are in the QuickDraw 3D Accelerator library, are
+# platform. The RAVE 1.6 calls at the end come from "RAVE 1.6
+# Specification" (QuickDraw 3D 1.6 SDK, on the October 1999 Developer
+# CD). The calls are in the QuickDraw 3D Accelerator library, are
 # for PowerPC only (m68k: none) and use the C calling convention. The
 # structures use PowerPC alignment.
 
@@ -1647,3 +1649,79 @@
     #define QASync(drawContext) (drawContext)->sync (drawContext)
     #define QAGetNoticeMethod(drawContext,method,completionCallBack,refCon) (drawContext)->getNoticeMethod (drawContext, method, completionCallBack, refCon)
     #define QASetNoticeMethod(drawContext,method,completionCallBack,refCon) (drawContext)->setNoticeMethod (drawContext, method, completionCallBack, refCon)
+
+# ####
+
+# The RAVE 1.6 specification does not define TQAPixelBuffer, so it is
+# an incomplete record here.
+- typedef: {name: TQAPixelBuffer, type: struct TQAPixelBuffer}
+
+# ####
+
+- function:
+    name: QARegisterEngineWithRefCon
+    return: TQAError
+    args:
+    - {name: engineGetMethod, type: 'TQAEngineGetMethod'}
+    - {name: refCon, type: 'int32_t'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: QAGetCurrentEngineRefCon
+    return: int32_t
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: QAAccessTexture
+    return: TQAError
+    args:
+    - {name: engine, type: 'const TQAEngine*'}
+    - {name: texture, type: 'TQATexture*'}
+    - {name: mipmapLevel, type: 'int32_t'}
+    - {name: flags, type: 'int32_t'}
+    - {name: buffer, type: 'TQAPixelBuffer*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: QAAccessTextureEnd
+    return: TQAError
+    args:
+    - {name: engine, type: 'const TQAEngine*'}
+    - {name: texture, type: 'TQATexture*'}
+    - {name: dirtyRect, type: 'const TQARect*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: QAAccessBitmap
+    return: TQAError
+    args:
+    - {name: engine, type: 'const TQAEngine*'}
+    - {name: bitmap, type: 'TQABitmap*'}
+    - {name: flags, type: 'int32_t'}
+    - {name: buffer, type: 'TQAPixelBuffer*'}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: QAAccessBitmapEnd
+    return: TQAError
+    args:
+    - {name: engine, type: 'const TQAEngine*'}
+    - {name: bitmap, type: 'TQABitmap*'}
+    - {name: dirtyRect, type: 'const TQARect*'}
+    callconv: C
+    m68k: none

@@ -18,7 +18,8 @@ Inside Macintosh and are under the license of the SDK.
 
 `include/Quesa/` comes from softqd3d (Quesa) and stays under the BSD
 3-clause license (`include/Quesa/LICENSE`). The `include/QD3D*.h` files
-that include it are under the license of the SDK.
+that include it, and `include/QD3DExtra/`, are under the license of the
+SDK.
 
 `include/CoreFoundation/` comes from CF-368.28 of the Darwin sources
 and stays under the Apple Public Source License 2.0
