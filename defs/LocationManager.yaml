@@ -1,0 +1,149 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Copyright (C) clang-retro contributors.
+#
+# Written for clang-retro from "Apple Location Manager SDK 2.0.1" (Erik
+# Sea, January 9, 1998), section "API". No Apple header text is
+# reproduced. The document names the types but does not define them. A
+# local check against the shipped interface gave their sizes:
+# ALMToken is an opaque 32-bit reference, ALMLocationName is a Str31,
+# ALMSwitchActionFlags is 32 bits and ALMConfirmChoice is 16 bits. The
+# calls are in WalkaboutLib and are for PowerPC only (m68k: none).
+
+- typedef: {name: ALMToken, type: struct OpaqueALMToken*}
+
+# ####
+
+- typedef: {name: ALMLocationName, type: Str31}
+
+# ####
+
+- typedef: {name: ALMSwitchActionFlags, type: SInt32}
+
+# ####
+
+- typedef: {name: ALMConfirmChoice, type: SInt16}
+
+# ####
+
+- typedef: {name: ConstALMModuleTypeListPtr, type: const OSType*}
+
+# ####
+
+- funptr:
+    name: ALMNotificationProcPtr
+    return: void
+    args:
+    - {name: theEvent, type: AppleEvent*}
+
+# ####
+
+- function:
+    name: ALMGetCurrentLocation
+    return: OSErr
+    args:
+    - {name: index, type: 'SInt16*'}
+    - {name: token, type: 'ALMToken*'}
+    - {name: name, type: ALMLocationName}
+    m68k: none
+
+# ####
+
+- function:
+    name: ALMGetIndLocation
+    return: OSErr
+    args:
+    - {name: index, type: SInt16}
+    - {name: token, type: 'ALMToken*'}
+    - {name: name, type: ALMLocationName}
+    m68k: none
+
+# ####
+
+- function:
+    name: ALMCountLocations
+    return: OSErr
+    args:
+    - {name: locationCount, type: 'SInt16*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: ALMSwitchToLocation
+    return: OSErr
+    args:
+    - {name: newLocation, type: ALMToken}
+    - {name: switchFlags, type: ALMSwitchActionFlags}
+    m68k: none
+
+# ####
+
+- function:
+    name: ALMPutLocation
+    return: OSErr
+    args:
+    - {name: prompt, type: ConstStr255Param}
+    - {name: name, type: ALMLocationName}
+    - {name: numTypes, type: SInt16}
+    - {name: typeList, type: ConstALMModuleTypeListPtr}
+    - {name: filter, type: ModalFilterYDUPP}
+    - {name: yourDataPtr, type: 'void*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: ALMMergeLocation
+    return: OSErr
+    args:
+    - {name: prompt, type: ConstStr255Param}
+    - {name: name, type: ALMLocationName}
+    - {name: numTypes, type: SInt16}
+    - {name: typeList, type: ConstALMModuleTypeListPtr}
+    - {name: filter, type: ModalFilterYDUPP}
+    - {name: yourDataPtr, type: 'void*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: ALMGetLocation
+    return: OSErr
+    args:
+    - {name: prompt, type: ConstStr255Param}
+    - {name: name, type: ALMLocationName}
+    - {name: filter, type: ModalFilterYDUPP}
+    - {name: yourDataPtr, type: 'void*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: ALMRegisterNotifyProc
+    return: OSErr
+    args:
+    - {name: notificationProc, type: ALMNotificationUPP}
+    - {name: whichPSN, type: 'const ProcessSerialNumber*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: ALMRemoveNotifyProc
+    return: OSErr
+    args:
+    - {name: notificationProc, type: ALMNotificationUPP}
+    - {name: whichPSN, type: 'const ProcessSerialNumber*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: ALMConfirmName
+    return: OSErr
+    args:
+    - {name: msg, type: ConstStr255Param}
+    - {name: configName, type: Str255}
+    - {name: choice, type: 'ALMConfirmChoice*'}
+    - {name: filter, type: ModalFilterUPP}
+    m68k: none

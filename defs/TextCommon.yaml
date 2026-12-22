@@ -481,3 +481,36 @@
     - name: propValue
       type: UCCharPropertyValue*
     m68k: none
+
+# ####
+
+# From the Text Encoding Conversion Manager reference of December 2000.
+- struct:
+    name: TECInfo
+    members:
+    - {name: format, type: UInt16}
+    - {name: tecVersion, type: UInt16}
+    - {name: tecTextConverterFeatures, type: UInt32}
+    - {name: tecUnicodeConverterFeatures, type: UInt32}
+    - {name: tecTextCommonFeatures, type: UInt32}
+    - {name: tecTextEncodingsFolderName, type: Str31}
+    - {name: tecExtensionFileName, type: Str31}
+    - {name: tecLowestTEFileVersion, type: UInt16}
+    - {name: tecHighestTEFileVersion, type: UInt16}
+
+# ####
+
+- typedef: {name: TECInfoPtr, type: TECInfo*}
+
+# ####
+
+- typedef: {name: TECInfoHandle, type: TECInfoPtr*}
+
+# ####
+
+- function:
+    name: TECGetInfo
+    return: OSStatus
+    args:
+    - {name: tecInfo, type: 'TECInfoHandle*'}
+    m68k: none

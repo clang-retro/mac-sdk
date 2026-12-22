@@ -329,6 +329,10 @@ pascal NSLError NSLStartNeighborhoodLookup(NSLRequestRef ref, NSLNeighborhood ne
 pascal NSLError NSLStartServicesLookup(NSLRequestRef ref, NSLNeighborhood neighborhood, NSLTypedDataPtr requestData, NSLClientAsyncInfo *asyncInfo) MAC_IMPORT(NSLStartServicesLookup);
 #endif
 
+#if !TARGET_CPU_68K
+pascal char* NSLFreeURL(char *url) MAC_IMPORT(NSLFreeURL);
+#endif
+
 #ifdef __cplusplus
 }
 #endif

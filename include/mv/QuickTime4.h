@@ -4542,6 +4542,10 @@ pascal OSErr QTVRInteractionNudge(QTVRInstance qtvr, QTVRNudgeControl direction)
 pascal OSErr QTVRSetCachePrefs(QTVRInstance qtvr, UInt16 resolution, SInt16 cacheDepth, SInt16 cacheSize) MAC_IMPORT(QTVRSetCachePrefs);
 #endif
 
+#if !TARGET_CPU_68K
+pascal ComponentResult MovieImportValidateDataRef(MovieImportComponent ci, Handle dataRef, OSType dataRefType, UInt8 *valid) MAC_IMPORT(MovieImportValidateDataRef);
+#endif
+
 #ifdef __cplusplus
 }
 #endif

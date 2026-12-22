@@ -896,3 +896,54 @@ These calls are for PowerPC only, because the reference does not give
 - `PBWaitIOComplete` and `UCTextServiceEvent`.
 - `<MacTypes.h>` now also defines `Float32`, `Float64` and
   `Float32Point`.
+
+These calls and records also come from the December 2000 reference.
+They are for PowerPC only, because the reference does not give 68k
+selectors for them:
+
+- `<FileSigning.h>` is a new header. It declares 12 calls of the
+  Mac OS 9 file signing library (`SecMacSignFile`,
+  `SecMacVerifyFileSimple`, `SecMacHasSignature`, ...), with
+  `SecProgressCallbackInfo`, the progress callback and the constants.
+  `SecMacVerifyFile` and `SecMacGetDefaultPolicyOIDs` use Core
+  Foundation types, so the header does not declare them.
+- Multilingual Text Engine: `TXNEchoMode`, `TXNOffsetToPoint`,
+  `TXNPointToOffset`, `TXNSetViewRect` and `TXNVersionInformation`.
+- Translation Manager: `TranslateScrap`, `GetFileTranslationPaths`,
+  `GetPathFromTranslationDialog`, `GetTranslationExtensionName` and
+  `GetDocumentKindString`, with `GetScrapDataProcPtr` and
+  `FileTranslationSpecArrayPtr`.
+- Driver Loader: `FindDriverForDeviceFromFile`,
+  `GetNamedDriverDescFromFSSpec`, `FindDriverCandidatesDetailed` and
+  `ScanDriverCandidatesDetailed`, with `FileBasedDriverDetailed`.
+- Other calls: `TECGetInfo` with `TECInfo`, `NSLFreeURL`,
+  `MovieImportValidateDataRef` and `NewFeaturesDialog`.
+
+In the reference, some type definitions do not show the `*` of a
+pointer type (for example, `TECInfoPtr`). The headers declare these
+types as pointers. A local check found the same record sizes and call
+types as in the shipped interface.
+
+## Location Manager
+
+`<LocationManager.h>` declares the 10 calls of the Apple Location
+Manager (`ALMGetCurrentLocation`, `ALMSwitchToLocation`,
+`ALMPutLocation`, `ALMRegisterNotifyProc`, ...), with
+`ALMNotificationProcPtr`. The source is the document "Apple Location
+Manager SDK 2.0.1" (January 9, 1998).
+
+The document names the types, but does not define them. A local check
+gave these sizes:
+
+| Type | Declared as |
+| --- | --- |
+| `ALMToken` | an opaque pointer (32 bits) |
+| `ALMLocationName` | `Str31` |
+| `ALMSwitchActionFlags` | `SInt32` |
+| `ALMConfirmChoice` | `SInt16` |
+| `ConstALMModuleTypeListPtr` | `const OSType *` |
+
+The document gives the names of the constants (`kALMDefaultSwitchFlags`,
+`kALMNoLocationIndex`, ...), but not their values. Thus the header does
+not declare them. The calls are in WalkaboutLib and are for PowerPC
+only.

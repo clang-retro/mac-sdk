@@ -213,6 +213,27 @@ pascal OSStatus NearestMacTextEncodings(TextEncoding generalEncoding, TextEncodi
 pascal OSStatus UCGetCharProperty(const UniChar *charPtr, UniCharCount textLength, UCCharPropertyType propType, UCCharPropertyValue *propValue) MAC_IMPORT(UCGetCharProperty);
 #endif
 
+typedef struct TECInfo TECInfo;
+struct TECInfo {
+    UInt16 format;
+    UInt16 tecVersion;
+    UInt32 tecTextConverterFeatures;
+    UInt32 tecUnicodeConverterFeatures;
+    UInt32 tecTextCommonFeatures;
+    Str31 tecTextEncodingsFolderName;
+    Str31 tecExtensionFileName;
+    UInt16 tecLowestTEFileVersion;
+    UInt16 tecHighestTEFileVersion;
+};
+
+typedef TECInfo *TECInfoPtr;
+
+typedef TECInfoPtr *TECInfoHandle;
+
+#if !TARGET_CPU_68K
+pascal OSStatus TECGetInfo(TECInfoHandle *tecInfo) MAC_IMPORT(TECGetInfo);
+#endif
+
 #ifdef __cplusplus
 }
 #endif
