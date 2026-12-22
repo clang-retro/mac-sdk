@@ -172,7 +172,11 @@ typedef LONGINT GWorldFlags;
 
 typedef CGrafPort GWorld;
 
+#if OPAQUE_TOOLBOX_STRUCTS
+typedef CGrafPtr GWorldPtr;
+#else
 typedef CGrafPort *GWorldPtr;
+#endif
 
 typedef struct ReqListRec ReqListRec;
 struct ReqListRec {

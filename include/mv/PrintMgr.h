@@ -56,6 +56,7 @@ enum {
 };
 
 typedef struct TPrPort TPrPort;
+#if !OPAQUE_TOOLBOX_STRUCTS
 struct TPrPort {
     GrafPort gPort;
     QDProcs saveprocs;
@@ -63,6 +64,7 @@ struct TPrPort {
     Boolean fOurPtr;
     Boolean fOurBits;
 };
+#endif
 
 typedef TPrPort *TPPrPort;
 
@@ -160,6 +162,7 @@ struct TPrStatus {
 };
 
 typedef struct TPrDlg TPrDlg;
+#if !OPAQUE_TOOLBOX_STRUCTS
 struct TPrDlg {
     DialogRecord dlg;
     ModalFilterUPP pFltrProc;
@@ -174,6 +177,7 @@ struct TPrDlg {
     INTEGER iNumFst;
     INTEGER iNumLst;
 };
+#endif
 
 // From Technote 095
 // more stuff may be here

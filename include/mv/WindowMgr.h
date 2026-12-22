@@ -104,17 +104,30 @@ enum {
     deskPatID = 16,
 };
 
+#if OPAQUE_TOOLBOX_STRUCTS
+typedef struct OpaqueWindowPtr *WindowPtr;
+#else
 typedef GrafPtr WindowPtr;
+#endif
 
+#if OPAQUE_TOOLBOX_STRUCTS
+typedef WindowPtr CWindowPtr;
+#else
 typedef CGrafPtr CWindowPtr;
+#endif
 
 typedef struct ControlRecord ControlRecord;
 
 typedef ControlRecord *ControlPtr;
 
+#if OPAQUE_TOOLBOX_STRUCTS
+typedef struct OpaqueControlRef *ControlHandle;
+#else
 typedef ControlPtr *ControlHandle;
+#endif
 
 typedef struct WindowRecord WindowRecord;
+#if !OPAQUE_TOOLBOX_STRUCTS
 struct WindowRecord {
     GrafPort port;
     INTEGER windowKind;
@@ -134,6 +147,7 @@ struct WindowRecord {
     PicHandle windowPic;
     LONGINT refCon;
 };
+#endif
 
 typedef WindowRecord *WindowPeek;
 
