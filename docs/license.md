@@ -16,5 +16,9 @@ Multiversal has are MIT. The others were written for clang-retro from
 Inside Macintosh and are under the license of the SDK.
 `include/mv/QuickTime.h`, which is made from it, has both licences.
 
+`include/Quesa/` comes from softqd3d (Quesa) and stays under the BSD
+3-clause license (`include/Quesa/LICENSE`). The `include/QD3D*.h` files
+that include it are under the license of the SDK.
+
 Each contributor keeps the copyright in their own work and contributes
 it under the same license; see [CONTRIBUTING.md](../CONTRIBUTING.md).

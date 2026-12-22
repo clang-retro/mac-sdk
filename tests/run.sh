@@ -23,19 +23,19 @@ $CLANG --target=m68k-apple-macos -O1 -Iinclude -DTARGET_API_MAC_CARBON=1 -x c -c
 python3 tests/blocks.py > "$BLOCKS"
 $CLANG --target=m68k-apple-macos -Wall -Werror -Wno-unused-function -Iinclude -x c -fsyntax-only "$BLOCKS"
 for t in m68k-apple-macos powerpc-apple-macos9; do
-  $CLANG --target=$t -fsyntax-only -Wall -Werror -Iinclude tests/all.c
+  $CLANG --target=$t -fsyntax-only -Wall -Werror -Iinclude -isystem tests/libc tests/all.c
   # The pre-1993 names (GetCtlValue, DisposPtr, ...) that old code uses.
-  $CLANG --target=$t -fsyntax-only -Wall -Werror -DOLDROUTINENAMES=1 -Iinclude tests/all.c
+  $CLANG --target=$t -fsyntax-only -Wall -Werror -DOLDROUTINENAMES=1 -Iinclude -isystem tests/libc tests/all.c
   # The headers themselves must not trip the opt-in availability warnings,
   # and a call newer than MAC_MIN_SYSTEM must.
-  $CLANG --target=$t -fsyntax-only -Wall -Werror -DMAC_MIN_SYSTEM=0x0010 -DMAC_NO_COLOR_QD -Iinclude tests/all.c
+  $CLANG --target=$t -fsyntax-only -Wall -Werror -DMAC_MIN_SYSTEM=0x0010 -DMAC_NO_COLOR_QD -Iinclude -isystem tests/libc tests/all.c
   $CLANG --target=$t -fsyntax-only -DMAC_MIN_SYSTEM=0x0603 -Iinclude examples/hello.c 2>&1 |
     grep -q "needs System 6.0.4 or later"
   $CLANG --target=$t -fsyntax-only -Iinclude tests/sizes.c
   $CLANG --target=$t -fsyntax-only -Iinclude -x c "$SIZES"
-  $CLANG --target=$t -x c++ -std=c++17 -fsyntax-only -Werror -Iinclude tests/all.c
+  $CLANG --target=$t -x c++ -std=c++17 -fsyntax-only -Werror -Iinclude -isystem tests/libc tests/all.c
   # C++26 makes arithmetic between two enumeration types an error.
-  $CLANG --target=$t -x c++ -std=c++26 -fsyntax-only -Werror -Iinclude tests/all.c
+  $CLANG --target=$t -x c++ -std=c++26 -fsyntax-only -Werror -Iinclude -isystem tests/libc tests/all.c
   for ex in examples/*.c; do
     $CLANG --target=$t -O2 -Wall -Werror -Iinclude -c "$ex" -o /dev/null
   done
@@ -44,7 +44,7 @@ done
 # The vecLib vector calls (vBasicOps.h, vBigNum.h, vectorOps.h, vfp.h)
 # need AltiVec.
 for lang in c c++; do
-  $CLANG --target=powerpc-apple-macos9 -maltivec -x $lang -fsyntax-only -Wall -Werror -Iinclude tests/all.c
+  $CLANG --target=powerpc-apple-macos9 -maltivec -x $lang -fsyntax-only -Wall -Werror -Iinclude -isystem tests/libc tests/all.c
 done
 # Link every example into a fat application (68k CODE and PowerPC PEF).
 APPS=$(mktemp -d "${TMPDIR:-/tmp}/apps.XXXXXX")

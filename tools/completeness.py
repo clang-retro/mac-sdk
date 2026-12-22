@@ -51,6 +51,7 @@ def declared_in(defines):
     """Return the names that the headers declare for PowerPC with defines."""
     clang = os.environ.get("CLANG", "clang")
     args = [clang, "--target=powerpc-apple-macos9", "-I" + os.path.join(ROOT, "include"),
+            "-isystem", os.path.join(ROOT, "tests", "libc"),
             "-Wno-everything"] + defines + [os.path.join(ROOT, "tests", "all.c")]
     ast = json.loads(subprocess.run(args + ["-fsyntax-only", "-Xclang", "-ast-dump=json"],
                                     check=True, capture_output=True, text=True).stdout)
