@@ -1,0 +1,256 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Copyright (C) clang-retro contributors.
+#
+# The AppleScript debugger calls (OSADebugger...) for classic programs.
+# The declarations are the same as in defs/carbon/ASDebugging.yaml, which
+# tools/import-carbon.py imports from clang-retro/macosx-sdk
+# (headers/carbon/OpenScripting/ASDebugging.own.yaml, written from the
+# published documentation). On Mac OS 9, AppleScriptLib exports the
+# calls. They are for PowerPC only (m68k: none).
+
+# ####
+
+- typedef:
+    name: OSADebugSessionRef
+    type: OSAID
+
+# ####
+
+- typedef:
+    name: OSADebugCallFrameRef
+    type: OSAID
+
+# ####
+
+- typedef:
+    name: OSADebugStepKind
+    type: UInt32
+
+# ####
+
+- enum:
+    values:
+    - name: eStepOver
+      value: 0
+    - name: eStepIn
+      value: 1
+    - name: eStepOut
+      value: 2
+    - name: eRun
+      value: 3
+
+# ####
+
+- function:
+    name: OSADebuggerCreateSession
+    return: OSAError
+    args:
+    - name: scriptingComponent
+      type: ComponentInstance
+    - name: inScript
+      type: OSAID
+    - name: inContext
+      type: OSAID
+    - name: outSession
+      type: OSADebugSessionRef *
+    m68k: none
+
+# ####
+
+- function:
+    name: OSADebuggerGetSessionState
+    return: OSAError
+    args:
+    - name: scriptingComponent
+      type: ComponentInstance
+    - name: inSession
+      type: OSADebugSessionRef
+    - name: outState
+      type: AERecord *
+    m68k: none
+
+# ####
+
+- function:
+    name: OSADebuggerSessionStep
+    return: OSAError
+    args:
+    - name: scriptingComponent
+      type: ComponentInstance
+    - name: inSession
+      type: OSADebugSessionRef
+    - name: inKind
+      type: OSADebugStepKind
+    m68k: none
+
+# ####
+
+- function:
+    name: OSADebuggerDisposeSession
+    return: OSAError
+    args:
+    - name: scriptingComponent
+      type: ComponentInstance
+    - name: inSession
+      type: OSADebugSessionRef
+    m68k: none
+
+# ####
+
+- function:
+    name: OSADebuggerGetStatementRanges
+    return: OSAError
+    args:
+    - name: scriptingComponent
+      type: ComponentInstance
+    - name: inSession
+      type: OSADebugSessionRef
+    - name: outStatementRangeArray
+      type: AEDescList *
+    m68k: none
+
+# ####
+
+- function:
+    name: OSADebuggerGetBreakpoint
+    return: OSAError
+    args:
+    - name: scriptingComponent
+      type: ComponentInstance
+    - name: inSession
+      type: OSADebugSessionRef
+    - name: inSrcOffset
+      type: UInt32
+    - name: outBreakpoint
+      type: OSAID *
+    m68k: none
+
+# ####
+
+- function:
+    name: OSADebuggerSetBreakpoint
+    return: OSAError
+    args:
+    - name: scriptingComponent
+      type: ComponentInstance
+    - name: inSession
+      type: OSADebugSessionRef
+    - name: inSrcOffset
+      type: UInt32
+    - name: inBreakpoint
+      type: OSAID
+    m68k: none
+
+# ####
+
+- function:
+    name: OSADebuggerGetDefaultBreakpoint
+    return: OSAError
+    args:
+    - name: scriptingComponent
+      type: ComponentInstance
+    - name: inSession
+      type: OSADebugSessionRef
+    - name: outBreakpoint
+      type: OSAID *
+    m68k: none
+
+# ####
+
+- function:
+    name: OSADebuggerGetCurrentCallFrame
+    return: OSAError
+    args:
+    - name: scriptingComponent
+      type: ComponentInstance
+    - name: inSession
+      type: OSADebugSessionRef
+    - name: outCallFrame
+      type: OSADebugCallFrameRef *
+    m68k: none
+
+# ####
+
+- function:
+    name: OSADebuggerGetCallFrameState
+    return: OSAError
+    args:
+    - name: scriptingComponent
+      type: ComponentInstance
+    - name: inCallFrame
+      type: OSADebugCallFrameRef
+    - name: outState
+      type: AERecord *
+    m68k: none
+
+# ####
+
+- function:
+    name: OSADebuggerGetVariable
+    return: OSAError
+    args:
+    - name: scriptingComponent
+      type: ComponentInstance
+    - name: inCallFrame
+      type: OSADebugCallFrameRef
+    - name: inVariableName
+      type: const AEDesc *
+    - name: outVariable
+      type: OSAID *
+    m68k: none
+
+# ####
+
+- function:
+    name: OSADebuggerSetVariable
+    return: OSAError
+    args:
+    - name: scriptingComponent
+      type: ComponentInstance
+    - name: inCallFrame
+      type: OSADebugCallFrameRef
+    - name: inVariableName
+      type: const AEDesc *
+    - name: inVariable
+      type: OSAID
+    m68k: none
+
+# ####
+
+- function:
+    name: OSADebuggerGetPreviousCallFrame
+    return: OSAError
+    args:
+    - name: scriptingComponent
+      type: ComponentInstance
+    - name: inCurrentFrame
+      type: OSADebugCallFrameRef
+    - name: outPrevFrame
+      type: OSADebugCallFrameRef *
+    m68k: none
+
+# ####
+
+- function:
+    name: OSADebuggerDisposeCallFrame
+    return: OSAError
+    args:
+    - name: scriptingComponent
+      type: ComponentInstance
+    - name: inCallFrame
+      type: OSADebugCallFrameRef
+    m68k: none
+
+# ####
+
+- function:
+    name: OSADebuggerCountVariables
+    return: OSAError
+    args:
+    - name: scriptingComponent
+      type: ComponentInstance
+    - name: inCallFrame
+      type: OSADebugCallFrameRef
+    - name: outVariableCount
+      type: long *
+    m68k: none

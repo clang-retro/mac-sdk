@@ -8,10 +8,6 @@
 #include "../../ConditionalMacros.h"
 #if TARGET_API_MAC_CARBON
 #include <CoreFoundation/CoreFoundation.h>
-#include "../AppleEvents.h"
-#include "../Components.h"
-#include "../MacTypes.h"
-#include "../OSA.h"
 
 #pragma options align=mac68k
 /* The headers' own inline code may call newer calls behind a
@@ -23,49 +19,6 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-
-typedef OSAID OSADebugSessionRef;
-
-typedef OSAID OSADebugCallFrameRef;
-
-typedef UInt32 OSADebugStepKind;
-
-enum {
-    eStepOver = 0,
-    eStepIn = 1,
-    eStepOut = 2,
-    eRun = 3,
-};
-
-pascal OSAError OSADebuggerCreateSession(ComponentInstance scriptingComponent, OSAID inScript, OSAID inContext, OSADebugSessionRef *outSession) MAC_IMPORT(OSADebuggerCreateSession);
-
-pascal OSAError OSADebuggerGetSessionState(ComponentInstance scriptingComponent, OSADebugSessionRef inSession, AERecord *outState) MAC_IMPORT(OSADebuggerGetSessionState);
-
-pascal OSAError OSADebuggerSessionStep(ComponentInstance scriptingComponent, OSADebugSessionRef inSession, OSADebugStepKind inKind) MAC_IMPORT(OSADebuggerSessionStep);
-
-pascal OSAError OSADebuggerDisposeSession(ComponentInstance scriptingComponent, OSADebugSessionRef inSession) MAC_IMPORT(OSADebuggerDisposeSession);
-
-pascal OSAError OSADebuggerGetStatementRanges(ComponentInstance scriptingComponent, OSADebugSessionRef inSession, AEDescList *outStatementRangeArray) MAC_IMPORT(OSADebuggerGetStatementRanges);
-
-pascal OSAError OSADebuggerGetBreakpoint(ComponentInstance scriptingComponent, OSADebugSessionRef inSession, UInt32 inSrcOffset, OSAID *outBreakpoint) MAC_IMPORT(OSADebuggerGetBreakpoint);
-
-pascal OSAError OSADebuggerSetBreakpoint(ComponentInstance scriptingComponent, OSADebugSessionRef inSession, UInt32 inSrcOffset, OSAID inBreakpoint) MAC_IMPORT(OSADebuggerSetBreakpoint);
-
-pascal OSAError OSADebuggerGetDefaultBreakpoint(ComponentInstance scriptingComponent, OSADebugSessionRef inSession, OSAID *outBreakpoint) MAC_IMPORT(OSADebuggerGetDefaultBreakpoint);
-
-pascal OSAError OSADebuggerGetCurrentCallFrame(ComponentInstance scriptingComponent, OSADebugSessionRef inSession, OSADebugCallFrameRef *outCallFrame) MAC_IMPORT(OSADebuggerGetCurrentCallFrame);
-
-pascal OSAError OSADebuggerGetCallFrameState(ComponentInstance scriptingComponent, OSADebugCallFrameRef inCallFrame, AERecord *outState) MAC_IMPORT(OSADebuggerGetCallFrameState);
-
-pascal OSAError OSADebuggerGetVariable(ComponentInstance scriptingComponent, OSADebugCallFrameRef inCallFrame, const AEDesc *inVariableName, OSAID *outVariable) MAC_IMPORT(OSADebuggerGetVariable);
-
-pascal OSAError OSADebuggerSetVariable(ComponentInstance scriptingComponent, OSADebugCallFrameRef inCallFrame, const AEDesc *inVariableName, OSAID inVariable) MAC_IMPORT(OSADebuggerSetVariable);
-
-pascal OSAError OSADebuggerGetPreviousCallFrame(ComponentInstance scriptingComponent, OSADebugCallFrameRef inCurrentFrame, OSADebugCallFrameRef *outPrevFrame) MAC_IMPORT(OSADebuggerGetPreviousCallFrame);
-
-pascal OSAError OSADebuggerDisposeCallFrame(ComponentInstance scriptingComponent, OSADebugCallFrameRef inCallFrame) MAC_IMPORT(OSADebuggerDisposeCallFrame);
-
-pascal OSAError OSADebuggerCountVariables(ComponentInstance scriptingComponent, OSADebugCallFrameRef inCallFrame, long *outVariableCount) MAC_IMPORT(OSADebuggerCountVariables);
 
 #ifdef __cplusplus
 }

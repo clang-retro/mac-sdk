@@ -1,7 +1,9 @@
 /*
  * clang-retro mac-sdk copied this file from clang-retro macosx-sdk
- * (frameworks/DVComponentGlue.framework/Headers/DeviceControl.h) for CarbonLib on the classic Mac OS (tools/import-frameworks.py).
- * The calls that CarbonLib does not export are unavailable.
+ * (frameworks/DVComponentGlue.framework/Headers/DeviceControl.h) for CarbonLib and for classic PowerPC programs on the classic
+ * Mac OS (tools/import-frameworks.py). The calls that the library of the
+ * program (CarbonLib, or the Mac OS 9 libraries) does not export are
+ * unavailable.
  */
 /*
  * DeviceControl.h: the Device Control component of DV devices. A
@@ -16,7 +18,19 @@
 #include <Multiverse.h>
 #include <Multiverse.h>
 
+#if TARGET_API_MAC_CARBON || TARGET_RT_MAC_CFM
+#ifndef __MV_FRAMEWORK_EXPORTS__
+#define __MV_FRAMEWORK_EXPORTS__
 #if TARGET_API_MAC_CARBON
+#define __MV_CARBON_ONLY
+#define __MV_CLASSIC_ONLY __attribute__((__unavailable__("CarbonLib does not export it")))
+#else
+#define __MV_CARBON_ONLY __attribute__((__unavailable__("Only CarbonLib exports it")))
+#define __MV_CLASSIC_ONLY
+#endif
+#define __MV_NOT_EXPORTED __attribute__((__unavailable__("No library exports it")))
+#endif
+
 
 #ifdef __cplusplus
 extern "C" {
@@ -51,5 +65,5 @@ enum {
 }
 #endif
 
-#endif /* TARGET_API_MAC_CARBON */
+#endif /* TARGET_API_MAC_CARBON || TARGET_RT_MAC_CFM */
 #endif /* __DEVICECONTROL__ */

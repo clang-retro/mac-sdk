@@ -101,7 +101,13 @@ all of them. The names of Apple's headers (for example
   `defs/CarbonBaseTypes.yaml`.
 - Image Capture (`<ImageCapture/ImageCapture.h>`) and the FireWire video
   components of QuickTime (`<DVComponentGlue/IsochronousDataHandler.h>`
-  and `<DVComponentGlue/DeviceControl.h>`).
+  and `<DVComponentGlue/DeviceControl.h>`). Classic PowerPC programs can
+  also use the FireWire video components: they include
+  `<IsochronousDataHandler.h>` and `<DeviceControl.h>`. On Mac OS 9,
+  IsochronousDataHandlerLib exports the calls. A call that the library
+  of the program does not export is unavailable. `IDHDeviceStatus` has
+  the 24-byte layout of the QuickTime 6 reference, not the larger layout
+  of Mac OS X 10.2.
 - The math calls. The C library of the SDK gives the calls of
   `<math.h>` and `<fenv.h>`, as it does for classic programs.
   `<fp.h>` declares the calls of MathLib that the C library does not
