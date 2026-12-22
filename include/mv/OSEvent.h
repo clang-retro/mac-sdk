@@ -74,36 +74,60 @@ struct SIZEResource {
 };
 
 // OSEvent SysEqu.a (true-b);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetmonkeylives() (*(INTEGER *)0x00000100)
 #define LMSetmonkeylives(val) ((*(INTEGER *)0x00000100) = (val))
+#endif
 
 // OSEvent IMII-70 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetSysEvtMask() (*(INTEGER *)0x00000144)
 #define LMSetSysEvtMask(val) ((*(INTEGER *)0x00000144) = (val))
+#endif
 
 // OSEvent IMII-71 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetEventQueue() (*(QHdr *)0x0000014A)
 #define LMSetEventQueue(val) ((*(QHdr *)0x0000014A) = (val))
+#endif
 
 // OSEvent IMI-260 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetTicks() (*(ULONGINT *)0x0000016A)
 #define LMSetTicks(val) ((*(ULONGINT *)0x0000016A) = (val))
+#endif
 
 // EventMgr PegLeg (True-b);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetMBState() (*(Byte *)0x00000172)
 #define LMSetMBState(val) ((*(Byte *)0x00000172) = (val))
+#endif
 
 // QuickDraw PegLeg (True-b);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetMTemp() (*(Point *)0x00000828)
 #define LMSetMTemp(val) ((*(Point *)0x00000828) = (val))
+#endif
 
 // QuickDraw Vamp (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetMouseLocation() (*(Point *)0x0000082C)
 #define LMSetMouseLocation(val) ((*(Point *)0x0000082C) = (val))
+#endif
 
 // QuickDraw MacAttack (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetMouseLocation2() (*(Point *)0x00000830)
 #define LMSetMouseLocation2(val) ((*(Point *)0x00000830) = (val))
+#endif
 
 #if TARGET_CPU_68K
 static __inline__ OSErr PPostEvent(INTEGER evcode, LONGINT evmsg, EvQElPtr *qelp);

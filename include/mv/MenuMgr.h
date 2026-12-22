@@ -68,56 +68,96 @@ typedef MCEntry *MCTablePtr;
 typedef MCTablePtr *MCTableHandle;
 
 // MenuMgr IMV-249 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetTopMenuItem() (*(INTEGER *)0x00000A0A)
 #define LMSetTopMenuItem(val) ((*(INTEGER *)0x00000A0A) = (val))
+#endif
 
 // MenuMgr IMV-249 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetAtMenuBottom() (*(INTEGER *)0x00000A0C)
 #define LMSetAtMenuBottom(val) ((*(INTEGER *)0x00000A0C) = (val))
+#endif
 
 // MenuMgr IMI-346 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetMenuList() (*(Handle *)0x00000A1C)
 #define LMSetMenuList(val) ((*(Handle *)0x00000A1C) = (val))
+#endif
 
 // MenuMgr IMI-356 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetMBarEnable() (*(INTEGER *)0x00000A20)
 #define LMSetMBarEnable(val) ((*(INTEGER *)0x00000A20) = (val))
+#endif
 
 // MenuMgr IMI-361 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetMenuFlash() (*(INTEGER *)0x00000A24)
 #define LMSetMenuFlash(val) ((*(INTEGER *)0x00000A24) = (val))
+#endif
 
 // MenuMgr IMI-357 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+INTEGER LMGetTheMenu(void) MAC_IMPORT(LMGetTheMenu);
+#else
 #define LMGetTheMenu() (*(INTEGER *)0x00000A26)
 #define LMSetTheMenu(val) ((*(INTEGER *)0x00000A26) = (val))
+#endif
 
 // MenuMgr IMI-356 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetMBarHook() (*(ProcPtr *)0x00000A2C)
 #define LMSetMBarHook(val) ((*(ProcPtr *)0x00000A2C) = (val))
+#endif
 
 // MenuMgr IMI-356 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetMenuHook() (*(ProcPtr *)0x00000A30)
 #define LMSetMenuHook(val) ((*(ProcPtr *)0x00000A30) = (val))
+#endif
 
 // MenuMgr IMV-249 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetMenuDisable() (*(LONGINT *)0x00000B54)
 #define LMSetMenuDisable(val) ((*(LONGINT *)0x00000B54) = (val))
+#endif
 
 // MenuMgr Private.a (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetMBDFHndl() (*(Handle *)0x00000B58)
 #define LMSetMBDFHndl(val) ((*(Handle *)0x00000B58) = (val))
+#endif
 
 // MenuMgr Private.a (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetMBSaveLoc() (*(Handle *)0x00000B5C)
 #define LMSetMBSaveLoc(val) ((*(Handle *)0x00000B5C) = (val))
+#endif
 
 // MenuMgr IMV-253 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetMBarHeight() (*(INTEGER *)0x00000BAA)
 #define LMSetMBarHeight(val) ((*(INTEGER *)0x00000BAA) = (val))
+#endif
 
 // QuickDraw IMV-242 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetMenuCInfo() (*(MCTableHandle *)0x00000D50)
 #define LMSetMenuCInfo(val) ((*(MCTableHandle *)0x00000D50) = (val))
+#endif
 
 enum { _DrawMenuBar = 0xA937 };
 pascal void DrawMenuBar(void) MAC_IMPORT(DrawMenuBar) M68K_INLINE(0xA937);
@@ -336,7 +376,11 @@ pascal void DisableMenuItem(MenuHandle mh, INTEGER item) MAC_IMPORT(DisableMenuI
 #endif
 #endif
 
+#if !TARGET_API_MAC_CARBON || TARGET_CPU_68K
 #define GetMBarHeight() (LMGetMBarHeight())
+#else
+pascal INTEGER GetMBarHeight(void) MAC_IMPORT(GetMBarHeight);
+#endif
 
 enum { _MenuDispatch = 0xA825 };
 

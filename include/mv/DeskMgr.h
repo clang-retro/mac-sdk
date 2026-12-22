@@ -38,8 +38,13 @@ enum {
 };
 
 // DeskMgr IMI-443 (false);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+Byte LMGetSEvtEnb(void) MAC_IMPORT(LMGetSEvtEnb);
+void LMSetSEvtEnb(Byte value) MAC_IMPORT(LMSetSEvtEnb);
+#else
 #define LMGetSEvtEnb() (*(Byte *)0x0000015C)
 #define LMSetSEvtEnb(val) ((*(Byte *)0x0000015C) = (val))
+#endif
 
 enum { _OpenDeskAcc = 0xA9B6 };
 pascal INTEGER OpenDeskAcc(ConstStringPtr acc) MAC_IMPORT(OpenDeskAcc) M68K_INLINE(0xA9B6);

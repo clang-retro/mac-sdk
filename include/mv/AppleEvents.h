@@ -420,8 +420,11 @@ enum {
 };
 
 // AppleEvents AEGizmo (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetAE_info() (*(AE_info_ptr *)0x000002B6)
 #define LMSetAE_info(val) ((*(AE_info_ptr *)0x000002B6) = (val))
+#endif
 
 // prototypes go here
 MAC_SINCE_GESTALT(0x0701, "7.0.1", "'evnt'") pascal OSErr AEGetCoercionHandler(DescType from_type, DescType to_type, AECoerceDescUPP *hdlr_out, long *refcon_out, Boolean *from_type_is_desc_p_out, Boolean system_handler_p) MAC_IMPORT(AEGetCoercionHandler) M68K_INLINE(0x303C, 0x0B24, 0xA816);

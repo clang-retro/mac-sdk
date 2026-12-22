@@ -215,29 +215,53 @@ def read_inputs(paths, entry="main"):
 
 # ---------------------------------------------------------------- imports
 
+# The code fragments of the CarbonLib file (see carbon-fragments.py). A
+# Carbon program imports only from them.
+CARBON_FRAGMENTS = ("CarbonLib", "Apple;Carbon;Multimedia", "Apple;Carbon;Networking")
+
+
 class Imports:
     """The shared library functions and data that programs can import."""
     def __init__(self, path, carbon):
-        """Read the shared library exports from path (with CarbonLib's when
-        carbon is true)."""
+        """Read the shared library exports from path.
+
+        path    imports.json (gen-imports.py, carbon-fragments.py)
+        carbon  True for a Carbon program: import only from the
+                fragments of CarbonLib, and import them strongly (the
+                program does not start without CarbonLib). False for a
+                classic program: InterfaceLib and the other libraries
+                first, CarbonLib's fragments last and weakly.
+        """
         libs = json.load(open(path, encoding="utf-8"))
         self.where = {}
+        # The library of each name that a Carbon program cannot import,
+        # for the error message.
+        self.elsewhere = {}
         # InterfaceLib first so it wins names that other libraries repeat,
-        # and Apple's private libraries (names like "Apple;Carbon;Networking",
-        # which re-export public calls) last.
-        order = sorted(libs, key=lambda n: (n != "InterfaceLib", ";" in n, n))
-        if carbon:
-            order = ["CarbonLib"] + [n for n in order if n != "CarbonLib"]
-        else:
-            order = [n for n in order if n != "CarbonLib"]
+        # then the other public libraries, then the libraries with ";" in
+        # their names (Apple's private libraries and CarbonLib's fragments).
+        order = sorted(libs, key=lambda n: (n in CARBON_FRAGMENTS, n != "InterfaceLib",
+                                            ";" in n, n))
         for lib in order:
-            weak = libs[lib].get("weak", False)
+            if carbon and lib not in CARBON_FRAGMENTS:
+                table = self.elsewhere
+                weak = False
+            else:
+                table = self.where
+                weak = libs[lib].get("weak", False) and not carbon
             for n in libs[lib]["func"]:
-                self.where.setdefault(n, (lib, "func", weak))
+                table.setdefault(n, (lib, "func", weak))
             for n in libs[lib]["data"]:
-                self.where.setdefault(n, (lib, "data", weak))
+                table.setdefault(n, (lib, "data", weak))
         self.used = {}            # name -> import index
         self.order = []           # [(lib, name, kind, weak)]
+
+    def why_missing(self, name):
+        """Give the reason that name cannot be imported, or "" if no
+        library exports it."""
+        if name in self.elsewhere:
+            return f" ({self.elsewhere[name][0]} exports it, but CarbonLib does not)"
+        return ""
 
     def get(self, name):
         """Give the import entry for name, adding it to the used imports, or
@@ -438,7 +462,8 @@ def link(objs, imports, entry="main", gc=True):
         if idx is None:
             if s.sclass == C_WEAKEXT:
                 return ("null",)
-            raise LinkError(f"{o.path}: undefined symbol {name}")
+            raise LinkError(f"{o.path}: undefined symbol {name}"
+                            f"{imports.why_missing(bare)}")
         return ("import", idx, name.startswith("."))
 
     def toc_word(c):
@@ -809,7 +834,8 @@ def main():
     ap.add_argument("--imports", default=os.path.join(
         os.path.dirname(os.path.abspath(__file__)), "imports.json"))
     ap.add_argument("--carbon", action="store_true",
-                    help="import from CarbonLib before InterfaceLib")
+                    help="a Carbon application: import only from CarbonLib, "
+                    "and add the 'carb' resource")
     ap.add_argument("--name", help="application name (default: output)")
     ap.add_argument("--creator", default="????")
     ap.add_argument("--size", type=int, default=2048,
@@ -836,8 +862,13 @@ def main():
 
     name = a.name or os.path.splitext(os.path.basename(a.output))[0]
     creator = file_type(a.creator)
-    rsrc = resource_fork([(b"cfrg", 0, cfrg(name)),
-                          (b"SIZE", -1, size_res(a.size, a.background_only))])
+    res = [(b"cfrg", 0, cfrg(name)),
+           (b"SIZE", -1, size_res(a.size, a.background_only))]
+    if a.carbon:
+        # An empty 'carb' 0 resource tells Mac OS X that the application
+        # is a Carbon application: it runs natively, not in Classic.
+        res.append((b"carb", 0, b""))
+    rsrc = resource_fork(res)
     if a.pef:
         open(a.pef, "wb").write(pef)
     open(a.output, "wb").write(macbinary(name, file_type(a.type), creator, pef, rsrc))

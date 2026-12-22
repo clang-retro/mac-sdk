@@ -72,6 +72,7 @@ OSErr __mac_cat_info(const char *path, CInfoPBRec *pb, Str255 name) {
     name[0] = 0;
     pb->dirInfo.ioNamePtr = name;
     pb->dirInfo.ioFDirIndex = -1;
+    __mac_current_folder(&pb->dirInfo.ioVRefNum, &pb->dirInfo.ioDrDirID);
   } else {
     if (__mac_path(path, name) < 0)
       return bdNamErr;

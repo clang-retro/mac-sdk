@@ -28,6 +28,7 @@ nav:
   - "Systems and availability": systems.md
   - "The sysroot": sysroot.md
   - "Building applications": building.md
+  - "Carbon applications": carbon.md
   - "C++": cxx.md
   - "The C++ libraries": cxx-libraries.md
   - "The C++ run-time": cxx-runtime.md
@@ -42,6 +43,7 @@ nav:
   - "QuickDraw 3D (softqd3d)": softqd3d.md
   - "Coverage": coverage.md
   - "Completeness": completeness.md
+  - "Carbon completeness": carbon-completeness.md
   - "Tests": tests.md
   - "Not done yet": status.md
   - "Contributing": contributing.md

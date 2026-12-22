@@ -141,84 +141,144 @@ enum {
 };
 
 // OSUtil ThinkC (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetSysVersion() (*(INTEGER *)0x0000015A)
 #define LMSetSysVersion(val) ((*(INTEGER *)0x0000015A) = (val))
+#endif
 
 // OSUtil IMII-392 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetSPValid() (*(Byte *)0x000001F8)
 #define LMSetSPValid(val) ((*(Byte *)0x000001F8) = (val))
+#endif
 
 // OSUtil IMII-392 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetSPATalkA() (*(Byte *)0x000001F9)
 #define LMSetSPATalkA(val) ((*(Byte *)0x000001F9) = (val))
+#endif
 
 // OSUtil IMII-392 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetSPATalkB() (*(Byte *)0x000001FA)
 #define LMSetSPATalkB(val) ((*(Byte *)0x000001FA) = (val))
+#endif
 
 // OSUtil IMII-392 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetSPConfig() (*(Byte *)0x000001FB)
 #define LMSetSPConfig(val) ((*(Byte *)0x000001FB) = (val))
+#endif
 
 // OSUtil IMII-392 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetSPPortA() (*(INTEGER *)0x000001FC)
 #define LMSetSPPortA(val) ((*(INTEGER *)0x000001FC) = (val))
+#endif
 
 // OSUtil IMII-392 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetSPPortB() (*(INTEGER *)0x000001FE)
 #define LMSetSPPortB(val) ((*(INTEGER *)0x000001FE) = (val))
+#endif
 
 // OSUtil IMII-392 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetSPAlarm() (*(LONGINT *)0x00000200)
 #define LMSetSPAlarm(val) ((*(LONGINT *)0x00000200) = (val))
+#endif
 
 // OSUtil IMII-392 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetSPFont() (*(INTEGER *)0x00000204)
 #define LMSetSPFont(val) ((*(INTEGER *)0x00000204) = (val))
+#endif
 
 // OSUtil IMII-369 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetSPKbd() (*(Byte *)0x00000206)
 #define LMSetSPKbd(val) ((*(Byte *)0x00000206) = (val))
+#endif
 
 // OSUtil IMII-392 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetSPPrint() (*(Byte *)0x00000207)
 #define LMSetSPPrint(val) ((*(Byte *)0x00000207) = (val))
+#endif
 
 // OSUtil IMII-392 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetSPVolCtl() (*(Byte *)0x00000208)
 #define LMSetSPVolCtl(val) ((*(Byte *)0x00000208) = (val))
+#endif
 
 // OSUtil IMII-392 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetSPClikCaret() (*(Byte *)0x00000209)
 #define LMSetSPClikCaret(val) ((*(Byte *)0x00000209) = (val))
+#endif
 
 // OSUtil IMII-392 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetSPMisc2() (*(Byte *)0x0000020B)
 #define LMSetSPMisc2(val) ((*(Byte *)0x0000020B) = (val))
+#endif
 
 // OSUtil IMI-260 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetTime() (*(ULONGINT *)0x0000020C)
 #define LMSetTime(val) ((*(ULONGINT *)0x0000020C) = (val))
+#endif
 
 // OSUtil IMII-372 (false);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetCrsrThresh() (*(INTEGER *)0x000008EC)
 #define LMSetCrsrThresh(val) ((*(INTEGER *)0x000008EC) = (val))
+#endif
 
 // OSUtil MPW (false);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetMMUType() (*(Byte *)0x00000CB1)
 #define LMSetMMUType(val) ((*(Byte *)0x00000CB1) = (val))
+#endif
 
 // OSUtil IMV-592 (true-b);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetMMU32Bit() (*(Byte *)0x00000CB2)
 #define LMSetMMU32Bit(val) ((*(Byte *)0x00000CB2) = (val))
+#endif
 
 // OSUtil IMV-466 (false);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetDTQueue() (*(QHdr *)0x00000D92)
 #define LMSetDTQueue(val) ((*(QHdr *)0x00000D92) = (val))
+#endif
 
 // OSUtil IMV (false);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetJDTInstall() (*(ProcPtr *)0x00000D9C)
 #define LMSetJDTInstall(val) ((*(ProcPtr *)0x00000D9C) = (val))
+#endif
 
 enum { _HandToHand = 0xA9E1 };
 #if TARGET_CPU_68K
@@ -325,7 +385,11 @@ MAC_SINCE(0x0070, "0.7") static __inline__ void UpperString(StringPtr s, Boolean
 MAC_SINCE(0x0070, "0.7") pascal void UpperString(StringPtr s, Boolean diac) MAC_IMPORT(UpperString);
 #endif
 
+#if !TARGET_API_MAC_CARBON || TARGET_CPU_68K
 #define GetDateTime(mactimepointer) (*(mactimepointer) = *(ULONGINT*)0x020C)
+#else
+pascal void GetDateTime(ULONGINT *mactimepointer) MAC_IMPORT(GetDateTime);
+#endif
 
 enum { _ReadDateTime = 0xA039 };
 #if TARGET_CPU_68K

@@ -14,7 +14,8 @@ hfsutils' `hcopy -m`. The MacBinary dates are the time of the build.
 Set `SOURCE_DATE_EPOCH` (seconds since 1970) to use a fixed date.
 `--name`, `--creator` and `--size` (the memory
 partition in KB) set the Finder name, the creator code and the `SIZE`
-resource; `--carbon` imports from CarbonLib first on PowerPC;
+resource; `--carbon` makes a Carbon application for PowerPC (see
+[Carbon applications](carbon.md));
 `--console window` puts the C library's `stdin`, `stdout` and `stderr`
 in a window instead of files (see The C library).
 `--type` sets the file type (for example `APPC` for a control panel
@@ -60,9 +61,12 @@ The linkers it runs are in `tools/link/` and can be used on their own:
   and the TOC can be up to 64 KiB: when it is larger than 32 KiB, r2
   points 32 KiB into it. It finds which shared library exports each name in
   `imports.json` (from Retro68's import libraries, by `gen-imports.py`;
-  `macos-exports.py` makes one from a real System Folder and ROM).
-  InterfaceLib wins a name that other libraries also export; CarbonLib,
-  `Apple;Carbon;Networking` and ControlStripLib are imported weakly. On PowerPC the
+  `macos-exports.py` makes one from a real System Folder and ROM, and
+  `carbon-fragments.py` puts the CarbonLib names in the fragments of
+  CarbonLib). InterfaceLib wins a name that other libraries also export.
+  The fragments of CarbonLib come last, and with ControlStripLib they
+  are imported weakly. With `--carbon`, the linker imports only from the
+  fragments of CarbonLib, not weakly, and adds a `carb` 0 resource. On PowerPC the
   headers give each Toolbox call the symbol `__imp_` and its name
   (`MAC_IMPORT`). Thus a program function with the same name, such as
   a Win32 `ShowWindow`, does not replace the Toolbox call. The linker

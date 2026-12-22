@@ -21,153 +21,290 @@ extern "C" {
 // There is also a complete list of low memory globals in globals.cpp,
 // which is not used but might be nice to have.
 // rsys/misc MADEUP (true-b);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetnilhandle() (*(Ptr *)0x00000000)
 #define LMSetnilhandle(val) ((*(Ptr *)0x00000000) = (val))
+#endif
 
 // * NOTE: MacWrite starts writing longwords at location 0x80 for TRAPs
 // rsys/misc WHOKNOWS (true-b);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGettrapvectors() ((LONGINT *)0x00000080)
 #define LMSettrapvectors(val) BlockMoveData((const void *)(val), (void *)0x00000080, sizeof(LONGINT[10]))
+#endif
 
 // rsys/misc WHOKNOWS (true-b);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetdodusesit() (*(Ptr *)0x000000E4)
 #define LMSetdodusesit(val) ((*(Ptr *)0x000000E4) = (val))
+#endif
 
 // * Hypercard does a movel to this location.
 // rsys/misc WHOKNOWS (true-b);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGethyperlong() (*(LONGINT *)0x000001AA)
 #define LMSethyperlong(val) ((*(LONGINT *)0x000001AA) = (val))
+#endif
 
 // * NOTE: mathones is a LONGINT that Mathematica looks at that contains -1
 //  * on a Mac+
 // rsys/misc WHOKNOWS (true-b);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetmathones() (*(LONGINT *)0x00000282)
 #define LMSetmathones(val) ((*(LONGINT *)0x00000282) = (val))
+#endif
 
 // * NOTE: Theoretically ROM85 is mentioned in IMV, but I don't know where.
 //  * On a Mac+ the value 0x7FFF is stored there.
 //  * tim: It is at least on page IMV-328.
 // MacTypes IMV-328 (true-b);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetROM85() (*(INTEGER *)0x0000028E)
 #define LMSetROM85(val) ((*(INTEGER *)0x0000028E) = (val))
+#endif
 
 // DiskDvr IMII-212 (false);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+LONGINT LMGetBufTgFNum(void) MAC_IMPORT(LMGetBufTgFNum);
+void LMSetBufTgFNum(LONGINT value) MAC_IMPORT(LMSetBufTgFNum);
+#else
 #define LMGetBufTgFNum() (*(LONGINT *)0x000002FC)
 #define LMSetBufTgFNum(val) ((*(LONGINT *)0x000002FC) = (val))
+#endif
 
 // DiskDvr IMII-212 (false);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+INTEGER LMGetBufTgFFlg(void) MAC_IMPORT(LMGetBufTgFFlg);
+void LMSetBufTgFFlg(INTEGER value) MAC_IMPORT(LMSetBufTgFFlg);
+#else
 #define LMGetBufTgFFlg() (*(INTEGER *)0x00000300)
 #define LMSetBufTgFFlg(val) ((*(INTEGER *)0x00000300) = (val))
+#endif
 
 // DiskDvr IMII-212 (false);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+INTEGER LMGetBufTgFBkNum(void) MAC_IMPORT(LMGetBufTgFBkNum);
+void LMSetBufTgFBkNum(INTEGER value) MAC_IMPORT(LMSetBufTgFBkNum);
+#else
 #define LMGetBufTgFBkNum() (*(INTEGER *)0x00000302)
 #define LMSetBufTgFBkNum(val) ((*(INTEGER *)0x00000302) = (val))
+#endif
 
 // DiskDvr IMII-212 (false);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+LONGINT LMGetBufTgDate(void) MAC_IMPORT(LMGetBufTgDate);
+void LMSetBufTgDate(LONGINT value) MAC_IMPORT(LMSetBufTgDate);
+#else
 #define LMGetBufTgDate() (*(LONGINT *)0x00000304)
 #define LMSetBufTgDate(val) ((*(LONGINT *)0x00000304) = (val))
+#endif
 
 // MacLinkPC badaccess (true-b);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetMCLKPCmiss1() (*(INTEGER *)0x000003A0)
 #define LMSetMCLKPCmiss1(val) ((*(INTEGER *)0x000003A0) = (val))
+#endif
 
 // MacLinkPC badaccess (true-b);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetMCLKPCmiss2() (*(INTEGER *)0x000003A6)
 #define LMSetMCLKPCmiss2(val) ((*(INTEGER *)0x000003A6) = (val))
+#endif
 
 // * JFLUSH is a guess from disassembling some of Excel 3.0
 // idunno guess (true-b);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetJFLUSH() (*(VoidUPP *)0x000006F4)
 #define LMSetJFLUSH(val) ((*(VoidUPP *)0x000006F4) = (val))
+#endif
 
 // idunno resedit (true-b);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetJResUnknown1() (*(VoidUPP *)0x00000700)
 #define LMSetJResUnknown1(val) ((*(VoidUPP *)0x00000700) = (val))
+#endif
 
 // idunno resedit (true-b);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetJResUnknown2() (*(VoidUPP *)0x00000714)
 #define LMSetJResUnknown2(val) ((*(VoidUPP *)0x00000714) = (val))
+#endif
 
 // * NOTE: The graphing program looks for a -1 in 0x952
 // rsys/misc WHOKNOWS (true-b);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetgraphlooksat() (*(INTEGER *)0x00000952)
 #define LMSetgraphlooksat(val) ((*(INTEGER *)0x00000952) = (val))
+#endif
 
 // * NOTE: MacWrite stores a copy of the trap address for LoadSeg in 954
 // rsys/misc WHOKNOWS (true-b);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetmacwritespace() (*(LONGINT *)0x00000954)
 #define LMSetmacwritespace(val) ((*(LONGINT *)0x00000954) = (val))
+#endif
 
 // MacTypes IMII-362 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetDSErrCode() (*(INTEGER *)0x00000AF0)
 #define LMSetDSErrCode(val) ((*(INTEGER *)0x00000AF0) = (val))
+#endif
 
 // uknown Private.a (true-b);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetSCSIFlags() (*(INTEGER *)0x00000B22)
 #define LMSetSCSIFlags(val) ((*(INTEGER *)0x00000B22) = (val))
+#endif
 
 // rsys/misc WHOKNOWS (true-b);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+LONGINT LMGetLastSPExtra(void) MAC_IMPORT(LMGetLastSPExtra);
+void LMSetLastSPExtra(LONGINT value) MAC_IMPORT(LMSetLastSPExtra);
+#else
 #define LMGetLastSPExtra() (*(LONGINT *)0x00000B4C)
 #define LMSetLastSPExtra(val) ((*(LONGINT *)0x00000B4C) = (val))
+#endif
 
 // rsys/misc MadeUp (true-b);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetlastlowglobal() (*(LONGINT *)0x00002000)
 #define LMSetlastlowglobal(val) ((*(LONGINT *)0x00002000) = (val))
+#endif
 
 // Apple's LowMem.h names for globals declared elsewhere under other names.
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+INTEGER LMGetSysFontSize(void) MAC_IMPORT(LMGetSysFontSize);
+void LMSetSysFontSize(INTEGER value) MAC_IMPORT(LMSetSysFontSize);
+#else
 #define LMGetSysFontSize() (*(INTEGER *)0x00000BA8)
 #define LMSetSysFontSize(val) ((*(INTEGER *)0x00000BA8) = (val))
+#endif
 
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetUnitTableEntryCount() (*(INTEGER *)0x000001D2)
 #define LMSetUnitTableEntryCount(val) ((*(INTEGER *)0x000001D2) = (val))
+#endif
 
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetROMMapInsert() (*(uint8_t *)0x00000B9E)
 #define LMSetROMMapInsert(val) ((*(uint8_t *)0x00000B9E) = (val))
+#endif
 
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetMBTicks() (*(long *)0x0000016E)
 #define LMSetMBTicks(val) ((*(long *)0x0000016E) = (val))
+#endif
 
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetDSWndUpdate() (*(uint8_t *)0x0000015D)
 #define LMSetDSWndUpdate(val) ((*(uint8_t *)0x0000015D) = (val))
+#endif
 
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+uint8_t LMGetCursorNew(void) MAC_IMPORT(LMGetCursorNew);
+void LMSetCursorNew(uint8_t value) MAC_IMPORT(LMSetCursorNew);
+#else
 #define LMGetCursorNew() (*(uint8_t *)0x000008CE)
 #define LMSetCursorNew(val) ((*(uint8_t *)0x000008CE) = (val))
+#endif
 
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+uint8_t LMGetWordRedraw(void) MAC_IMPORT(LMGetWordRedraw);
+void LMSetWordRedraw(uint8_t value) MAC_IMPORT(LMSetWordRedraw);
+#else
 #define LMGetWordRedraw() (*(uint8_t *)0x00000BA5)
 #define LMSetWordRedraw(val) ((*(uint8_t *)0x00000BA5) = (val))
+#endif
 
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetHWCfgFlags() (*(INTEGER *)0x00000B22)
 #define LMSetHWCfgFlags(val) ((*(INTEGER *)0x00000B22) = (val))
+#endif
 
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetRawMouseLocation() (*(Point *)0x0000082C)
 #define LMSetRawMouseLocation(val) ((*(Point *)0x0000082C) = (val))
+#endif
 
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetMouseTemp() (*(Point *)0x00000828)
 #define LMSetMouseTemp(val) ((*(Point *)0x00000828) = (val))
+#endif
 
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetGNEFilter() (*(ProcPtr *)0x0000029A)
 #define LMSetGNEFilter(val) ((*(ProcPtr *)0x0000029A) = (val))
+#endif
 
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+Ptr LMGetHighHeapMark(void) MAC_IMPORT(LMGetHighHeapMark);
+void LMSetHighHeapMark(Ptr value) MAC_IMPORT(LMSetHighHeapMark);
+#else
 #define LMGetHighHeapMark() (*(Ptr *)0x00000BAE)
 #define LMSetHighHeapMark(val) ((*(Ptr *)0x00000BAE) = (val))
+#endif
 
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetKeyTime() (*(long *)0x00000186)
 #define LMSetKeyTime(val) ((*(long *)0x00000186) = (val))
+#endif
 
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetMouseButtonState() (*(uint8_t *)0x00000172)
 #define LMSetMouseButtonState(val) ((*(uint8_t *)0x00000172) = (val))
+#endif
 
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetPortAInfo() (*(uint8_t *)0x00000290)
 #define LMSetPortAInfo(val) ((*(uint8_t *)0x00000290) = (val))
+#endif
 
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetROMMapHandle() (*(Handle *)0x00000B06)
 #define LMSetROMMapHandle(val) ((*(Handle *)0x00000B06) = (val))
+#endif
 
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+Ptr LMGetStackLowPoint(void) MAC_IMPORT(LMGetStackLowPoint);
+void LMSetStackLowPoint(Ptr value) MAC_IMPORT(LMSetStackLowPoint);
+#else
 #define LMGetStackLowPoint() (*(Ptr *)0x00000110)
 #define LMSetStackLowPoint(val) ((*(Ptr *)0x00000110) = (val))
+#endif
 
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetABusGlobals() (*(Ptr *)0x000002D8)
 #define LMSetABusGlobals(val) ((*(Ptr *)0x000002D8) = (val))
+#endif
 
 #ifdef __cplusplus
 }

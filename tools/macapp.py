@@ -173,13 +173,30 @@ def link_68k(cmd):
     return True
 
 
+def find_lib(libdirs, name):
+    """Give the path of the library name in the first of libdirs that has
+    it, or None."""
+    for d in libdirs:
+        if os.path.exists(os.path.join(d, name)):
+            return os.path.join(d, name)
+    return None
+
+
 def build(cpu, a, clang, tmp, large=False):
     """Compile the sources for one CPU and link them; give the linked file."""
     target = TARGETS[cpu]
     libdir = os.path.join(a.lib, {"68k": "m68k"}.get(cpu, cpu))
+    # A Carbon program takes the Mac layer of the C library from
+    # ppc-carbon/ (built with TARGET_API_MAC_CARBON=1), the rest from ppc/.
+    libdirs = ([libdir + "-carbon"] if a.carbon else []) + [libdir]
     # The C library, when runtime/build-libc.sh has made it.
     libc = a.libc and os.path.exists(os.path.join(libdir, "libc.a"))
+    if libc and a.carbon and find_lib(libdirs[:1], "libmacos.a") is None:
+        sys.exit("macapp: no Carbon C library in " + libdirs[0] +
+                 "; run runtime/build-libc.sh again")
     inc = ["-I", os.path.join(SDK, "include")]
+    if a.carbon:
+        inc = ["-DTARGET_API_MAC_CARBON=1"] + inc
     if libc:
         inc = ["-isystem", os.path.join(a.lib, "include")] + inc
     # C++: the C++ library's headers come before the C library's, since
@@ -216,8 +233,7 @@ def build(cpu, a, clang, tmp, large=False):
         libs.insert(0, "libmacconsole.a")
     if a.runtime:
         libs.append("libmacrt.a")
-    objs += [os.path.join(libdir, n) for n in libs
-             if os.path.exists(os.path.join(libdir, n))]
+    objs += [p for p in (find_lib(libdirs, n) for n in libs) if p]
     out = os.path.join(tmp, f"{cpu}.bin") if a.cpu == "fat" else a.output
     args = ["-o", out, "--name", a.name, "--size", str(a.size),
             "--type", a.type] + \
@@ -259,7 +275,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("sources", nargs="+")
     ap.add_argument("-o", dest="output", required=True)
-    ap.add_argument("--cpu", choices=["fat", "68k", "ppc"], default="fat")
+    ap.add_argument("--cpu", choices=["fat", "68k", "ppc"],
+                    help="default: fat, or ppc with --carbon")
     ap.add_argument("--name")
     ap.add_argument("--creator", default="????")
     ap.add_argument("--size", type=int, default=1024,
@@ -287,8 +304,15 @@ def main():
     ap.add_argument("--large", action="store_true",
                     help="68k: compile with -mcmodel=large from the start")
     ap.add_argument("--carbon", action="store_true",
-                    help="PowerPC: import from CarbonLib first")
+                    help="a Carbon application (PowerPC only): compile with "
+                    "TARGET_API_MAC_CARBON=1, import only from CarbonLib "
+                    "and add the 'carb' resource, so that Mac OS X runs it "
+                    "natively")
     a = ap.parse_args(argv)
+    if a.carbon and a.cpu not in (None, "ppc"):
+        sys.exit("macapp: a Carbon application is for PowerPC only "
+                 "(--cpu ppc)")
+    a.cpu = a.cpu or ("ppc" if a.carbon else "fat")
     a.cflags = cflags
     a.name = a.name or os.path.splitext(os.path.basename(a.output))[0]
     if a.code_resource and a.cpu != "68k":

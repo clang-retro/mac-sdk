@@ -196,3 +196,13 @@
         value: 32
       - name: kDeleteCharCode
         value: 127
+
+# Carbon: the mouse location in global coordinates, without a port
+# (CarbonLib 1.0 and Mac OS X).
+- api: carbon
+  function:
+    name: GetGlobalMouse
+    args:
+      - name: globalMouse
+        type: Point *
+    m68k: none

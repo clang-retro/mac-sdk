@@ -21,20 +21,32 @@ typedef enum {
 } exist_enum_t;
 
 // SysErr IMII-359 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetDSAlertTab() (*(Ptr *)0x000002BA)
 #define LMSetDSAlertTab(val) ((*(Ptr *)0x000002BA) = (val))
+#endif
 
 // SysErr IMII-362 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetDSAlertRect() (*(Rect *)0x000003F8)
 #define LMSetDSAlertRect(val) ((*(Rect *)0x000003F8) = (val))
+#endif
 
 // SysError SysEqu.a (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetWWExist() (*(Byte *)0x000008F2)
 #define LMSetWWExist(val) ((*(Byte *)0x000008F2) = (val))
+#endif
 
 // SysError SysEqu.a (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetQDExist() (*(Byte *)0x000008F3)
 #define LMSetQDExist(val) ((*(Byte *)0x000008F3) = (val))
+#endif
 
 enum { _SysError = 0xA9C9 };
 pascal void SysError(int16_t errorcode) MAC_IMPORT(SysError) M68K_INLINE(0xA9C9);

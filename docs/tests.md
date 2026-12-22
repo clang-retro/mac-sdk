@@ -12,7 +12,9 @@ against the ROM, and links every example into a fat application. With
 with `PICOLIBC_SRC` set as well it builds the C library and runs its
 tests (`tests/libc.c`, `tests/console.c`, `tests/thread.c`,
 `tests/net.c`, `tests/ot.c` and the soft float test,
-`tests/softfloat68k.c`). It also builds libc++ and runs `tests/cxx.cpp`,
+`tests/softfloat68k.c`). It also runs `tests/libc.c` and
+`tests/console.c` as Carbon programs (`macapp.py --carbon`), with the
+Mac layer of `lib/ppc-carbon/`. It also builds libc++ and runs `tests/cxx.cpp`,
 `tests/cxxthread.cpp` and `tests/cxx26.cpp` with it. With `GCC_SRC` set
 too, it builds libstdc++ and runs `tests/cxx.cpp` and
 `tests/cxxthread.cpp` with it.

@@ -50,20 +50,34 @@ struct DefOSRec {
 typedef DefOSRec *DefOSPtr;
 
 // StartMgr IMV-348 (true-b);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+Byte LMGetCPUFlag(void) MAC_IMPORT(LMGetCPUFlag);
+void LMSetCPUFlag(Byte value) MAC_IMPORT(LMSetCPUFlag);
+#else
 #define LMGetCPUFlag() (*(Byte *)0x0000012F)
 #define LMSetCPUFlag(val) ((*(Byte *)0x0000012F) = (val))
+#endif
 
 // StartMgr IMV (false);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetTimeDBRA() (*(INTEGER *)0x00000D00)
 #define LMSetTimeDBRA(val) ((*(INTEGER *)0x00000D00) = (val))
+#endif
 
 // StartMgr IMV (false);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetTimeSCCDB() (*(INTEGER *)0x00000D02)
 #define LMSetTimeSCCDB(val) ((*(INTEGER *)0x00000D02) = (val))
+#endif
 
 // StartMgr IMV (false);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetTimeSCSIDB() (*(INTEGER *)0x00000DA6)
 #define LMSetTimeSCSIDB(val) ((*(INTEGER *)0x00000DA6) = (val))
+#endif
 
 enum { _GetDefaultStartup = 0xA07D };
 #if TARGET_CPU_68K

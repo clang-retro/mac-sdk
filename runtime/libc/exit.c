@@ -37,7 +37,12 @@ void __crt_main(void) {
 #define EXIT_STATUS_AT ((volatile long *)0x0A78)
 
 void _exit(int status) {
+#if TARGET_API_MAC_CARBON
+  /* Mac OS X has no low memory; Carbon programs give no exit status. */
+  (void)status;
+#else
   *EXIT_STATUS_AT = status;
+#endif
   __mac_console_close();
   ExitToShell();
   for (;;)

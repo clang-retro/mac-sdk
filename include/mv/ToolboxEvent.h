@@ -19,32 +19,59 @@ extern "C" {
 #endif
 
 // ToolboxEvent IMI-246 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+INTEGER LMGetKeyThresh(void) MAC_IMPORT(LMGetKeyThresh);
+void LMSetKeyThresh(INTEGER value) MAC_IMPORT(LMSetKeyThresh);
+#else
 #define LMGetKeyThresh() (*(INTEGER *)0x0000018E)
 #define LMSetKeyThresh(val) ((*(INTEGER *)0x0000018E) = (val))
+#endif
 
 // ToolboxEvent IMI-246 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+INTEGER LMGetKeyRepThresh(void) MAC_IMPORT(LMGetKeyRepThresh);
+void LMSetKeyRepThresh(INTEGER value) MAC_IMPORT(LMSetKeyRepThresh);
+#else
 #define LMGetKeyRepThresh() (*(INTEGER *)0x00000190)
 #define LMSetKeyRepThresh(val) ((*(INTEGER *)0x00000190) = (val))
+#endif
 
 // ToolboxEvent IMI-260 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetDoubleTime() (*(LONGINT *)0x000002F0)
 #define LMSetDoubleTime(val) ((*(LONGINT *)0x000002F0) = (val))
+#endif
 
 // ToolboxEvent IMI-260 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetCaretTime() (*(LONGINT *)0x000002F4)
 #define LMSetCaretTime(val) ((*(LONGINT *)0x000002F4) = (val))
+#endif
 
 // ToolboxEvent IMI-258 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+Byte LMGetScrDmpEnb(void) MAC_IMPORT(LMGetScrDmpEnb);
+void LMSetScrDmpEnb(Byte value) MAC_IMPORT(LMSetScrDmpEnb);
+#else
 #define LMGetScrDmpEnb() (*(Byte *)0x000002F8)
 #define LMSetScrDmpEnb(val) ((*(Byte *)0x000002F8) = (val))
+#endif
 
 // ToolboxEvent IMI-261 (false);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetJournalFlag() (*(INTEGER *)0x000008DE)
 #define LMSetJournalFlag(val) ((*(INTEGER *)0x000008DE) = (val))
+#endif
 
 // ToolboxEvent IMI-261 (false);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetJournalRef() (*(INTEGER *)0x000008E8)
 #define LMSetJournalRef(val) ((*(INTEGER *)0x000008E8) = (val))
+#endif
 
 enum { _KeyTranslate = 0xA9C3 };
 MAC_SINCE(0x0200, "2.0") pascal unsigned long KeyTranslate(Ptr mapp, uint16_t code, unsigned long *state) MAC_IMPORT(KeyTranslate) M68K_INLINE(0xA9C3);

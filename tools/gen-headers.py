@@ -24,6 +24,7 @@ m68k-apple-macos and powerpc-apple-macos9 targets:
     like Apple's headers, except those marked `align: power`.
 """
 import argparse
+import json
 import os
 import re
 import sys
@@ -295,16 +296,33 @@ class Generator:
             out.append("#pragma options align=reset")
 
     def lowmem(self, v, out):
+        """Write LMGetX and LMSetX for the low-memory global v.
+
+        Classic programs read and write the global at its address. A
+        Carbon program cannot (Mac OS X has no low memory there): it gets
+        the functions that CarbonLib exports, and no LMGetX or LMSetX for
+        the other globals."""
         addr = hexlit(v["address"], 32)
+        name = v["name"]
         m = re.match(r"^(.*)\[[^\[\]]*\]$", v["type"])
         if m:
-            out.append(f"#define LMGet{v['name']}() (({ctype_of(m.group(1))} *){addr})")
-            out.append(f"#define LMSet{v['name']}(val) BlockMoveData((const void *)(val), "
-                       f"(void *){addr}, sizeof({ctype_of(v['type'])}))")
+            elem = ctype_of(m.group(1))
+            get = f"#define LMGet{name}() (({elem} *){addr})"
+            set_ = (f"#define LMSet{name}(val) BlockMoveData((const void *)(val), "
+                    f"(void *){addr}, sizeof({ctype_of(v['type'])}))")
+            protos = [f"{elem} *LMGet{name}(void) MAC_IMPORT(LMGet{name});",
+                      f"void LMSet{name}(const {elem} *value) MAC_IMPORT(LMSet{name});"]
         else:
-            e = f"(*({ctype_of(v['type'])} *){addr})"
-            out.append(f"#define LMGet{v['name']}() {e}")
-            out.append(f"#define LMSet{v['name']}(val) ({e} = (val))")
+            ctype = ctype_of(v["type"])
+            e = f"(*({ctype} *){addr})"
+            get = f"#define LMGet{name}() {e}"
+            set_ = f"#define LMSet{name}(val) ({e} = (val))"
+            protos = [f"{decl(v['type'], 'LMGet' + name + '(void)')} MAC_IMPORT(LMGet{name});",
+                      f"void LMSet{name}({decl(v['type'], 'value')}) MAC_IMPORT(LMSet{name});"]
+        carbon = [p for p, fn in zip(protos, ("LMGet", "LMSet"))
+                  if fn + name in CARBON_EXPORTS]
+        out += ["#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K"] + carbon + \
+            ["#else", get, set_, "#endif"]
 
     def procinfo(self, ret, args):
         def enc(t):
@@ -534,6 +552,10 @@ class Generator:
             cond = {"carbon": "!TARGET_API_MAC_CARBON", "ppc": "TARGET_CPU_68K",
                     "m68k": "!TARGET_CPU_68K"}.get(
                         str(fun.get("noinline", "")).lower())
+            # A Carbon program calls CarbonLib's function: the inline
+            # code may read low memory, which Mac OS X does not have.
+            if not cond and name in CARBON_EXPORTS:
+                cond = "!TARGET_API_MAC_CARBON || TARGET_CPU_68K"
             if cond:
                 out += [f"#if {cond}", macro, "#else", proto + ";", "#endif"]
             else:
@@ -668,6 +690,18 @@ def load_availability():
 
 AVAIL = {}
 
+# The names that CarbonLib exports (tools/link/imports.json): the
+# low-memory accessors that a Carbon program can call.
+CARBON_EXPORTS = set()
+
+
+def load_carbon_exports():
+    """Give the names that the fragments of CarbonLib export."""
+    path = os.path.join(ROOT, "tools", "link", "imports.json")
+    libs = json.load(open(path, encoding="utf-8"))
+    return {n for lib in ("CarbonLib", "Apple;Carbon;Multimedia", "Apple;Carbon;Networking")
+            for kind in ("func", "data") for n in libs.get(lib, {}).get(kind, [])}
+
 
 def topsort(headers):
     order, done = [], set()
@@ -769,6 +803,7 @@ def main():
     ap.add_argument("--out", default="include")
     a = ap.parse_args()
     AVAIL.update(load_availability())
+    CARBON_EXPORTS.update(load_carbon_exports())
 
     headers = {}
     for f in sorted(os.listdir(a.defs)):

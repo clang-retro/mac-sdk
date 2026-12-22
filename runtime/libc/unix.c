@@ -28,6 +28,20 @@
 #include <Gestalt.h>
 #include <PPCToolbox.h>
 #include "macos.h"
+
+#if TARGET_API_MAC_CARBON
+/* Carbon has no PPC Toolbox: ppc_start fails, so AF_UNIX sockets and
+   named pipes give EAFNOSUPPORT, and the other calls do not run. */
+#define PPCInit() ((OSErr)-4)  /* unimpErr */
+#define PPC_ABSENT(pb) ((void)((pb)->ioResult = -4))
+#define PPCOpenAsync PPC_ABSENT
+#define PPCInformAsync PPC_ABSENT
+#define PPCStartAsync PPC_ABSENT
+#define PPCWriteAsync PPC_ABSENT
+#define PPCReadAsync PPC_ABSENT
+#define PPCEndAsync PPC_ABSENT
+#define PPCCloseAsync PPC_ABSENT
+#endif
 #include "socket.h"
 
 /* The PPC Toolbox's results, which the headers do not name. */

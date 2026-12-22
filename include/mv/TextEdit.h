@@ -214,20 +214,32 @@ typedef Byte *CharsPtr;
 typedef Byte **CharsHandle;
 
 // TextEdit IMI-391 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetTEDoText() (*(ProcPtr *)0x00000A70)
 #define LMSetTEDoText(val) ((*(ProcPtr *)0x00000A70) = (val))
+#endif
 
 // TextEdit IMI-391 (false);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetTERecal() (*(ProcPtr *)0x00000A74)
 #define LMSetTERecal(val) ((*(ProcPtr *)0x00000A74) = (val))
+#endif
 
 // TextEdit IMI-389 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetTEScrpLength() (*(INTEGER *)0x00000AB0)
 #define LMSetTEScrpLength(val) ((*(INTEGER *)0x00000AB0) = (val))
+#endif
 
 // TextEdit IMI-389 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetTEScrpHandle() (*(Handle *)0x00000AB4)
 #define LMSetTEScrpHandle(val) ((*(Handle *)0x00000AB4) = (val))
+#endif
 
 enum { _TEDispatch = 0xA83D };
 

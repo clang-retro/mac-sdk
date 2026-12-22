@@ -221,8 +221,11 @@ enum {
 };
 
 // ScriptMgr ToolEqu.a (true-b);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetTESysJust() (*(INTEGER *)0x00000BAC)
 #define LMSetTESysJust(val) ((*(INTEGER *)0x00000BAC) = (val))
+#endif
 
 enum { _ScriptUtil = 0xA8B5 };
 

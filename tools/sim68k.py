@@ -1188,6 +1188,10 @@ class FakeOS:
         elif op == 0xA00B:                      # Rename
             n = self.name(self.r32(pb + 18))
             new = self.name(self.r32(pb + 28))
+            # A new name without ":" is a name in the file's own folder.
+            folder = n.rpartition(":")[0]
+            if folder and ":" not in new:
+                new = folder + ":" + new
             if n not in self.files:
                 err = -43
             elif new in self.files:

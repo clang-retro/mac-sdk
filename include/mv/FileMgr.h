@@ -545,40 +545,69 @@ typedef FSSpec *FSSpecPtr;
 typedef FSSpecPtr FSSpecArrayPtr;
 
 // FileMgr IMIV-212 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+INTEGER LMGetBootDrive(void) MAC_IMPORT(LMGetBootDrive);
+void LMSetBootDrive(INTEGER value) MAC_IMPORT(LMSetBootDrive);
+#else
 #define LMGetBootDrive() (*(INTEGER *)0x00000210)
 #define LMSetBootDrive(val) ((*(INTEGER *)0x00000210) = (val))
+#endif
 
 // FileMgr IMIV-182 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetDrvQHdr() (*(QHdr *)0x00000308)
 #define LMSetDrvQHdr(val) ((*(QHdr *)0x00000308) = (val))
+#endif
 
 // FileMgr ThinkC (false);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetEjectNotify() (*(ProcPtr *)0x00000338)
 #define LMSetEjectNotify(val) ((*(ProcPtr *)0x00000338) = (val))
+#endif
 
 // FileMgr IMIV-179 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetFCBSPtr() (*(Ptr *)0x0000034E)
 #define LMSetFCBSPtr(val) ((*(Ptr *)0x0000034E) = (val))
+#endif
 
 // FileMgr IMIV-178 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetDefVCBPtr() (*(VCBPtr *)0x00000352)
 #define LMSetDefVCBPtr(val) ((*(VCBPtr *)0x00000352) = (val))
+#endif
 
 // FileMgr IMIV-178 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetVCBQHdr() (*(QHdr *)0x00000356)
 #define LMSetVCBQHdr(val) ((*(QHdr *)0x00000356) = (val))
+#endif
 
 // FileMgr IMIV-176 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetFSQHdr() (*(QHdr *)0x00000360)
 #define LMSetFSQHdr(val) ((*(QHdr *)0x00000360) = (val))
+#endif
 
 // FileMgr idunno (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetWDCBsPtr() (*(Ptr *)0x00000372)
 #define LMSetWDCBsPtr(val) ((*(Ptr *)0x00000372) = (val))
+#endif
 
 // FileMgr MPW (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetDefVRefNum() (*(INTEGER *)0x00000384)
 #define LMSetDefVRefNum(val) ((*(INTEGER *)0x00000384) = (val))
+#endif
 
 // * Note: MacLinkPC+ loads 0x358 into a register (i.e. the address of the
 //  * pointer to the first element on the VCB queue) and then uses
@@ -588,12 +617,20 @@ typedef FSSpecPtr FSSpecArrayPtr;
 //  * here and set them to zero in executor.
 // const LowMemGlobal<Ptr> FmtDefaults { 0x39E }; // FileMgr ThinkC (false);
 // FileMgr IMIV-212 (false);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+Ptr LMGetToExtFS(void) MAC_IMPORT(LMGetToExtFS);
+void LMSetToExtFS(Ptr value) MAC_IMPORT(LMSetToExtFS);
+#else
 #define LMGetToExtFS() (*(Ptr *)0x000003F2)
 #define LMSetToExtFS(val) ((*(Ptr *)0x000003F2) = (val))
+#endif
 
 // FileMgr IMIV-97 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetFSFCBLen() (*(INTEGER *)0x000003F6)
 #define LMSetFSFCBLen(val) ((*(INTEGER *)0x000003F6) = (val))
+#endif
 
 #if TARGET_CPU_68K
 static __inline__ OSErr FSOpen(ConstStringPtr filen, INTEGER vrn, INTEGER *rn);

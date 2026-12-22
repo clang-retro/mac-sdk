@@ -18,8 +18,9 @@ To measure again, run `python3 tools/completeness.py` with `CLANG` set to clang-
 
 ## Not in the reference
 
-- Apple;Carbon;Networking: Carbon (CarbonLib), a different API.
-- CarbonLib: Carbon (CarbonLib), a different API.
+- Apple;Carbon;Multimedia: Carbon (CarbonLib), a different API ([Carbon completeness](carbon-completeness.md)).
+- Apple;Carbon;Networking: Carbon (CarbonLib), a different API ([Carbon completeness](carbon-completeness.md)).
+- CarbonLib: Carbon (CarbonLib), a different API ([Carbon completeness](carbon-completeness.md)).
 - MathLib: the C math library; the SDK uses its own C library (picolibc).
 
 ## By library

@@ -5,6 +5,8 @@
 
 Completeness: 95% ([how we measure](docs/completeness.md))
 
+Carbon completeness: 69% ([how we measure](docs/carbon-completeness.md))
+
 The classic Mac OS SDK lets you make applications for System 0.1 to
 Mac OS 9, on 68k and PowerPC, with clang from
 [clang-retro/llvm](https://github.com/clang-retro/llvm). It has Toolbox
@@ -36,6 +38,7 @@ Refer to [Installing](docs/install.md) for all of the options, and to
 - [Installing](docs/install.md)
 - [The sysroot](docs/sysroot.md)
 - [Building applications](docs/building.md)
+- [Carbon applications](docs/carbon.md)
 - [The Toolbox headers](docs/headers.md)
 - [Which System has which call](docs/availability.md)
 - [Tests](docs/tests.md)

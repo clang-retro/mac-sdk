@@ -12,6 +12,11 @@
  * is the end of input. When the program ends, the window stays until a
  * key is pressed or the window is clicked, so its output can be read.
  *
+ * Built with TARGET_API_MAC_CARBON=1 (lib/ppc-carbon), it uses only what
+ * CarbonLib exports: a Carbon program does not initialize the Toolbox
+ * managers, and Mac OS X buffers what is drawn in a window until
+ * QDFlushPortBuffer.
+ *
  * Copyright (C) clang-retro contributors.
  * SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception */
 #include <stdio.h>
@@ -32,7 +37,9 @@
 
 int _console_toolbox = 1;
 
+#if !TARGET_API_MAC_CARBON
 static QDGlobals console_qd;
+#endif
 static WindowPtr win;
 static RgnHandle scrolled;      /* what ScrollRect uncovers */
 static int state;               /* 0 not open yet, 1 open, -1 ended */
@@ -61,6 +68,16 @@ static void open_window(void) {
   FontInfo fi;
   int i;
   state = -1;
+#if TARGET_API_MAC_CARBON
+  {
+    /* CarbonLib initializes the managers itself. */
+    BitMap bits;
+    if (_console_toolbox)
+      InitCursor();
+    GetQDGlobalsScreenBits(&bits);
+    screen = bits.bounds;
+  }
+#else
   if (_console_toolbox) {
     InitGraf(&console_qd.thePort);
     InitFonts();
@@ -75,6 +92,7 @@ static void open_window(void) {
     /* The program's own QuickDraw globals: the screen is GrayRgn's box. */
     screen = (**GetGrayRgn()).rgnBBox;
   }
+#endif
   if (screen.right - screen.left < 200 || screen.bottom - screen.top < 150)
     SetRect(&screen, 0, 0, 512, 342);   /* a Mac Plus */
   SetRect(&bounds, 0, 0, 10, 10);
@@ -83,7 +101,11 @@ static void open_window(void) {
   scrolled = NewRgn();
   if (!win || !scrolled)
     return;
+#if TARGET_API_MAC_CARBON
+  SetPortWindowPort(win);
+#else
   SetPort(win);
+#endif
   TextFont(4);                  /* Monaco */
   TextSize(9);
   GetFontInfo(&fi);
@@ -186,9 +208,14 @@ static int next_key(void) {
   EventRecord ev;
   WindowPtr w;
   for (;;) {
+#if TARGET_API_MAC_CARBON
+    if (!WaitNextEvent(everyEvent, &ev, 10, NULL))
+      continue;
+#else
     SystemTask();
     if (!GetNextEvent(everyEvent, &ev))
       continue;
+#endif
     switch (ev.what) {
     case keyDown:
     case autoKey: {
@@ -204,12 +231,22 @@ static int next_key(void) {
       break;
     case mouseDown:
       switch (FindWindow(ev.where, &w)) {
+#if TARGET_API_MAC_CARBON
+      case inDrag: {
+        /* Regions are opaque in Carbon. */
+        Rect desk;
+        GetRegionBounds(GetGrayRgn(), &desk);
+        DragWindow(w, ev.where, &desk);
+        break;
+      }
+#else
       case inSysWindow:
         SystemClick(&ev, w);
         break;
       case inDrag:
         DragWindow(w, ev.where, &(**GetGrayRgn()).rgnBBox);
         break;
+#endif
       case inGoAway:
         if (w == win && TrackGoAway(w, ev.where))
           return -1;
@@ -228,8 +265,12 @@ static int next_key(void) {
 void __mac_console_write(const void *buf, size_t n) {
   if (state == 0)
     open_window();
-  if (state > 0)
+  if (state > 0) {
     put(buf, n);
+#if TARGET_API_MAC_CARBON
+    QDFlushPortBuffer(GetWindowPort(win), NULL);
+#endif
+  }
 }
 
 long __mac_console_read(void *buf, size_t n) {

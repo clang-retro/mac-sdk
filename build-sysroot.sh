@@ -22,6 +22,7 @@
 #   lib/m68k/ lib/ppc/  libmacrt.a (the builtins), libc.a, libmacos.a,
 #                       libmacconsole.a, libc++.a, libc++abi.a,
 #                       libunwind.a, and libstdc++.a and libsupc++.a
+#   lib/ppc-carbon/     libmacos.a and libmacconsole.a for Carbon programs
 #   tools/macapp.py     the compiler and linker driver
 #   tools/link/         the linkers (codelink.py, peflink.py, fatlink.py),
 #                       start.S and the import index

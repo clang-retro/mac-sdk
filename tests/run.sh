@@ -166,6 +166,13 @@ if [ -n "$LLVM_SRC" ] && [ -n "$PICOLIBC_SRC" ]; then
   # OpenGL is PowerPC only.
   CLANG="$CLANG" python3 tools/macapp.py --cpu ppc --lib "$APPS/lib" \
     -o "$APPS/gl-ppc.bin" -- -Wall -Werror tests/gl.c >/dev/null
+  # Carbon programs (PowerPC only): the C library and the console window
+  # of lib/ppc-carbon, which import only from CarbonLib.
+  CLANG="$CLANG" python3 tools/macapp.py --carbon --lib "$APPS/lib" \
+    -o "$APPS/libc-carbon.bin" -- -Wall -Werror tests/libc.c >/dev/null
+  CLANG="$CLANG" python3 tools/macapp.py --carbon --lib "$APPS/lib" \
+    --console window -o "$APPS/console-carbon.bin" -- -Wall -Werror \
+    tests/console.c >/dev/null
   if python3 -c "import unicorn" 2>/dev/null; then
     for c in 68000 68020; do
       python3 tools/sim68k.py --cpu $c --os --files --exit-anywhere --input "typed\nline\n" \
@@ -240,6 +247,15 @@ if [ -n "$LLVM_SRC" ] && [ -n "$PICOLIBC_SRC" ]; then
       >"$APPS/sim.txt" 2>&1 || { cat "$APPS/sim.txt"; exit 1; }
     grep -q "DrawText('console ok')" "$APPS/sim.txt" ||
       { echo "console window on PowerPC:"; cat "$APPS/sim.txt"; exit 1; }
+    python3 tools/simppc.py --files --input "typed\nline\n" \
+      "$APPS/libc-carbon.bin" >"$APPS/sim.txt" || { cat "$APPS/sim.txt"; exit 1; }
+    if grep -q FAILED "$APPS/sim.txt" || ! grep -q "^all ok" "$APPS/sim.txt"; then
+      echo "libc in a Carbon program:"; cat "$APPS/sim.txt"; exit 1
+    fi
+    python3 tools/simppc.py --keys "Ada\n" "$APPS/console-carbon.bin" \
+      >"$APPS/sim.txt" 2>&1 || { cat "$APPS/sim.txt"; exit 1; }
+    grep -q "DrawText('console ok')" "$APPS/sim.txt" ||
+      { echo "console window in a Carbon program:"; cat "$APPS/sim.txt"; exit 1; }
     echo "libc: ok"
   else
     echo "libc: linked (install unicorn to run it)"

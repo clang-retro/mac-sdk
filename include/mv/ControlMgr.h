@@ -162,8 +162,11 @@ struct AuxCtlRec {
 };
 
 // ControlMgr IMV-216 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetAuxCtlHead() (*(AuxCtlHandle *)0x00000CD4)
 #define LMSetAuxCtlHead(val) ((*(AuxCtlHandle *)0x00000CD4) = (val))
+#endif
 
 enum { _SetControlTitle = 0xA95F };
 pascal void SetControlTitle(ControlHandle c, ConstStringPtr t) MAC_IMPORT(SetControlTitle) M68K_INLINE(0xA95F);

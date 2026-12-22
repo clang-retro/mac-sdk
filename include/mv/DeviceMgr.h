@@ -132,52 +132,92 @@ enum {
 };
 
 // DeviceMgr IMII-192 (false);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetUTableBase() (*(DCtlHandlePtr *)0x0000011C)
 #define LMSetUTableBase(val) ((*(DCtlHandlePtr *)0x0000011C) = (val))
+#endif
 
 // DeviceMgr IMII-197 (false);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetLvl1DT() ((ProcPtr *)0x00000192)
 #define LMSetLvl1DT(val) BlockMoveData((const void *)(val), (void *)0x00000192, sizeof(ProcPtr[8]))
+#endif
 
 // DeviceMgr IMII-198 (false);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+ProcPtr *LMGetLvl2DT(void) MAC_IMPORT(LMGetLvl2DT);
+void LMSetLvl2DT(const ProcPtr *value) MAC_IMPORT(LMSetLvl2DT);
+#else
 #define LMGetLvl2DT() ((ProcPtr *)0x000001B2)
 #define LMSetLvl2DT(val) BlockMoveData((const void *)(val), (void *)0x000001B2, sizeof(ProcPtr[8]))
+#endif
 
 // DeviceMgr ThinkC (true-b);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetUnitNtryCnt() (*(INTEGER *)0x000001D2)
 #define LMSetUnitNtryCnt(val) ((*(INTEGER *)0x000001D2) = (val))
+#endif
 
 // DeviceMgr IMIII-39 (true-b);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetVIA() (*(Ptr *)0x000001D4)
 #define LMSetVIA(val) ((*(Ptr *)0x000001D4) = (val))
+#endif
 
 // DeviceMgr IMII-199 (false);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetSCCRd() (*(Ptr *)0x000001D8)
 #define LMSetSCCRd(val) ((*(Ptr *)0x000001D8) = (val))
+#endif
 
 // DeviceMgr IMII-199 (false);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetSCCWr() (*(Ptr *)0x000001DC)
 #define LMSetSCCWr(val) ((*(Ptr *)0x000001DC) = (val))
+#endif
 
 // DeviceMgr ThinkC (false);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetIWM() (*(Ptr *)0x000001E0)
 #define LMSetIWM(val) ((*(Ptr *)0x000001E0) = (val))
+#endif
 
 // DeviceMgr IMII-199 (false);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetExtStsDT() ((ProcPtr *)0x000002BE)
 #define LMSetExtStsDT(val) BlockMoveData((const void *)(val), (void *)0x000002BE, sizeof(ProcPtr[4]))
+#endif
 
 // DeviceMgr IMII-194 (false);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetJFetch() (*(Ptr *)0x000008F4)
 #define LMSetJFetch(val) ((*(Ptr *)0x000008F4) = (val))
+#endif
 
 // DeviceMgr IMII-195 (false);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+Ptr LMGetJStash(void) MAC_IMPORT(LMGetJStash);
+void LMSetJStash(Ptr value) MAC_IMPORT(LMSetJStash);
+#else
 #define LMGetJStash() (*(Ptr *)0x000008F8)
 #define LMSetJStash(val) ((*(Ptr *)0x000008F8) = (val))
+#endif
 
 // DeviceMgr IMII-195 (false);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetJIODone() (*(Ptr *)0x000008FC)
 #define LMSetJIODone(val) ((*(Ptr *)0x000008FC) = (val))
+#endif
 
 enum { _PBControlSync = 0xA004 };
 #if TARGET_CPU_68K

@@ -33,24 +33,39 @@ struct ScrapStuff {
 typedef ScrapStuff *PScrapStuff;
 
 // ScrapMgr IMI-457 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetScrapSize() (*(LONGINT *)0x00000960)
 #define LMSetScrapSize(val) ((*(LONGINT *)0x00000960) = (val))
+#endif
 
 // ScrapMgr IMI-457 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetScrapHandle() (*(Handle *)0x00000964)
 #define LMSetScrapHandle(val) ((*(Handle *)0x00000964) = (val))
+#endif
 
 // ScrapMgr IMI-457 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetScrapCount() (*(INTEGER *)0x00000968)
 #define LMSetScrapCount(val) ((*(INTEGER *)0x00000968) = (val))
+#endif
 
 // ScrapMgr IMI-457 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetScrapState() (*(INTEGER *)0x0000096A)
 #define LMSetScrapState(val) ((*(INTEGER *)0x0000096A) = (val))
+#endif
 
 // ScrapMgr IMI-457 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetScrapName() (*(StringPtr *)0x0000096C)
 #define LMSetScrapName(val) ((*(StringPtr *)0x0000096C) = (val))
+#endif
 
 enum { _InfoScrap = 0xA9F9 };
 pascal PScrapStuff InfoScrap(void) MAC_IMPORT(InfoScrap) M68K_INLINE(0xA9F9);

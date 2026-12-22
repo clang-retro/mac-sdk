@@ -20,20 +20,32 @@ extern "C" {
 #endif
 
 // AppleTalk IMII-305 (true-b);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetPortBUse() (*(Byte *)0x00000291)
 #define LMSetPortBUse(val) ((*(Byte *)0x00000291) = (val))
+#endif
 
 // AppleTalk IMII-328 (false);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetABusVars() (*(Ptr *)0x000002D8)
 #define LMSetABusVars(val) ((*(Ptr *)0x000002D8) = (val))
+#endif
 
 // AppleTalk MPW (false);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetABusDCE() (*(Ptr *)0x000002DC)
 #define LMSetABusDCE(val) ((*(Ptr *)0x000002DC) = (val))
+#endif
 
 // The LAP Manager's entry point (LAPMgrPtr); calls go to 2 bytes past it.
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetATalkHk2() (*(Ptr *)0x00000B18)
 #define LMSetATalkHk2(val) ((*(Ptr *)0x00000B18) = (val))
+#endif
 
 enum {
     mppUnitNum = 9,

@@ -180,8 +180,13 @@ struct TPrDlg {
 typedef TPrDlg *TPPrDlg;
 
 // PrintMgr IMII-161 (true-b);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+INTEGER LMGetPrintErr(void) MAC_IMPORT(LMGetPrintErr);
+void LMSetPrintErr(INTEGER value) MAC_IMPORT(LMSetPrintErr);
+#else
 #define LMGetPrintErr() (*(INTEGER *)0x00000944)
 #define LMSetPrintErr(val) ((*(INTEGER *)0x00000944) = (val))
+#endif
 
 enum { _PrGlue = 0xA8FD };
 

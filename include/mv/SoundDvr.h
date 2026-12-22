@@ -84,24 +84,49 @@ struct FTSynthRec {
 typedef FTSynthRec *FTsynthPtr;
 
 // SoundDvr IMII-232 (true-b);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+Byte LMGetSdVolume(void) MAC_IMPORT(LMGetSdVolume);
+void LMSetSdVolume(Byte value) MAC_IMPORT(LMSetSdVolume);
+#else
 #define LMGetSdVolume() (*(Byte *)0x00000260)
 #define LMSetSdVolume(val) ((*(Byte *)0x00000260) = (val))
+#endif
 
 // SoundDvr IMII-227 (false);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+FTSndRecPtr LMGetSoundPtr(void) MAC_IMPORT(LMGetSoundPtr);
+void LMSetSoundPtr(FTSndRecPtr value) MAC_IMPORT(LMSetSoundPtr);
+#else
 #define LMGetSoundPtr() (*(FTSndRecPtr *)0x00000262)
 #define LMSetSoundPtr(val) ((*(FTSndRecPtr *)0x00000262) = (val))
+#endif
 
 // SoundDvr IMIII-21 (true-b);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+Ptr LMGetSoundBase(void) MAC_IMPORT(LMGetSoundBase);
+void LMSetSoundBase(Ptr value) MAC_IMPORT(LMSetSoundBase);
+#else
 #define LMGetSoundBase() (*(Ptr *)0x00000266)
 #define LMSetSoundBase(val) ((*(Ptr *)0x00000266) = (val))
+#endif
 
 // SoundDvr IMII-234 (false);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+Byte LMGetSoundLevel(void) MAC_IMPORT(LMGetSoundLevel);
+void LMSetSoundLevel(Byte value) MAC_IMPORT(LMSetSoundLevel);
+#else
 #define LMGetSoundLevel() (*(Byte *)0x0000027F)
 #define LMSetSoundLevel(val) ((*(Byte *)0x0000027F) = (val))
+#endif
 
 // SoundDvr IMII-226 (true-b);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+INTEGER LMGetCurPitch(void) MAC_IMPORT(LMGetCurPitch);
+void LMSetCurPitch(INTEGER value) MAC_IMPORT(LMSetCurPitch);
+#else
 #define LMGetCurPitch() (*(INTEGER *)0x00000280)
 #define LMSetCurPitch(val) ((*(INTEGER *)0x00000280) = (val))
+#endif
 
 #if TARGET_CPU_68K
 static __inline__ void StartSound(Ptr srec, LONGINT nb, ProcPtr comp);

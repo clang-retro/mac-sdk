@@ -630,124 +630,221 @@ struct QDGlobals {
 typedef QDGlobals *QDGlobalsPtr;
 
 // QuickDraw IMI-473 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+INTEGER LMGetScrVRes(void) MAC_IMPORT(LMGetScrVRes);
+void LMSetScrVRes(INTEGER value) MAC_IMPORT(LMSetScrVRes);
+#else
 #define LMGetScrVRes() (*(INTEGER *)0x00000102)
 #define LMSetScrVRes(val) ((*(INTEGER *)0x00000102) = (val))
+#endif
 
 // QuickDraw IMI-473 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+INTEGER LMGetScrHRes(void) MAC_IMPORT(LMGetScrHRes);
+void LMSetScrHRes(INTEGER value) MAC_IMPORT(LMSetScrHRes);
+#else
 #define LMGetScrHRes() (*(INTEGER *)0x00000104)
 #define LMSetScrHRes(val) ((*(INTEGER *)0x00000104) = (val))
+#endif
 
 // QuickDraw ThinkC (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetScreenRow() (*(INTEGER *)0x00000106)
 #define LMSetScreenRow(val) ((*(INTEGER *)0x00000106) = (val))
+#endif
 
 // QuickDraw IMI-195 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+LONGINT LMGetRndSeed(void) MAC_IMPORT(LMGetRndSeed);
+void LMSetRndSeed(LONGINT value) MAC_IMPORT(LMSetRndSeed);
+#else
 #define LMGetRndSeed() (*(LONGINT *)0x00000156)
 #define LMSetRndSeed(val) ((*(LONGINT *)0x00000156) = (val))
+#endif
 
 // QuickDraw MPW (false);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetScreenVars() ((Byte *)0x00000292)
 #define LMSetScreenVars(val) BlockMoveData((const void *)(val), (void *)0x00000292, sizeof(Byte[8]))
+#endif
 
 // * NOTE: Key1Trans in the keyboard translator procedure, and Key2Trans in the
 //  * numeric keypad translator procedure (MPW).
 // QuickDraw MPW (false);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetKey1Trans() (*(Ptr *)0x0000029E)
 #define LMSetKey1Trans(val) ((*(Ptr *)0x0000029E) = (val))
+#endif
 
 // QuickDraw MPW (false);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetKey2Trans() (*(Ptr *)0x000002A2)
 #define LMSetKey2Trans(val) ((*(Ptr *)0x000002A2) = (val))
+#endif
 
 // QuickDraw IMV (true-b);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetJUnknown574() (*(ProcPtr *)0x00000574)
 #define LMSetJUnknown574(val) ((*(ProcPtr *)0x00000574) = (val))
+#endif
 
 // QuickDraw IMV (false);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetJADBProc() (*(ProcPtr *)0x000006B8)
 #define LMSetJADBProc(val) ((*(ProcPtr *)0x000006B8) = (val))
+#endif
 
 // QuickDraw Private.a (true-b);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetJHideCursor() (*(ProcPtr *)0x00000800)
 #define LMSetJHideCursor(val) ((*(ProcPtr *)0x00000800) = (val))
+#endif
 
 // QuickDraw Private.a (true-b);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetJShowCursor() (*(ProcPtr *)0x00000804)
 #define LMSetJShowCursor(val) ((*(ProcPtr *)0x00000804) = (val))
+#endif
 
 // QuickDraw Private.a (true-b);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetJShieldCursor() (*(ProcPtr *)0x00000808)
 #define LMSetJShieldCursor(val) ((*(ProcPtr *)0x00000808) = (val))
+#endif
 
 // QuickDraw Private.a (false);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetJScrnAddr() (*(ProcPtr *)0x0000080C)
 #define LMSetJScrnAddr(val) ((*(ProcPtr *)0x0000080C) = (val))
+#endif
 
 // QuickDraw Private.a (false);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetJScrnSize() (*(ProcPtr *)0x00000810)
 #define LMSetJScrnSize(val) ((*(ProcPtr *)0x00000810) = (val))
+#endif
 
 // QuickDraw Private.a (true-b);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetJInitCrsr() (*(ProcPtr *)0x00000814)
 #define LMSetJInitCrsr(val) ((*(ProcPtr *)0x00000814) = (val))
+#endif
 
 // QuickDraw Private.a (true-b);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetJSetCrsr() (*(ProcPtr *)0x00000818)
 #define LMSetJSetCrsr(val) ((*(ProcPtr *)0x00000818) = (val))
+#endif
 
 // QuickDraw Private.a (true-b);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetJCrsrObscure() (*(ProcPtr *)0x0000081C)
 #define LMSetJCrsrObscure(val) ((*(ProcPtr *)0x0000081C) = (val))
+#endif
 
 // QuickDraw Private.a (false);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetJUpdateProc() (*(ProcPtr *)0x00000820)
 #define LMSetJUpdateProc(val) ((*(ProcPtr *)0x00000820) = (val))
+#endif
 
 // QuickDraw IMII-19 (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetScrnBase() (*(Ptr *)0x00000824)
 #define LMSetScrnBase(val) ((*(Ptr *)0x00000824) = (val))
+#endif
 
 // * MouseLocation used to be 0x830, but that doesn't jibe with what I've
 //  * seen of Crystal Quest --ctm
 // QuickDraw ThinkC (false);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetCrsrPin() (*(Rect *)0x00000834)
 #define LMSetCrsrPin(val) ((*(Rect *)0x00000834) = (val))
+#endif
 
 // QuickDraw IMV (false);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+Byte LMGetQDColors(void) MAC_IMPORT(LMGetQDColors);
+void LMSetQDColors(Byte value) MAC_IMPORT(LMSetQDColors);
+#else
 #define LMGetQDColors() (*(Byte *)0x000008B0)
 #define LMSetQDColors(val) ((*(Byte *)0x000008B0) = (val))
+#endif
 
 // QuickDraw SysEqu.a (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetCrsrVis() (*(Boolean *)0x000008CC)
 #define LMSetCrsrVis(val) ((*(Boolean *)0x000008CC) = (val))
+#endif
 
 // QuickDraw SysEqu.a (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetCrsrBusy() (*(Byte *)0x000008CD)
 #define LMSetCrsrBusy(val) ((*(Byte *)0x000008CD) = (val))
+#endif
 
 // QuickDraw SysEqu.a (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetCrsrState() (*(INTEGER *)0x000008D0)
 #define LMSetCrsrState(val) ((*(INTEGER *)0x000008D0) = (val))
+#endif
 
 // QuickDraw .a (true-b);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetmousemask() (*(LONGINT *)0x000008D6)
 #define LMSetmousemask(val) ((*(LONGINT *)0x000008D6) = (val))
+#endif
 
 // QuickDraw SysEqu.a (true-b);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetmouseoffset() (*(LONGINT *)0x000008DA)
 #define LMSetmouseoffset(val) ((*(LONGINT *)0x000008DA) = (val))
+#endif
 
 // (true);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetJCrsrTask() (*(ProcPtr *)0x000008EE)
 #define LMSetJCrsrTask(val) ((*(ProcPtr *)0x000008EE) = (val))
+#endif
 
 // QuickDraw IMV (true-b);
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+Byte LMGetHiliteMode(void) MAC_IMPORT(LMGetHiliteMode);
+void LMSetHiliteMode(Byte value) MAC_IMPORT(LMSetHiliteMode);
+#else
 #define LMGetHiliteMode() (*(Byte *)0x00000938)
 #define LMSetHiliteMode(val) ((*(Byte *)0x00000938) = (val))
+#endif
 
 // undocumented; 2-byte count followed by array of GrafPtrs
+#if TARGET_API_MAC_CARBON && !TARGET_CPU_68K
+#else
 #define LMGetPortList() (*(Handle *)0x00000D66)
 #define LMSetPortList(val) ((*(Handle *)0x00000D66) = (val))
+#endif
 
 enum { _CopyBits = 0xA8EC };
 pascal void CopyBits(const BitMap *src_bitmap, const BitMap *dst_bitmap, const Rect *src_rect, const Rect *dst_rect, INTEGER mode, RgnHandle mask) MAC_IMPORT(CopyBits) M68K_INLINE(0xA8EC);
