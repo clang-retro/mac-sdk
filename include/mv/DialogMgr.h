@@ -502,6 +502,10 @@ pascal OSStatus SetModalDialogEventMask(DialogRef inDialog, EventMask inMask) MA
 pascal OSStatus GetModalDialogEventMask(DialogRef inDialog, EventMask *outMask) MAC_IMPORT(GetModalDialogEventMask);
 #endif
 
+#if !TARGET_CPU_68K
+pascal DialogRef NewFeaturesDialog(void *inStorage, const Rect *inBoundsRect, ConstStr255Param inTitle, Boolean inIsVisible, SInt16 inProcID, WindowRef inBehind, Boolean inGoAwayFlag, SInt32 inRefCon, Handle inItemListHandle, UInt32 inFlags) MAC_IMPORT(NewFeaturesDialog);
+#endif
+
 #if TARGET_CPU_68K
 static __inline__ void DialogCut(DialogPtr dp) {
     if (((DialogPeek)dp)->editField >= 0)

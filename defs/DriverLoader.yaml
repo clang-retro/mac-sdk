@@ -569,3 +569,71 @@
     - {name: fragmentConnID, type: CFragConnectionID}
     m68k: none
 
+# ####
+
+# From the Device Manager reference of December 2000.
+- struct:
+    name: FileBasedDriverDetailed
+    members:
+    - {name: fileBasedDriver, type: FileBasedDriverRecord}
+    - {name: fragName, type: Str63}
+
+# ####
+
+- typedef: {name: FileBasedDriverDetailedPtr, type: FileBasedDriverDetailed*}
+
+# ####
+
+- function:
+    name: FindDriverForDeviceFromFile
+    return: OSErr
+    args:
+    - {name: device, type: 'RegEntryID*'}
+    - {name: fragmentSpec, type: 'FSSpec*'}
+    - {name: driverDesc, type: 'DriverDescription*'}
+    - {name: fragName, type: StringPtr}
+    m68k: none
+    callconv: C
+
+# ####
+
+- function:
+    name: GetNamedDriverDescFromFSSpec
+    return: OSStatus
+    args:
+    - {name: fragmentSpec, type: FSSpecPtr}
+    - {name: fragName, type: StringPtr}
+    - {name: driverDesc, type: 'DriverDescriptionPtr*'}
+    m68k: none
+    callconv: C
+
+# ####
+
+- function:
+    name: FindDriverCandidatesDetailed
+    return: OSErr
+    args:
+    - {name: deviceID, type: RegEntryIDPtr}
+    - {name: propBasedDriver, type: 'Ptr*'}
+    - {name: propBasedDriverSize, type: 'RegPropertyValueSize*'}
+    - {name: deviceName, type: StringPtr}
+    - {name: propBasedDriverType, type: 'DriverType*'}
+    - {name: gotPropBasedDriver, type: 'Boolean*'}
+    - {name: fileBasedDrivers, type: FileBasedDriverDetailedPtr}
+    - {name: nFileBasedDrivers, type: 'ItemCount*'}
+    m68k: none
+    callconv: C
+
+# ####
+
+- function:
+    name: ScanDriverCandidatesDetailed
+    return: OSErr
+    args:
+    - {name: deviceID, type: 'RegEntryID*'}
+    - {name: fileBasedDrivers, type: FileBasedDriverDetailedPtr}
+    - {name: nFileBasedDrivers, type: ItemCount}
+    - {name: matchingDrivers, type: FileBasedDriverDetailedPtr}
+    - {name: nMatchingDrivers, type: 'ItemCount*'}
+    m68k: none
+    callconv: C

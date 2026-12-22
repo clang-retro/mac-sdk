@@ -566,3 +566,12 @@
     - {name: requestData, type: NSLTypedDataPtr}
     - {name: asyncInfo, type: NSLClientAsyncInfo*}
     m68k: none
+
+# ####
+
+- function:
+    name: NSLFreeURL
+    return: 'char*'
+    args:
+    - {name: url, type: 'char*'}
+    m68k: none

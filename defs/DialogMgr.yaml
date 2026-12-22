@@ -1140,3 +1140,21 @@
     - name: outMask
       type: EventMask*
     m68k: none
+
+# ####
+
+- function:
+    name: NewFeaturesDialog
+    return: DialogRef
+    args:
+    - {name: inStorage, type: 'void*'}
+    - {name: inBoundsRect, type: 'const Rect*'}
+    - {name: inTitle, type: ConstStr255Param}
+    - {name: inIsVisible, type: Boolean}
+    - {name: inProcID, type: SInt16}
+    - {name: inBehind, type: WindowRef}
+    - {name: inGoAwayFlag, type: Boolean}
+    - {name: inRefCon, type: SInt32}
+    - {name: inItemListHandle, type: Handle}
+    - {name: inFlags, type: UInt32}
+    m68k: none

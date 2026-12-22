@@ -135,6 +135,42 @@ pascal OSErr SetTranslationAdvertisement(TranslationRefNum refNum, PicHandle adv
 pascal OSErr UpdateTranslationProgress(TranslationRefNum refNum, short percentDone, Boolean *canceled) MAC_IMPORT(UpdateTranslationProgress);
 #endif
 
+typedef FileTranslationSpec *FileTranslationSpecArrayPtr;
+
+typedef pascal OSErr (*GetScrapDataProcPtr)(ScrapType requestedFormat, Handle dataH, void *srcDataGetterRefCon);
+#if TARGET_RT_MAC_CFM
+typedef UniversalProcPtr GetScrapDataUPP;
+enum { uppGetScrapDataProcInfo = 0x00000FE0 };
+#define NewGetScrapDataUPP(proc) ((GetScrapDataUPP)NewRoutineDescriptor((ProcPtr)(proc), uppGetScrapDataProcInfo, GetCurrentArchitecture()))
+#define DisposeGetScrapDataUPP(upp) DisposeRoutineDescriptor((UniversalProcPtr)(upp))
+#else
+typedef GetScrapDataProcPtr GetScrapDataUPP;
+#define NewGetScrapDataUPP(proc) (proc)
+#define DisposeGetScrapDataUPP(upp) ((void)0)
+#endif
+#define NewGetScrapDataProc(proc) NewGetScrapDataUPP(proc)
+#define DisposeGetScrapDataProc(proc) DisposeGetScrapDataUPP(proc)
+
+#if !TARGET_CPU_68K
+pascal OSErr GetDocumentKindString(SInt16 docVRefNum, OSType docType, OSType docCreator, Str63 kindString) MAC_IMPORT(GetDocumentKindString);
+#endif
+
+#if !TARGET_CPU_68K
+pascal SInt16 GetFileTranslationPaths(FSSpec *srcDocument, FileType dstDocType, UInt16 maxResultCount, FileTranslationSpecArrayPtr resultBuffer) MAC_IMPORT(GetFileTranslationPaths);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSErr GetPathFromTranslationDialog(const FSSpec *theDocument, const FSSpec *theApplication, TypesBlockPtr typeList, DocOpenMethod *howToOpen, FileTranslationSpec *howToTranslate) MAC_IMPORT(GetPathFromTranslationDialog);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSErr GetTranslationExtensionName(const FileTranslationSpec *translationMethod, Str31 extensionName) MAC_IMPORT(GetTranslationExtensionName);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSErr TranslateScrap(GetScrapDataUPP sourceDataGetter, void *sourceDataGetterRefCon, ScrapType destinationFormat, Handle destinationData, SInt16 progressDialogID) MAC_IMPORT(TranslateScrap);
+#endif
+
 #ifdef __cplusplus
 }
 #endif

@@ -714,6 +714,26 @@ pascal OSStatus TXNGetLineMetrics(TXNObject iTXNObject, UInt32 iLineNumber, Fixe
 pascal OSStatus TXNDrawUnicodeTextBox(ConstUniCharArrayPtr iText, UInt32 iLen, Rect *ioBox, ATSUStyle iStyle, TXNTextBoxOptionsData *iOptions) MAC_IMPORT(TXNDrawUnicodeTextBox);
 #endif
 
+#if !TARGET_CPU_68K
+pascal OSStatus TXNEchoMode(TXNObject iTXNObject, UniChar echoCharacter, TextEncoding encoding, Boolean True) MAC_IMPORT(TXNEchoMode);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus TXNOffsetToPoint(TXNObject iTXNObject, UInt32 iOffset, Point *oPoint) MAC_IMPORT(TXNOffsetToPoint);
+#endif
+
+#if !TARGET_CPU_68K
+pascal OSStatus TXNPointToOffset(TXNObject iTXNObject, Point iPoint, UInt32 *oOffset) MAC_IMPORT(TXNPointToOffset);
+#endif
+
+#if !TARGET_CPU_68K
+pascal void TXNSetViewRect(TXNObject iTXNObject, const Rect *iViewRect) MAC_IMPORT(TXNSetViewRect);
+#endif
+
+#if !TARGET_CPU_68K
+pascal TXNVersionValue TXNVersionInformation(TXNFeatureBits *oFeatureFlags) MAC_IMPORT(TXNVersionInformation);
+#endif
+
 #ifdef __cplusplus
 }
 #endif

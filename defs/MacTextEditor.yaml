@@ -1298,3 +1298,57 @@
     - {name: iStyle, type: ATSUStyle}
     - {name: iOptions, type: TXNTextBoxOptionsData*}
     m68k: none
+
+# ####
+
+# From the MLTE reference of December 2000.
+- function:
+    name: TXNEchoMode
+    return: OSStatus
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    - {name: echoCharacter, type: UniChar}
+    - {name: encoding, type: TextEncoding}
+    - {name: on, type: Boolean}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNOffsetToPoint
+    return: OSStatus
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    - {name: iOffset, type: UInt32}
+    - {name: oPoint, type: 'Point*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNPointToOffset
+    return: OSStatus
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    - {name: iPoint, type: Point}
+    - {name: oOffset, type: 'UInt32*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNSetViewRect
+    return: void
+    args:
+    - {name: iTXNObject, type: TXNObject}
+    - {name: iViewRect, type: 'const Rect*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: TXNVersionInformation
+    return: TXNVersionValue
+    args:
+    - {name: oFeatureFlags, type: 'TXNFeatureBits*'}
+    m68k: none

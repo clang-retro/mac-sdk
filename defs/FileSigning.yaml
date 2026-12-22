@@ -1,0 +1,217 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Copyright (C) clang-retro contributors.
+#
+# Written for clang-retro from the "Security Library" part of the Carbon
+# reference on the December 2000 Developer CD (FileSigning.h). No Apple
+# header text is reproduced. The calls are in FileSigningLib, a shared
+# library of Mac OS 9, and are for PowerPC only (m68k: none).
+# SecMacVerifyFile and SecMacGetDefaultPolicyOIDs use Core Foundation
+# types (CFArrayRef), which the SDK does not have, so this file does not
+# declare them.
+
+- enum:
+    values:
+    - {name: errSecTooManySigners, value: -13839}
+    - {name: errSecSigningFailed, value: -13838}
+    - {name: errSecCorruptSigPound, value: -13837}
+    - {name: errSecNoSignatureFound, value: -13836}
+
+# ####
+
+- enum:
+    values:
+    - {name: kSecDefaultSignatureResID, value: 1}
+
+# ####
+
+- enum:
+    values:
+    - {name: kSecOptionProgress, value: 1}
+    - {name: kSecOptionShowVerifyUI, value: 2}
+    - {name: kSecOptionNeverShowUI, value: 4}
+    - {name: kCertUsageReserved, value: 0x7FFFFF00}
+
+# ####
+
+- enum:
+    values:
+    - {name: kSecSignatureTypeRawPKCS7, value: 0}
+    - {name: kSecSignatureTypeCMS, value: 1}
+    - {name: kSecSignatureTypePGP, value: 2}
+
+# ####
+
+- enum:
+    values:
+    - {name: kSecTrustPolicyCodeSigning, value: 0}
+    - {name: kSecTrustPolicyPersonalFileSigning, value: 1}
+
+# ####
+
+- typedef: {name: SecSignerRef, type: struct OpaqueSecSignerRef*}
+
+# ####
+
+- typedef: {name: SecSignatureType, type: UInt32}
+
+# ####
+
+- typedef: {name: SecTrustPolicy, type: UInt32}
+
+# ####
+
+- typedef: {name: SecOptions, type: UInt32}
+
+# ####
+
+- struct:
+    name: SecProgressCallbackInfo
+    members:
+    - {name: version, type: UInt32}
+    - {name: bytesProcessed, type: UInt32}
+    - {name: totalBytes, type: UInt32}
+    - {name: itemsRemainingToSign, type: UInt32}
+    - {name: totalItemsToSign, type: UInt32}
+    - {name: secondsRemaining, type: UInt32}
+    - {name: secondsElapsed, type: UInt32}
+    - {name: microSecondsPerByte, type: UInt32}
+    - {name: fileName, type: Str255}
+
+# ####
+
+- funptr:
+    name: SecProgressCallbackProcPtr
+    return: OSStatus
+    args:
+    - {name: callbackInfo, type: SecProgressCallbackInfo*}
+    - {name: userContext, type: void*}
+
+# ####
+
+- function:
+    name: SecSetProgressCallback
+    return: OSStatus
+    args:
+    - {name: callbackProc, type: SecProgressCallbackUPP}
+    - {name: userContext, type: 'void*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: SecRemoveProgressCallback
+    return: OSStatus
+    args:
+    - {name: callbackProc, type: SecProgressCallbackUPP}
+    m68k: none
+
+# ####
+
+- function:
+    name: DefaultSecProgressCallbackProc
+    return: OSStatus
+    args:
+    - {name: info, type: 'SecProgressCallbackInfo*'}
+    - {name: userContext, type: 'void*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: SecMacSignFile
+    return: OSStatus
+    args:
+    - {name: theFile, type: 'FSSpec*'}
+    - {name: signingCertificate, type: KCItemRef}
+    - {name: sigH, type: Handle}
+    - {name: options, type: SecOptions}
+    - {name: progressProc, type: SecProgressCallbackUPP}
+    - {name: userContext, type: 'void*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: SecMacSignFileSimple
+    return: OSStatus
+    args:
+    - {name: theFile, type: 'FSSpec*'}
+    - {name: signingCertificate, type: KCItemRef}
+    - {name: options, type: SecOptions}
+    m68k: none
+
+# ####
+
+- function:
+    name: SecMacLoadSigPound
+    return: OSStatus
+    args:
+    - {name: theFile, type: 'FSSpec*'}
+    - {name: resHandle, type: 'Handle*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: SecMacRemoveSignature
+    return: OSStatus
+    args:
+    - {name: theFile, type: 'FSSpec*'}
+    - {name: signatureType, type: SecSignatureType}
+    - {name: signatureToRemove, type: SInt16}
+    m68k: none
+
+# ####
+
+- function:
+    name: SecMacRemoveAllSignatures
+    return: OSStatus
+    args:
+    - {name: theFile, type: 'FSSpec*'}
+    - {name: signatureType, type: SecSignatureType}
+    m68k: none
+
+# ####
+
+- function:
+    name: SecMacVerifyFileSimple
+    return: OSStatus
+    args:
+    - {name: theFile, type: 'FSSpec*'}
+    - {name: options, type: SecOptions}
+    - {name: trustPolicy, type: SecTrustPolicy}
+    - {name: signer, type: 'SecSignerRef*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: SecMacHasSignature
+    return: Boolean
+    args:
+    - {name: theFile, type: 'FSSpec*'}
+    - {name: signatureType, type: SecSignatureType}
+    m68k: none
+
+# ####
+
+- function:
+    name: SecMacFindSignatureToVerify
+    return: OSStatus
+    args:
+    - {name: theFile, type: 'FSSpec*'}
+    - {name: signatureType, type: SecSignatureType}
+    - {name: signatureToVerify, type: 'SInt16*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: SecMacDisplaySigner
+    return: OSStatus
+    args:
+    - {name: inputErr, type: OSStatus}
+    - {name: signer, type: SecSignerRef}
+    - {name: alwaysShowUI, type: Boolean}
+    - {name: theFile, type: 'FSSpec*'}
+    m68k: none

@@ -207,3 +207,78 @@
     - {name: percentDone, type: short}
     - {name: canceled, type: Boolean*}
     m68k: none
+
+# ####
+
+# From the Translation Manager reference of December 2000.
+- typedef: {name: FileTranslationSpecArrayPtr, type: FileTranslationSpec*}
+
+# ####
+
+- funptr:
+    name: GetScrapDataProcPtr
+    return: OSErr
+    args:
+    - {name: requestedFormat, type: ScrapType}
+    - {name: dataH, type: Handle}
+    - {name: srcDataGetterRefCon, type: void*}
+
+# ####
+
+- function:
+    name: GetDocumentKindString
+    return: OSErr
+    args:
+    - {name: docVRefNum, type: SInt16}
+    - {name: docType, type: OSType}
+    - {name: docCreator, type: OSType}
+    - {name: kindString, type: Str63}
+    m68k: none
+
+# ####
+
+- function:
+    name: GetFileTranslationPaths
+    return: SInt16
+    args:
+    - {name: srcDocument, type: 'FSSpec*'}
+    - {name: dstDocType, type: FileType}
+    - {name: maxResultCount, type: UInt16}
+    - {name: resultBuffer, type: FileTranslationSpecArrayPtr}
+    m68k: none
+
+# ####
+
+- function:
+    name: GetPathFromTranslationDialog
+    return: OSErr
+    args:
+    - {name: theDocument, type: 'const FSSpec*'}
+    - {name: theApplication, type: 'const FSSpec*'}
+    - {name: typeList, type: TypesBlockPtr}
+    - {name: howToOpen, type: 'DocOpenMethod*'}
+    - {name: howToTranslate, type: 'FileTranslationSpec*'}
+    m68k: none
+
+# ####
+
+- function:
+    name: GetTranslationExtensionName
+    return: OSErr
+    args:
+    - {name: translationMethod, type: 'const FileTranslationSpec*'}
+    - {name: extensionName, type: Str31}
+    m68k: none
+
+# ####
+
+- function:
+    name: TranslateScrap
+    return: OSErr
+    args:
+    - {name: sourceDataGetter, type: GetScrapDataUPP}
+    - {name: sourceDataGetterRefCon, type: 'void*'}
+    - {name: destinationFormat, type: ScrapType}
+    - {name: destinationData, type: Handle}
+    - {name: progressDialogID, type: SInt16}
+    m68k: none

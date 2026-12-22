@@ -240,6 +240,30 @@ pascal OSErr InstallDriverFromResource(SInt16 theRsrcID, ConstStr255Param theRsr
 pascal OSErr ReplaceDriverWithFragment(DriverRefNum theRefNum, CFragConnectionID fragmentConnID) MAC_IMPORT(ReplaceDriverWithFragment);
 #endif
 
+typedef struct FileBasedDriverDetailed FileBasedDriverDetailed;
+struct FileBasedDriverDetailed {
+    FileBasedDriverRecord fileBasedDriver;
+    Str63 fragName;
+};
+
+typedef FileBasedDriverDetailed *FileBasedDriverDetailedPtr;
+
+#if !TARGET_CPU_68K
+OSErr FindDriverForDeviceFromFile(RegEntryID *device, FSSpec *fragmentSpec, DriverDescription *driverDesc, StringPtr fragName) MAC_IMPORT(FindDriverForDeviceFromFile);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus GetNamedDriverDescFromFSSpec(FSSpecPtr fragmentSpec, StringPtr fragName, DriverDescriptionPtr *driverDesc) MAC_IMPORT(GetNamedDriverDescFromFSSpec);
+#endif
+
+#if !TARGET_CPU_68K
+OSErr FindDriverCandidatesDetailed(RegEntryIDPtr deviceID, Ptr *propBasedDriver, RegPropertyValueSize *propBasedDriverSize, StringPtr deviceName, DriverType *propBasedDriverType, Boolean *gotPropBasedDriver, FileBasedDriverDetailedPtr fileBasedDrivers, ItemCount *nFileBasedDrivers) MAC_IMPORT(FindDriverCandidatesDetailed);
+#endif
+
+#if !TARGET_CPU_68K
+OSErr ScanDriverCandidatesDetailed(RegEntryID *deviceID, FileBasedDriverDetailedPtr fileBasedDrivers, ItemCount nFileBasedDrivers, FileBasedDriverDetailedPtr matchingDrivers, ItemCount *nMatchingDrivers) MAC_IMPORT(ScanDriverCandidatesDetailed);
+#endif
+
 #ifdef __cplusplus
 }
 #endif

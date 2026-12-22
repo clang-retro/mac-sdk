@@ -11408,3 +11408,14 @@
     - {name: cacheSize, type: SInt16}
     m68k: none
 
+# ####
+
+- function:
+    name: MovieImportValidateDataRef
+    return: ComponentResult
+    args:
+    - {name: ci, type: MovieImportComponent}
+    - {name: dataRef, type: Handle}
+    - {name: dataRefType, type: OSType}
+    - {name: valid, type: 'UInt8*'}
+    m68k: none
