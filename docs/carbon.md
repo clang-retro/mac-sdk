@@ -32,6 +32,9 @@ CLANG=path/to/clang python3 tools/macapp.py --carbon -o Hello.bin examples/carbo
    CarbonLib, the Code Fragment Manager does not start the application.
 5. It adds an empty `carb` 0 resource. This resource tells Mac OS X
    that the application is a Carbon application.
+6. It sets `acceptSuspendResumeEvents` in the `SIZE` resource. Without
+   this flag, CarbonLib on Mac OS 9 does not start, and the Finder
+   shows "CarbonLib could not start up".
 
 A Carbon application is for PowerPC only. `--carbon` with `--cpu 68k`
 or `--cpu fat` stops with an error.
@@ -215,7 +218,7 @@ fragment. It reads the fragments from a CarbonLib file, for example
 `/System/Library/CFMSupport/CarbonLib` of Mac OS X 10.4. Only the
 names come from that file.
 
-## Test on Mac OS X
+## Test on Mac OS 9 and Mac OS X
 
 `tests/run.sh` runs the C library test (`tests/libc.c`) and the console
 window test (`tests/console.c`) as Carbon programs in
@@ -232,7 +235,26 @@ Mac OS X 10.4 for PowerPC in QEMU (`qemu-system-ppc -M mac99,via=pmu`),
 with `tests/qemu-run.sh` of clang-retro/macosx-sdk. All of their checks
 passed. The test runner of that image starts before a user logs in, so
 it has no window server. Thus we could not show the window of
-`examples/carbon/events.c` there. To run a Carbon application from a shell on Mac OS X, put the
+`examples/carbon/events.c` there. 
+We ran `tests/carbon.c` (with `--console window`) and
+`examples/carbon/events.c` on Mac OS 9.2.1 with CarbonLib 1.4 in QEMU
+(`-M mac99,via=pmu`). Mac OS 9.2.1 was on the hard disk, and the
+applications were on an HFS disk image in the second CD-ROM drive (see
+`tools/qemu/boot.sh`). All checks of `tests/carbon.c` passed. The
+window of `examples/carbon/events.c` showed its timer, and the close
+box stopped the application.
+
+![examples/carbon/events.c on Mac OS 9.2.1 with CarbonLib 1.4.](images/carbon-events-macos9.png)
+
+On Mac OS 9, do not open a window before the first
+`RunCurrentEventLoop` of a program that does not use the Carbon Event
+Manager for its windows. With a window from `NewWindow` (for example
+the console window), CarbonLib 1.4 stops that `RunCurrentEventLoop` at
+once with `eventLoopQuitErr`. After that, a `QuitEventLoop` does not
+stop `RunCurrentEventLoop`. Thus `tests/carbon.c` runs its timer check
+before its first output.
+
+To run a Carbon application from a shell on Mac OS X, put the
 data fork and the resource fork in place, then start it with
 `LaunchCFMApp`:
 

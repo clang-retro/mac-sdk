@@ -863,7 +863,7 @@ def main():
     name = a.name or os.path.splitext(os.path.basename(a.output))[0]
     creator = file_type(a.creator)
     res = [(b"cfrg", 0, cfrg(name)),
-           (b"SIZE", -1, size_res(a.size, a.background_only))]
+           (b"SIZE", -1, size_res(a.size, a.background_only, a.carbon))]
     if a.carbon:
         # An empty 'carb' 0 resource tells Mac OS X that the application
         # is a Carbon application: it runs natively, not in Classic.

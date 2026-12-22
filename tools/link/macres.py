@@ -22,16 +22,20 @@ def cfrg(name):
     return head + member + bytes(size - len(member))
 
 
-def size_res(kb, background_only=False):
+def size_res(kb, background_only=False, carbon=False):
     """Make a 'SIZE' resource: the flags and a partition of kb KiB.
 
     The flags are canBackground, doesActivateOnFGSwitch, is32BitCompatible
     and isHighLevelEventAware. With background_only, onlyBackground is
     set too: the application has no user interface (a faceless
-    background application)."""
+    background application). With carbon, acceptSuspendResumeEvents is
+    set too: without it, CarbonLib on Mac OS 9 does not start, and the
+    application does not open ("CarbonLib could not start up")."""
     flags = 0x1000 | 0x0800 | 0x0080 | 0x0040
     if background_only:
         flags |= 0x0400
+    if carbon:
+        flags |= 0x4000
     return struct.pack(">HII", flags, kb * 1024, kb * 1024)
 
 
