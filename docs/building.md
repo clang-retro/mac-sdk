@@ -166,9 +166,10 @@ links both archives before `libmacrt.a`, and starts the program at
 - OpenGL on PowerPC: `GL/gl.h` (OpenGL 1.2 and Apple's extensions),
   `GL/glu.h` and `AGL/agl.h`, imported weakly from Apple's
   `OpenGLLibrary` and `OpenGLUtility`. See docs/opengl.md.
-- QuickDraw 3D on PowerPC: `extras/quesa/build.sh` builds Quesa, the
-  open-source QuickDraw 3D over OpenGL, as a static library, with the
-  `QD3D*.h` header names. See docs/quesa.md.
+- QuickDraw 3D on PowerPC and 68k: softqd3d, the clang-retro fork of
+  Quesa (the open-source QuickDraw 3D over OpenGL), builds with the SDK
+  as a static library, with the `QD3D*.h` header names. See
+  docs/softqd3d.md.
 - `CarbonAccessors.h`: Carbon's accessor functions (`GetPortBounds`,
   `GetWindowFromPort`, `GetMenuID` and others) as inline functions for
   programs that are not Carbon programs, as Apple's CarbonAccessors.o.
@@ -261,7 +262,7 @@ C++. See [docs/cxx.md](cxx.md).
   `GetSharedLibrary` and `FindSymbol`, and a fake OpenGL in
   `tools/fakegl.py`). A program that calls
   any other import stops there. `tests/run.sh` runs the runtime, glue,
-  C library, thread, socket, OpenGL and Quesa tests in it.
+  C library, thread, socket, OpenGL and softqd3d tests in it.
 - Mac OS has no exit status. The C library's `_exit` writes the status
   to `ApplScratch` (`0x0A78`) before it calls `ExitToShell`. Mac OS
   ignores this value. With `--exit-status`, `sim68k.py` and `simppc.py`

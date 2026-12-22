@@ -39,7 +39,7 @@ nav:
   - "Shared Library Manager (ASLM)": aslm.md
   - "OpenGL": opengl.md
   - "Soft float on the 68000": softfloat.md
-  - "QuickDraw 3D (Quesa)": quesa.md
+  - "QuickDraw 3D (softqd3d)": softqd3d.md
   - "Coverage": coverage.md
   - "Completeness": completeness.md
   - "Tests": tests.md
