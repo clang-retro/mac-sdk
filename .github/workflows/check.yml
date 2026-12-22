@@ -2,7 +2,8 @@
 # push: compile every header for 68k and PowerPC, check record sizes and the
 # ROM-checked argument blocks, build the examples, and check that the
 # generated files (include/, docs/coverage.md, docs/completeness.md and the
-# Completeness line of README.md) match their generators.
+# Completeness line of README.md) match their generators, and that
+# include/Quesa/ matches the classic branch of clang-retro/softqd3d.
 # It also builds the runtime library from compiler-rt and the C library
 # from clang-retro/picolibc's main branch, and runs their tests, and builds
 # the C++ libraries (libunwind, libc++ and libc++abi from the same
@@ -109,6 +110,11 @@ jobs:
           ref: classic
           path: softqd3d
           persist-credentials: false
+      - name: QuickDraw 3D headers match softqd3d
+        run: |
+          python3 tools/import-qd3d.py softqd3d
+          git status --porcelain include
+          test -z "$(git status --porcelain include)"
       - name: Tests
         run: LLVM_SRC=$PWD/llvm PICOLIBC_SRC=$PWD/picolibc SOFTQD3D_SRC=$PWD/softqd3d tests/run.sh
       # The sysroot that dos-sdk's nightly release publishes: build it, and
