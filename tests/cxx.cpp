@@ -1,6 +1,7 @@
 /* Checks the C++ runtime (runtime/build-libstdcxx.sh): static
  * constructors and destructors, exceptions (thrown through frames with
- * destructors, caught by type, by base class, by catch (...), rethrown,
+ * destructors, caught by type, by base class, by pointer, by catch (...),
+ * rethrown, past a handler of another type,
  * from the library, and out of a nested function with saved registers),
  * RTTI (typeid, dynamic_cast), virtual functions, new and delete, and the
  * standard library: string, vector, map, unique_ptr, shared_ptr, sort,
@@ -125,6 +126,31 @@ int main() {
   } catch (int v) {
     check("catch (...) and rethrow", caught == 1 && v == 7);
   }
+
+  // A pointer is caught as the pointer, not as the address of the
+  // exception object. The handler for double must not catch an int.
+  {
+    Derived *thrown = new Derived(5);
+    Base *got = nullptr;
+    try {
+      throw thrown;
+    } catch (Base *b) {
+      got = b;
+    }
+    check("catch by pointer", got == thrown && got->name()[0] == 'D');
+    delete thrown;
+  }
+  int which = 0;
+  try {
+    try {
+      throw_int();
+    } catch (double) {
+      which = 1;
+    }
+  } catch (int v) {
+    which = v;
+  }
+  check("handler of another type skipped", which == 7);
 
   try {
     std::vector<int> v(3);
