@@ -241,6 +241,69 @@ enum {
 
 typedef SInt64 TimeCode64Counter;
 
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef pascal void (*DataHCompletionProcPtr)(Ptr request, long refcon, OSErr err);
+pascal DataHCompletionUPP NewDataHCompletionUPP(DataHCompletionProcPtr userRoutine) MAC_IMPORT(NewDataHCompletionUPP);
+pascal void DisposeDataHCompletionUPP(DataHCompletionUPP userUPP) MAC_IMPORT(DisposeDataHCompletionUPP);
+pascal void InvokeDataHCompletionUPP(Ptr request, long refcon, OSErr err, DataHCompletionUPP userUPP) MAC_IMPORT(InvokeDataHCompletionUPP);
+#endif
+
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef pascal ComponentResult (*StartDocumentHandlerProcPtr)(long refcon);
+pascal StartDocumentHandlerUPP NewStartDocumentHandlerUPP(StartDocumentHandlerProcPtr userRoutine) MAC_IMPORT(NewStartDocumentHandlerUPP);
+pascal void DisposeStartDocumentHandlerUPP(StartDocumentHandlerUPP userUPP) MAC_IMPORT(DisposeStartDocumentHandlerUPP);
+pascal ComponentResult InvokeStartDocumentHandlerUPP(long refcon, StartDocumentHandlerUPP userUPP) MAC_IMPORT(InvokeStartDocumentHandlerUPP);
+#endif
+
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef pascal ComponentResult (*EndDocumentHandlerProcPtr)(long refcon);
+pascal EndDocumentHandlerUPP NewEndDocumentHandlerUPP(EndDocumentHandlerProcPtr userRoutine) MAC_IMPORT(NewEndDocumentHandlerUPP);
+pascal void DisposeEndDocumentHandlerUPP(EndDocumentHandlerUPP userUPP) MAC_IMPORT(DisposeEndDocumentHandlerUPP);
+pascal ComponentResult InvokeEndDocumentHandlerUPP(long refcon, EndDocumentHandlerUPP userUPP) MAC_IMPORT(InvokeEndDocumentHandlerUPP);
+#endif
+
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef pascal ComponentResult (*StartElementHandlerProcPtr)(const char *name, const char **atts, long refcon);
+pascal StartElementHandlerUPP NewStartElementHandlerUPP(StartElementHandlerProcPtr userRoutine) MAC_IMPORT(NewStartElementHandlerUPP);
+pascal void DisposeStartElementHandlerUPP(StartElementHandlerUPP userUPP) MAC_IMPORT(DisposeStartElementHandlerUPP);
+pascal ComponentResult InvokeStartElementHandlerUPP(const char *name, const char **atts, long refcon, StartElementHandlerUPP userUPP) MAC_IMPORT(InvokeStartElementHandlerUPP);
+#endif
+
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef pascal ComponentResult (*EndElementHandlerProcPtr)(const char *name, long refcon);
+pascal EndElementHandlerUPP NewEndElementHandlerUPP(EndElementHandlerProcPtr userRoutine) MAC_IMPORT(NewEndElementHandlerUPP);
+pascal void DisposeEndElementHandlerUPP(EndElementHandlerUPP userUPP) MAC_IMPORT(DisposeEndElementHandlerUPP);
+pascal ComponentResult InvokeEndElementHandlerUPP(const char *name, long refcon, EndElementHandlerUPP userUPP) MAC_IMPORT(InvokeEndElementHandlerUPP);
+#endif
+
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef pascal ComponentResult (*CharDataHandlerProcPtr)(const char *charData, long refcon);
+pascal CharDataHandlerUPP NewCharDataHandlerUPP(CharDataHandlerProcPtr userRoutine) MAC_IMPORT(NewCharDataHandlerUPP);
+pascal void DisposeCharDataHandlerUPP(CharDataHandlerUPP userUPP) MAC_IMPORT(DisposeCharDataHandlerUPP);
+pascal ComponentResult InvokeCharDataHandlerUPP(const char *charData, long refcon, CharDataHandlerUPP userUPP) MAC_IMPORT(InvokeCharDataHandlerUPP);
+#endif
+
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef pascal ComponentResult (*PreprocessInstructionHandlerProcPtr)(const char *name, const char *attsconst[], long refcon);
+pascal PreprocessInstructionHandlerUPP NewPreprocessInstructionHandlerUPP(PreprocessInstructionHandlerProcPtr userRoutine) MAC_IMPORT(NewPreprocessInstructionHandlerUPP);
+pascal void DisposePreprocessInstructionHandlerUPP(PreprocessInstructionHandlerUPP userUPP) MAC_IMPORT(DisposePreprocessInstructionHandlerUPP);
+pascal ComponentResult InvokePreprocessInstructionHandlerUPP(const char *name, const char *attsconst[], long refcon, PreprocessInstructionHandlerUPP userUPP) MAC_IMPORT(InvokePreprocessInstructionHandlerUPP);
+#endif
+
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef pascal ComponentResult (*CommentHandlerProcPtr)(const char *comment, long refcon);
+pascal CommentHandlerUPP NewCommentHandlerUPP(CommentHandlerProcPtr userRoutine) MAC_IMPORT(NewCommentHandlerUPP);
+pascal void DisposeCommentHandlerUPP(CommentHandlerUPP userUPP) MAC_IMPORT(DisposeCommentHandlerUPP);
+pascal ComponentResult InvokeCommentHandlerUPP(const char *comment, long refcon, CommentHandlerUPP userUPP) MAC_IMPORT(InvokeCommentHandlerUPP);
+#endif
+
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef pascal ComponentResult (*TweenerDataProcPtr)(struct TweenRecord *tr, void *tweenData, long tweenDataSize, long dataDescSeed, Handle dataDesc, ICMCompletionProcRecordPtr asyncCompletionProc, UniversalProcPtr transferProc, void *refCon);
+pascal TweenerDataUPP NewTweenerDataUPP(TweenerDataProcPtr userRoutine) MAC_IMPORT(NewTweenerDataUPP);
+pascal void DisposeTweenerDataUPP(TweenerDataUPP userUPP) MAC_IMPORT(DisposeTweenerDataUPP);
+pascal ComponentResult InvokeTweenerDataUPP(struct TweenRecord *tr, void *tweenData, long tweenDataSize, long dataDescSeed, Handle dataDesc, ICMCompletionProcRecordPtr asyncCompletionProc, UniversalProcPtr transferProc, void *refCon, TweenerDataUPP userUPP) MAC_IMPORT(InvokeTweenerDataUPP);
+#endif
+
 #ifdef __cplusplus
 }
 #endif

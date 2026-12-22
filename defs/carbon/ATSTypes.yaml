@@ -1,8 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 # Imported by tools/import-carbon.py from clang-retro/macosx-sdk
-# headers/carbon/ATS/ATSTypes.own.yaml, which was written from the published
-# documentation of the interface. Do not edit: change macosx-sdk
-# and import again.
+# headers/carbon/ATS/ATSTypes.own.yaml
+# Do not edit: change macosx-sdk and import again.
 - typedef: {name: ATSOptionFlags, type: OptionBits}
 - typedef: {name: ATSGeneration, type: UInt32}
 - typedef: {name: ATSFontContainerRef, type: UInt32}

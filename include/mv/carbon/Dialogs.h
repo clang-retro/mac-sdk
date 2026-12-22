@@ -11,6 +11,7 @@
 #include "../DialogMgr.h"
 #include "../DriverServices.h"
 #include "../MacTypes.h"
+#include "../QuickDraw.h"
 #include "../TextEdit.h"
 #include "../WindowMgr.h"
 
@@ -74,6 +75,8 @@ pascal SInt16 GetDialogKeyboardFocusItem(DialogRef dialog) MAC_IMPORT(GetDialogK
 pascal TEHandle GetDialogTextEditHandle(DialogRef dialog) MAC_IMPORT(GetDialogTextEditHandle);
 
 pascal void SetPortDialogPort(DialogRef dialog) MAC_IMPORT(SetPortDialogPort);
+
+pascal CGrafPtr GetDialogPort(DialogRef dialog) MAC_IMPORT(GetDialogPort);
 
 pascal WindowRef GetDialogWindow(DialogRef dialog) MAC_IMPORT(GetDialogWindow);
 

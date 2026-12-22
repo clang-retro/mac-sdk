@@ -214,6 +214,7 @@ class Header:
                 self.declared.update(re.findall(r"\(\s*\*\s*(\w+)\s*\)\s*\(", text))
                 self.declared.update(re.findall(r"^\s*}\s*(\w+)\s*;", text, re.M))
                 self.declared.update(re.findall(r"^\s*typedef\s[^;(]*?\b(\w+)\s*;", text, re.M))
+                self.declared.update(re.findall(r"^\s*#\s*define\s+(\w+)", text, re.M))
                 continue
             if not isinstance(v, dict):
                 continue
@@ -233,6 +234,11 @@ class Header:
                 self.need(v.get("value"), params)
             elif key in ("struct", "union"):
                 self.need_members(v.get("members") or [])
+            elif key == "uppcalls":
+                self.need(v.get("return"))
+                for a in v.get("args") or []:
+                    self.need(a["type"])
+                self.declared.update(v["calls"])
             elif key in ("function", "funptr"):
                 self.need(v.get("return"))
                 for a in v.get("args") or []:
@@ -240,7 +246,8 @@ class Header:
                 for n in v.get("m68k-needs") or []:
                     self.need(n)
                 self.declared.update(v.get("variants") or [])
-                if key == "funptr":
+                if key == "funptr" and v.get("callconv") != "C":
+                    # A C callback (callconv: C) declares only its own name.
                     base = re.sub(r"(ProcPtr|UPP)$", "", v["name"])
                     self.declared.update([base + "UPP", base + "ProcPtr"])
         self.required -= self.declared
@@ -249,10 +256,15 @@ class Header:
     def carbon_names(self):
         """Give the names that the header declares for Carbon programs:
         all of them but the names of the items marked api: classic."""
-        classic = {v.get("name") for item in self.items
-                   for _, v in [main_elem(item)]
-                   if str(item.get("api", "")).lower() == "classic" and isinstance(v, dict)}
-        return self.declared - classic
+        classic, other = set(), set()
+        for item in self.items:
+            _, v = main_elem(item)
+            if isinstance(v, dict):
+                is_classic = str(item.get("api", "")).lower() == "classic"
+                (classic if is_classic else other).add(v.get("name"))
+        # A name with a classic item and a Carbon item (such as CGrafPtr)
+        # is declared for Carbon programs too.
+        return self.declared - (classic - other)
 
     def drop(self, names):
         """Remove the items that declare one of NAMES (and those enum values).
@@ -442,6 +454,13 @@ class Generator:
                 f"#define New{name}Proc(proc) New{name}UPP(proc)",
                 f"#define Dispose{name}Proc(proc) Dispose{name}UPP(proc)",
             ]
+            if f"Invoke{name}UPP" in CARBON_EXPORTS:
+                # CarbonLib also exports the call that calls the routine.
+                invoke = [decl(a["type"], a.get("name") or f"arg{i}") for i, a in enumerate(args)]
+                out += ["#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM",
+                        f"pascal {ret} Invoke{name}UPP({', '.join(invoke + [name + 'UPP userUPP'])})"
+                        f" MAC_IMPORT(Invoke{name}UPP);",
+                        "#endif"]
             return
         regs = any(a.get("register") for a in args)
         info = 42 if regs else self.procinfo(v.get("return"), args)
@@ -463,6 +482,32 @@ class Generator:
             f"#define New{name}Proc(proc) New{name}UPP(proc)",
             f"#define Dispose{name}Proc(proc) Dispose{name}UPP(proc)",
         ]
+
+    def uppcalls(self, v, out):
+        """Declare the UPP calls of CarbonLib for a callback whose UPP type
+        another definition gives (for example as a plain UniversalProcPtr).
+
+        v: callback (the callback name without ProcPtr or UPP), return, args,
+        calls (the New, Dispose and Invoke calls to declare), procptr
+        (true to declare the ProcPtr type too) and upp (true to declare
+        the UPP type too)."""
+        args = v.get("args") or []
+        ret = ctype_of(v.get("return") or "void")
+        params = ", ".join(decl(a["type"], a.get("name")) for a in args) or "void"
+        name = v["callback"]
+        upp = f"{name}UPP"
+        out.append("#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM")
+        if v.get("procptr"):
+            out.append(f"typedef pascal {ret} (*{name}ProcPtr)({params});")
+        if v.get("upp"):
+            out.append(f"typedef UniversalProcPtr {upp};")
+        invoke = [decl(a["type"], a.get("name") or f"arg{i}") for i, a in enumerate(args)]
+        protos = {f"New{upp}": f"pascal {upp} New{upp}({name}ProcPtr userRoutine)",
+                  f"Dispose{upp}": f"pascal void Dispose{upp}({upp} userUPP)",
+                  f"Invoke{upp}": f"pascal {ret} Invoke{upp}({', '.join(invoke + [upp + ' userUPP'])})"}
+        for call in v["calls"]:
+            out.append(f"{protos[call]} MAC_IMPORT({call});")
+        out.append("#endif")
 
     def carbon_upp(self, name, ret, args, info):
         """Give the Carbon form of the UPP calls of the callback NAME.
@@ -774,6 +819,8 @@ class Generator:
                 self.lowmem(v, out)
             elif key == "funptr":
                 self.funptr(v, out)
+            elif key == "uppcalls":
+                self.uppcalls(v, out)
             elif key == "define":
                 out.append(f"#define {v['name']} {v['value']}")
             elif key == "variable":
@@ -1001,6 +1048,10 @@ def main():
 
     gen = Generator(headers)
     os.makedirs(os.path.join(a.out, "mv", "carbon"), exist_ok=True)
+    # Remove the Carbon headers whose definition file is gone.
+    for f in os.listdir(os.path.join(a.out, "mv", "carbon")):
+        if f.endswith(".h") and "carbon/" + f[:-2] not in headers:
+            os.remove(os.path.join(a.out, "mv", "carbon", f))
     order = topsort(headers)
     for n in order:
         if n == "MPW":      # MPW's own extras, not Universal Interfaces
@@ -1016,8 +1067,13 @@ def main():
         for n in order:
             if n != "MPW" and n not in STANDALONE:
                 f.write(f'#include "mv/{n}.h"\n')
-        # The Core Foundation headers, for Carbon programs.
-        f.write("#if TARGET_API_MAC_CARBON\n#include <CoreFoundation/CoreFoundation.h>\n#endif\n")
+        # The Core Foundation headers and the Carbon framework headers
+        # (tools/import-cf.py and tools/import-frameworks.py), for Carbon
+        # programs.
+        f.write("#if TARGET_API_MAC_CARBON\n#include <CoreFoundation/CoreFoundation.h>\n"
+                "#include <ImageCapture/ImageCapture.h>\n"
+                "#include <DVComponentGlue/IsochronousDataHandler.h>\n"
+                "#include <DVComponentGlue/DeviceControl.h>\n#endif\n")
         f.write('\n#ifdef __cplusplus\nextern "C" QDGlobals qd;\n#else\n'
                 'extern QDGlobals qd;\n#endif\n#endif\n')
     # The Carbon headers have Apple's names too, and Carbon.h (also as

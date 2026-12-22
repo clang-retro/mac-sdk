@@ -1,8 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 # Imported by tools/import-carbon.py from clang-retro/macosx-sdk
-# headers/carbon/HIToolbox/Keyboards.own.yaml, which was written from the published
-# documentation of the interface. Do not edit: change macosx-sdk
-# and import again.
+# headers/carbon/HIToolbox/Keyboards.own.yaml
+# Do not edit: change macosx-sdk and import again.
 - typedef: {name: PhysicalKeyboardLayoutType, type: OSType}
 - enum:
     values:

@@ -1,8 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 # Imported by tools/import-carbon.py from clang-retro/macosx-sdk
-# headers/carbon/FindByContent/FindByContent.own.yaml, which was written from the published
-# documentation of the interface. Do not edit: change macosx-sdk
-# and import again.
+# headers/carbon/FindByContent/FindByContent.own.yaml
+# Do not edit: change macosx-sdk and import again.
 - typedef: {name: FBCSummaryRef, type: struct OpaqueFBCSummaryRef *}
 - enum:
     values:
@@ -18,6 +17,17 @@
     args:
     - {name: theFile, type: const FSRef *}
     - {name: data, type: void *}
+- uppcalls:
+    name: FBCCallbackUPPCalls
+    return: Boolean
+    args:
+    - {name: phase, type: UInt16}
+    - {name: percentDone, type: float}
+    - {name: data, type: void *}
+    callback: FBCCallback
+    calls: [NewFBCCallbackUPP, DisposeFBCCallbackUPP, InvokeFBCCallbackUPP]
+    procptr: false
+    upp: true
 - function:
     name: FBCDoCFStringSearch
     return: OSErr

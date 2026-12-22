@@ -341,6 +341,34 @@ struct ICMPixelFormatInfo {
     long cmpSize;
 };
 
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef pascal OSErr (*ICMDataProcPtr)(Ptr *dataP, long bytesNeeded, long refcon);
+pascal ICMDataUPP NewICMDataUPP(ICMDataProcPtr userRoutine) MAC_IMPORT(NewICMDataUPP);
+pascal void DisposeICMDataUPP(ICMDataUPP userUPP) MAC_IMPORT(DisposeICMDataUPP);
+pascal OSErr InvokeICMDataUPP(Ptr *dataP, long bytesNeeded, long refcon, ICMDataUPP userUPP) MAC_IMPORT(InvokeICMDataUPP);
+#endif
+
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef pascal OSErr (*ICMFlushProcPtr)(Ptr data, long bytesAdded, long refcon);
+pascal ICMFlushUPP NewICMFlushUPP(ICMFlushProcPtr userRoutine) MAC_IMPORT(NewICMFlushUPP);
+pascal void DisposeICMFlushUPP(ICMFlushUPP userUPP) MAC_IMPORT(DisposeICMFlushUPP);
+pascal OSErr InvokeICMFlushUPP(Ptr data, long bytesAdded, long refcon, ICMFlushUPP userUPP) MAC_IMPORT(InvokeICMFlushUPP);
+#endif
+
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef pascal void (*ICMMemoryDisposedProcPtr)(Ptr memoryBlock, void *refcon);
+pascal ICMMemoryDisposedUPP NewICMMemoryDisposedUPP(ICMMemoryDisposedProcPtr userRoutine) MAC_IMPORT(NewICMMemoryDisposedUPP);
+pascal void DisposeICMMemoryDisposedUPP(ICMMemoryDisposedUPP userUPP) MAC_IMPORT(DisposeICMMemoryDisposedUPP);
+pascal void InvokeICMMemoryDisposedUPP(Ptr memoryBlock, void *refcon, ICMMemoryDisposedUPP userUPP) MAC_IMPORT(InvokeICMMemoryDisposedUPP);
+#endif
+
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef pascal OSErr (*ICMConvertDataFormatProcPtr)(void *refCon, long flags, Handle desiredFormat, Handle sourceDataFormat, void *srcData, long srcDataSize, void **dstData, long *dstDataSize);
+pascal ICMConvertDataFormatUPP NewICMConvertDataFormatUPP(ICMConvertDataFormatProcPtr userRoutine) MAC_IMPORT(NewICMConvertDataFormatUPP);
+pascal void DisposeICMConvertDataFormatUPP(ICMConvertDataFormatUPP userUPP) MAC_IMPORT(DisposeICMConvertDataFormatUPP);
+pascal OSErr InvokeICMConvertDataFormatUPP(void *refCon, long flags, Handle desiredFormat, Handle sourceDataFormat, void *srcData, long srcDataSize, void **dstData, long *dstDataSize, ICMConvertDataFormatUPP userUPP) MAC_IMPORT(InvokeICMConvertDataFormatUPP);
+#endif
+
 #ifdef __cplusplus
 }
 #endif

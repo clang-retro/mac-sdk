@@ -227,6 +227,7 @@ typedef struct CFragSystem7Locator {
         CFragSystem7SegmentedLocator inSegs;
     } u;
 } CFragSystem7Locator;
+typedef CFragSystem7Locator *CFragSystem7LocatorPtr;
 typedef struct CFragSystem7InitBlock {
     CFragContextID contextID;
     CFragClosureID closureID;

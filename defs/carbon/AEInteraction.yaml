@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/HIToolbox/AEInteraction.own.yaml
+# Do not edit: change macosx-sdk and import again.
+- typedef: {name: AEInteractAllowed, type: SInt8}
+- enum:
+    values:
+    - {name: kAEDoNotIgnoreHandler, value: 0}
+    - {name: kAEIgnoreAppPhacHandler, value: 1}
+    - {name: kAEIgnoreAppEventHandler, value: 2}
+    - {name: kAEIgnoreSysPhacHandler, value: 4}
+    - {name: kAEIgnoreSysEventHandler, value: 8}
+    - {name: kAEIngoreBuiltInEventHandler, value: 16}
+- uppcalls:
+    name: AEIdleUPPCalls
+    return: Boolean
+    args:
+    - {name: theEvent, type: EventRecord *}
+    - {name: sleepTime, type: SInt32 *}
+    - {name: mouseRgn, type: RgnHandle *}
+    callback: AEIdle
+    calls: [NewAEIdleUPP, DisposeAEIdleUPP, InvokeAEIdleUPP]
+    procptr: true
+    upp: false
+- uppcalls:
+    name: AEFilterUPPCalls
+    return: Boolean
+    args:
+    - {name: theEvent, type: EventRecord *}
+    - {name: returnID, type: SInt32}
+    - {name: transactionID, type: SInt32}
+    - {name: sender, type: const AEAddressDesc *}
+    callback: AEFilter
+    calls: [NewAEFilterUPP, DisposeAEFilterUPP, InvokeAEFilterUPP]
+    procptr: true
+    upp: false

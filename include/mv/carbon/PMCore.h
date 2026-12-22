@@ -9,6 +9,7 @@
 #if TARGET_API_MAC_CARBON
 #include <CoreFoundation/CoreFoundation.h>
 #include "../CMApplication.h"
+#include "../CarbonBaseTypes.h"
 #include "../DriverServices.h"
 #include "../FileMgr.h"
 #include "../MacTypes.h"
@@ -186,6 +187,8 @@ pascal OSStatus PMPrinterGetLanguageInfo(PMPrinter printer, PMLanguageInfo *info
 
 pascal OSStatus PMPrinterGetDriverCreator(PMPrinter printer, OSType *creator) MAC_IMPORT(PMPrinterGetDriverCreator);
 
+pascal OSStatus PMPrinterGetDriverReleaseInfo(PMPrinter printer, VersRec *release) MAC_IMPORT(PMPrinterGetDriverReleaseInfo);
+
 pascal OSStatus PMPrinterGetPrinterResolutionCount(PMPrinter printer, UInt32 *countP) MAC_IMPORT(PMPrinterGetPrinterResolutionCount);
 
 pascal OSStatus PMPrinterGetPrinterResolution(PMPrinter printer, PMTag tag, PMResolution *res) MAC_IMPORT(PMPrinterGetPrinterResolution);
@@ -229,6 +232,8 @@ pascal OSStatus PMIsPostScriptDriver(Boolean *isPostScript) MAC_IMPORT(PMIsPostS
 pascal OSStatus PMGetLanguageInfo(PMLanguageInfo *info) MAC_IMPORT(PMGetLanguageInfo);
 
 pascal OSStatus PMGetDriverCreator(OSType *creator) MAC_IMPORT(PMGetDriverCreator);
+
+pascal OSStatus PMGetDriverReleaseInfo(VersRec *release) MAC_IMPORT(PMGetDriverReleaseInfo);
 
 pascal OSStatus PMGetPrinterResolutionCount(UInt32 *count) MAC_IMPORT(PMGetPrinterResolutionCount);
 

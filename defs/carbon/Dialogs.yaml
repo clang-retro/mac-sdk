@@ -1,8 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 # Imported by tools/import-carbon.py from clang-retro/macosx-sdk
-# headers/carbon/HIToolbox/Dialogs.own.yaml, which was written from the published
-# documentation of the interface. Do not edit: change macosx-sdk
-# and import again.
+# headers/carbon/HIToolbox/Dialogs.own.yaml
+# Do not edit: change macosx-sdk and import again.
 - typedef: {name: DialogItemIndexZeroBased, type: SInt16}
 - struct:
     name: AlertStdCFStringAlertParamRec
@@ -90,6 +89,11 @@
 - function:
     name: SetPortDialogPort
     return: void
+    args:
+    - {name: dialog, type: DialogRef}
+- function:
+    name: GetDialogPort
+    return: CGrafPtr
     args:
     - {name: dialog, type: DialogRef}
 - function:

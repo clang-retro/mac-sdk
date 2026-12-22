@@ -1,8 +1,12 @@
 # SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 # Imported by tools/import-carbon.py from clang-retro/macosx-sdk
-# headers/carbon/CarbonCore/Math64.own.yaml, which was written from the published
-# documentation of the interface. Do not edit: change macosx-sdk
-# and import again.
+# headers/carbon/CarbonCore/Math64.own.yaml
+# tools/import-carbon.py (EXTRA)
+# Do not edit: change macosx-sdk and import again.
+- define: {name: SInt64ToLongDouble(value), value: ((long double)(SInt64)(value))}
+- define: {name: UInt64ToLongDouble(value), value: ((long double)(UInt64)(value))}
+- define: {name: LongDoubleToSInt64(value), value: ((SInt64)(long double)(value))}
+- define: {name: LongDoubleToUInt64(value), value: ((UInt64)(long double)(value))}
 - function:
     name: S64Max
     return: SInt64

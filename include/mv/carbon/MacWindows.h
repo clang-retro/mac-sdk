@@ -346,6 +346,8 @@ pascal OSStatus GetIndexedWindow(WindowGroupRef inStartGroup, UInt32 inIndex, Wi
 
 pascal OSStatus GetWindowIndex(WindowRef inWindow, WindowGroupRef inStartGroup, WindowGroupContentOptions inOptions, UInt32 *outIndex) MAC_IMPORT(GetWindowIndex);
 
+pascal WindowRef GetWindowFromPort(CGrafPtr port) MAC_IMPORT(GetWindowFromPort);
+
 pascal OSStatus GetWindowPropertyAttributes(WindowRef window, OSType propertyCreator, OSType propertyTag, UInt32 *attributes) MAC_IMPORT(GetWindowPropertyAttributes);
 
 pascal OSStatus ChangeWindowPropertyAttributes(WindowRef window, OSType propertyCreator, OSType propertyTag, UInt32 attributesToSet, UInt32 attributesToClear) MAC_IMPORT(ChangeWindowPropertyAttributes);
@@ -418,7 +420,13 @@ pascal OSStatus HideSheetWindow(WindowRef inSheet) MAC_IMPORT(HideSheetWindow);
 
 pascal OSStatus GetSheetWindowParent(WindowRef inSheet, WindowRef *outParentWindow) MAC_IMPORT(GetSheetWindowParent);
 
+pascal OSStatus CreateQDContextForCollapsedWindowDockTile(WindowRef inWindow, CGrafPtr *outContext) MAC_IMPORT(CreateQDContextForCollapsedWindowDockTile);
+
+pascal OSStatus ReleaseQDContextForCollapsedWindowDockTile(WindowRef inWindow, CGrafPtr inContext) MAC_IMPORT(ReleaseQDContextForCollapsedWindowDockTile);
+
 pascal OSStatus UpdateCollapsedWindowDockTile(WindowRef inWindow) MAC_IMPORT(UpdateCollapsedWindowDockTile);
+
+pascal CGrafPtr GetWindowStructurePort(WindowRef inWindow) MAC_IMPORT(GetWindowStructurePort);
 
 pascal WindowRef GetWindowList(void) MAC_IMPORT(GetWindowList);
 

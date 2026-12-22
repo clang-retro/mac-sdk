@@ -69,7 +69,8 @@ def declared_in(defines, include_carbon_only=True):
     """Return the names that the headers declare for PowerPC with defines.
 
     include_carbon_only: false to leave out the names that only the Carbon
-    interfaces (include/mv/carbon/ and include/CoreFoundation/) declare."""
+    interfaces (include/mv/carbon/, include/CoreFoundation/,
+    include/ImageCapture/ and include/DVComponentGlue/) declare."""
     clang = os.environ.get("CLANG", "clang")
     args = [clang, "--target=powerpc-apple-macos9", "-I" + os.path.join(ROOT, "include"),
             "-isystem", os.path.join(ROOT, "tests", "libc"),
@@ -82,7 +83,7 @@ def declared_in(defines, include_carbon_only=True):
         loc = n.get("loc", {})
         where = (loc.get("file") or loc.get("spellingLoc", {}).get("file")
                  or loc.get("expansionLoc", {}).get("file") or where)
-        if not include_carbon_only and re.search(r"[/\\](mv[/\\]carbon|CoreFoundation)[/\\]", where):
+        if not include_carbon_only and re.search(r"[/\\](mv[/\\]carbon|CoreFoundation|ImageCapture|DVComponentGlue)[/\\]", where):
             continue
         if n.get("kind") in ("FunctionDecl", "VarDecl") and not n.get("isImplicit"):
             names.add(n["name"])
@@ -115,7 +116,10 @@ def set_readme_line(label, pct, page):
 def carbon_report():
     """Write docs/carbon-completeness.md and the "Carbon completeness"
     line of README.md."""
-    ref = reference(CARBON)
+    # The math calls that CarbonLib exports (the names of MathLib) are not
+    # in the reference: as in the classic score, the C library gives them.
+    math = set().union(*reference(["MathLib"]).values())
+    ref = {lib: names - math for lib, names in reference(CARBON).items()}
     have = declared_in(["-DTARGET_API_MAC_CARBON=1"])
     total = set().union(*ref.values())
     done = total & have
@@ -133,11 +137,18 @@ def carbon_report():
            "(QuickTime) and `Apple;Carbon;Networking` (Open Transport). As in "
            "the classic score, private names (`Priv` at the end, `_` at the "
            "start, `__` in the name) are not in the reference.", "",
-           "2. A symbol is declared when the headers, compiled for PowerPC by "
+           f"2. The {len(math & set().union(*reference(CARBON).values()))} math calls "
+           "that CarbonLib exports (`acos`, `fabs`, `fegetround` and the other "
+           "names of MathLib) are not in the reference. As in the classic "
+           "score, the C library of the SDK (picolibc) gives them: include "
+           "`<math.h>` and `<fenv.h>`. `<fp.h>` declares the MathLib calls that "
+           "the C library does not have (`rinttol`, `roundtol`, `nextafterd` "
+           "and the long double forms).", "",
+           "3. A symbol is declared when the headers, compiled for PowerPC by "
            "clang with `TARGET_API_MAC_CARBON=1`, declare a function or a "
            "variable with that name, or define a function-like macro with "
            "that name.", "",
-           "3. Carbon completeness is the number of declared symbols divided "
+           "4. Carbon completeness is the number of declared symbols divided "
            "by the number of symbols in the reference, rounded down. This "
            "score does not change the classic score "
            "([Completeness](completeness.md)).", "",
@@ -154,6 +165,8 @@ def carbon_report():
         miss = sorted(ref[lib] - have)
         if miss:
             out += [f"### {lib} ({len(miss)})", "", ", ".join(f"`{n}`" for n in miss), ""]
+    if not total - have:
+        out += ["None.", ""]
     open(os.path.join(ROOT, "docs", "carbon-completeness.md"), "w").write("\n".join(out))
     set_readme_line("Carbon completeness", pct, "docs/carbon-completeness.md")
     print(f"completeness: Carbon {len(done)}/{len(total)} symbols declared ({pct}%)",
@@ -183,7 +196,7 @@ def main():
            "(private to Apple's software), and names that contain `__` (C++ "
            "member functions).",
            "",
-           "2. A symbol is declared when the headers, compiled for PowerPC by "
+           "3. A symbol is declared when the headers, compiled for PowerPC by "
            "clang, declare a function or a variable with that name, or define "
            "a function-like macro with that name. The tool compiles "
            "`tests/all.c`, which includes all of the headers, three times: with "

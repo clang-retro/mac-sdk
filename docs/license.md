@@ -25,8 +25,11 @@ SDK.
 and stays under the Apple Public Source License 2.0
 (`include/CoreFoundation/APSL-2.0.txt`). Each file tells what we
 changed. `defs/MacErrors.yaml` holds the result codes of `MacErrors.h`
-of the Darwin sources, also under the APSL 2.0. `defs/carbon/` comes
-from clang-retro/macosx-sdk and is under the license of the SDK.
+of the Darwin sources, also under the APSL 2.0. `defs/carbon/`,
+`include/ImageCapture/` and `include/DVComponentGlue/` come from
+clang-retro/macosx-sdk and are under the license of the SDK. The
+`defs/carbon/` files whose first line names MIT also have items that
+came from Multiversal Interfaces (MIT, `defs/COPYING.multiversal`).
 
 Each contributor keeps the copyright in their own work and contributes
 it under the same license; see [CONTRIBUTING.md](../CONTRIBUTING.md).

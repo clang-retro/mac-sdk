@@ -13,6 +13,7 @@
 #include "../FileMgr.h"
 #include "../HTMLRendering.h"
 #include "../MacTypes.h"
+#include "../QuickDraw.h"
 #include "../WindowMgr.h"
 
 #pragma options align=mac68k
@@ -91,6 +92,8 @@ pascal OSStatus HRNewReferenceInWindow(HRReference *hrRef, OSType rendererType, 
 pascal OSStatus HRSetWindowRef(HRReference hrRef, WindowRef windowRef) MAC_IMPORT(HRSetWindowRef);
 
 pascal OSStatus HRSetEmbeddingControl(HRReference hrRef, ControlRef controlRef) MAC_IMPORT(HRSetEmbeddingControl);
+
+pascal OSStatus HRDrawInPort(HRReference hrRef, RgnHandle updateRgnH, CGrafPtr grafPtr) MAC_IMPORT(HRDrawInPort);
 
 pascal OSStatus HRGetRenderedImageSize32(HRReference hrRef, UInt32 *height, UInt32 *width) MAC_IMPORT(HRGetRenderedImageSize32);
 

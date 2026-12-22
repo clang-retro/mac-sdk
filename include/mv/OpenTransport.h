@@ -118,6 +118,9 @@ typedef OTNotifyProcPtr OTNotifyUPP;
 #define DisposeOTNotifyUPP(upp) ((void)0)
 #define NewOTNotifyProc(proc) NewOTNotifyUPP(proc)
 #define DisposeOTNotifyProc(proc) DisposeOTNotifyUPP(proc)
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+pascal void InvokeOTNotifyUPP(void *contextPtr, OTEventCode code, OTResult result, void *cookie, OTNotifyUPP userUPP) MAC_IMPORT(InvokeOTNotifyUPP);
+#endif
 
 // A deferred task or system task procedure.
 typedef void (*OTProcessUPP)(void *arg);

@@ -12,6 +12,7 @@
 #include "../DriverServices.h"
 #include "../ListMgr.h"
 #include "../MacTypes.h"
+#include "../QuickDraw.h"
 #include "../WindowMgr.h"
 
 #pragma options align=mac68k
@@ -74,6 +75,8 @@ pascal OSStatus RegisterListDefinition(SInt16 inResID, ListDefSpecPtr inDefSpec)
 
 pascal Rect * GetListViewBounds(ListHandle list, Rect *view) MAC_IMPORT(GetListViewBounds);
 
+pascal CGrafPtr GetListPort(ListHandle list) MAC_IMPORT(GetListPort);
+
 pascal Point * GetListCellIndent(ListHandle list, Point *indent) MAC_IMPORT(GetListCellIndent);
 
 pascal Point * GetListCellSize(ListHandle list, Point *size) MAC_IMPORT(GetListCellSize);
@@ -109,6 +112,8 @@ pascal OptionBits GetListFlags(ListHandle list) MAC_IMPORT(GetListFlags);
 pascal OptionBits GetListSelectionFlags(ListHandle list) MAC_IMPORT(GetListSelectionFlags);
 
 pascal void SetListViewBounds(ListHandle list, const Rect *view) MAC_IMPORT(SetListViewBounds);
+
+pascal void SetListPort(ListHandle list, CGrafPtr port) MAC_IMPORT(SetListPort);
 
 pascal void SetListCellIndent(ListHandle list, Point *indent) MAC_IMPORT(SetListCellIndent);
 

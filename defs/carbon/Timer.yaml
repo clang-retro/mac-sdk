@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT AND Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/CarbonCore/Timer.yaml
+# (the HEADER.yaml files come from Multiversal Interfaces, see
+# defs/COPYING.multiversal).
+# Do not edit: change macosx-sdk and import again.
+- typedef: {name: TMTaskPtr, type: TMTask*}
+- funptr:
+    name: TimerProcPtr
+    return: void
+    args:
+    - {name: tmTaskPtr, type: TMTaskPtr}

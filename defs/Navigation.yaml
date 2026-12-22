@@ -33,7 +33,8 @@
       - name: kNavCBAccept
       - name: kNavCBCancel
       - name: kNavCBAdjustPreview
-      - name: kNavCBOpenSelection = 0x80000000
+      - name: kNavCBOpenSelection
+        value: 0x80000000
 
 - typedef:
     name: NavSortKeyField

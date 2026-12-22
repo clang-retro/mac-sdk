@@ -56,6 +56,16 @@ enum {
     UNORDERED = 3,
 };
 
+#define rinttoll(x) rinttol(x)
+
+#define roundtoll(x) roundtol(x)
+
+#define relationl(x, y) relation(x, y)
+
+#define num2decl(f, x, d) num2dec(f, x, d)
+
+#define dec2numl(d) dec2num(d)
+
 extern const double pi;
 
 pascal double compound(double rate, double periods) MAC_IMPORT(compound);
@@ -87,6 +97,12 @@ pascal void dtox80(const double *x, extended80 *x80) MAC_IMPORT(dtox80);
 pascal void ldtox80(const long double *x, extended80 *x80) MAC_IMPORT(ldtox80);
 
 pascal void x80told(const extended80 *x80, long double *x) MAC_IMPORT(x80told);
+
+pascal double nextafterd(double x, double y) MAC_IMPORT(nextafterd);
+
+pascal long rinttol(double x) MAC_IMPORT(rinttol);
+
+pascal long roundtol(double round) MAC_IMPORT(roundtol);
 
 #ifdef __cplusplus
 }

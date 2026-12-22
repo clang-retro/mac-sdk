@@ -43,7 +43,7 @@ enum {
     kNavCBAccept,
     kNavCBCancel,
     kNavCBAdjustPreview,
-    kNavCBOpenSelection = 0x80000000,
+    kNavCBOpenSelection = 2147483648,
 };
 
 typedef uint16_t NavSortKeyField;

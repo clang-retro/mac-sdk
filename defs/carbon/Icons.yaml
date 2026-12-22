@@ -1,0 +1,42 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon.py from clang-retro/macosx-sdk
+# headers/carbon/HIServices/Icons.own.yaml
+# Do not edit: change macosx-sdk and import again.
+- typedef: {name: PlotIconRefFlags, type: UInt32}
+- enum:
+    values:
+    - {name: kPlotIconRefNormalFlags, value: 0}
+    - {name: kPlotIconRefNoImage, value: 1 << 1}
+    - {name: kPlotIconRefNoMask, value: 1 << 2}
+- uppcalls:
+    name: IconActionUPPCalls
+    return: OSErr
+    args:
+    - {name: theType, type: ResType}
+    - {name: theIcon, type: Handle *}
+    - {name: yourDataPtr, type: void *}
+    callback: IconAction
+    calls: [NewIconActionUPP, DisposeIconActionUPP, InvokeIconActionUPP]
+    procptr: true
+    upp: false
+- uppcalls:
+    name: IconGetterUPPCalls
+    return: Handle
+    args:
+    - {name: theType, type: ResType}
+    - {name: yourDataPtr, type: void *}
+    callback: IconGetter
+    calls: [NewIconGetterUPP, DisposeIconGetterUPP, InvokeIconGetterUPP]
+    procptr: true
+    upp: false
+- function:
+    name: PlotIconRefInContext
+    return: OSErr
+    args:
+    - {name: inContext, type: CGContextRef}
+    - {name: inRect, type: const CGRect *}
+    - {name: inAlign, type: IconAlignmentType}
+    - {name: inTransform, type: IconTransformType}
+    - {name: inLabelColor, type: const RGBColor *}
+    - {name: inFlags, type: PlotIconRefFlags}
+    - {name: inIconRef, type: IconRef}

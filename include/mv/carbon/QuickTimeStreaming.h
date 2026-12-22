@@ -9,6 +9,8 @@
 #if TARGET_API_MAC_CARBON
 #include <CoreFoundation/CoreFoundation.h>
 #include "../Components.h"
+#include "../DialogMgr.h"
+#include "../EventMgr.h"
 #include "../MacTypes.h"
 #include "../QuickTime.h"
 #include "../QuickTime4.h"
@@ -36,6 +38,34 @@ enum {
 typedef struct QTSPanelFilterParams QTSPanelFilterParams;
 
 typedef struct QTSInstantOnPref QTSInstantOnPref;
+
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef pascal ComponentResult (*QTSNotificationProcPtr)(ComponentResult inErr, OSType inNotificationType, void *inNotificationParams, void *inRefCon);
+pascal QTSNotificationUPP NewQTSNotificationUPP(QTSNotificationProcPtr userRoutine) MAC_IMPORT(NewQTSNotificationUPP);
+pascal void DisposeQTSNotificationUPP(QTSNotificationUPP userUPP) MAC_IMPORT(DisposeQTSNotificationUPP);
+pascal ComponentResult InvokeQTSNotificationUPP(ComponentResult inErr, OSType inNotificationType, void *inNotificationParams, void *inRefCon, QTSNotificationUPP userUPP) MAC_IMPORT(InvokeQTSNotificationUPP);
+#endif
+
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef pascal Boolean (*QTSModalFilterProcPtr)(DialogPtr inDialog, const EventRecord *inEvent, SInt16 *ioItemHit, void *inRefCon);
+pascal QTSModalFilterUPP NewQTSModalFilterUPP(QTSModalFilterProcPtr userRoutine) MAC_IMPORT(NewQTSModalFilterUPP);
+pascal void DisposeQTSModalFilterUPP(QTSModalFilterUPP userUPP) MAC_IMPORT(DisposeQTSModalFilterUPP);
+pascal Boolean InvokeQTSModalFilterUPP(DialogPtr inDialog, const EventRecord *inEvent, SInt16 *ioItemHit, void *inRefCon, QTSModalFilterUPP userUPP) MAC_IMPORT(InvokeQTSModalFilterUPP);
+#endif
+
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef pascal void (*RTPMPDataReleaseProcPtr)(UInt8 *inData, void *inRefCon);
+pascal RTPMPDataReleaseUPP NewRTPMPDataReleaseUPP(RTPMPDataReleaseProcPtr userRoutine) MAC_IMPORT(NewRTPMPDataReleaseUPP);
+pascal void DisposeRTPMPDataReleaseUPP(RTPMPDataReleaseUPP userUPP) MAC_IMPORT(DisposeRTPMPDataReleaseUPP);
+pascal void InvokeRTPMPDataReleaseUPP(UInt8 *inData, void *inRefCon, RTPMPDataReleaseUPP userUPP) MAC_IMPORT(InvokeRTPMPDataReleaseUPP);
+#endif
+
+#if TARGET_API_MAC_CARBON && TARGET_RT_MAC_CFM
+typedef pascal void (*RTPPBCallbackProcPtr)(OSType inSelector, void *ioParams, void *inRefCon);
+pascal RTPPBCallbackUPP NewRTPPBCallbackUPP(RTPPBCallbackProcPtr userRoutine) MAC_IMPORT(NewRTPPBCallbackUPP);
+pascal void DisposeRTPPBCallbackUPP(RTPPBCallbackUPP userUPP) MAC_IMPORT(DisposeRTPPBCallbackUPP);
+pascal void InvokeRTPPBCallbackUPP(OSType inSelector, void *ioParams, void *inRefCon, RTPPBCallbackUPP userUPP) MAC_IMPORT(InvokeRTPPBCallbackUPP);
+#endif
 
 pascal ComponentResult RTPMPGetSettings(RTPMediaPacketizer rtpm, QTAtomContainer *outSettings, SInt32 inFlags) MAC_IMPORT(RTPMPGetSettings);
 

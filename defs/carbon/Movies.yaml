@@ -1,8 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 # Imported by tools/import-carbon.py from clang-retro/macosx-sdk
-# headers/carbon/QuickTime/Movies.own.yaml, which was written from the published
-# documentation of the interface. Do not edit: change macosx-sdk
-# and import again.
+# headers/carbon/QuickTime/Movies.own.yaml
+# Do not edit: change macosx-sdk and import again.
 - typedef: {name: QTPropertyClass, type: OSType}
 - typedef: {name: QTPropertyID, type: OSType}
 - typedef: {name: QTPropertyValueType, type: OSType}
@@ -314,3 +313,71 @@
     args:
     - {name: inUserData, type: void *}
     callconv: C
+- uppcalls:
+    name: TrackTransferUPPCalls
+    return: OSErr
+    args:
+    - {name: t, type: Track}
+    - {name: refCon, type: long}
+    callback: TrackTransfer
+    calls: [NewTrackTransferUPP, DisposeTrackTransferUPP, InvokeTrackTransferUPP]
+    procptr: true
+    upp: false
+- uppcalls:
+    name: MoviePrePrerollCompleteUPPCalls
+    return: void
+    args:
+    - {name: theMovie, type: Movie}
+    - {name: prerollErr, type: OSErr}
+    - {name: refcon, type: void *}
+    callback: MoviePrePrerollComplete
+    calls: [NewMoviePrePrerollCompleteUPP, DisposeMoviePrePrerollCompleteUPP, InvokeMoviePrePrerollCompleteUPP]
+    procptr: true
+    upp: false
+- uppcalls:
+    name: MovieExecuteWiredActionsUPPCalls
+    return: OSErr
+    args:
+    - {name: theMovie, type: Movie}
+    - {name: refcon, type: void *}
+    - {name: flags, type: long}
+    - {name: wiredActions, type: QTAtomContainer}
+    callback: MovieExecuteWiredActions
+    calls: [NewMovieExecuteWiredActionsUPP, DisposeMovieExecuteWiredActionsUPP, InvokeMovieExecuteWiredActionsUPP]
+    procptr: true
+    upp: false
+- uppcalls:
+    name: ActionsUPPCalls
+    return: OSErr
+    args:
+    - {name: refcon, type: void *}
+    - {name: targetTrack, type: Track}
+    - {name: targetRefCon, type: long}
+    - {name: theEvent, type: QTEventRecordPtr}
+    callback: Actions
+    calls: [NewActionsUPP, DisposeActionsUPP, InvokeActionsUPP]
+    procptr: true
+    upp: false
+- uppcalls:
+    name: DoMCActionUPPCalls
+    return: OSErr
+    args:
+    - {name: refcon, type: void *}
+    - {name: action, type: short}
+    - {name: params, type: void *}
+    - {name: handled, type: Boolean *}
+    callback: DoMCAction
+    calls: [NewDoMCActionUPP, DisposeDoMCActionUPP, InvokeDoMCActionUPP]
+    procptr: true
+    upp: false
+- uppcalls:
+    name: QTBandwidthNotificationUPPCalls
+    return: OSErr
+    args:
+    - {name: flags, type: long}
+    - {name: reserved, type: void *}
+    - {name: refcon, type: void *}
+    callback: QTBandwidthNotification
+    calls: [NewQTBandwidthNotificationUPP, DisposeQTBandwidthNotificationUPP, InvokeQTBandwidthNotificationUPP]
+    procptr: true
+    upp: false

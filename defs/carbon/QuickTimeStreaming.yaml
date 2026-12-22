@@ -1,8 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 # Imported by tools/import-carbon.py from clang-retro/macosx-sdk
-# headers/carbon/QuickTime/QuickTimeStreaming.own.yaml, which was written from the published
-# documentation of the interface. Do not edit: change macosx-sdk
-# and import again.
+# headers/carbon/QuickTime/QuickTimeStreaming.own.yaml
+# Do not edit: change macosx-sdk and import again.
 - enum:
     values:
     - {name: kQTSStreamMediaType, value: '''strm'''}
@@ -12,6 +11,51 @@
     - {name: kRTPReassemblerType, value: '''rtpr'''}
 - typedef: {name: QTSPanelFilterParams, type: struct QTSPanelFilterParams}
 - typedef: {name: QTSInstantOnPref, type: struct QTSInstantOnPref}
+- uppcalls:
+    name: QTSNotificationUPPCalls
+    return: ComponentResult
+    args:
+    - {name: inErr, type: ComponentResult}
+    - {name: inNotificationType, type: OSType}
+    - {name: inNotificationParams, type: void *}
+    - {name: inRefCon, type: void *}
+    callback: QTSNotification
+    calls: [NewQTSNotificationUPP, DisposeQTSNotificationUPP, InvokeQTSNotificationUPP]
+    procptr: true
+    upp: false
+- uppcalls:
+    name: QTSModalFilterUPPCalls
+    return: Boolean
+    args:
+    - {name: inDialog, type: DialogPtr}
+    - {name: inEvent, type: const EventRecord *}
+    - {name: ioItemHit, type: SInt16 *}
+    - {name: inRefCon, type: void *}
+    callback: QTSModalFilter
+    calls: [NewQTSModalFilterUPP, DisposeQTSModalFilterUPP, InvokeQTSModalFilterUPP]
+    procptr: true
+    upp: false
+- uppcalls:
+    name: RTPMPDataReleaseUPPCalls
+    return: void
+    args:
+    - {name: inData, type: UInt8 *}
+    - {name: inRefCon, type: void *}
+    callback: RTPMPDataRelease
+    calls: [NewRTPMPDataReleaseUPP, DisposeRTPMPDataReleaseUPP, InvokeRTPMPDataReleaseUPP]
+    procptr: true
+    upp: false
+- uppcalls:
+    name: RTPPBCallbackUPPCalls
+    return: void
+    args:
+    - {name: inSelector, type: OSType}
+    - {name: ioParams, type: void *}
+    - {name: inRefCon, type: void *}
+    callback: RTPPBCallback
+    calls: [NewRTPPBCallbackUPP, DisposeRTPPBCallbackUPP, InvokeRTPPBCallbackUPP]
+    procptr: true
+    upp: false
 - function:
     name: RTPMPGetSettings
     return: ComponentResult

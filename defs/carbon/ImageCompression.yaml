@@ -1,8 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 # Imported by tools/import-carbon.py from clang-retro/macosx-sdk
-# headers/carbon/QuickTime/ImageCompression.own.yaml, which was written from the published
-# documentation of the interface. Do not edit: change macosx-sdk
-# and import again.
+# headers/carbon/QuickTime/ImageCompression.own.yaml
+# Do not edit: change macosx-sdk and import again.
 - enum:
     values:
     - {name: kRawCodecType, value: '''raw '''}
@@ -270,3 +269,51 @@
     - {name: verticalSubsampling, type: 'short[14]'}
     - {name: cmpCount, type: long}
     - {name: cmpSize, type: long}
+- uppcalls:
+    name: ICMDataUPPCalls
+    return: OSErr
+    args:
+    - {name: dataP, type: Ptr *}
+    - {name: bytesNeeded, type: long}
+    - {name: refcon, type: long}
+    callback: ICMData
+    calls: [NewICMDataUPP, DisposeICMDataUPP, InvokeICMDataUPP]
+    procptr: true
+    upp: false
+- uppcalls:
+    name: ICMFlushUPPCalls
+    return: OSErr
+    args:
+    - {name: data, type: Ptr}
+    - {name: bytesAdded, type: long}
+    - {name: refcon, type: long}
+    callback: ICMFlush
+    calls: [NewICMFlushUPP, DisposeICMFlushUPP, InvokeICMFlushUPP]
+    procptr: true
+    upp: false
+- uppcalls:
+    name: ICMMemoryDisposedUPPCalls
+    return: void
+    args:
+    - {name: memoryBlock, type: Ptr}
+    - {name: refcon, type: void *}
+    callback: ICMMemoryDisposed
+    calls: [NewICMMemoryDisposedUPP, DisposeICMMemoryDisposedUPP, InvokeICMMemoryDisposedUPP]
+    procptr: true
+    upp: false
+- uppcalls:
+    name: ICMConvertDataFormatUPPCalls
+    return: OSErr
+    args:
+    - {name: refCon, type: void *}
+    - {name: flags, type: long}
+    - {name: desiredFormat, type: Handle}
+    - {name: sourceDataFormat, type: Handle}
+    - {name: srcData, type: void *}
+    - {name: srcDataSize, type: long}
+    - {name: dstData, type: void **}
+    - {name: dstDataSize, type: long *}
+    callback: ICMConvertDataFormat
+    calls: [NewICMConvertDataFormatUPP, DisposeICMConvertDataFormatUPP, InvokeICMConvertDataFormatUPP]
+    procptr: true
+    upp: false

@@ -37,6 +37,10 @@ HEADERS = [
 ]
 
 # The changes for the classic Mac OS: (header or None for all, old, new).
+# The property keys of CFURLAccess: the name that CarbonLib exports and
+# the newer name of Mac OS X 10.1 and later.
+URL_KEYS = [("kCFFileURLExists", "kCFURLFileExists"), ("kCFFileURLDirectoryContents", "kCFURLFileDirectoryContents"), ("kCFFileURLSize", "kCFURLFileLength"), ("kCFFileURLLastModificationTime", "kCFURLFileLastModificationTime"), ("kCFFileURLPOSIXMode", "kCFURLFilePOSIXMode"), ("kCFHTTPURLStatusCode", "kCFURLHTTPStatusCode"), ("kCFHTTPURLStatusLine", "kCFURLHTTPStatusLine")]
+
 EDITS = [
     # The Mac types come from the SDK's MacTypes.
     ("CFBase", "    #if defined(__MACH__)\n        #include <CarbonCore/MacTypes.h>\n    #endif\n",
@@ -58,6 +62,12 @@ EDITS = [
     ("CFString", "#ifdef __CONSTANT_CFSTRINGS__\n", "#if defined(__CONSTANT_CFSTRINGS__) && !TARGET_RT_MAC_CFM\n"),
     # CarbonLib has the FSRef calls of CFURL, not only Mac OS X.
     ("CFURL", "#if defined(__MACH__)\nstruct FSRef;", "#if defined(__MACH__) || TARGET_RT_MAC_CFM\nstruct FSRef;"),
+    # CarbonLib exports the property keys of CFURLAccess by their older
+    # names. Declare them, and give the newer names as macros for them.
+    ("CFURLAccess", "\n#if defined(__cplusplus)\n}\n#endif\n\n#endif /* !__COREFOUNDATION_CFURLACCESS__ */",
+     "\n#if TARGET_RT_MAC_CFM\n" + "".join(
+         f"CF_EXPORT\nconst CFStringRef {old};\n#define {new} {old}\n" for old, new in URL_KEYS) +
+     "#endif\n\n#if defined(__cplusplus)\n}\n#endif\n\n#endif /* !__COREFOUNDATION_CFURLACCESS__ */"),
 ]
 
 NOTICE = """\

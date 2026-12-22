@@ -133,6 +133,30 @@ const CFStringRef kCFURLHTTPStatusLine;
 /* The value of kCFURLHTTPStatusCode is a CFNumber */
 /* The value of kCFURLHTTPStatusLine is a CFString */
 
+#if TARGET_RT_MAC_CFM
+CF_EXPORT
+const CFStringRef kCFFileURLExists;
+#define kCFURLFileExists kCFFileURLExists
+CF_EXPORT
+const CFStringRef kCFFileURLDirectoryContents;
+#define kCFURLFileDirectoryContents kCFFileURLDirectoryContents
+CF_EXPORT
+const CFStringRef kCFFileURLSize;
+#define kCFURLFileLength kCFFileURLSize
+CF_EXPORT
+const CFStringRef kCFFileURLLastModificationTime;
+#define kCFURLFileLastModificationTime kCFFileURLLastModificationTime
+CF_EXPORT
+const CFStringRef kCFFileURLPOSIXMode;
+#define kCFURLFilePOSIXMode kCFFileURLPOSIXMode
+CF_EXPORT
+const CFStringRef kCFHTTPURLStatusCode;
+#define kCFURLHTTPStatusCode kCFHTTPURLStatusCode
+CF_EXPORT
+const CFStringRef kCFHTTPURLStatusLine;
+#define kCFURLHTTPStatusLine kCFHTTPURLStatusLine
+#endif
+
 #if defined(__cplusplus)
 }
 #endif
