@@ -309,10 +309,22 @@ errors in the document:
 The document does not give the base types of `USBDriverDescVersion`,
 `USBDriverLoadingOptions` and `USBDriverNotification`. We use `UInt32`.
 It does not give the parameters of `USBDriverNotificationCallbackPtr`,
-so that type is a `ProcPtr`. The document does not describe the hub
-driver calls (`USBHubAddDevice`, ...), `USBExpertSetDevicePowerStatus`,
-the shim calls, `USBReferenceToRegEntry` and the old
-`USBClosePipeByReference`, so they are not declared.
+so that type is a `ProcPtr`.
+
+Two more calls come from revision 24v4 of the same document (August
+1999):
+
+- `USBAddShimFromDisk` takes an `FSSpec *` and returns `OSStatus`.
+  Mac OS USB 1.3 and later export it from `USBFamilyExpertLib`.
+- `USBClosePipeByReference` is an old call that Apple tells you not to
+  use. The document gives no prototype. We use the same prototype as
+  the other pipe calls: one `USBReference` parameter and an `OSStatus`
+  result.
+
+No document that we found describes the hub driver calls
+(`USBHubAddDevice`, ...), `USBExpertSetDevicePowerStatus`,
+`USBConfigureADBShim`, `USBReferenceToRegEntry` and
+`USBSAbortQueuesByReference`, so they are not declared.
 
 The HID Library (`<HID.h>`) is declared for PowerPC only, from
 chapters 4 and 7 of the same USB document. It has the 19 calls of HID

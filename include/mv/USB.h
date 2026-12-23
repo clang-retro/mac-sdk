@@ -639,6 +639,10 @@ OSStatus USBResetPipeByReference(USBReference ref) MAC_IMPORT(USBResetPipeByRefe
 #endif
 
 #if !TARGET_CPU_68K
+OSStatus USBClosePipeByReference(USBReference ref) MAC_IMPORT(USBClosePipeByReference);
+#endif
+
+#if !TARGET_CPU_68K
 OSStatus USBClearPipeStallByReference(USBPipeRef ref) MAC_IMPORT(USBClearPipeStallByReference);
 #endif
 
@@ -748,6 +752,10 @@ OSStatus USBExpertNotifyParent(USBReference reference, void *pointer) MAC_IMPORT
 
 #if !TARGET_CPU_68K
 OSStatus USBAddDriverForFSSpec(USBReference reference, FSSpec *fileSpec) MAC_IMPORT(USBAddDriverForFSSpec);
+#endif
+
+#if !TARGET_CPU_68K
+OSStatus USBAddShimFromDisk(FSSpec *shimFilePtr) MAC_IMPORT(USBAddShimFromDisk);
 #endif
 
 #if !TARGET_CPU_68K
