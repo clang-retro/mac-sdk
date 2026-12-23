@@ -1039,6 +1039,16 @@
 # ####
 
 - function:
+    name: USBClosePipeByReference
+    return: OSStatus
+    args:
+    - {name: ref, type: USBReference}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
     name: USBClearPipeStallByReference
     return: OSStatus
     args:
@@ -1336,6 +1346,16 @@
     args:
     - {name: reference, type: USBReference}
     - {name: fileSpec, type: FSSpec*}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: USBAddShimFromDisk
+    return: OSStatus
+    args:
+    - {name: shimFilePtr, type: FSSpec*}
     callconv: C
     m68k: none
 
