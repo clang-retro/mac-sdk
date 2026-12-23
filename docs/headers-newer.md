@@ -1039,3 +1039,18 @@ libraries. The classic headers now declare these calls too:
 The declarations are the same as for Carbon programs. A local check
 found the same call types and record sizes as in the shipped interface.
 The calls are for PowerPC only.
+
+## Calls from technotes
+
+Two calls come from technotes in the legacy part of the Apple
+developer library:
+
+- `OTSetMemoryLimits` (Technote 1059 and Technote 1128) takes two
+  `size_t` values (the size to grow the Open Transport client memory
+  pool now and the maximum size) and returns `OSStatus`. The shipped
+  Open Transport interface does not declare this call. Call
+  `OTSetMemoryLimits(0, 0)` before your server stops.
+- `CallComponentUPP` (Technote QT05 and Technote 1004) is a
+  `UniversalProcPtr` that InterfaceLib exports as data. Give it to
+  `CallUniversalProc` to call a component from PowerPC code. The
+  declaration is for PowerPC only.

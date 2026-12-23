@@ -90,6 +90,7 @@ OTSetSynchronous
 OTSetAsynchronous
 OTIsSynchronous
 OTSetBlocking
+OTSetMemoryLimits
 OTSetNonBlocking
 OTIsBlocking
 OTInstallNotifier

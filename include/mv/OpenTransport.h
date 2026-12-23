@@ -591,6 +591,8 @@ Boolean OTIsSynchronous(ProviderRef ref) MAC_IMPORT(OTIsSynchronous);
 
 OSStatus OTSetBlocking(ProviderRef ref) MAC_IMPORT(OTSetBlocking);
 
+OSStatus OTSetMemoryLimits(size_t growSize, size_t maxSize) MAC_IMPORT(OTSetMemoryLimits);
+
 OSStatus OTSetNonBlocking(ProviderRef ref) MAC_IMPORT(OTSetNonBlocking);
 
 Boolean OTIsBlocking(ProviderRef ref) MAC_IMPORT(OTIsBlocking);
