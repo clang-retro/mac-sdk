@@ -254,6 +254,15 @@
 
 # ####
 
+- verbatim: |
+    #if TARGET_RT_MAC_CFM
+    /* InterfaceLib exports this routine descriptor. Pass it to
+       CallUniversalProc to call a component (Technote QT05). */
+    extern UniversalProcPtr CallComponentUPP MAC_IMPORT(CallComponentUPP);
+    #endif
+
+# ####
+
 - dispatcher:
     name: ComponentDispatch
     trap: 43050

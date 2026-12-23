@@ -954,6 +954,13 @@
       type: ProviderRef
     callconv: C
 - function:
+    name: OTSetMemoryLimits
+    return: OSStatus
+    args:
+    - {name: growSize, type: size_t}
+    - {name: maxSize, type: size_t}
+    callconv: C
+- function:
     name: OTSetNonBlocking
     return: OSStatus
     args:

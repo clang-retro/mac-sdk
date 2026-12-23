@@ -185,6 +185,12 @@ typedef ComponentMPWorkFunctionProcPtr ComponentMPWorkFunctionUPP;
 
 typedef UniversalProcPtr ComponentFunctionUPP;
 
+#if TARGET_RT_MAC_CFM
+/* InterfaceLib exports this routine descriptor. Pass it to
+   CallUniversalProc to call a component (Technote QT05). */
+extern UniversalProcPtr CallComponentUPP MAC_IMPORT(CallComponentUPP);
+#endif
+
 enum { _ComponentDispatch = 0xA82A };
 
 MAC_SINCE_GESTALT(0x0710, "7.1", "'cpnt'") MAC_COLOR_QD pascal Component RegisterComponentResource(ComponentResourceHandle cr, INTEGER global) MAC_IMPORT(RegisterComponentResource) M68K_INLINE(0x7012, 0xA82A);
