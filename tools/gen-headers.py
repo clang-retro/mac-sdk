@@ -109,7 +109,7 @@ APPLE_NAMES = [
     "AppleEvents", "Aliases", "CodeFragments", "Components", "CursorDevices", "DatabaseAccess",
     "ConditionalMacros", "Connections", "CommResources", "CTBUtilities", "Displays", "ADSP", "ENET", "FileTransfers", "Terminals", "AppleTalk", "Dictionary", "LanguageAnalysis", "AVLTree", "PCCard", "FileSigning", "LocationManager", "MIDI", "Power", "PPCToolbox", "SCSI", "Slots", "TextServices",
     "Appearance", "Collections", "ControlDefinitions", "ContextualMenu", "Controls", "ControlStrip", "Devices", "Dialogs", "DiskInit", "Drag", "DriverServices", "Multiprocessing", "Threads", "TextCommon", "TextEncodingConverter", "UnicodeConverter", "URLAccess", "Keychain", "DateTimeUtils", "MacLocales", "UnicodeUtilities", "HTMLRendering", "SpeechRecognition",
-    "OSA", "OSAComp", "OSAGeneric", "AppleScript", "ASDebugging", "DrawSprocket", "InputSprocket",
+    "OSA", "OSAComp", "OSAGeneric", "AppleScript", "ASDebugging", "ATA", "DrawSprocket", "InputSprocket",
     "Movies", "ImageCompression", "QuickTimeComponents", "MediaHandler", "ImageCodec", "MoviesFormat",
     "QuickTimeMusic", "QuickTimeVR", "QuickTimeStreaming", "JManager", "Telephones", "CMApplication", "AppleGuide", "ATSUnicode", "MacTextEditor", "FontSync", "InternetConfig", "USB", "HID", "QTSMovie", "QTStreamingComponents", "FindByContent", "CMScriptingPlugin", "NSL", "NSLCore", "VideoServices", "Translation", "TranslationExtensions", "Editions",
     "FSM", "GXMath", "GXTypes", "GXErrors", "GXEnvironment", "GXGraphics", "GXLayout", "GXFonts",

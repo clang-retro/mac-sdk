@@ -1,0 +1,944 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Copyright (C) clang-retro contributors.
+#
+# Written for clang-retro from the ATA Device Software Guide (Apple,
+# 1999), the ATA Device 0/1 Software developer note (1998), Technote
+# 1098 (ATA Device Software Guide Additions and Corrections), Technote
+# 1192 (Writing ATA Interface Modules) and Q&A DV26. No Apple header text
+# is reproduced. Field names follow the documents. Where the guide gives
+# a parameter block with no size, the size is the common 96 bytes of the
+# ATA Manager parameter blocks.
+
+# ####
+
+- struct:
+    name: ataPBHeader
+    comment: 'The fields at the start of each ATA Manager parameter block.'
+    members:
+    - {name: ataPBLink, type: 'struct ataPBHeader*'}
+    - {name: ataPBQType, type: 'UInt16'}
+    - {name: ataPBVers, type: 'UInt8'}
+    - {name: ataPBReserved, type: 'UInt8'}
+    - {name: ataPBReserved2, type: 'Ptr'}
+    - {name: ataPBCallbackPtr, type: 'ProcPtr'}
+    - {name: ataPBResult, type: 'OSErr'}
+    - {name: ataPBFunctionCode, type: 'UInt8'}
+    - {name: ataPBIOSpeed, type: 'UInt8'}
+    - {name: ataPBFlags, type: 'UInt16'}
+    - {name: ataPBReserved3, type: 'SInt16'}
+    - {name: ataPBDeviceID, type: 'UInt32'}
+    - {name: ataPBTimeOut, type: 'UInt32'}
+    - {name: ataPBClientPtr1, type: 'Ptr'}
+    - {name: ataPBClientPtr2, type: 'Ptr'}
+    - {name: ataPBState, type: 'UInt16'}
+    - {name: ataPBSemaphores, type: 'UInt16'}
+    - {name: ataPBReserved4, type: 'SInt32'}
+    size: 48
+
+# ####
+
+- typedef: {name: ataPBHdr, type: ataPBHeader}
+
+# ####
+
+- struct:
+    name: ataDeviceID
+    comment: 'ataPBDeviceID as a bus number and a device number (0 or 1).'
+    members:
+    - {name: Reserved, type: 'UInt16'}
+    - {name: devNum, type: 'UInt8'}
+    - {name: busNum, type: 'UInt8'}
+    size: 4
+
+# ####
+
+- struct:
+    name: ataTaskFile
+    comment: 'ATA device register images (the guide calls this devicePB).'
+    members:
+    - {name: ataTFFeatures, type: 'UInt8'}
+    - {name: ataTFCount, type: 'UInt8'}
+    - {name: ataTFSector, type: 'UInt8'}
+    - {name: ataTFReserved, type: 'UInt8'}
+    - {name: ataTFCylinder, type: 'UInt16'}
+    - {name: ataTFSDH, type: 'UInt8'}
+    - {name: ataTFCommand, type: 'UInt8'}
+    size: 8
+
+# ####
+
+- typedef: {name: devicePB, type: ataTaskFile}
+
+# ####
+
+- struct:
+    name: ATAPICmdPacket
+    comment: 'An ATAPI command packet.'
+    members:
+    - {name: packetSize, type: 'SInt16'}
+    - {name: command, type: 'SInt16[8]'}
+    size: 18
+
+# ####
+
+- struct:
+    name: IOBlock
+    comment: 'One scatter-gather entry.'
+    members:
+    - {name: ioBuffer, type: 'UInt8*'}
+    - {name: ioReqCount, type: 'UInt32'}
+    size: 8
+
+# ####
+
+- typedef: {name: IOBlk, type: IOBlock}
+
+# ####
+
+- enum:
+    comment: 'ATA Manager function codes (ataPBFunctionCode).'
+    values:
+    - {name: ATA_NOP, value: 0x00}
+    - {name: ATA_ExecIO, value: 0x01}
+    - {name: ATA_BusInquiry, value: 0x03}
+    - {name: ATA_QRelease, value: 0x04}
+    - {name: ATA_Abort, value: 0x10}
+    - {name: ATA_ResetBus, value: 0x11}
+    - {name: ATA_RegAccess, value: 0x12}
+    - {name: ATA_Identify, value: 0x13}
+    - {name: ATA_DrvrRegister, value: 0x85}
+    - {name: ATA_FindRefNum, value: 0x86}
+    - {name: ATA_DrvrDeregister, value: 0x87}
+    - {name: ATA_ModifyEventMask, value: 0x88}
+    - {name: ATA_EjectDrive, value: 0x89}
+    - {name: ATA_GetDevConfig, value: 0x8A}
+    - {name: ATA_SetDevConfig, value: 0x8B}
+    - {name: ATA_GetLocationIcon, value: 0x8C}
+    - {name: ATA_MgrInquiry, value: 0x90}
+    - {name: kATAMgrAddATABus, value: 0x93}
+    - {name: kATAMgrRemoveATABus, value: 0x94}
+
+# ####
+
+- struct:
+    name: ataExecIO
+    comment: 'ATA_ExecIO.'
+    members:
+    - {name: ataPBLink, type: 'struct ataPBHeader*'}
+    - {name: ataPBQType, type: 'UInt16'}
+    - {name: ataPBVers, type: 'UInt8'}
+    - {name: ataPBReserved, type: 'UInt8'}
+    - {name: ataPBReserved2, type: 'Ptr'}
+    - {name: ataPBCallbackPtr, type: 'ProcPtr'}
+    - {name: ataPBResult, type: 'OSErr'}
+    - {name: ataPBFunctionCode, type: 'UInt8'}
+    - {name: ataPBIOSpeed, type: 'UInt8'}
+    - {name: ataPBFlags, type: 'UInt16'}
+    - {name: ataPBReserved3, type: 'SInt16'}
+    - {name: ataPBDeviceID, type: 'UInt32'}
+    - {name: ataPBTimeOut, type: 'UInt32'}
+    - {name: ataPBClientPtr1, type: 'Ptr'}
+    - {name: ataPBClientPtr2, type: 'Ptr'}
+    - {name: ataPBState, type: 'UInt16'}
+    - {name: ataPBSemaphores, type: 'UInt16'}
+    - {name: ataPBReserved4, type: 'SInt32'}
+    - {name: ataStatusReg, type: 'SInt8'}
+    - {name: ataErrorReg, type: 'SInt8'}
+    - {name: ataReserved, type: 'SInt16'}
+    - {name: BlindTxSize, type: 'UInt32'}
+    - {name: ioBuffer, type: 'UInt8*'}
+    - {name: ioReqCount, type: 'UInt32'}
+    - {name: ataActualTxCnt, type: 'UInt32'}
+    - {name: ataReserved2, type: 'UInt32'}
+    - {name: RegBlock, type: 'ataTaskFile'}
+    - {name: packetCDBPtr, type: 'ATAPICmdPacket*'}
+    - {name: ataReserved3, type: 'UInt16[6]'}
+    size: 96
+
+# ####
+
+- struct:
+    name: ataMgrInquiry
+    comment: 'ATA_MgrInquiry.'
+    members:
+    - {name: ataPBLink, type: 'struct ataPBHeader*'}
+    - {name: ataPBQType, type: 'UInt16'}
+    - {name: ataPBVers, type: 'UInt8'}
+    - {name: ataPBReserved, type: 'UInt8'}
+    - {name: ataPBReserved2, type: 'Ptr'}
+    - {name: ataPBCallbackPtr, type: 'ProcPtr'}
+    - {name: ataPBResult, type: 'OSErr'}
+    - {name: ataPBFunctionCode, type: 'UInt8'}
+    - {name: ataPBIOSpeed, type: 'UInt8'}
+    - {name: ataPBFlags, type: 'UInt16'}
+    - {name: ataPBReserved3, type: 'SInt16'}
+    - {name: ataPBDeviceID, type: 'UInt32'}
+    - {name: ataPBTimeOut, type: 'UInt32'}
+    - {name: ataPBClientPtr1, type: 'Ptr'}
+    - {name: ataPBClientPtr2, type: 'Ptr'}
+    - {name: ataPBState, type: 'UInt16'}
+    - {name: ataPBSemaphores, type: 'UInt16'}
+    - {name: ataPBReserved4, type: 'SInt32'}
+    - {name: MgrVersion, type: 'NumVersion'}
+    - {name: MGRPBVers, type: 'UInt8'}
+    - {name: Reserved1, type: 'UInt8'}
+    - {name: ataBusCnt, type: 'UInt16'}
+    - {name: ataDevCnt, type: 'UInt16'}
+    - {name: ataPIOMaxMode, type: 'UInt8'}
+    - {name: Reserved2, type: 'UInt8'}
+    - {name: Reserved3, type: 'UInt16'}
+    - {name: ataSingleDMAModes, type: 'UInt8'}
+    - {name: ataMultiDMAModes, type: 'UInt8'}
+    - {name: Reserved, type: 'UInt16[16]'}
+    size: 96
+
+# ####
+
+- struct:
+    name: ataBusInquiry
+    comment: 'ATA_BusInquiry.'
+    members:
+    - {name: ataPBLink, type: 'struct ataPBHeader*'}
+    - {name: ataPBQType, type: 'UInt16'}
+    - {name: ataPBVers, type: 'UInt8'}
+    - {name: ataPBReserved, type: 'UInt8'}
+    - {name: ataPBReserved2, type: 'Ptr'}
+    - {name: ataPBCallbackPtr, type: 'ProcPtr'}
+    - {name: ataPBResult, type: 'OSErr'}
+    - {name: ataPBFunctionCode, type: 'UInt8'}
+    - {name: ataPBIOSpeed, type: 'UInt8'}
+    - {name: ataPBFlags, type: 'UInt16'}
+    - {name: ataPBReserved3, type: 'SInt16'}
+    - {name: ataPBDeviceID, type: 'UInt32'}
+    - {name: ataPBTimeOut, type: 'UInt32'}
+    - {name: ataPBClientPtr1, type: 'Ptr'}
+    - {name: ataPBClientPtr2, type: 'Ptr'}
+    - {name: ataPBState, type: 'UInt16'}
+    - {name: ataPBSemaphores, type: 'UInt16'}
+    - {name: ataPBReserved4, type: 'SInt32'}
+    - {name: ataEngineCount, type: 'UInt16'}
+    - {name: ataReserved, type: 'UInt16'}
+    - {name: ataDataTypes, type: 'UInt32'}
+    - {name: ataIOpbSize, type: 'UInt16'}
+    - {name: ataMaxIOpbSize, type: 'UInt16'}
+    - {name: ataFeatureFlags, type: 'UInt32'}
+    - {name: ataVersionNum, type: 'UInt8'}
+    - {name: ataHBAInquiry, type: 'UInt8'}
+    - {name: ataReserved2, type: 'UInt16'}
+    - {name: ataHBAPrivPtr, type: 'UInt32'}
+    - {name: ataHBAPrivSize, type: 'UInt32'}
+    - {name: ataAsyncFlags, type: 'UInt32'}
+    - {name: ataPIOMode, type: 'UInt8'}
+    - {name: ataReserved3, type: 'UInt8'}
+    - {name: ataSingleDMAModes, type: 'UInt8'}
+    - {name: ataMultiDMAModes, type: 'UInt8'}
+    - {name: ataReserved4, type: 'UInt32[8]'}
+    - {name: ataHBAVendor, type: 'SInt8[16]'}
+    - {name: ataContrlFamily, type: 'SInt8[16]'}
+    - {name: ataContrlType, type: 'SInt8[16]'}
+    - {name: ataXPTversion, type: 'SInt8[4]'}
+    - {name: ataReserved6, type: 'SInt8[4]'}
+    - {name: ataHBAversion, type: 'SInt8[4]'}
+    - {name: ataHBAslotType, type: 'UInt8'}
+    - {name: ataHBAslotNum, type: 'UInt8'}
+    - {name: ataReserved7, type: 'UInt16'}
+    - {name: ataReserved8, type: 'UInt32'}
+    size: 184
+
+# ####
+
+- struct:
+    name: ataAbort
+    comment: 'ATA_Abort.'
+    members:
+    - {name: ataPBLink, type: 'struct ataPBHeader*'}
+    - {name: ataPBQType, type: 'UInt16'}
+    - {name: ataPBVers, type: 'UInt8'}
+    - {name: ataPBReserved, type: 'UInt8'}
+    - {name: ataPBReserved2, type: 'Ptr'}
+    - {name: ataPBCallbackPtr, type: 'ProcPtr'}
+    - {name: ataPBResult, type: 'OSErr'}
+    - {name: ataPBFunctionCode, type: 'UInt8'}
+    - {name: ataPBIOSpeed, type: 'UInt8'}
+    - {name: ataPBFlags, type: 'UInt16'}
+    - {name: ataPBReserved3, type: 'SInt16'}
+    - {name: ataPBDeviceID, type: 'UInt32'}
+    - {name: ataPBTimeOut, type: 'UInt32'}
+    - {name: ataPBClientPtr1, type: 'Ptr'}
+    - {name: ataPBClientPtr2, type: 'Ptr'}
+    - {name: ataPBState, type: 'UInt16'}
+    - {name: ataPBSemaphores, type: 'UInt16'}
+    - {name: ataPBReserved4, type: 'SInt32'}
+    - {name: AbortPB, type: 'union ataPB*'}
+    - {name: Reserved, type: 'UInt16[22]'}
+    size: 96
+
+# ####
+
+- union:
+    name: ataRegValueUnion
+    members:
+    - {name: byteRegValue, type: UInt8}
+    - {name: wordRegValue, type: UInt16}
+    size: 2
+
+# ####
+
+- struct:
+    name: ataRegAccess
+    comment: 'ATA_RegAccess.'
+    members:
+    - {name: ataPBLink, type: 'struct ataPBHeader*'}
+    - {name: ataPBQType, type: 'UInt16'}
+    - {name: ataPBVers, type: 'UInt8'}
+    - {name: ataPBReserved, type: 'UInt8'}
+    - {name: ataPBReserved2, type: 'Ptr'}
+    - {name: ataPBCallbackPtr, type: 'ProcPtr'}
+    - {name: ataPBResult, type: 'OSErr'}
+    - {name: ataPBFunctionCode, type: 'UInt8'}
+    - {name: ataPBIOSpeed, type: 'UInt8'}
+    - {name: ataPBFlags, type: 'UInt16'}
+    - {name: ataPBReserved3, type: 'SInt16'}
+    - {name: ataPBDeviceID, type: 'UInt32'}
+    - {name: ataPBTimeOut, type: 'UInt32'}
+    - {name: ataPBClientPtr1, type: 'Ptr'}
+    - {name: ataPBClientPtr2, type: 'Ptr'}
+    - {name: ataPBState, type: 'UInt16'}
+    - {name: ataPBSemaphores, type: 'UInt16'}
+    - {name: ataPBReserved4, type: 'SInt32'}
+    - {name: RegSelect, type: 'UInt16'}
+    - {name: registerValue, type: 'ataRegValueUnion'}
+    - {name: RegMask, type: 'UInt16'}
+    - {name: xi, type: 'ataTaskFile'}
+    - {name: altStatDevCntrReg, type: 'UInt8'}
+    - {name: Reserved1, type: 'UInt8'}
+    - {name: Reserved, type: 'UInt16[16]'}
+    size: 96
+
+# ####
+
+- struct:
+    name: ataIdentify
+    comment: 'ATA_Identify.'
+    members:
+    - {name: ataPBLink, type: 'struct ataPBHeader*'}
+    - {name: ataPBQType, type: 'UInt16'}
+    - {name: ataPBVers, type: 'UInt8'}
+    - {name: ataPBReserved, type: 'UInt8'}
+    - {name: ataPBReserved2, type: 'Ptr'}
+    - {name: ataPBCallbackPtr, type: 'ProcPtr'}
+    - {name: ataPBResult, type: 'OSErr'}
+    - {name: ataPBFunctionCode, type: 'UInt8'}
+    - {name: ataPBIOSpeed, type: 'UInt8'}
+    - {name: ataPBFlags, type: 'UInt16'}
+    - {name: ataPBReserved3, type: 'SInt16'}
+    - {name: ataPBDeviceID, type: 'UInt32'}
+    - {name: ataPBTimeOut, type: 'UInt32'}
+    - {name: ataPBClientPtr1, type: 'Ptr'}
+    - {name: ataPBClientPtr2, type: 'Ptr'}
+    - {name: ataPBState, type: 'UInt16'}
+    - {name: ataPBSemaphores, type: 'UInt16'}
+    - {name: ataPBReserved4, type: 'SInt32'}
+    - {name: ataStatusReg, type: 'SInt8'}
+    - {name: ataErrorReg, type: 'SInt8'}
+    - {name: ataReserved, type: 'SInt16'}
+    - {name: BlindTxSize, type: 'UInt32'}
+    - {name: DataBuf, type: 'UInt8*'}
+    - {name: ataRequestCount, type: 'UInt32'}
+    - {name: ataActualTxCnt, type: 'UInt32'}
+    - {name: ataReserved2, type: 'UInt32'}
+    - {name: RegBlock, type: 'ataTaskFile'}
+    - {name: Reserved3, type: 'UInt16[8]'}
+    size: 96
+
+# ####
+
+- struct:
+    name: ataResetBus
+    comment: 'ATA_ResetBus.'
+    members:
+    - {name: ataPBLink, type: 'struct ataPBHeader*'}
+    - {name: ataPBQType, type: 'UInt16'}
+    - {name: ataPBVers, type: 'UInt8'}
+    - {name: ataPBReserved, type: 'UInt8'}
+    - {name: ataPBReserved2, type: 'Ptr'}
+    - {name: ataPBCallbackPtr, type: 'ProcPtr'}
+    - {name: ataPBResult, type: 'OSErr'}
+    - {name: ataPBFunctionCode, type: 'UInt8'}
+    - {name: ataPBIOSpeed, type: 'UInt8'}
+    - {name: ataPBFlags, type: 'UInt16'}
+    - {name: ataPBReserved3, type: 'SInt16'}
+    - {name: ataPBDeviceID, type: 'UInt32'}
+    - {name: ataPBTimeOut, type: 'UInt32'}
+    - {name: ataPBClientPtr1, type: 'Ptr'}
+    - {name: ataPBClientPtr2, type: 'Ptr'}
+    - {name: ataPBState, type: 'UInt16'}
+    - {name: ataPBSemaphores, type: 'UInt16'}
+    - {name: ataPBReserved4, type: 'SInt32'}
+    - {name: Status, type: 'SInt8'}
+    - {name: Reserved2, type: 'SInt8'}
+    - {name: Reserved, type: 'UInt16[23]'}
+    size: 96
+
+# ####
+
+- struct:
+    name: ataDrvrRegister
+    comment: 'ATA_DrvrRegister, ATA_DrvrDeregister, ATA_FindRefNum and ATA_ModifyEventMask (parameter block version 2).'
+    members:
+    - {name: ataPBLink, type: 'struct ataPBHeader*'}
+    - {name: ataPBQType, type: 'UInt16'}
+    - {name: ataPBVers, type: 'UInt8'}
+    - {name: ataPBReserved, type: 'UInt8'}
+    - {name: ataPBReserved2, type: 'Ptr'}
+    - {name: ataPBCallbackPtr, type: 'ProcPtr'}
+    - {name: ataPBResult, type: 'OSErr'}
+    - {name: ataPBFunctionCode, type: 'UInt8'}
+    - {name: ataPBIOSpeed, type: 'UInt8'}
+    - {name: ataPBFlags, type: 'UInt16'}
+    - {name: ataPBReserved3, type: 'SInt16'}
+    - {name: ataPBDeviceID, type: 'UInt32'}
+    - {name: ataPBTimeOut, type: 'UInt32'}
+    - {name: ataPBClientPtr1, type: 'Ptr'}
+    - {name: ataPBClientPtr2, type: 'Ptr'}
+    - {name: ataPBState, type: 'UInt16'}
+    - {name: ataPBSemaphores, type: 'UInt16'}
+    - {name: ataPBReserved4, type: 'SInt32'}
+    - {name: drvrRefNum, type: 'SInt16'}
+    - {name: drvrFlags, type: 'UInt16'}
+    - {name: deviceNextID, type: 'UInt16'}
+    - {name: Reserved, type: 'SInt16'}
+    - {name: ataEHandlerPtr, type: 'ProcPtr'}
+    - {name: drvrContext, type: 'SInt32'}
+    - {name: ataEventMask, type: 'UInt32'}
+    - {name: Reserved2, type: 'SInt16[14]'}
+    size: 96
+
+# ####
+
+- struct:
+    name: ataGetDevConfig
+    comment: 'ATA_GetDevConfig and ATA_SetDevConfig.'
+    members:
+    - {name: ataPBLink, type: 'struct ataPBHeader*'}
+    - {name: ataPBQType, type: 'UInt16'}
+    - {name: ataPBVers, type: 'UInt8'}
+    - {name: ataPBReserved, type: 'UInt8'}
+    - {name: ataPBReserved2, type: 'Ptr'}
+    - {name: ataPBCallbackPtr, type: 'ProcPtr'}
+    - {name: ataPBResult, type: 'OSErr'}
+    - {name: ataPBFunctionCode, type: 'UInt8'}
+    - {name: ataPBIOSpeed, type: 'UInt8'}
+    - {name: ataPBFlags, type: 'UInt16'}
+    - {name: ataPBReserved3, type: 'SInt16'}
+    - {name: ataPBDeviceID, type: 'UInt32'}
+    - {name: ataPBTimeOut, type: 'UInt32'}
+    - {name: ataPBClientPtr1, type: 'Ptr'}
+    - {name: ataPBClientPtr2, type: 'Ptr'}
+    - {name: ataPBState, type: 'UInt16'}
+    - {name: ataPBSemaphores, type: 'UInt16'}
+    - {name: ataPBReserved4, type: 'SInt32'}
+    - {name: ConfigSetting, type: 'SInt32'}
+    - {name: ataPIOSpeedMode, type: 'UInt8'}
+    - {name: Reserved3, type: 'UInt8'}
+    - {name: pcValid, type: 'UInt16'}
+    - {name: RWMultipleCount, type: 'UInt16'}
+    - {name: SectorsPerCylinder, type: 'UInt16'}
+    - {name: Heads, type: 'UInt16'}
+    - {name: SectorsPerTrack, type: 'UInt16'}
+    - {name: socketNum, type: 'UInt16'}
+    - {name: socketType, type: 'UInt8'}
+    - {name: deviceType, type: 'UInt8'}
+    - {name: pcAccessMode, type: 'UInt8'}
+    - {name: pcVcc, type: 'UInt8'}
+    - {name: pcVpp1, type: 'UInt8'}
+    - {name: pcVpp2, type: 'UInt8'}
+    - {name: pcStatus, type: 'UInt8'}
+    - {name: pcPin, type: 'UInt8'}
+    - {name: pcCopy, type: 'UInt8'}
+    - {name: pcConfigIndex, type: 'UInt8'}
+    - {name: ataSingleDMASpeed, type: 'UInt8'}
+    - {name: ataMultiDMASpeed, type: 'UInt8'}
+    - {name: ataPIOCycleTime, type: 'UInt16'}
+    - {name: ataMultiCycleTime, type: 'UInt16'}
+    - {name: Reserved, type: 'UInt16[7]'}
+    size: 96
+
+# ####
+
+- typedef: {name: ataSetDevConfig, type: ataGetDevConfig}
+
+# ####
+
+- struct:
+    name: ataGetLocationIcon
+    comment: 'ATA_GetLocationIcon.'
+    members:
+    - {name: ataPBLink, type: 'struct ataPBHeader*'}
+    - {name: ataPBQType, type: 'UInt16'}
+    - {name: ataPBVers, type: 'UInt8'}
+    - {name: ataPBReserved, type: 'UInt8'}
+    - {name: ataPBReserved2, type: 'Ptr'}
+    - {name: ataPBCallbackPtr, type: 'ProcPtr'}
+    - {name: ataPBResult, type: 'OSErr'}
+    - {name: ataPBFunctionCode, type: 'UInt8'}
+    - {name: ataPBIOSpeed, type: 'UInt8'}
+    - {name: ataPBFlags, type: 'UInt16'}
+    - {name: ataPBReserved3, type: 'SInt16'}
+    - {name: ataPBDeviceID, type: 'UInt32'}
+    - {name: ataPBTimeOut, type: 'UInt32'}
+    - {name: ataPBClientPtr1, type: 'Ptr'}
+    - {name: ataPBClientPtr2, type: 'Ptr'}
+    - {name: ataPBState, type: 'UInt16'}
+    - {name: ataPBSemaphores, type: 'UInt16'}
+    - {name: ataPBReserved4, type: 'SInt32'}
+    - {name: iconData, type: 'UInt32'}
+    - {name: Reserved, type: 'UInt16[22]'}
+    size: 96
+
+# ####
+
+- struct:
+    name: DriverLocationIcon
+    comment: 'The icon data and C string that ATA_GetLocationIcon gives.'
+    members:
+    - {name: locationIcon, type: 'UInt16[256]'}
+    - {name: locationString, type: 'char'}
+    size: 514
+
+# ####
+
+- struct:
+    name: ataAddATABus
+    comment: 'kATAMgrAddATABus (Technote 1192).'
+    members:
+    - {name: ataPBLink, type: 'struct ataPBHeader*'}
+    - {name: ataPBQType, type: 'UInt16'}
+    - {name: ataPBVers, type: 'UInt8'}
+    - {name: ataPBReserved, type: 'UInt8'}
+    - {name: ataPBReserved2, type: 'Ptr'}
+    - {name: ataPBCallbackPtr, type: 'ProcPtr'}
+    - {name: ataPBResult, type: 'OSErr'}
+    - {name: ataPBFunctionCode, type: 'UInt8'}
+    - {name: ataPBIOSpeed, type: 'UInt8'}
+    - {name: ataPBFlags, type: 'UInt16'}
+    - {name: ataPBReserved3, type: 'SInt16'}
+    - {name: ataPBDeviceID, type: 'UInt32'}
+    - {name: ataPBTimeOut, type: 'UInt32'}
+    - {name: ataPBClientPtr1, type: 'Ptr'}
+    - {name: ataPBClientPtr2, type: 'Ptr'}
+    - {name: ataPBState, type: 'UInt16'}
+    - {name: ataPBSemaphores, type: 'UInt16'}
+    - {name: ataPBReserved4, type: 'SInt32'}
+    - {name: ataNameRegEntry, type: 'RegEntryIDPtr'}
+    - {name: connID, type: 'CFragConnectionID'}
+    - {name: busID, type: 'UInt32'}
+    - {name: flags, type: 'UInt8'}
+    - {name: socketType, type: 'UInt8'}
+    - {name: iconData, type: 'Ptr'}
+    - {name: stringData, type: 'Ptr'}
+    size: 70
+
+# ####
+
+- enum:
+    comment: 'Flag of ataAddATABus.flags.'
+    values:
+    - {name: mATANoDMAOnBus, value: 0x80}
+
+# ####
+
+- struct:
+    name: ataRemoveATABus
+    comment: 'kATAMgrRemoveATABus (Technote 1192).'
+    members:
+    - {name: ataPBLink, type: 'struct ataPBHeader*'}
+    - {name: ataPBQType, type: 'UInt16'}
+    - {name: ataPBVers, type: 'UInt8'}
+    - {name: ataPBReserved, type: 'UInt8'}
+    - {name: ataPBReserved2, type: 'Ptr'}
+    - {name: ataPBCallbackPtr, type: 'ProcPtr'}
+    - {name: ataPBResult, type: 'OSErr'}
+    - {name: ataPBFunctionCode, type: 'UInt8'}
+    - {name: ataPBIOSpeed, type: 'UInt8'}
+    - {name: ataPBFlags, type: 'UInt16'}
+    - {name: ataPBReserved3, type: 'SInt16'}
+    - {name: ataPBDeviceID, type: 'UInt32'}
+    - {name: ataPBTimeOut, type: 'UInt32'}
+    - {name: ataPBClientPtr1, type: 'Ptr'}
+    - {name: ataPBClientPtr2, type: 'Ptr'}
+    - {name: ataPBState, type: 'UInt16'}
+    - {name: ataPBSemaphores, type: 'UInt16'}
+    - {name: ataPBReserved4, type: 'SInt32'}
+    - {name: busID, type: 'UInt32'}
+    - {name: ataNameRegEntry, type: 'RegEntryIDPtr'}
+    size: 56
+
+# ####
+
+- union:
+    name: ataPB
+    comment: 'The parameter block of ataManager: one of the blocks above.'
+    members:
+    - {name: ataPBHdr, type: ataPBHeader}
+    - {name: ataExecIO, type: ataExecIO}
+    - {name: ataMgrInquiry, type: ataMgrInquiry}
+    - {name: ataBusInquiry, type: ataBusInquiry}
+    - {name: ataAbort, type: ataAbort}
+    - {name: ataRegAccess, type: ataRegAccess}
+    - {name: ataIdentify, type: ataIdentify}
+    - {name: ataResetBus, type: ataResetBus}
+    - {name: ataDrvrRegister, type: ataDrvrRegister}
+    - {name: ataGetDevConfig, type: ataGetDevConfig}
+    - {name: ataGetLocationIcon, type: ataGetLocationIcon}
+    - {name: ataAddATABus, type: ataAddATABus}
+    - {name: ataRemoveATABus, type: ataRemoveATABus}
+    size: 184
+
+# ####
+
+- function:
+    name: ataManager
+    return: SInt16
+    args:
+    - {name: pb, type: ataPB*}
+    trap: 0xAAF1
+
+# ####
+
+- struct:
+    name: ATADevInfo
+    members:
+    - {name: devType, type: 'UInt8'}
+    - {name: devID, type: 'SInt8'}
+    size: 2
+
+# ####
+
+- enum:
+    values:
+    - {name: kATAInvalidDeviceID, value: -1}
+    - {name: kATADevice0DeviceID, value: 0}
+    - {name: kATADevice1DeviceID, value: 1}
+
+# ####
+
+- struct:
+    name: ATAInitInfo
+    comment: 'Given to the initialization routine of an ATA interface module (Technote 1192).'
+    members:
+    - {name: busID, type: 'UInt32'}
+    - {name: FirstDevice, type: 'ATADevInfo'}
+    - {name: SecondDevice, type: 'ATADevInfo'}
+    - {name: aimRegEntry, type: 'RegEntryIDPtr'}
+    - {name: refCon, type: 'UInt32'}
+    size: 16
+
+# ####
+
+- struct:
+    name: ATAResult
+    members:
+    - {name: ataResult, type: 'OSStatus'}
+    - {name: ataStatusRegister, type: 'SInt8'}
+    - {name: ataErrorRegister, type: 'SInt8'}
+    - {name: actualXferCount, type: 'UInt32'}
+    - {name: TaskFile, type: 'ataTaskFile*'}
+    size: 14
+
+# ####
+
+- struct:
+    name: ATADataObject
+    members:
+    - {name: ioBuf, type: 'UInt8*'}
+    - {name: Count, type: 'UInt32'}
+    size: 8
+
+# ####
+
+- struct:
+    name: ATABusInfo
+    members:
+    - {name: ataPIOModes, type: 'UInt8'}
+    - {name: ataSingleDMAModes, type: 'UInt8'}
+    - {name: ataMultiDMAModes, type: 'UInt8'}
+    - {name: ataUltraDMAModes, type: 'UInt8'}
+    - {name: ataIOPBsize0, type: 'UInt32'}
+    - {name: ataIOPBsize1, type: 'UInt32'}
+    - {name: ataContrlType, type: 'SInt8[16]'}
+    - {name: ataHBAversion, type: 'NumVersion'}
+    - {name: reserved3, type: 'UInt32'}
+    size: 36
+
+# ####
+
+- struct:
+    name: ATADiagResult
+    members:
+    - {name: ataRegMask, type: 'UInt16'}
+    - {name: ataResult, type: 'OSStatus'}
+    - {name: ataDataReg, type: 'UInt16'}
+    - {name: ataTFFeatures, type: 'UInt8'}
+    - {name: ataTFCount, type: 'UInt8'}
+    - {name: ataTFSector, type: 'UInt8'}
+    - {name: ataTFCylinderLo, type: 'UInt8'}
+    - {name: ataTFCylinderHi, type: 'UInt8'}
+    - {name: ataTFSDH, type: 'UInt8'}
+    - {name: ataTFCommand, type: 'UInt8'}
+    - {name: ataAltStatDevCnt, type: 'UInt8'}
+    size: 16
+
+# ####
+
+- struct:
+    name: ATADevConfig
+    comment: 'The device configuration of ATA Manager 4 (Technote 1098).'
+    members:
+    - {name: ataConfigSetting, type: 'SInt32'}
+    - {name: ataPIOSpeedMode, type: 'UInt8'}
+    - {name: reserved, type: 'UInt8'}
+    - {name: atapcValid, type: 'UInt16'}
+    - {name: ataRWMultipleCount, type: 'UInt16'}
+    - {name: ataSectorsPerCylinder, type: 'UInt16'}
+    - {name: ataHeads, type: 'UInt16'}
+    - {name: ataSectorsPerTrack, type: 'UInt16'}
+    - {name: ataSocketNumber, type: 'UInt16'}
+    - {name: ataSocketType, type: 'UInt8'}
+    - {name: ataDeviceType, type: 'UInt8'}
+    - {name: atapcAccessMode, type: 'UInt8'}
+    - {name: atapcVcc, type: 'UInt8'}
+    - {name: atapcVpp1, type: 'UInt8'}
+    - {name: atapcVpp2, type: 'UInt8'}
+    - {name: atapcStatus, type: 'UInt8'}
+    - {name: atapcPin, type: 'UInt8'}
+    - {name: atapcCopy, type: 'UInt8'}
+    - {name: atapcConfigIndex, type: 'UInt8'}
+    - {name: ataSingleDMASpeed, type: 'UInt8'}
+    - {name: ataMultiDMASpeed, type: 'UInt8'}
+    - {name: ataPIOCycleTime, type: 'UInt16'}
+    - {name: ataMultiCycleTime, type: 'UInt16'}
+    - {name: ataUltraDMASpeed, type: 'UInt8'}
+    - {name: reserved2, type: 'UInt8'}
+    - {name: ataUltraCycleTime, type: 'UInt16'}
+    - {name: Reserved1, type: 'UInt16[5]'}
+    size: 48
+
+# ####
+
+- struct:
+    name: ATAReqBlock
+    comment: 'An action request to an ATA interface module (Technote 1192).'
+    members:
+    - {name: connectionID, type: 'UInt32'}
+    - {name: MsgID, type: 'UInt32'}
+    - {name: result, type: 'ATAResult*'}
+    - {name: DiagResult, type: 'ATADiagResult*'}
+    - {name: busInfo, type: 'ATABusInfo*'}
+    - {name: devConfig, type: 'ATADevConfig*'}
+    - {name: ioObject, type: 'ATADataObject'}
+    - {name: ataPBTaskFile, type: 'ataTaskFile'}
+    - {name: packetCBD, type: 'ATAPICmdPacket'}
+    - {name: Timeout, type: 'Duration'}
+    - {name: BusID, type: 'UInt32'}
+    - {name: DevID, type: 'SInt8'}
+    - {name: ataFunctionCode, type: 'UInt8'}
+    - {name: AbortID, type: 'UInt32'}
+    - {name: ataPBLogicalBlockSize, type: 'UInt32'}
+    - {name: ataPBFlags, type: 'UInt32'}
+    - {name: reserved, type: 'UInt32'}
+    - {name: nextREQ, type: 'struct ATAReqBlock*'}
+    - {name: ataPBResult, type: 'OSStatus'}
+    - {name: ataPBErrorRegister, type: 'UInt8'}
+    - {name: ataPBStatusRegister, type: 'UInt8'}
+    - {name: ataPBactualXferCount, type: 'UInt32'}
+    - {name: ataPBState, type: 'UInt32'}
+    - {name: ataPBSemaphores, type: 'UInt32'}
+    - {name: XferType, type: 'UInt8'}
+    - {name: ataModeType, type: 'UInt8'}
+    - {name: ataPBIOSpeed, type: 'UInt8'}
+    - {name: reserved2, type: 'UInt8'}
+    - {name: reserved3, type: 'UInt16'}
+    size: 112
+
+# ####
+
+- enum:
+    comment: 'ATAReqBlock.ataFunctionCode values.'
+    values:
+    - {name: kATAFnNOP, value: 0x00}
+    - {name: kATAFnExecIO, value: 0x01}
+    - {name: kATAFnBusInquiry, value: 0x02}
+    - {name: kATAFnQRelease, value: 0x03}
+    - {name: kATAFnCmd, value: 0x04}
+    - {name: kATAFnAbort, value: 0x05}
+    - {name: kATAFnBusReset, value: 0x06}
+    - {name: kATAFnRegAccess, value: 0x07}
+    - {name: kATAFnDriveIdentify, value: 0x08}
+    - {name: kATAPIFnExecIO, value: 0x09}
+    - {name: kATAPIFnCmd, value: 0x0A}
+    - {name: kATAFnGetDriveConfig, value: 0x0B}
+    - {name: kATAFnSetDriveConfig, value: 0x0C}
+    - {name: kATAFnKillIO, value: 0x0D}
+
+# ####
+
+- enum:
+    values:
+    - {name: kATADeviceLightOff, value: 0x00}
+    - {name: kATADeviceLightOn, value: 0x01}
+    - {name: kATADeviceUnlock, value: 0x00}
+    - {name: kATADeviceLock, value: 0x01}
+    - {name: kATAPluginVersion, value: 0x00000001}
+    - {name: kATAPluginCurrentVersion, value: 0x00000001}
+
+# ####
+
+- funptr:
+    name: ATAPluginInit
+    return: OSStatus
+    args:
+    - {name: pb, type: 'ATAInitInfo*'}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: ATAPluginClose
+    return: OSStatus
+    args:
+    - {name: refCon, type: 'UInt32'}
+    - {name: aimRegEntry, type: 'RegEntryIDPtr'}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: ATAPluginAction
+    return: void
+    args:
+    - {name: refCon, type: 'UInt32'}
+    - {name: pb, type: 'ATAReqBlock*'}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: ATAPluginHandleBusEvent
+    return: void
+    args:
+    - {name: refCon, type: 'UInt32'}
+    - {name: aimData, type: 'UInt32'}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: ATAPluginPoll
+    return: Boolean
+    args:
+    - {name: refCon, type: 'UInt32'}
+    - {name: interruptLevel, type: 'UInt32'}
+    - {name: aimData, type: 'UInt32*'}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: ATAPluginEjectDevice
+    return: void
+    args:
+    - {name: refCon, type: 'UInt32'}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: ATAPluginDeviceLight
+    return: void
+    args:
+    - {name: refCon, type: 'UInt32'}
+    - {name: whichDevice, type: 'UInt32'}
+    - {name: lightState, type: 'UInt32'}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: ATAPluginDeviceLock
+    return: void
+    args:
+    - {name: refCon, type: 'UInt32'}
+    - {name: whichDevice, type: 'UInt32'}
+    - {name: lockState, type: 'UInt32'}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: ATAPluginSuspend
+    return: void
+    args:
+    - {name: refCon, type: 'UInt32'}
+    callconv: C
+
+# ####
+
+- funptr:
+    name: ATAPluginResume
+    return: void
+    args:
+    - {name: refCon, type: 'UInt32'}
+    callconv: C
+
+# ####
+
+- struct:
+    name: ATAPluginHeader
+    members:
+    - {name: headerVersion, type: 'NumVersion'}
+    - {name: dispatchVersion, type: 'NumVersion'}
+    - {name: reservedA, type: 'UInt32'}
+    - {name: reservedB, type: 'UInt32'}
+    size: 16
+
+# ####
+
+- struct:
+    name: ATAPluginDispatchTable
+    comment: 'An ATA interface module exports this table (Technote 1192).'
+    members:
+    - {name: header, type: 'ATAPluginHeader'}
+    - {name: init, type: 'ATAPluginInit'}
+    - {name: close, type: 'ATAPluginClose'}
+    - {name: action, type: 'ATAPluginAction'}
+    - {name: busEvent, type: 'ATAPluginHandleBusEvent'}
+    - {name: poll, type: 'ATAPluginPoll'}
+    - {name: eject, type: 'ATAPluginEjectDevice'}
+    - {name: light, type: 'ATAPluginDeviceLight'}
+    - {name: lock, type: 'ATAPluginDeviceLock'}
+    - {name: suspend, type: 'ATAPluginSuspend'}
+    - {name: resume, type: 'ATAPluginResume'}
+    size: 56
+
+# ####
+
+- function:
+    name: ATAFamIODone
+    return: void
+    args:
+    - {name: theReq, type: ATAReqBlock*}
+    - {name: result, type: OSStatus}
+    callconv: C
+    m68k: none
+
+# ####
+
+- function:
+    name: ATAFamBusEventForAIM
+    return: void
+    args:
+    - {name: busID, type: UInt32}
+    - {name: aimData, type: UInt32}
+    callconv: C
+    m68k: none
