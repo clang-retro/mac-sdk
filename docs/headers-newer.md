@@ -1054,3 +1054,45 @@ developer library:
   `UniversalProcPtr` that InterfaceLib exports as data. Give it to
   `CallUniversalProc` to call a component from PowerPC code. The
   declaration is for PowerPC only.
+
+## ATA Manager
+
+`<ATA.h>` declares the ATA Manager for ATA (IDE) and ATAPI devices. The
+sources are these documents:
+
+- The ATA Device Software Guide (1999): the parameter blocks, the
+  function codes and `ataManager`.
+- The ATA Device 0/1 Software developer note (1998): `ataDeviceID`.
+- Technote 1098: the ATA Manager 4 device configuration
+  (`ATADevConfig`).
+- Technote 1192: the ATA interface module (AIM) interface
+  (`ATAReqBlock`, `ATAPluginDispatchTable`, `ataAddATABus`, ...),
+  `ATAFamIODone` and `ATAFamBusEventForAIM`.
+- Q&A DV26: `ataManager` is a Pascal call through trap `0xAAF1`.
+
+`ataManager` is a trap call on 68k and an InterfaceLib call on PowerPC.
+`ATAFamIODone` and `ATAFamBusEventForAIM` are C calls for PowerPC only.
+
+Each parameter block starts with the fields of `ataPBHeader` (48
+bytes), and `ataPBHdr` is a second name for it. Most blocks are 96
+bytes. `ataBusInquiry` and the `ataPB` union are 184 bytes. The guide
+names the register images `devicePB`. This header calls them
+`ataTaskFile` with the field names of Technote 1192, and `devicePB` is
+a second name. The function codes have the names of the guide
+(`ATA_ExecIO`, `ATA_MgrInquiry`, ...).
+
+Notes about the guide:
+
+- In the `ATA_RegAccess` block, the guide shows 3 reserved bytes after
+  `altStatDevCntrReg`. One reserved byte gives the 96-byte block, so
+  this header uses one byte.
+- The guide shows only `iconData` in the `ATA_GetLocationIcon` block.
+  This header adds reserved words to make a 96-byte block.
+- The guide gives two layouts of `ataDrvrRegister`. This header uses the
+  layout for parameter block version 2, which has the event handler
+  fields.
+- The guide does not give all the fields of `ATAEventRec`, so this
+  header does not declare it.
+
+A local check found the same call types and record sizes as in the
+shipped interface.
