@@ -11,7 +11,7 @@ have the function. A program can find the failure and continue.
 | --- | --- |
 | `dup`, `dup2`, `fcntl` | Two descriptors share one open file and its mark. The file closes when its last descriptor closes. `fcntl` does `F_DUPFD`, `F_GETFD`, `F_SETFD`, `F_GETFL` and `F_SETFL` (`O_APPEND`, `O_NONBLOCK`). |
 | `open` | A path that ends in `/..namedfork/rsrc` opens the resource fork of the file, as on Mac OS X. `/..namedfork/data` opens the data fork. A folder gives a folder descriptor (`O_RDONLY` only, else `EISDIR`). `O_DIRECTORY` opens only a folder (`ENOTDIR` for a file). |
-| `openat`, `unlinkat`, `fchmodat` | See [Folder descriptors](#folder-descriptors). |
+| `openat`, `unlinkat`, `fchmodat` | Refer to [Folder descriptors](#folder-descriptors). |
 | `fdopendir` | It lists the folder of a folder descriptor. `closedir` closes the descriptor. |
 | `truncate` | It sets the length of a file (`open`, then `ftruncate`). |
 | `utimes` | It sets the modification date, in seconds. The Mac keeps no access date. |
@@ -25,10 +25,10 @@ have the function. A program can find the failure and continue.
 | `realpath` | It gives the absolute POSIX path, without `.` and `..`. The item must exist. |
 | `readlink` | There are no symbolic links: it fails with `EINVAL`. |
 | `link`, `symlink` | There are no hard links and no symbolic links: they fail with `ENOTSUP`. An alias is a file for the Finder, not a link of the File Manager. |
-| `mmap`, `munmap`, `msync`, `mprotect` | See [Memory mappings](#memory-mappings). |
+| `mmap`, `munmap`, `msync`, `mprotect` | Refer to [Memory mappings](#memory-mappings). |
 | `shm_open`, `shm_unlink` | A shared memory object is a file in the Temporary Items folder (in the current folder before System 7). |
 | `poll`, `select` | Files and the console are always ready. Pipes and sockets are ready when they have data or space. When no descriptor is ready, it waits for the time-out. Other threads and other programs run while it waits. |
-| `pipe`, `pipe2` | A pipe in one program, with a buffer of 4096 bytes. See [Networking and pipes](network.md). |
+| `pipe`, `pipe2` | A pipe in one program, with a buffer of 4096 bytes. Refer to [Networking and pipes](network.md). |
 | `readv`, `writev` | They read and write each buffer in sequence. |
 | `ioctl` | `FIONREAD` gives the number of bytes after the mark of a file, or the bytes that a pipe or socket can read now. `FIONBIO` sets `O_NONBLOCK`. `SIOCATMARK` gives 0. Other requests fail with `ENOTTY`. |
 | `uname`, `gethostname` | `MacOS`, `Macintosh`, the System version from Gestalt, and `m68k` or `powerpc`. |
@@ -44,8 +44,8 @@ have the function. A program can find the failure and continue.
 | `malloc_usable_size` | The size of the block. |
 | `mkdtemp` | It makes a new folder with a name from the template. The last six characters of the template must be `XXXXXX`. |
 | `dlopen`, `dlsym`, `dlclose`, `dlerror`, `dladdr` | `dlopen(NULL)` gives a handle for the program. `dlsym` finds no symbol, and all other `dlopen` calls fail. |
-| `clock_gettime`, `clock_getres` | `CLOCK_MONOTONIC` and `CLOCK_REALTIME`. See [Clocks](#clocks). |
-| `getentropy` | It gives up to 256 random bytes. See [Random bytes](#random-bytes). |
+| `clock_gettime`, `clock_getres` | `CLOCK_MONOTONIC` and `CLOCK_REALTIME`. Refer to [Clocks](#clocks). |
+| `getentropy` | It gives up to 256 random bytes. Refer to [Random bytes](#random-bytes). |
 
 ## Functions that fail
 

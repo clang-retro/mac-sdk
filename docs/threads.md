@@ -97,7 +97,7 @@ cannot compile thread-local variables.
   its value across a switch to another thread.
 - `CLOCK_REALTIME`, `CLOCK_MONOTONIC` and the sleep functions use the
   fine clock, which steps in microseconds (in ticks, 60 each second, on
-  System 6). See [Clocks](posix.md#clocks).
+  System 6). Refer to [Clocks](posix.md#clocks).
 - There are no preemptive threads, no thread priorities and no read-write
   locks. A thread cannot be cancelled: `pthread_cancel` gives `ENOTSUP`.
 - The C++ libraries (libc++ and libstdc++) use these threads (thread

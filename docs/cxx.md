@@ -84,7 +84,7 @@ With libc++, these parts of C++26 work on 68k and PowerPC.
 - `std::expected`, `std::flat_map`, `std::mdspan` and `std::span::at`.
 - The saturation arithmetic (`std::saturating_add` and the other
   functions) and `std::text_encoding`.
-- `std::filesystem`. See [The C++ libraries](cxx-libraries.md#filesystem).
+- `std::filesystem`. Refer to [The C++ libraries](cxx-libraries.md#filesystem).
 - The language: pack indexing, `= delete("reason")`, the placeholder
   variable `_`, a structured binding as a condition, and
   `static_assert` with a computed message.
@@ -131,13 +131,13 @@ On 68k, programs with more than 32 KB of code use 32-bit addresses
 
 ## Limits
 
-- Threads are cooperative (see [Threads](threads.md)). `std::thread`,
+- Threads are cooperative (refer to [Threads](threads.md)). `std::thread`,
   `std::mutex`, `std::condition_variable`, `std::call_once`,
   `std::async` and `std::this_thread::sleep_for` work. A thread runs
   until it waits, locks a locked mutex, sleeps or calls
   `std::this_thread::yield`. `thread_local` variables use emulated TLS.
 - `std::random_device` uses `arc4random`, which gets its key from
-  `getentropy` (see [Random bytes](posix.md#random-bytes)).
+  `getentropy` (refer to [Random bytes](posix.md#random-bytes)).
   `std::chrono::steady_clock` is `CLOCK_MONOTONIC`.
 - On 68k, the unwinder does not restore the floating-point registers.
   Thus do not compile C++ code that uses exceptions with `-m68881` or

@@ -110,7 +110,7 @@ and double arithmetic and conversions, links to 20 KB.
 On 68k, the `float` helpers (`__addsf3`, `__mulsf3`, `__divsf3`, the
 comparisons and the `int` conversions) are in 68000 assembly in
 `runtime/softfloat-m68k.S`. They are 1.3 to 8 times faster than the
-helpers of compiler-rt. See [docs/softfloat.md](softfloat.md).
+helpers of compiler-rt. Refer to [docs/softfloat.md](softfloat.md).
 
 `tests/runtime.c` checks each helper, and `tests/fixmath.c` the FixMath
 glue; `tests/run.sh` runs their 68k builds as a 68000 and a 68020 in
@@ -237,7 +237,7 @@ library. The default library is LLVM's libc++, and C++ sources compile
 as C++26. GCC's libstdc++ 15.2 is also available (`--stdlib
 libstdc++`). `runtime/build-libcxx.sh` and `runtime/build-libstdcxx.sh`
 build the libraries, and `tools/macapp.py` links one when a source is
-C++. See [docs/cxx.md](cxx.md).
+C++. Refer to [docs/cxx.md](cxx.md).
 
 ## Testing
 

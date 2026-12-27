@@ -36,7 +36,7 @@ The library has these settings:
 | Threads | on, POSIX threads | The C library has POSIX threads over the Thread Manager. |
 | Monotonic clock | on | The C library has `clock_gettime(CLOCK_MONOTONIC)`. |
 | Localization, wide characters, Unicode | on | `<iostream>`, `<locale>` and `std::format` work. |
-| Filesystem | on | See [Filesystem](#filesystem). |
+| Filesystem | on | Refer to [Filesystem](#filesystem). |
 | Random device | on | `std::random_device` uses `arc4random`. |
 | Time zone database | off | The classic Mac OS has no time zone database. |
 | Experimental library | on | All of the C++26 library that libc++ has. |

@@ -32,4 +32,4 @@ clang-retro/macosx-sdk and are under the license of the SDK. The
 came from Multiversal Interfaces (MIT, `defs/COPYING.multiversal`).
 
 Each contributor keeps the copyright in their own work and contributes
-it under the same license; see [CONTRIBUTING.md](../CONTRIBUTING.md).
+it under the same license; refer to [CONTRIBUTING.md](../CONTRIBUTING.md).
