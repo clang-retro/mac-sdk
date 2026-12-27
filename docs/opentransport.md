@@ -2,7 +2,7 @@
 
 The SDK has the Open Transport client interface and the MacTCP
 interface for 68k and PowerPC. A program can use either interface, or
-the BSD sockets of the C library (see [Networking and pipes](network.md)).
+the BSD sockets of the C library (refer to [Networking and pipes](network.md)).
 This page tells what each interface does, which systems it runs on and
 how to test it.
 
@@ -167,7 +167,7 @@ On 68k, the C library has two forms of each Open Transport call:
 
 - The native form (`runtime/libc/otnative.c`) calls Apple's 68k Open
   Transport libraries through the Apple Shared Library Manager (ASLM).
-  See [Shared Library Manager (ASLM)](aslm.md).
+  Refer to [Shared Library Manager (ASLM)](aslm.md).
 - The MacTCP form (`runtime/libc/ot68k.c`) gives the calls itself. It
   uses the BSD sockets of the C library (MacTCP's `.IPP` driver) and
   the name resolver.

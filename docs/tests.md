@@ -17,7 +17,7 @@ tests (`tests/libc.c`, `tests/console.c`, `tests/thread.c`,
 `tests/console.c` as Carbon programs (`macapp.py --carbon`), with the
 Mac layer of `lib/ppc-carbon/`, and links `tests/carbon.c` (Core
 Foundation and Carbon events), which runs only on Mac OS X or on Mac OS 9
-with CarbonLib (see [Carbon applications](carbon.md)). It also builds libc++ and runs `tests/cxx.cpp`,
+with CarbonLib (refer to [Carbon applications](carbon.md)). It also builds libc++ and runs `tests/cxx.cpp`,
 `tests/cxxthread.cpp` and `tests/cxx26.cpp` with it. With `GCC_SRC` set
 too, it builds libstdc++ and runs `tests/cxx.cpp` and
 `tests/cxxthread.cpp` with it.

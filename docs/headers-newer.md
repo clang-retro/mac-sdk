@@ -1033,7 +1033,7 @@ libraries. The classic headers now declare these calls too:
 - `<IsochronousDataHandler.h>` and `<DeviceControl.h>` declare the
   FireWire video components of QuickTime (`IDHGetDeviceList`,
   `IDHOpenDevice`, `IDHRead`, `DeviceControlDoAVCTransaction`, ...).
-  See [Carbon](carbon.md).
+  Refer to [Carbon](carbon.md).
 - `<MacTextEditor.h>` declares `TXNIsObjectAttachedToSpecificWindow`.
 
 The declarations are the same as for Carbon programs. A local check
