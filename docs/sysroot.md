@@ -42,11 +42,31 @@ The default output is a fat application (68k and PowerPC) in MacBinary
 II. To put it on a Mac disk, use hfsutils (`hcopy -m`). The options of
 `macapp.py` are in [Building applications](building.md).
 
-To compile without `macapp.py`, give clang the two include directories:
+To compile without `macapp.py`, give clang only the target. When the
+sysroot is in `sysroots/macos-classic` next to the `bin/` folder of clang
+(the install script puts it there), clang finds the Toolbox headers, the
+C library and the C++ library itself:
+
+```sh
+clang --target=m68k-apple-macos -c a.c
+clang++ --target=powerpc-apple-macos9 -c a.cpp
+```
+
+If the sysroot is in a different folder, give it with `--sysroot`:
+
+```sh
+clang --target=m68k-apple-macos --sysroot=$S -c a.c
+```
+
+Use `-stdlib=libstdc++` for libstdc++ in place of libc++. The clang of
+clang-retro/llvm finds the sysroot this way from the nightly of
+2027-01-02. Older versions of clang need the include directories:
 
 ```sh
 clang --target=m68k-apple-macos -isystem $S/lib/include -I$S/include -c a.c
-clang --target=powerpc-apple-macos9 -isystem $S/lib/include -I$S/include -c a.c
+clang++ --target=powerpc-apple-macos9 -nostdinc++ \
+  -isystem $S/lib/include/c++/v1/powerpc-apple-macos9 \
+  -isystem $S/lib/include/c++/v1 -isystem $S/lib/include -I$S/include -c a.cpp
 ```
 
 Then link the objects with `$S/tools/macapp.py --cpu 68k` or
