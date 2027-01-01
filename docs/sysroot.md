@@ -60,7 +60,7 @@ clang --target=m68k-apple-macos --sysroot=$S -c a.c
 
 Use `-stdlib=libstdc++` for libstdc++ in place of libc++. The clang of
 clang-retro/llvm finds the sysroot this way from the nightly of
-2027-01-02. Older versions of clang need the include directories:
+2027-01-01. Older versions of clang need the include directories:
 
 ```sh
 clang --target=m68k-apple-macos -isystem $S/lib/include -I$S/include -c a.c
